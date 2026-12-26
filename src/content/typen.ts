@@ -1,0 +1,37 @@
+/** Formate der Inhaltsdateien. Beschreibung für Autorinnen und Autoren: docs/INHALTE.md */
+export type Mimik = 'neutral' | 'froh' | 'frech' | 'denkt';
+export type Farbname = 'gruen' | 'blau' | 'gelb' | 'koralle' | 'rosa';
+
+export type Bild =
+  | { art: 'konto'; betrag: string; von: string }
+  | { art: 'balken'; teile: { name: string; betrag: number; text: string; farbe: Farbname }[] }
+  | { art: 'abrechnung'; hell: string[] }
+  | { art: 'haelften'; links: string; rechts: string };
+
+export interface Karte { titel: string; text: string; bild?: Bild; figur?: Mimik; beispiel?: boolean }
+
+interface FrageBasis { id: string; frage: string; bild?: Bild; beispiel?: boolean }
+export interface AuswahlFrage extends FrageBasis { art: 'auswahl'; antworten: { text: string; richtig?: boolean; warum: string }[] }
+export interface ZuordnenFrage extends FrageBasis { art: 'zuordnen'; paare: [string, string][]; warum: string }
+export interface SortierenFrage extends FrageBasis { art: 'sortieren'; reihenfolge: string[]; warum: string }
+export interface LueckeFrage extends FrageBasis { art: 'luecke'; satz: string; woerter: string[]; richtig: string; warum: string }
+export interface RechnungFrage extends FrageBasis { art: 'rechnung'; zeilen: [string, string][]; ergebnis: number; einheit: string; tipp: string; warum: string }
+export type EinzelFrage = AuswahlFrage | ZuordnenFrage | SortierenFrage | LueckeFrage | RechnungFrage;
+/** Jede Frage bringt eine zweite Form mit. Sie kommt am Ende dran, wenn die erste nicht saß. */
+export type Frage = EinzelFrage & { nochmal: EinzelFrage };
+
+export interface Lektion {
+  id: string; titel: string; minuten: number; stand: string; werte: string[]; beispiel?: string; gelernt: string[];
+  beispielrechnung?: { brutto: number; kv: number; pv: number; rv: number; av: number; abzuege: number; netto: number };
+  einstieg: Karte[]; erklaerung: Karte[]; fragen: Frage[]; wiederholung: Frage[]; profi: Frage[];
+}
+export interface Wert { id: string; name: string; gesamt: number; arbeitnehmer?: number; einheit: string; gueltig: string; quelle: string; url: string; status: string; notiz: string }
+export interface Gebaeude { id: string; name: string; thema: string; platz: [number, number]; hoehe: number; form: 'haus' | 'laden' | 'rund'; farbe: Farbname; lektion?: string }
+export interface Viertel { id: string; name: string; thema: string; status: 'gestaltet' | 'ausblick'; pro: boolean; gebaeude: Gebaeude[] }
+export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean }
+export interface DemoAntwort { antwort: string; beispiel: string }
+export interface FragenDatei {
+  lektion: string; vorschlaege: string[];
+  antworten: (DemoAntwort & { id: string; frage: string; stichworte: string[] })[];
+  beratung: Record<'anlage' | 'steuer' | 'recht' | 'anbieter', DemoAntwort>; unbekannt: DemoAntwort;
+}

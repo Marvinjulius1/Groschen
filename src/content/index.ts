@@ -1,0 +1,30 @@
+import dekoDatei from './deko.json';
+import stadtDatei from './stadt.json';
+import werteDatei from './werte.json';
+import type { Deko, FragenDatei, Gebaeude, Lektion, Viertel, Wert } from './typen';
+
+/** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
+const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
+const fragenOrdner = require.context('./fragen', false, /\.json$/);
+
+const laden = <T,>(ordner: { keys(): string[]; (id: string): unknown }): T[] =>
+  ordner.keys().map((k) => {
+    const m = ordner(k) as T & { default?: T };
+    // Geschütztes Leerzeichen, damit Betrag und Euro-Zeichen nie getrennt umbrechen.
+    return JSON.parse(JSON.stringify(m.default ?? m).replace(/(\d|X) €/g, '$1\u00a0€')) as T;
+  });
+
+export const LEKTIONEN = laden<Lektion>(lektionsOrdner);
+const FRAGEN = laden<FragenDatei>(fragenOrdner);
+export const VIERTEL = stadtDatei.viertel as unknown as Viertel[];
+export const DEKO = dekoDatei.deko as unknown as Deko[];
+export const WERTE = werteDatei.werte as Wert[];
+export const WERTE_ABGERUFEN = werteDatei.abgerufen;
+
+export const lektion = (id?: string) => LEKTIONEN.find((l) => l.id === id);
+export const fragenZu = (id?: string) => FRAGEN.find((f) => f.lektion === id) ?? FRAGEN[0];
+export const GEBAEUDE: (Gebaeude & { viertel: Viertel })[] = VIERTEL.flatMap((v) => v.gebaeude.map((g) => ({ ...g, viertel: v })));
+export const gebaeude = (id?: string) => GEBAEUDE.find((g) => g.id === id);
+export const gebaeudeZuLektion = (id: string) => GEBAEUDE.find((g) => g.lektion === id);
+/** Gebäude, deren Lektion es wirklich schon gibt, in Lernreihenfolge. */
+export const SPIELBAR = GEBAEUDE.filter((g) => lektion(g.lektion));

@@ -1,0 +1,75 @@
+{
+  "id": "gehaltsabrechnung",
+  "titel": "Deine erste Gehaltsabrechnung",
+  "minuten": 4,
+  "stand": "2026-12-26",
+  "werte": ["kv", "kvz", "pv", "rv", "av", "gfb"],
+  "beispiel": "Beispiel: Azubi, 19 Jahre, Steuerklasse I, gesetzlich versichert mit durchschnittlichem Zusatzbeitrag, nicht in Sachsen, ohne Kirchensteuer.",
+  "gelernt": [
+    "Brutto ist dein Gehalt vor den Abzügen.",
+    "Ein Teil geht direkt an die Sozialversicherung.",
+    "Netto landet auf deinem Konto."
+  ],
+  "beispielrechnung": { "brutto": 1200, "kv": 105, "pv": 21.6, "rv": 111.6, "av": 15.6, "abzuege": 253.8, "netto": 946.2 },
+  "einstieg": [
+    { "titel": "Dein erstes Gehalt ist da.", "text": "Im Vertrag stehen 1.200 €. Auf deinem Konto landen 946,20 €.", "bild": { "art": "konto", "betrag": "946,20 €", "von": "Dein Betrieb" }, "figur": "frech", "beispiel": true },
+    { "titel": "Da fehlt doch was?", "text": "Ja, 253,80 €. Geklaut hat sie niemand. Wo sie sind, steht auf deiner Gehaltsabrechnung.", "bild": { "art": "balken", "teile": [ { "name": "Auf dem Konto", "betrag": 946.2, "text": "946,20 €", "farbe": "gruen" }, { "name": "Weg?", "betrag": 253.8, "text": "254 €", "farbe": "koralle" } ] }, "figur": "denkt", "beispiel": true }
+  ],
+  "erklaerung": [
+    { "titel": "Brutto ist der Anfang.", "text": "So viel verdienst du, bevor etwas abgeht. Diese Zahl steht meistens in deinem Vertrag.", "bild": { "art": "abrechnung", "hell": ["Brutto"] }, "figur": "neutral", "beispiel": true },
+    { "titel": "Dann gehen Beiträge ab.", "text": "Sie gehen an die Sozialversicherung. Die hilft dir, wenn du krank wirst, Pflege brauchst, keinen Job hast oder alt bist.", "bild": { "art": "abrechnung", "hell": ["Krankenversicherung", "Pflegeversicherung", "Rentenversicherung", "Arbeitslosenversicherung"] }, "figur": "neutral", "beispiel": true },
+    { "titel": "Dein Betrieb zahlt mit.", "text": "Die Beiträge teilt ihr euch, meistens halb und halb. Dein Betrieb überweist alles direkt weiter.", "bild": { "art": "haelften", "links": "Du", "rechts": "Dein Betrieb" }, "figur": "froh" },
+    { "titel": "Und die Lohnsteuer?", "text": "Die zahlst du erst, wenn dein Lohn hoch genug ist. In diesem Beispiel sind es 0 €.", "bild": { "art": "abrechnung", "hell": ["Lohnsteuer"] }, "figur": "frech", "beispiel": true },
+    { "titel": "Netto ist, was ankommt.", "text": "Brutto minus Abzüge gleich Netto. Mehr Magie ist es nicht.", "bild": { "art": "abrechnung", "hell": ["Netto"] }, "figur": "froh", "beispiel": true }
+  ],
+  "fragen": [
+    { "id": "f1", "art": "auswahl", "frage": "Wo sind die 254 € hin?", "bild": { "art": "balken", "teile": [ { "name": "Auf dem Konto", "betrag": 946.2, "text": "946 €", "farbe": "gruen" }, { "name": "Weg?", "betrag": 253.8, "text": "254 €", "farbe": "koralle" } ] },
+      "antworten": [
+        { "text": "Die Bank nimmt eine Gebühr", "warum": "Kontogebühren zahlst du extra. Dieses Geld geht schon vorher ab: an die Sozialversicherung." },
+        { "text": "An die Sozialversicherung", "richtig": true, "warum": "Das ist dein Anteil für Kranken-, Pflege-, Renten- und Arbeitslosenversicherung. Dein Betrieb überweist ihn direkt weiter." },
+        { "text": "Der Betrieb spart sie für mich", "warum": "Dein Betrieb behält davon nichts. Er leitet das Geld weiter: an die Sozialversicherung." }
+      ],
+      "nochmal": { "id": "f1b", "art": "luecke", "frage": "Was gehört in die Lücke?", "satz": "Vom Brutto gehen Beiträge an die ___.", "woerter": ["Sozialversicherung", "Hausbank", "Schule"], "richtig": "Sozialversicherung", "warum": "Die Beiträge fließen an Kranken-, Pflege-, Renten- und Arbeitslosenversicherung. Zusammen heißen sie Sozialversicherung." } },
+    { "id": "f2", "art": "zuordnen", "frage": "Was gehört zusammen?",
+      "paare": [ ["Brutto", "Gehalt vor den Abzügen"], ["Abzüge", "Geht vorher weg"], ["Netto", "Landet auf dem Konto"] ],
+      "warum": "Erst kommt das Brutto. Davon gehen die Abzüge weg. Übrig bleibt das Netto.",
+      "nochmal": { "id": "f2b", "art": "auswahl", "frage": "Du willst wissen, was du wirklich ausgeben kannst. Welche Zahl zählt?", "antworten": [ { "text": "Das Netto", "richtig": true, "warum": "Netto ist der Betrag, der auf deinem Konto ankommt. Nur den kannst du ausgeben." }, { "text": "Das Brutto", "warum": "Vom Brutto gehen noch Abzüge weg. Ausgeben kannst du das Netto." }, { "text": "Die Abzüge", "warum": "Die Abzüge siehst du nie auf dem Konto. Ausgeben kannst du das Netto." } ] } },
+    { "id": "f3", "art": "luecke", "frage": "Wer zahlt mit?", "satz": "Die Beiträge zahlst du nicht allein. Meistens übernimmt dein ___ die Hälfte.", "woerter": ["Vermieter", "Betrieb", "Kontobetreuer"], "richtig": "Betrieb",
+      "warum": "Du und dein Betrieb teilt euch die Beiträge, meistens halb und halb. Seinen Teil zahlt der Betrieb zusätzlich zu deinem Brutto.",
+      "nochmal": { "id": "f3b", "art": "auswahl", "frage": "Dein Anteil an der Rentenversicherung ist 111,60 €. Was zahlt dein Betrieb dazu?", "antworten": [ { "text": "Nichts", "warum": "Doch, der Betrieb zahlt mit. Bei der Rentenversicherung noch einmal genauso viel wie du." }, { "text": "Noch einmal 111,60 €", "richtig": true, "warum": "Bei der Rentenversicherung zahlt ihr je die Hälfte. Für deine Rente kommen also 223,20 € zusammen." }, { "text": "Genau 10 €", "warum": "Einen festen Betrag gibt es nicht. Bei der Rentenversicherung zahlt der Betrieb genauso viel wie du." } ] } },
+    { "id": "f4", "art": "sortieren", "frage": "Bring es in die richtige Reihenfolge.",
+      "reihenfolge": ["Du arbeitest den Monat", "Der Betrieb berechnet dein Brutto", "Die Abzüge gehen runter", "Das Netto kommt aufs Konto"],
+      "warum": "Die Abzüge gehen weg, bevor das Geld bei dir ist. Darum musst du sie nicht selbst überweisen.",
+      "nochmal": { "id": "f4b", "art": "auswahl", "frage": "Wann gehen die Abzüge runter?", "antworten": [ { "text": "Am Jahresende, alle auf einmal", "warum": "Sie gehen jeden Monat weg, und zwar bevor dein Geld ankommt." }, { "text": "Jeden Monat, bevor das Geld ankommt", "richtig": true, "warum": "Dein Betrieb zieht sie ab und überweist dir nur noch das Netto." }, { "text": "Wenn ich sie selbst überweise", "warum": "Das macht dein Betrieb für dich, bevor er dir das Netto überweist." } ] } },
+    { "id": "f5", "art": "rechnung", "frage": "Was kommt an?", "beispiel": true, "zeilen": [ ["Brutto", "1.000,00 €"], ["Abzüge", "− 211,50 €"] ], "ergebnis": 788.5, "einheit": "€", "tipp": "Brutto minus Abzüge gleich Netto.",
+      "warum": "1.000 € minus 211,50 € sind 788,50 €. Das ist dein Netto.",
+      "nochmal": { "id": "f5b", "art": "auswahl", "frage": "Brutto 1.100 €, Abzüge 232,65 €. Wie hoch ist das Netto?", "beispiel": true, "antworten": [ { "text": "867,35 €", "richtig": true, "warum": "1.100 € minus 232,65 € sind 867,35 €." }, { "text": "1.332,65 €", "warum": "Hier wurde addiert. Abzüge gehen weg: 1.100 € minus 232,65 € sind 867,35 €." }, { "text": "1.100 €", "warum": "Das ist noch das Brutto. Minus 232,65 € bleiben 867,35 €." } ] } },
+    { "id": "f6", "art": "auswahl", "frage": "Deine erste Abrechnung kommt. Was prüfst du zuerst?",
+      "antworten": [
+        { "text": "Ob das Brutto zum Vertrag passt", "richtig": true, "warum": "Stimmt das Brutto, stimmt der Startpunkt. Passt es nicht, frag im Betrieb nach. Das ist völlig normal." },
+        { "text": "Nur, ob Geld da ist", "warum": "Das ist ein Anfang. Einen Fehler findest du aber erst, wenn du das Brutto mit deinem Vertrag vergleichst." },
+        { "text": "Nichts, das passt schon", "warum": "Meistens passt es. Fehler kommen aber vor. Vergleich das Brutto mit deinem Vertrag, das geht schnell." }
+      ],
+      "nochmal": { "id": "f6b", "art": "luecke", "frage": "Dein schneller Check", "satz": "Ich vergleiche das ___ auf der Abrechnung mit meinem Vertrag.", "woerter": ["Netto", "Datum", "Brutto"], "richtig": "Brutto", "warum": "Im Vertrag steht meistens das Brutto. Darum vergleichst du genau diese Zahl." } }
+  ],
+  "wiederholung": [
+    { "id": "w1", "art": "auswahl", "frage": "Du siehst eine Stelle mit 1.250 € brutto. Was heißt das?", "antworten": [ { "text": "1.250 € landen auf dem Konto", "warum": "Vom Brutto gehen noch Abzüge weg. Auf dem Konto landet weniger." }, { "text": "Davon gehen noch Abzüge weg", "richtig": true, "warum": "Brutto ist der Betrag vor den Abzügen. Dein Netto ist kleiner." }, { "text": "Der Betrieb zahlt 1.250 € Steuern", "warum": "Brutto ist dein Gehalt vor den Abzügen, keine Steuer." } ],
+      "nochmal": { "id": "w1b", "art": "luecke", "frage": "Was gehört in die Lücke?", "satz": "Vor den Abzügen heißt dein Gehalt ___.", "woerter": ["Brutto", "Netto", "Bonus"], "richtig": "Brutto", "warum": "Brutto kommt zuerst. Nach den Abzügen heißt es Netto." } },
+    { "id": "w2", "art": "zuordnen", "frage": "Welche Versicherung hilft wann?", "paare": [ ["Krankenversicherung", "Du musst zum Arzt"], ["Arbeitslosenversicherung", "Du verlierst deinen Job"], ["Rentenversicherung", "Du bist alt"], ["Pflegeversicherung", "Du brauchst Hilfe im Alltag"] ], "warum": "Alle vier gehören zur Sozialversicherung und stehen auf deiner Abrechnung.",
+      "nochmal": { "id": "w2b", "art": "auswahl", "frage": "Du verlierst deinen Job. Welche Versicherung ist dafür da?", "antworten": [ { "text": "Arbeitslosenversicherung", "richtig": true, "warum": "Sie kann dir Arbeitslosengeld zahlen, wenn du die Voraussetzungen erfüllst." }, { "text": "Pflegeversicherung", "warum": "Die hilft, wenn du im Alltag Unterstützung brauchst. Hier passt die Arbeitslosenversicherung." }, { "text": "Krankenversicherung", "warum": "Die hilft, wenn du krank bist. Hier passt die Arbeitslosenversicherung." } ] } },
+    { "id": "w3", "art": "rechnung", "frage": "Wie hoch sind die Abzüge?", "beispiel": true, "zeilen": [ ["Brutto", "1.200,00 €"], ["Netto", "946,20 €"] ], "ergebnis": 253.8, "einheit": "€", "tipp": "Wie weit liegen Brutto und Netto auseinander?", "warum": "1.200 € minus 946,20 € sind 253,80 €. So hoch sind die Abzüge.",
+      "nochmal": { "id": "w3b", "art": "auswahl", "frage": "Brutto 1.000 €, Netto 788,50 €. Wie hoch sind die Abzüge?", "beispiel": true, "antworten": [ { "text": "211,50 €", "richtig": true, "warum": "1.000 € minus 788,50 € sind 211,50 €." }, { "text": "788,50 €", "warum": "Das ist das Netto. Die Abzüge sind der Unterschied zum Brutto: 211,50 €." }, { "text": "1.788,50 €", "warum": "Hier wurde addiert. Der Unterschied ist 211,50 €." } ] } },
+    { "id": "w4", "art": "sortieren", "frage": "Vom Vertrag zum Konto: Was kommt wann?", "reihenfolge": ["Brutto", "Abzüge", "Netto"], "warum": "Brutto minus Abzüge gleich Netto.",
+      "nochmal": { "id": "w4b", "art": "luecke", "frage": "Die ganze Formel", "satz": "Brutto minus ___ gleich Netto.", "woerter": ["Miete", "Abzüge", "Zinsen"], "richtig": "Abzüge", "warum": "Genau diese Rechnung steht auf jeder Abrechnung." } },
+    { "id": "w5", "art": "auswahl", "frage": "Wer überweist die Beiträge an die Sozialversicherung?", "antworten": [ { "text": "Ich, einmal im Jahr", "warum": "Darum musst du dich nicht kümmern. Das macht dein Betrieb jeden Monat." }, { "text": "Meine Bank", "warum": "Die Bank bekommt nur dein Netto zu sehen. Die Beiträge überweist dein Betrieb." }, { "text": "Mein Betrieb", "richtig": true, "warum": "Er zieht deinen Teil ab, legt seinen dazu und überweist beides." } ],
+      "nochmal": { "id": "w5b", "art": "luecke", "frage": "Wer macht das?", "satz": "Mein ___ überweist die Beiträge jeden Monat.", "woerter": ["Betrieb", "Nachbar", "Finanzamt"], "richtig": "Betrieb", "warum": "Bei dir kommt nur noch das Netto an." } }
+  ],
+  "profi": [
+    { "id": "p1", "art": "rechnung", "frage": "Dein Anteil an der Rentenversicherung?", "beispiel": true, "zeilen": [ ["Brutto", "1.300,00 €"], ["Dein Anteil", "9,3 %"] ], "ergebnis": 120.9, "einheit": "€", "tipp": "1 % von 1.300 € sind 13 €. Dann mal 9,3.", "warum": "13 € mal 9,3 sind 120,90 €. Dein Betrieb zahlt noch einmal so viel dazu.",
+      "nochmal": { "id": "p1b", "art": "auswahl", "frage": "9,3 % von 1.000 €: Wie viel ist das?", "beispiel": true, "antworten": [ { "text": "93 €", "richtig": true, "warum": "1 % von 1.000 € sind 10 €. Mal 9,3 sind 93 €." }, { "text": "9,30 €", "warum": "Das wären 9,3 % von 100 €. Bei 1.000 € sind es 93 €." }, { "text": "930 €", "warum": "Das wären 93 %. 9,3 % sind 93 €." } ] } },
+    { "id": "p2", "art": "auswahl", "frage": "Gleiches Brutto, anderes Netto. Wie kann das sein?", "antworten": [ { "text": "Das ist immer ein Fehler", "warum": "Nicht unbedingt. Zusatzbeitrag der Krankenkasse, Steuerklasse oder Kirchensteuer können sich unterscheiden." }, { "text": "Andere Krankenkasse oder Steuerklasse", "richtig": true, "warum": "Jede Krankenkasse legt ihren Zusatzbeitrag selbst fest. Auch Steuerklasse und Kirchensteuer verändern das Netto." }, { "text": "Die Bank rundet anders", "warum": "Die Bank bekommt das fertige Netto. Unterschiede entstehen vorher, etwa durch Krankenkasse oder Steuerklasse." } ],
+      "nochmal": { "id": "p2b", "art": "luecke", "frage": "Woran kann es liegen?", "satz": "Den Zusatzbeitrag legt jede ___ selbst fest.", "woerter": ["Schule", "Krankenkasse", "Sparkasse"], "richtig": "Krankenkasse", "warum": "Darum kann bei gleichem Brutto ein anderes Netto herauskommen." } },
+    { "id": "p3", "art": "rechnung", "frage": "Rechne die ganze Abrechnung.", "beispiel": true, "zeilen": [ ["Brutto", "1.300,00 €"], ["Krankenversicherung", "− 113,75 €"], ["Pflegeversicherung", "− 23,40 €"], ["Rentenversicherung", "− 120,90 €"], ["Arbeitslosenvers.", "− 16,90 €"], ["Lohnsteuer", "0,00 €"] ], "ergebnis": 1025.05, "einheit": "€", "tipp": "Zähl erst alle Abzüge zusammen. Es sind 274,95 €.", "warum": "Die Abzüge sind zusammen 274,95 €. 1.300 € minus 274,95 € sind 1.025,05 € netto.",
+      "nochmal": { "id": "p3b", "art": "auswahl", "frage": "Brutto 1.300 €, Abzüge zusammen 274,95 €. Netto?", "beispiel": true, "antworten": [ { "text": "1.574,95 €", "warum": "Hier wurde addiert. Richtig sind 1.025,05 €." }, { "text": "1.025,05 €", "richtig": true, "warum": "1.300 € minus 274,95 € sind 1.025,05 €." }, { "text": "974,95 €", "warum": "Knapp verrechnet. 1.300 € minus 274,95 € sind 1.025,05 €." } ] } }
+  ]
+}

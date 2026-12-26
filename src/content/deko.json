@@ -1,0 +1,11 @@
+{
+  "deko": [
+    { "id": "kirschbaum", "name": "Kirschbaum", "art": "baum", "farbe": "rosa", "preis": 15, "viertel": "gehalt", "ort": [2.9, 0.6], "pro": false },
+    { "id": "ahorn", "name": "Gelber Ahorn", "art": "baum", "farbe": "gelb", "preis": 15, "viertel": "gehalt", "ort": [-0.4, 3.0], "pro": false },
+    { "id": "laterne-gehalt", "name": "Laterne", "art": "laterne", "farbe": "gelb", "preis": 20, "viertel": "gehalt", "ort": [3.0, 2.9], "pro": false },
+    { "id": "hund", "name": "Hund Cent", "art": "hund", "farbe": "koralle", "preis": 30, "viertel": "gehalt", "ort": [3.1, 1.9], "pro": false },
+    { "id": "platz-blau", "name": "Blauer Stadtplatz", "art": "platz", "farbe": "blau", "preis": 25, "viertel": "gehalt", "ort": [0, 0], "pro": false },
+    { "id": "laterne-taschengeld", "name": "Laterne am Kiosk", "art": "laterne", "farbe": "gelb", "preis": 20, "viertel": "taschengeld", "ort": [1.2, 1.4], "pro": false },
+    { "id": "brunnen", "name": "Brunnen", "art": "brunnen", "farbe": "blau", "preis": 0, "viertel": "taschengeld", "ort": [1.8, 1.8], "pro": true }
+  ]
+}

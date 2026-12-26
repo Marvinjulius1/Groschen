@@ -1,0 +1,59 @@
+// Prüft alle Inhaltsdateien: Aufbau, richtige Antworten und Beispielrechnungen. Aufruf: npm run inhalte
+import { readdirSync, readFileSync } from 'node:fs';
+const lies = (p) => JSON.parse(readFileSync(new URL(`../src/content/${p}`, import.meta.url), 'utf8'));
+const fehler = [];
+const pruefe = (ok, text) => { if (!ok) fehler.push(text); };
+const cent = (x) => Math.round(x * 100);
+const { werte } = lies('werte.json');
+const w = Object.fromEntries(werte.map((x) => [x.id, x]));
+for (const x of werte) pruefe(x.quelle && x.url && x.gueltig && ['geprueft', 'PRÜFEN'].includes(x.status), `Wert ${x.id}: Quelle, Stand oder Status fehlt`);
+
+const zahl = (t) => Number(t.replace('−', '-').replace(/[^\d,-]/g, '').replace(',', '.'));
+function frage(f, wo) {
+  const p = `${wo}/${f.id}`;
+  pruefe(f.frage, `${p}: frage fehlt`);
+  if (f.art === 'auswahl') {
+    pruefe(f.antworten.filter((a) => a.richtig).length === 1, `${p}: genau eine richtige Antwort nötig`);
+    pruefe(f.antworten.every((a) => a.warum), `${p}: jede Antwort braucht warum`);
+  } else {
+    pruefe(f.warum, `${p}: warum fehlt`);
+    if (f.art === 'luecke') pruefe(f.satz.includes('___') && f.woerter.includes(f.richtig), `${p}: Lücke oder richtiges Wort fehlt`);
+    else if (f.art === 'zuordnen') pruefe(f.paare.length > 1 && new Set(f.paare.map((x) => x[1])).size === f.paare.length, `${p}: Paare nicht eindeutig`);
+    else if (f.art === 'sortieren') pruefe(new Set(f.reihenfolge).size === f.reihenfolge.length && f.reihenfolge.length > 1, `${p}: Reihenfolge nicht eindeutig`);
+    else if (f.art === 'rechnung') {
+      const z = f.zeilen.map((r) => r[1]);
+      const erwartet = z.some((t) => t.includes('%')) ? (zahl(z[0]) * zahl(z.find((t) => t.includes('%')))) / 100
+        : f.zeilen[1][0] === 'Netto' ? zahl(z[0]) - zahl(z[1]) : z.reduce((s, t) => s + zahl(t), 0);
+      pruefe(cent(erwartet) === cent(f.ergebnis), `${p}: Ergebnis ${f.ergebnis}, gerechnet ${erwartet}`);
+    } else pruefe(false, `${p}: unbekannte art ${f.art}`);
+  }
+}
+const ids = new Set();
+for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
+  const l = lies(`lektionen/${datei}`);
+  ids.add(l.id);
+  pruefe(l.fragen.length >= 5 && l.fragen.length <= 7, `${l.id}: 5 bis 7 Fragen nötig`);
+  for (const id of l.werte) pruefe(w[id], `${l.id}: Wert ${id} fehlt in werte.json`);
+  for (const teil of ['fragen', 'wiederholung', 'profi']) for (const f of l[teil]) {
+    frage(f, `${l.id}/${teil}`);
+    pruefe(f.nochmal, `${l.id}/${f.id}: nochmal fehlt`);
+    if (f.nochmal) { frage(f.nochmal, `${l.id}/${teil}`); pruefe(f.nochmal.art !== f.art, `${l.id}/${f.id}: nochmal soll eine andere Form haben`); }
+  }
+  const b = l.beispielrechnung;
+  if (b) {
+    const soll = { kv: w.kv.arbeitnehmer + w.kvz.arbeitnehmer, pv: w.pv.arbeitnehmer, rv: w.rv.arbeitnehmer, av: w.av.arbeitnehmer };
+    for (const [k, satz] of Object.entries(soll)) pruefe(cent(b[k]) === Math.round(b.brutto * satz), `${l.id}: ${k} passt nicht zu werte.json`);
+    pruefe(cent(b.kv) + cent(b.pv) + cent(b.rv) + cent(b.av) === cent(b.abzuege), `${l.id}: Summe der Abzüge falsch`);
+    pruefe(cent(b.brutto) - cent(b.abzuege) === cent(b.netto), `${l.id}: Netto falsch`);
+  }
+}
+for (const v of lies('stadt.json').viertel) for (const g of v.gebaeude) if (g.lektion) pruefe(ids.has(g.lektion), `Gebäude ${g.id}: Lektion ${g.lektion} fehlt`);
+for (const datei of readdirSync(new URL('../src/content/fragen', import.meta.url))) {
+  const f = lies(`fragen/${datei}`);
+  pruefe(ids.has(f.lektion), `fragen/${datei}: Lektion fehlt`);
+  for (const v of f.vorschlaege) pruefe(f.antworten.some((a) => a.id === v), `fragen/${datei}: Vorschlag ${v} fehlt`);
+}
+if (fehler.length) { console.error(fehler.map((f) => `✗ ${f}`).join('\n')); process.exit(1); }
+console.log(`Inhalte in Ordnung: ${ids.size} Lektion(en), ${werte.length} Werte.`);
+const offen = werte.filter((x) => x.status === 'PRÜFEN');
+if (offen.length) console.log(`PRÜFEN vor Veröffentlichung: ${offen.map((x) => x.name).join(', ')}`);
