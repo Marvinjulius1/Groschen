@@ -6,7 +6,7 @@ import { ereignisHeute } from '@/lesson/ereignis';
 import { SZENEN } from '@/lesson/nachbarn';
 import { mythosHeute } from '@/lesson/mythos';
 import { ERFOLGE } from '@/state/erfolge';
-import { belohnung, dekoOffen, einwohner, ergaenzt, kiUebrig, START, viertelFertig, weiter } from '@/state/regeln';
+import { belohnung, dekoOffen, einwohner, ergaenzt, heute, kiUebrig, lohnMix, START, viertelFertig, weiter } from '@/state/regeln';
 
 const mach = (...a) => a.reduce(weiter, START);
 const fertig = (lektion, modus = 'lektion') => ({ t: 'geschafft', lektion, modus });
@@ -129,3 +129,14 @@ test('Mythen: jeden Tag einer, nie ein bekannter, am Ende keiner', () => {
   assert.equal(mythosHeute(alle, 77), undefined);
 });
 test('Lexikon ohne Doppelte', () => { assert.ok(LEXIKON.length > 60); assert.equal(new Set(LEXIKON.map((b) => b.name)).size, LEXIKON.length); });
+
+test('Übungsbonus: nur die erste Runde am Tag, und der Server erfährt genau einen Tag', () => {
+  const s = weiter({ ...START, konto: 'k' }, { t: 'mix', eid: 'a' }), z = weiter(s, { t: 'mix', eid: 'b' });
+  assert.deepEqual([s.groschen, z.groschen, lohnMix(START), lohnMix(s)], [30, 40, 30, 10]);
+  assert.deepEqual(z.warteliste.map((e) => e.bonus), [heute(), undefined]);
+  const server = { id: 'k', groschen: 0, stufen: {}, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } };
+  assert.equal(weiter(z, { t: 'server', stand: server, erledigt: [] }).groschen, 40, 'noch nicht gemeldet: nichts verschwindet, nichts verdoppelt sich');
+  const neuesHandy = weiter(START, { t: 'server', stand: { ...server, groschen: 40, uebung: heute() }, erledigt: [] });
+  assert.equal(weiter(neuesHandy, { t: 'mix' }).groschen, 50, 'auf dem zweiten Handy gibt es den Bonus nicht noch mal');
+  assert.equal(weiter({ ...START, uebung: '2026-1-1' }, { t: 'mix' }).groschen, 30);
+});

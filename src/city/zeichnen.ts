@@ -12,22 +12,27 @@ function fensterreihen(s: Stift, x: number, y: number, w: number, von: number, b
   s.fenster('l', y + w, reihe(x + 0.34, x + w - 0.5, 0.52), z, 0.24, 0.28, licht, an);
   s.fenster('r', x + w, reihe(y + 0.34, y + w - 0.5, 0.52), z, 0.24, 0.28, schattenlicht, an);
 }
+/** Fenster, die der Rundung folgen. */
+function rundfenster(s: Stift, x: number, y: number, w: number, hoehen: number[], licht: string) {
+  for (const z of hoehen) for (const [i, q] of [0.12, 0.36, 0.62, 0.86].entries()) if ((i + Math.round(z * 3)) % 4) {
+    const wo = (q * 90 * Math.PI) / 180, [a, b] = welt(s.mitte, x + w / 2 + (w / 2) * Math.cos(wo), y + w / 2 + (w / 2) * Math.sin(wo), z);
+    s.aus.push({ d: `M${a.toFixed(1)} ${b.toFixed(1)}V${(b - 4.6).toFixed(1)}`, s: licht, sw: 3, licht: '#FFE08A' });
+  }
+}
 /** Zeichnet den Grundbau und gibt die Höhe zurück, auf der das nächste Stockwerk aufsetzt. */
 function haus(s: Stift, x: number, y: number, w: number, h: number, form: Gebaeude['form'], mat: Material, licht: string, schattenlicht: string, an: boolean): number {
   if (form === 'rund') {
     s.koerper(x, y, 0, w, w, h, mat, w / 2 - 0.001);
-    if (an) for (const z of reihe(0.45, h - 0.35, 0.62)) for (const [i, q] of [0.12, 0.36, 0.62, 0.86].entries()) if ((i + Math.round(z * 3)) % 4) { // Fenster folgen der Rundung
-      const wo = (q * 90 * Math.PI) / 180, [a, b] = welt(s.mitte, x + w / 2 + (w / 2) * Math.cos(wo), y + w / 2 + (w / 2) * Math.sin(wo), z);
-      s.aus.push({ d: `M${a.toFixed(1)} ${b.toFixed(1)}V${(b - 4.6).toFixed(1)}`, s: licht, sw: 3, licht: '#FFE08A' });
-    }
+    if (an) rundfenster(s, x, y, w, reihe(0.45, h - 0.35, 0.62), licht);
     return h;
   }
   if (form === 'saeulen') { // Sockel, Säulen vor dunkler Wand, Dachplatte
     s.koerper(x - 0.1, y - 0.1, 0, w + 0.2, w + 0.2, 0.2, TON, 0.2);
     s.koerper(x + 0.22, y + 0.22, 0.2, w - 0.44, w - 0.44, h - 0.5, [mat[0], mat[2], mat[2]], 0.2);
     if (an) { s.fenster('l', y + w - 0.21, [x + 0.42], [0.26], w - 0.84, h - 0.72, mat[2], true); s.fenster('r', x + w - 0.21, [y + 0.42], [0.26], w - 0.84, h - 0.72, mat[2], true); }
-    for (const q of [0.04, 0.5, 0.96, 1.42]) if (q < 1.4) s.koerper(x + w - 0.29, y + q, 0.2, 0.25, 0.25, h - 0.5, TON, 0.124);
-    for (const q of [0.04, 0.5, 0.96, 1.42]) s.koerper(x + q, y + w - 0.29, 0.2, 0.25, 0.25, h - 0.5, TON, 0.124);
+    const stellen = [0, 1, 2, 3].map((i) => 0.04 + (i * (w - 0.37)) / 3);
+    for (const q of stellen.slice(0, 3)) s.koerper(x + w - 0.29, y + q, 0.2, 0.25, 0.25, h - 0.5, TON, 0.124);
+    for (const q of stellen) s.koerper(x + q, y + w - 0.29, 0.2, 0.25, 0.25, h - 0.5, TON, 0.124);
     s.koerper(x - 0.08, y - 0.08, h - 0.3, w + 0.16, w + 0.16, 0.3, mat, 0.25);
     return h;
   }
@@ -56,6 +61,31 @@ function giebeldach(s: Stift, x: number, y: number, w: number, z: number, wand: 
 const eckeVon = (g: Gebaeude): Punkt => [-3.05 + g.platz[0] * RASTER, -3.05 + g.platz[1] * RASTER];
 const breiteVon = (g: Gebaeude) => (g.form === 'rund' ? 1.5 : 1.75);
 
+/** Wie viel jedes neue Stockwerk hoch ist: erst nach der Wiederholung, dann nach der Profi-Aufgabe. */
+const STOCK = [0.8, 0.66];
+/** Diese Bauten wachsen aus einem Guss, ohne Absatz zwischen den Stockwerken. */
+const GLATT = ['korbhalle', 'leuchtturm'];
+/**
+ * So wächst ein Gebäude mit seiner Stufe, je nach Bauform auf seine Art:
+ * Läden und Säulenhäuser werden auch breiter, Türme oben schmaler, bei Giebelhäusern schieben sich die Stockwerke unter das Dach.
+ * d: so viel breiter an jeder Seite. h: Höhe der Fassade. z: Höhe, auf der das Dach liegt. ein: so weit ist das oberste Stockwerk eingerückt.
+ */
+export function wuchs(g: Gebaeude, stufe: number): { d: number; h: number; z: number; ein: number } {
+  const n = Math.max(0, stufe - 1), mehr = STOCK.slice(0, n).reduce((a, b) => a + b, 0), d = ['laden', 'saeulen'].includes(g.form) ? [0, 0.1, 0.14][n] : 0;
+  if (g.form === 'saeulen') { const h = g.hoehe + [0, 0.6, 0.75][n]; return { d, h, z: h + (n > 1 ? 0.8 : 0), ein: n > 1 ? 0.26 : 0 }; }
+  if (g.form === 'rund') return { d, h: g.hoehe + mehr, z: g.hoehe + mehr, ein: 0 };
+  return { d, h: g.hoehe, z: g.hoehe + mehr + (g.form === 'laden' && stufe > 0 ? 0.18 : 0), ein: g.form === 'stufen' ? (n > 1 ? 0.36 : 0.24) : 0 };
+}
+/** Ein neues Stockwerk in der Farbe des Hauses, mit hellem Absatz darunter. */
+function stockwerk(s: Stift, x: number, y: number, w: number, z: number, h: number, form: Gebaeude['form'], mat: Material, licht: string, schattenlicht: string) {
+  const r = form === 'rund' ? w / 2 - 0.001 : form === 'giebel' ? 0.06 : form === 'haus' || form === 'laden' ? 0.35 : 0.3;
+  s.koerper(x - 0.05, y - 0.05, z, w + 0.1, w + 0.1, 0.1, TON, form === 'rund' ? r + 0.05 : r);
+  s.koerper(x, y, z + 0.1, w, w, h - 0.1, mat, r);
+  const f = z + 0.1 + (h - 0.4) / 2;
+  if (form === 'rund') return rundfenster(s, x, y, w, [f], licht);
+  s.fenster('l', y + w, reihe(x + 0.32, x + w - 0.48, 0.5), [f], 0.26, 0.3, licht, true); s.fenster('r', x + w, reihe(y + 0.32, y + w - 0.48, 0.5), [f], 0.26, 0.3, schattenlicht, true);
+}
+
 /** Profi-Aufgabe geschafft: der Groschen auf dem Dach. Nachts leuchtet er sanft. */
 const muenze = (s: Stift, x: number, y: number, z: number, r = 0.42) => {
   s.koerper(x - r, y - r, z, 2 * r, 2 * r, 0.3, material('#ffc800'), r - 0.001);
@@ -63,32 +93,42 @@ const muenze = (s: Stift, x: number, y: number, z: number, r = 0.42) => {
   s.kreis(a, b, r * E * 1.36, '#ffd640', { nurNachts: true }, r * E * 0.68); s.schein(a, b - 2, 24, 17, 0.7);
 };
 
+/** Auf Läden und dem Rathaus steht schon etwas auf dem Dach, dort liegt der Groschen weiter vorn. */
+const vorne = (g: Gebaeude) => (g.form === 'laden' ? 0.7 : g.id === 'rathaus' ? 0.66 : 0.5);
+
 export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number): Flaeche[] {
-  const s = new Stift(mitte(viertel));
-  const [x, y] = eckeVon(g), w = breiteVon(g), c = GRUND[g.farbe];
-  const mat = stufe > 0 ? material(c) : (TON.map((t) => misch(t, c, 0.13)) as Material);
-  const hell = stufe > 0 ? misch(c, '#ffffff', 0.78) : misch('#d5dfe6', c, 0.12);
-  const dunkel = stufe > 0 ? misch(c, '#ffffff', 0.55) : misch('#b7c5cf', c, 0.12);
-  const h = g.hoehe;
-  s.schatten(x, y, w, w, h, g.form === 'rund' ? w / 2 - 0.001 : 0.35);
+  const s = new Stift(mitte(viertel)), { d, h, z, ein } = wuchs(g, stufe), an = stufe > 0;
+  const [ex, ey] = eckeVon(g), x = ex - d, y = ey - d, w = breiteVon(g) + 2 * d, c = GRUND[g.farbe];
+  const mat = an ? material(c) : (TON.map((t) => misch(t, c, 0.13)) as Material);
+  const hell = an ? misch(c, '#ffffff', 0.78) : misch('#d5dfe6', c, 0.12), dunkel = an ? misch(c, '#ffffff', 0.55) : misch('#b7c5cf', c, 0.12);
+  s.schatten(x, y, w, w, z, g.form === 'rund' ? w / 2 - 0.001 : 0.35);
+  /** Die neuen Stockwerke ab der Höhe von. */
+  const auf = (von: number, farbe: Material, licht: string, schattenlicht: string) => STOCK.slice(0, Math.max(0, stufe - 1)).forEach((hoch, n) => {
+    const i = g.form === 'stufen' ? [0.24, 0.36][n] : 0;
+    stockwerk(s, x + i, y + i, w - 2 * i, von, hoch, g.form, farbe, licht, schattenlicht); von += hoch;
+  });
+  const besonderes = (dach: number) => s.aus.push(...zeichneBesonderes(s.mitte, g, { x, y, w, d, h }, dach, stufe));
   if (g.form === 'giebel') { // Das Dach bleibt immer oben, neue Stockwerke schieben sich darunter.
-    const wand = stufe >= 2 ? h + 0.75 : h, dach = stufe > 0 ? ([misch(c, '#ffffff', 0.12), c, misch(c, g.farbe === 'gelb' ? '#e0560b' : '#0b1a4a', 0.26)] as Material) : (['#ffffff', '#e9eff2', '#c6d2da'] as Material);
-    haus(s, x, y, w, wand, 'giebel', stufe > 0 ? ([mat[0], misch(c, '#ffffff', 0.42), misch(c, '#ffffff', 0.12)] as Material) : mat, stufe > 0 ? '#ffffff' : hell, stufe > 0 ? misch(c, '#ffffff', 0.8) : dunkel, stufe > 0);
-    giebeldach(s, x, y, w, wand, stufe > 0 ? misch(c, '#ffffff', 0.42) : mat[1], dach);
-    s.aus.push(...zeichneBesonderes(s.mitte, g, x, y, w, wand + GIEBEL, stufe));
-    if (stufe >= 3) muenze(s, x + w / 2, y + w / 2, wand + GIEBEL - 0.12);
+    const dach = an ? ([misch(c, '#ffffff', 0.12), c, misch(c, g.farbe === 'gelb' ? '#e0560b' : '#0b1a4a', 0.26)] as Material) : (['#ffffff', '#e9eff2', '#c6d2da'] as Material);
+    const wand = an ? ([mat[0], misch(c, '#ffffff', 0.42), misch(c, '#ffffff', 0.12)] as Material) : mat, licht = an ? '#ffffff' : hell, schattenlicht = an ? misch(c, '#ffffff', 0.8) : dunkel;
+    haus(s, x, y, w, h, 'giebel', wand, licht, schattenlicht, an); auf(h, wand, licht, schattenlicht);
+    giebeldach(s, x, y, w, z, an ? misch(c, '#ffffff', 0.42) : mat[1], dach);
+    besonderes(z + GIEBEL);
+    if (stufe >= 3) muenze(s, x + w / 2, y + w / 2, z + GIEBEL - 0.12);
     return s.aus;
   }
-  let z = haus(s, x, y, w, h, g.form, mat, hell, dunkel, stufe > 0);
-  if (stufe > 0 && g.form === 'laden') { s.koerper(x - 0.08, y - 0.08, z, w + 0.16, w + 0.3, 0.18, TON); z += 0.18; }
-  if (stufe >= 2) { // Wiederholung geschafft: ein Stockwerk mehr
-    const i = 0.2, r = g.form === 'rund' ? (w - 2 * i) / 2 - 0.001 : 0.3;
-    s.koerper(x + i, y + i, z, w - 2 * i, w - 2 * i, 0.85, TON, r);
-    if (g.form !== 'rund') { s.fenster('l', y + w - i, reihe(x + 0.5, x + w - 0.7, 0.45), [z + 0.28], 0.22, 0.3, c, true); s.fenster('r', x + w - i, reihe(y + 0.5, y + w - 0.7, 0.45), [z + 0.28], 0.22, 0.3, misch(c, '#0b1a4a', 0.15), true); }
-    z += 0.85;
+  if (g.form === 'saeulen') { // Die Säulen werden länger, später kommt ein Aufbau dazu.
+    haus(s, x, y, w, h, 'saeulen', mat, hell, dunkel, an);
+    if (ein) stockwerk(s, x + ein, y + ein, w - 2 * ein, h, z - h, 'saeulen', mat, hell, dunkel);
+  } else if (GLATT.includes(g.id)) haus(s, x, y, w, h, g.form, mat, hell, dunkel, an);
+  else {
+    haus(s, x, y, w, g.hoehe, g.form, mat, hell, dunkel, an);
+    const vordach = g.form === 'laden' && an ? 0.18 : 0;
+    if (vordach) s.koerper(x - 0.08, y - 0.08, g.hoehe, w + 0.16, w + 0.3, vordach, TON);
+    auf(g.hoehe + vordach, mat, hell, dunkel);
   }
-  s.aus.push(...zeichneBesonderes(s.mitte, g, x, y, w, z, stufe));
-  if (stufe >= 3) muenze(s, x + w / 2, y + w / 2, z);
+  besonderes(z);
+  if (stufe >= 3) muenze(s, x + w * vorne(g), y + w * vorne(g), z + (g.id === 'leuchtturm' ? 0.64 : 0));
   return s.aus;
 }
 export const laternen = [[3.4, 0.6], [3.4, 2.6], [0.6, 3.4], [2.6, 3.4]] as const;
@@ -111,9 +151,9 @@ function kette(s: Stift) {
 }
 /** Bodenpunkt und Dachhöhe eines Gebäudes in Weltpunkten, für Tippflächen und Animation. */
 export function ortVon(viertel: number, g: Gebaeude, stufe = 0) {
-  const [x, y] = eckeVon(g), w = breiteVon(g);
+  const [x, y] = eckeVon(g), w = breiteVon(g), { d, z } = wuchs(g, stufe);
   const [cx, cy] = welt(mitte(viertel), x + w / 2, y + w / 2);
-  return { x: cx, y: cy, fuss: cy + (w * E) / 2, hoehe: (g.hoehe + (g.form === 'giebel' ? GIEBEL : 0) + (stufe >= 2 ? 0.85 : 0) + (stufe >= 3 ? 0.3 : 0)) * E };
+  return { x: cx, y: cy, fuss: cy + (w / 2 + d) * E, hoehe: (z + (g.form === 'giebel' ? GIEBEL : 0) + (stufe >= 3 ? 0.3 : 0)) * E };
 }
 const tiefeVon = (g: Gebaeude) => g.platz[0] + g.platz[1];
 export const vonHintenNachVorn = (gs: Gebaeude[]) => [...gs].sort((a, b) => tiefeVon(a) - tiefeVon(b));
@@ -316,7 +356,7 @@ export function zeichneRad(art: Deko['art'], farbe: Farbname): Flaeche[] {
 /** Deko auf einem Dach. Steht erst, wenn das Gebäude steht. */
 export function zeichneDach(k: number, g: Gebaeude, stufe: number, art: Deko['art'], farbe: Farbname): Flaeche[] {
   const s = new Stift(mitte(k)), [ex, ey] = eckeVon(g), w = breiteVon(g), x = ex + w / 2, y = ey + w / 2, c = GRUND[farbe];
-  const z = g.hoehe + (g.form === 'laden' ? 0.18 : 0) + (stufe >= 2 ? 0.85 : 0), h = stufe >= 2 ? w / 2 - 0.26 : g.form === 'stufen' ? w / 2 - 0.3 : w / 2 - 0.08;
+  const { z, d, ein } = wuchs(g, stufe), h = w / 2 + d - ein - (ein ? 0.06 : 0.08);
   if (art === 'fahne') {
     const [a, b] = welt(s.mitte, x - h * 0.55, y - h * 0.55, z);
     s.aus.push({ d: `M${a} ${b}V${b - 30}`, s: '#8a96a0', sw: 1.8 }, { d: `M${a + 1} ${b - 30}Q${a + 7} ${b - 34} ${a + 12} ${b - 30}T${a + 22} ${b - 30}V${b - 17}Q${a + 17} ${b - 14} ${a + 12} ${b - 17}T${a + 1} ${b - 17}Z`, f: c });
@@ -325,7 +365,7 @@ export function zeichneDach(k: number, g: Gebaeude, stufe: number, art: Deko['ar
   if (art === 'dachgarten') {
     s.koerper(x - h, y - h, z, 2 * h, 2 * h, 0.09, ['#4fc47e', '#35a865', '#268a51'], 0.2);
     for (const [i, j, f] of [[-0.6, -0.6, '#1fb267'], [0.62, -0.55, c], [-0.6, 0.6, c], [0.6, 0.62, '#1fb267']] as const) { const [a, b] = welt(s.mitte, x + i * h, y + j * h, z + 0.09); s.aus.push({ d: `M${a} ${b}v-5`, s: '#8a6a4f', sw: 1.6 }); s.kreis(a, b - 8, 4.6, f); s.kreis(a - 1.2, b - 9.4, 2.2, misch(f, '#ffffff', 0.35)); }
-    if (stufe >= 3) muenze(s, x, y, z + 0.09);
+    if (stufe >= 3) { const v = (vorne(g) - 0.5) * (w + 2 * d); muenze(s, x + v, y + v, z + 0.09); }
   }
   if (art === 'solar') {
     const feld = (i: number, j: number) => { s.flaeche([[x + i - 0.24, y + j - 0.2, z + 0.34], [x + i + 0.24, y + j - 0.2, z + 0.34], [x + i + 0.24, y + j + 0.2, z + 0.06], [x + i - 0.24, y + j + 0.2, z + 0.06]], '#1b3f9c', { s: '#dbe4ea', sw: 1 }); s.aus.push({ d: `M${s.p(x + i, y + j - 0.2, z + 0.34)}L${s.p(x + i, y + j + 0.2, z + 0.06)}M${s.p(x + i - 0.24, y + j, z + 0.2)}L${s.p(x + i + 0.24, y + j, z + 0.2)}`, s: '#7fa6ff', sw: 0.8 }); };

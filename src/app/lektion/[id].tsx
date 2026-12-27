@@ -15,7 +15,7 @@ import { FrageAnsicht, type Antwort } from '@/lesson/FrageAnsicht';
 import { FragKnopf } from '@/lesson/FragKnopf';
 import { fertigSpruch, spruch, type Lage } from '@/lesson/sprueche';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
-import { belohnung, LOHN_FEST, useStand, type Modus } from '@/state/stand';
+import { belohnung, LOHN_FEST, lohnMix, useStand, type Modus } from '@/state/stand';
 import { Knopf, MiniMuenze, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
@@ -134,7 +134,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   useThema();
   const { stand, tu } = useStand(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   // Die Belohnung wird einmal berechnet und sofort gespeichert. So geht sie auch mit der Zurück-Taste nicht verloren.
-  const [b] = useState(() => (l ? belohnung(stand, l.id, modus) : { gebaeude: undefined, alt: 0, neu: 0, groschen: LOHN_FEST.mix }));
+  const [b] = useState(() => (l ? belohnung(stand, l.id, modus) : { gebaeude: undefined, alt: 0, neu: 0, groschen: lohnMix(stand) }));
   const [titel] = useState(() => fertigSpruch(l ? modus : 'mix'));
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
@@ -160,6 +160,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 36, lineHeight: 44, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>
+          {!l && b.groschen > LOHN_FEST.mix && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>
               <Flamme reihe={stand.flamme.reihe} groesse={78} /><View style={{ flex: 1 }}><Text style={T.klein}>{stand.flamme.reihe === 1 ? (stand.flamme.tage === 1 ? 'Neu' : 'Neue Flamme') : 'Deine Flamme'}</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 28 }]}>{stand.flamme.reihe === 1 ? 'Deine Flamme brennt.' : `${stand.flamme.reihe} Lerntage`}</Text><Text style={[T.neben, { marginTop: 2 }]}>{WACHSTUM.includes(stand.flamme.reihe) ? 'Sie ist gerade gewachsen.' : 'Ein Tag Pause ist immer drin.'}</Text></View>

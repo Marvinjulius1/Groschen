@@ -6,10 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Himmel } from '@/city/Himmel';
 import { Stadt, type Auswahl } from '@/city/Stadt';
 import { useNacht } from '@/city/useNacht';
-import { HIMMEL, mitte, ortVon, WELT } from '@/city/zeichnen';
+import { Zeichnung } from '@/city/Bild';
+import { HIMMEL, mitte, ortVon, WELT, zeichneGebaeude } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { EREIGNISSE, gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
+import type { Gebaeude } from '@/content/typen';
 import { useKonto } from '@/konto/Konto';
 import { ladeEin } from '@/konto/pflicht';
 import { bauplatz, istOffen, offeneSzenen, szeneIn, SZENEN, type Szene } from '@/lesson/nachbarn';
@@ -17,7 +19,7 @@ import { ereignisHeute } from '@/lesson/ereignis';
 import { mythosHeute } from '@/lesson/mythos';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { flammeAm } from '@/state/flamme';
-import { heute, viertelFertig } from '@/state/regeln';
+import { heute, lohnMix, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
 import { EreignisBlatt } from '@/ui/EreignisBlatt';
 import { Flamme } from '@/ui/Flamme';
@@ -114,10 +116,13 @@ export default function StadtSeite() {
       </Animated.View>}
 
       <View style={st.unten} pointerEvents="box-none">
-        <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={[st.blatt, { paddingBottom: Math.max(r.bottom, 16) + 6 }]}>
+        <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={st.blatt}>
+          {/* Lange Blätter lassen sich schieben, damit die Stadt immer zu sehen bleibt. */}
+          <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: Math.max(r.bottom, 16) + 6 }}>
           <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
             {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : <Blatt onNachbar={besuche} wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
           </Animated.View>
+          </ScrollView>
         </View>
       </View>
     </View>
@@ -127,9 +132,10 @@ const Baustelle = ({ name }: { name: string }) => { useThema(); return <View sty
 
 const NACH: Record<number, { knopf: string; modus: Modus }> = {
   0: { knopf: 'Starten', modus: 'lektion' }, 1: { knopf: 'Wiederholen und aufstocken', modus: 'wiederholung' },
-  2: { knopf: 'Profi-Aufgabe', modus: 'profi' }, 3: { knopf: 'Noch mal üben', modus: 'wiederholung' },
+  2: { knopf: 'Profi-Aufgabe und aufstocken', modus: 'profi' }, 3: { knopf: 'Noch mal üben', modus: 'wiederholung' },
 };
-const FRISCH: Record<number, string> = { 1: 'Das ist jetzt deins. Es bleibt stehen.', 2: 'Ein Stockwerk mehr. Es sitzt.', 3: 'Der Groschen liegt auf dem Dach. Mehr geht nicht.' };
+/** So wächst ein Gebäude, je nach Bauform. */
+const WUCHS: Record<Gebaeude['form'], string> = { saeulen: 'Höher und breiter. Das Wissen trägt.', laden: 'Größer und ein Stockwerk höher.', stufen: 'Der Turm ist ein Stück höher.', rund: 'Der Turm ist ein Stück höher.', haus: 'Ein Stockwerk mehr. Es sitzt.', giebel: 'Ein Stockwerk mehr, direkt unterm Dach.' };
 
 function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => void; wahl?: Auswahl; frisch?: string; onZu: () => void }) {
   useThema();
@@ -157,7 +163,7 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
   const l = lektion(x?.lektion);
   if (!x) { // Alles Spielbare steht schon
     const y = [...SPIELBAR].sort((a, b) => stufen[a.id] - stufen[b.id])[0];
-    return <Rahmen titel={stufen[y.id] < 3 ? `${y.name} kann noch wachsen.` : 'Deine Stadt ist komplett.'}><Text style={T.neben}>{stufen[y.id] < 3 ? y.thema : 'Üben geht trotzdem immer.'}</Text>{stufen[y.id] < 3 ? <Knopf text={NACH[stufen[y.id]].knopf} onPress={() => lerne(y.lektion!, NACH[stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}<Nebenbei /></Rahmen>;
+    return <Rahmen titel={stufen[y.id] < 3 ? `${y.name} kann noch wachsen.` : 'Deine Stadt ist komplett.'}><Text style={T.neben}>{stufen[y.id] < 3 ? y.thema : `Eine Übungsrunde bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}.`}</Text>{stufen[y.id] < 3 ? <Knopf text={NACH[stufen[y.id]].knopf} onPress={() => lerne(y.lektion!, NACH[stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}<Nebenbei /></Rahmen>;
   }
   const stufe = stufen[x.id] ?? 0;
   if (!l) return <Rahmen titel={x.name} onZu={onZu}><Text style={T.neben}>Hier lernst du: {x.thema}. Die Lektion dazu kommt noch.</Text></Rahmen>;
@@ -181,14 +187,17 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
   );
   const neuesDeko = frisch && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
   return (
-    <Rahmen titel={frisch ? `${x.name} steht.` : x.name} onZu={onZu}>
-      {frisch ? <Text style={T.neben}>{FRISCH[stufe]}</Text> : <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe={F.gruenText} /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
-      <Stufen stufe={stufe} />
-      {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
+    <Rahmen titel={frisch ? (stufe > 1 ? `${x.name} ist gewachsen.` : `${x.name} steht.`) : x.name} onZu={onZu}>
+      {/* Oben das Wichtigste, der Rest lässt sich hochschieben. */}
+      {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : stufe === 2 ? WUCHS[x.form] : 'Noch mal gewachsen, mit Groschen auf dem Dach.'}</Text>}
+      <Stufen stufe={stufe} haus={frisch ? undefined : x} />
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zur Deko" onPress={() => router.push('/deko')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
-      {fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
-      {!(neuesDeko && fragt) && <Knopf art={fragt ? 'leise' : 'voll'} text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
+      {frisch && fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
+      {!(neuesDeko && fragt) && <Knopf art={frisch && fragt ? 'leise' : 'voll'} text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
+      {!frisch && fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
+      {!frisch && <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe={F.gruenText} /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
+      {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
     </Rahmen>
   );
 }
@@ -215,7 +224,7 @@ function Nebenbei() {
   if (wackelt < 3 && !m) return null;
   return (
     <Tipp onPress={() => router.push(wackelt >= 3 ? '/lektion/mix' : '/mythos')} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.gelbHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 10 }}>
-      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 17 }]}>{wackelt >= 3 ? `${wackelt} Fragen wackeln noch` : 'Stimmt das?'}</Text><Text numberOfLines={1} style={T.klein}>{wackelt >= 3 ? 'Kurz auffrischen' : m!.satz}</Text></View>
+      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 17 }]}>{wackelt >= 3 ? `${wackelt} Fragen wackeln noch` : 'Stimmt das?'}</Text><Text numberOfLines={1} style={T.klein}>{wackelt >= 3 ? `Auffrischen bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}` : m!.satz}</Text></View>
       <Zeichen name="weiter" groesse={20} />
     </Tipp>
   );
@@ -231,12 +240,19 @@ function Rahmen({ titel, children, onZu }: { titel: string; children: React.Reac
     </View>
   );
 }
-function Stufen({ stufe }: { stufe: number }) {
+/** Lektion, Wiederholung, Profi. Mit haus zeigt es auch, wie das Gebäude jeweils aussieht. */
+function Stufen({ stufe, haus }: { stufe: number; haus?: Gebaeude }) {
   useThema();
+  const { height } = useWindowDimensions(), bild = haus && height >= 720;
+  const plaene = useMemo(() => {
+    if (!haus) return null;
+    const k = VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === haus.id)), o = ortVon(k, haus, 3), h = o.fuss - o.y + o.hoehe + 26;
+    return { box: [o.x - 42, o.fuss + 4 - h, 84, h] as const, bilder: [1, 2, 3].map((s) => zeichneGebaeude(k, haus, s)) };
+  }, [haus]);
   return (
     <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Stufe ${stufe} von 3`}>
       {['Lektion', 'Wiederholung', 'Profi'].map((n, i) => (
-        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}><View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
+        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}>{bild && plaene && <View style={{ height: 84, opacity: i < stufe ? 1 : 0.32 }}><Zeichnung flaechen={plaene.bilder[i]} box={plaene.box} /></View>}<View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
       ))}
     </View>
   );
@@ -246,5 +262,5 @@ const st = stil((F) => ({
   kasse: { height: 44, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 13, borderRadius: 22, backgroundColor: F.feld },
   unten: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
   nachricht: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 9, borderRadius: 22, paddingLeft: 14, paddingRight: 11 },
-  blatt: { width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingHorizontal: 22, paddingTop: 22, boxShadow: '0 -8px 30px rgba(12,60,36,0.12)' },
+  blatt: { width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, boxShadow: '0 -8px 30px rgba(12,60,36,0.12)' },
 }));

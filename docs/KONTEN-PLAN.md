@@ -39,6 +39,8 @@ Tabellen für gemeinsame Ziele kommen erst im letzten Schritt.
 
 **Flamme:** Der Server merkt sich nur vier Werte: Länge, Rekord, Anzahl der Lerntage und den letzten Lerntag. Sie bringt weder Groschen noch Abzeichen und ist für andere nie sichtbar, auch nicht für bestätigte Follower. Welche Outfits jemand trägt, bleibt auf dem Gerät.
 
+**Übungsbonus:** Die erste Übungsrunde am Tag bringt 20 Groschen extra. Der Server bucht ihn je Kalendertag höchstens einmal, nie für die Zukunft und nie für die Zeit vor dem Konto. Offline geübte Tage kommen beim Abgleich nach.
+
 **Nicht gespeichert werden:** Geburtsdatum, Klarname, Standort, Kontakte, falsche Antworten, KI-Fragen und Eingaben in den Rechnern. Auch die erledigten Schritte im echten Leben bleiben auf dem Gerät. Der Server erfährt nur ihre Anzahl, höchstens eine je geschaffter Lektion, damit das Abzeichen dafür möglich ist.
 
 ## 2. Wer darf was sehen?

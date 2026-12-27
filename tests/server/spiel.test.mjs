@@ -50,6 +50,15 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const z = await ruf(p, 'abgleichen', { ereignisse: alle.filter((e) => r.spaeter.includes(e.id)) });
     assert.equal(z.spaeter.length, 0); assert.equal(Object.values(z.stand.stufen).filter((s) => s === 3).length, LEKTIONEN.length); assert.ok(z.stand.erfolge.ganz);
   });
+  test('Übungsbonus: je Tag einmal, nicht für die Zukunft und nicht für die Zeit vor dem Konto', async () => {
+    const p = await person(), tag = (n) => { const d = new Date(Date.now() + n * 864e5); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`; };
+    const mit = async (...tage) => (await ruf(p, 'abgleichen', { ereignisse: tage.map((bonus) => ereignis('mix', { bonus })) })).stand;
+    let s = await mit(tag(0), tag(0)); assert.deepEqual([s.groschen, s.uebung], [40, tag(0)]);
+    s = await mit(tag(3), tag(-9), 'morgen', '2026-13-40'); assert.equal(s.groschen, 80, 'nur die vier Runden selbst');
+    sql(`update public.profiles set created_at = now() - interval '20 days' where id = '${p.id}'`);
+    s = await mit(tag(-3), tag(-2)); assert.deepEqual([s.groschen, s.uebung], [140, tag(0)], 'offline geübte Tage kommen nach');
+    await assert.rejects(ruf(p, 'bonus_geben', { u: p.id, tag: tag(-1) }));
+  });
   test('Deko kostet Groschen, gibt es nur einmal und erst ab dem ersten Gebäude im Viertel', async () => {
     const p = await person(), d = DEKO.find((x) => !x.pro && !x.haus && x.viertel === 'taschengeld' && x.preis <= 20), dach = DEKO.find((x) => x.id === 'fahne-filiale');
     const kauf = (x) => ereignis('deko', { ref: x.id }), mit = async (...k) => (await ruf(p, 'abgleichen', { ereignisse: k })).stand;

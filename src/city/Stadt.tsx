@@ -14,7 +14,7 @@ import { Bild } from './Bild';
 import { zeichneGeruest, zeichneMitDach } from './haus';
 import { Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
-import { Nachbar } from './Nachbarn';
+import { Nachbar, NachbarTipp } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt } from './Verkehr';
 import { BAHNHOF, DREHT, GROSS, mitte, ortVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneStrasse, type Flaeche } from './zeichnen';
@@ -66,8 +66,20 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
   // Heute schon gelernt: Groschen wartet neugierig über dem nächsten Bauplatz.
   const kb = platz && !platz.da && !neu ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === platz.haus)) : -1, morgen = kb >= 0 ? ortVon(kb, VIERTEL[kb].gebaeude.find((g) => g.id === platz!.haus)!) : undefined;
-  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), 1.75, 3.15);
+  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), kf % 2 ? 3.15 : 1.75, kf % 2 ? 1.75 : 3.15); // Auf der Seite, auf der gerade niemand fragt.
   const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
+
+  // Wer wo steht. Gezeichnet wird jede Person in ihrer Reihe, angetippt über allen Häusern.
+  const wohnen = VIERTEL.flatMap((v, k) => {
+    const offen = v.gebaeude.map((h) => szeneIn(h.id)).find((y) => y && istOffen(stand, y)); // Je Viertel winkt nur eine Person.
+    return v.gebaeude.flatMap((g) => {
+      const b = steht[g.id], x = szeneIn(g.id);
+      if (g.id === geruest && platz?.da && x) return [{ g, k, b: x.wer, kartons: true, frage: false, tipp: () => onWahl({ viertel: v.id, gebaeude: g.id }) }];
+      if (!b || !x || g.id === neu?.id || (platz?.da && b === szeneIn(platz.haus)?.wer)) return []; // Wer am Bauplatz wartet, steht nicht noch woanders.
+      return [{ g, k, b, kartons: false, frage: !!onNachbar && x === offen, tipp: onNachbar && (() => onNachbar(x.id)) }];
+    });
+  }).sort((a, b) => +a.frage - +b.frage); // Wer fragt, steht vor den anderen.
+  const leuteTipp = (wichtig: boolean) => wohnen.map(({ tipp, ...x }) => tipp && (x.frage || x.kartons) === wichtig && <NachbarTipp key={x.g.id} {...x} m={m} onPress={tipp} />);
 
   return (
     <View style={{ width: breite, height: WELT.h * m }}>
@@ -83,13 +95,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             {DEKO.filter((d) => d.viertel === VIERTEL[k].id && DREHT[d.art] && deko.includes(d.id)).map((d) => <Rad key={d.id} k={k} d={d} m={m} nacht={nacht} ruhig={ruhig} />)}
             {!ruhig && k === heizwerk && (() => { const g = VIERTEL[k].gebaeude.find((x) => x.id === 'heizwerk')!, o = ortVon(k, g, stufen.heizwerk); return <Rauch x={o.x} y={o.y - o.hoehe - 4} m={m} nacht={nacht} />; })()}
             {!ruhig && <Leute k={k} gebaut={gebaut[k]} m={m} nacht={nacht} />}
-            {VIERTEL[k].gebaeude.map((g) => {
-              const offen = VIERTEL[k].gebaeude.map((h) => szeneIn(h.id)).find((y) => y && istOffen(stand, y)); // Je Viertel winkt nur eine Person.
-              const b = steht[g.id], x = szeneIn(g.id);
-              if (g.id === geruest && platz?.da && x) return <Nachbar key={g.id} b={x.wer} k={k} g={g} m={m} nacht={nacht} kartons onPress={() => onWahl({ viertel: VIERTEL[k].id, gebaeude: g.id })} />;
-              if (!b || !x || g.id === neu?.id || (platz?.da && b === szeneIn(platz.haus)?.wer)) return null; // Wer am Bauplatz wartet, steht nicht noch woanders.
-              return <Nachbar key={g.id} b={b} k={k} g={g} m={m} nacht={nacht} frage={!!onNachbar && x === offen} onPress={onNachbar && (() => onNachbar(x.id))} />;
-            })}
+            {wohnen.filter((x) => x.k === k).map(({ tipp, ...x }) => <Nachbar key={x.g.id} {...x} m={m} nacht={nacht} />)}
             {verkehr(k)}
           </Fragment>
         );
@@ -111,7 +117,10 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       </>}
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} c={schild} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
-      {VIERTEL.map((v, k) => vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />))}
+      {leuteTipp(false)}
+      {/* Was vorn steht, wird auch zuerst getroffen: erst die hinteren Viertel, dann die vorderen. Nur wer etwas möchte, liegt über den Häusern. */}
+      {REIHEN.map((k) => { const v = VIERTEL[k]; return vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />); })}
+      {leuteTipp(true)}
       {morgen && !zo && <View pointerEvents="none" style={{ position: 'absolute', top: (fy - 40) * m - 56, left: Math.max(8, Math.min(breite - 146, fx * m - 69)), width: 138, alignItems: 'center' }}>
         <View style={{ borderRadius: 17, paddingHorizontal: 13, paddingVertical: 7, backgroundColor: schild.grund }}><Text numberOfLines={2} maxFontSizeMultiplier={1.1} style={[schrift(600), { fontSize: 14.5, lineHeight: 19, textAlign: 'center', color: schild.schrift }]}>Morgen zieht hier jemand ein.</Text></View>
       </View>}
@@ -119,31 +128,33 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   );
 }
 
+/** Steht unten am Rand des Viertels, unterhalb der Figuren und ihrer Sprechblasen. */
 function Schild({ name, k, m, c, onPress }: { c: { grund: string; schrift: string }; name: string; k: number; m: number; onPress: () => void }) {
   const y = mitte(k)[1], rechts = k % 2 === 1;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Viertel ${name}`} hitSlop={8}
-      style={[{ position: 'absolute', top: (y + 5) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Viertel ${name}`} testID={`schild-${k}`} hitSlop={8}
+      style={[{ position: 'absolute', top: (y + 20) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
       ><Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: c.schrift }]}>{name}</Text></Pressable>
   );
 }
 const STUFENTEXT = ['noch nicht gebaut', 'gebaut', 'aufgestockt', 'fertig mit Groschen auf dem Dach'];
 function TippFlaeche({ g, k, m, stufe, aktiv, onPress }: { g: Gebaeude; k: number; m: number; stufe: number; aktiv: boolean; onPress: () => void }) {
-  const o = ortVon(k, g, stufe), h = Math.max(44, o.hoehe + 26);
+  const o = ortVon(k, g, stufe), h = Math.max(44, o.hoehe + 16);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${g.name}, ${STUFENTEXT[stufe]}`} testID={`gebaeude-${g.id}`}
       style={{ position: 'absolute', left: (o.x - 23) * m, width: 46 * m, top: (o.fuss - h) * m, height: h * m, alignItems: 'center' }}>
-      {aktiv && <View style={{ position: 'absolute', top: 4 * m, width: 10, height: 10, borderRadius: 5, backgroundColor: '#111318', borderWidth: 2, borderColor: '#ffffff' }} />}
+      {aktiv && <View style={{ position: 'absolute', top: -6 * m, width: 10, height: 10, borderRadius: 5, backgroundColor: '#111318', borderWidth: 2, borderColor: '#ffffff' }} />}
     </Pressable>
   );
 }
 
-/** Bauanimation: Das Gebäude wächst aus dem Boden, ein Ring läuft nach außen. */
+/** Bauanimation: Das Gebäude wächst aus dem Boden oder aus dem alten Haus, ein Ring läuft nach außen. */
 function Neubau({ id, alt, stufe, m, flaechen, nacht, onGebaut }: { nacht: boolean; id: string; alt: number; stufe: number; m: number; flaechen: Flaeche[]; onGebaut: () => void }) {
   const ruhig = useRuhig();
   const k = VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === id));
-  const o = ortVon(k, VIERTEL[k].gebaeude.find((g) => g.id === id)!, stufe);
-  const w = useSharedValue(ruhig ? 1 : alt === 0 ? 0 : 0.55), ring = useSharedValue(0), sicht = useSharedValue(ruhig || alt === 0 ? 1 : 0);
+  const g = VIERTEL[k].gebaeude.find((x) => x.id === id)!, o = ortVon(k, g, stufe);
+  // Beim Aufstocken wächst es genau aus dem alten Haus heraus.
+  const w = useSharedValue(ruhig ? 1 : alt === 0 ? 0 : ortVon(k, g, alt).hoehe / o.hoehe), ring = useSharedValue(0), sicht = useSharedValue(ruhig || alt === 0 ? 1 : 0);
   useEffect(() => {
     if (ruhig) { const t = setTimeout(onGebaut, 250); return () => clearTimeout(t); }
     sicht.value = withDelay(450, withTiming(1, { duration: 120 }));
@@ -154,7 +165,7 @@ function Neubau({ id, alt, stufe, m, flaechen, nacht, onGebaut }: { nacht: boole
     // Die Animation läuft genau einmal je Gebäude und Stufe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const haus = useAnimatedStyle(() => ({ opacity: sicht.value, transform: [{ scaleY: Math.max(0.001, w.value) }, { scaleX: 0.75 + 0.25 * w.value }] }));
+  const haus = useAnimatedStyle(() => ({ opacity: sicht.value, transform: [{ scaleY: Math.max(0.001, w.value) }, { scaleX: alt ? 1 : 0.75 + 0.25 * w.value }] }));
   const kreis = useAnimatedStyle(() => ({ opacity: ring.value === 0 ? 0 : 0.9 * (1 - ring.value), transform: [{ scaleX: 0.3 + ring.value * 1.5 }, { scaleY: (0.3 + ring.value * 1.5) / 2 }] }));
   const r = 46 * m;
   return (

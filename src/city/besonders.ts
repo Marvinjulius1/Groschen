@@ -10,7 +10,7 @@ const DUNKEL: Material = ['#5a6472', '#3a424d', '#2a3038'];
 /** Punkt auf einer Wand: a läuft nach rechts, z nach oben. */
 type Wand = (a: number, z: number) => string;
 /** l und r: linke und rechte Wand, a von 0 bis w. vorn: gerundete Front, a von -1 bis 1. z: Oberkante mit allen Stockwerken. */
-interface Bau { s: Stift; x: number; y: number; w: number; h: number; z: number; c: string; stufe: number; l: Wand; r: Wand; vorn: Wand }
+interface Bau { s: Stift; x: number; y: number; w: number; /** Die ganze Front, wenn das Haus breiter geworden ist. */ front: { x: number; y: number; w: number }; h: number; z: number; c: string; stufe: number; l: Wand; r: Wand; vorn: Wand }
 
 const eck = (s: Stift, p: Wand, pts: Punkt[], f: string, extra: Partial<Flaeche> = {}) => s.aus.push({ d: `M${pts.map((q) => p(...q)).join('L')}Z`, f, ...extra });
 const strich = (s: Stift, p: Wand, pts: Punkt[], farbe: string, sw = 1.6, extra: Partial<Flaeche> = {}) => s.aus.push({ d: `M${pts.map((q) => p(...q)).join('L')}`, s: farbe, sw, ...extra });
@@ -22,7 +22,7 @@ const schild = (s: Stift, p: Wand, a: number, z: number, b: number, h: number, f
 const licht = (f: string) => ({ licht: misch(f, '#ffffff', 0.2) });
 const tuer = (s: Stift, p: Wand, a: number, f: string, b = 0.4, h = 0.62) => { feld(s, p, a, 0, b, h, f, { s: f, sw: 1 }); strich(s, p, [[a + b * 0.76, h * 0.45], [a + b * 0.76, h * 0.5]], W, 1.8); };
 /** Gestreifte Markise vor beiden Wänden. */
-function markise({ s, x, y, w }: Bau, z: number, f: string, nur?: 'l' | 'r') {
+function markise({ s, front: { x, y, w } }: Bau, z: number, f: string, nur?: 'l' | 'r') {
   const n = 6, b = w / n;
   for (const seite of ['r', 'l'] as const) if (!nur || nur === seite) for (const weiss of [false, true]) {
     const d = Array.from({ length: n }, (_, i) => i).filter((i) => (i % 2 === 1) === weiss).map((i) => {
@@ -58,9 +58,9 @@ const BESONDERS: Record<string, (b: Bau) => void> = {
   kiosk(b) { const { s, x, y, z } = b; markise(b, 0.95, b.c);
     const p: Wand = (a, h) => s.p(x + 0.12 + a, y + 0.42, z + h); // Riesige Karte auf dem Dach
     eck(s, p, [[0, 0.08], [1.5, 0.08], [1.5, 1.02], [0, 1.02]], BLAU, { s: BLAU, sw: 3, licht: '#3b78ff' }); feld(s, p, 0, 0.72, 1.5, 0.16, S); feld(s, p, 0.16, 0.38, 0.3, 0.22, GELB, licht(GELB)); strich(s, p, [[0.16, 0.22], [0.9, 0.22]], W, 1.8); scheibe(s, p, 1.24, 0.3, 0.13, ROT); },
-  sparturm(b) { const { s, h } = b; const p = b.vorn, n = 5; // Eine Anzeige, wie weit das Sparziel ist
+  sparturm(b) { const { s, h } = b; const p = b.vorn, n = 5, voll = Math.max(3, b.stufe + 2); // Eine Anzeige, wie weit das Sparziel ist. Ganz ausgebaut ist sie voll.
     feld(s, p, -0.2, 0.18, 0.4, h - 0.36, W, { s: W, sw: 3, licht: '#FFF9E6' });
-    for (let i = 0; i < n; i++) feld(s, p, -0.15, 0.24 + (i * (h - 0.48)) / n, 0.3, (h - 0.48) / n - 0.05, i < 3 ? [GRUEN, '#36c97f', GELB][i] : '#dbe4ea', i < 3 ? licht(GELB) : {});
+    for (let i = 0; i < n; i++) feld(s, p, -0.15, 0.24 + (i * (h - 0.48)) / n, 0.3, (h - 0.48) / n - 0.05, i === voll - 1 ? GELB : i < voll ? [GRUEN, '#36c97f', '#5fd596', '#7fddaa'][i] : '#dbe4ea', i < voll ? licht(GELB) : {});
     flagge(b, 0.3, 0.3, 30, [GELB, GELB, GELB]); },
   handyladen(b) { const { s, x, y, w } = b;
     s.koerper(x + 0.38, y + w + 0.02, 0, 0.86, 0.14, 1.5, DUNKEL, 0.05); const p: Wand = (a, z) => s.p(x + 0.38 + a, y + w + 0.17, z); // Handy, so groß wie das Haus
@@ -89,7 +89,8 @@ const BESONDERS: Record<string, (b: Bau) => void> = {
   vertragshaus(b) { const { s, x, y, w } = b, p = b.l; zettel(s, p, 0.34, 0.26, 0.86, 0.98, 4); strich(s, p, [[0.46, 0.42], [0.58, 0.52], [0.66, 0.38], [0.76, 0.5], [0.98, 0.42]], BLAU, 1.8);
     const [m, n] = welt(s.mitte, x + 1.28, y + w + 0.12, 0.05); // Ein Füller, so groß wie ein Baum
     s.aus.push({ d: `M${m} ${n}L${m + 0.4} ${n - 10}L${m + 6.6} ${n - 8}Z`, f: GELB }, { d: `M${m + 4} ${n - 10}L${m + 13} ${n - 36}`, s: BLAU, sw: 7 }, { d: `M${m + 13.4} ${n - 37}L${m + 16} ${n - 45}`, s: S, sw: 6 }); },
-  minijob(b) { const { s } = b; markise(b, 0.95, b.c); const [m, n] = oben(b, 0.34, 0.34); // Kaffeetasse auf dem Dach
+  minijob(b) { const { s, x, y, w } = b; markise(b, 0.95, b.c); if (b.stufe >= 2) for (const [i, f] of (b.stufe >= 3 ? [[0.3, ROT], [1.2, GELB]] : [[0.3, ROT]]) as [number, string][]) { const [q, r] = welt(s.mitte, x + i, y + w + 0.34); s.kreis(q, r, 5.5, '#0b5a33', { o: 0.14 }, 2.6); s.aus.push({ d: `M${q} ${r}V${r - 19}`, s: GRAU, sw: 1.6 }); s.kreis(q, r - 6, 5, W, { s: '#c6d2da', sw: 1 }, 2.2); s.aus.push({ d: `M${q - 10} ${r - 15}Q${q} ${r - 27} ${q + 10} ${r - 15}Q${q} ${r - 12} ${q - 10} ${r - 15}Z`, f }); } // Jetzt mit Tischen draußen
+    const [m, n] = oben(b, 0.34, 0.34); // Kaffeetasse auf dem Dach
     s.aus.push({ d: `M${m + 11} ${n - 17}q10 -1 8 6q-2 6 -11 5`, s: W, sw: 3.4 }, { d: `M${m - 14} ${n - 21}L${m - 10} ${n - 3}Q${m} ${n + 3} ${m + 10} ${n - 3}L${m + 14} ${n - 21}Z`, f: W, licht: '#FFF6DE' }, { d: `M${m - 12.4} ${n - 14}L${m - 11} ${n - 8}Q${m} ${n - 3} ${m + 11} ${n - 8}L${m + 12.4} ${n - 14}Q${m} ${n - 9} ${m - 12.4} ${n - 14}Z`, f: b.c });
     s.kreis(m, n - 21, 14, '#e9eff2', {}, 5); s.kreis(m, n - 20.6, 11.4, '#7a4a2c', {}, 3.7); for (const q of [-5, 3]) s.aus.push({ d: `M${m + q} ${n - 27}q-4 -4 0 -8t0 -8`, s: W, sw: 2, o: 0.85 }); },
   beleghaus(b) { const { s, x, y, w, h } = b; treppe(b); const p: Wand = (a, z) => s.p(x + a, y + w + 0.1, z), a = 0.5, br = 0.76; // Ein endloser Kassenbon
@@ -114,6 +115,7 @@ const BESONDERS: Record<string, (b: Bau) => void> = {
     const [m, n] = welt(s.mitte, x + 0.47, y + 0.47, b.z + 1.3); s.kreis(m, n - 2, 3.2, BLAU, { licht: '#8fc0ff' }); s.schein(m, n - 2, 13, 13, 0.7); },
   'wg-haus'(b) { const { s, x, y, w, h } = b; // Jedes Zimmer hat seine eigene Farbe
     for (const [i, f] of [GELB, HIMMEL, '#7fddaa'].entries()) feld(s, b.l, 0.1 + i * 0.53, h * 0.52, 0.48, h * 0.4, f, licht(f)); for (const [i, f] of [BLAU, '#ff9a3c'].entries()) feld(s, b.r, 0.12 + i * 0.8, h * 0.52, 0.7, h * 0.4, f, licht(f));
+    for (const [n, z] of [[0, h + 0.16], [1, h + 0.96]]) if (b.stufe >= n + 2) { for (let i = 0; i < 3; i++) { const f = [ROT, '#7fddaa', GELB, HIMMEL][(i + n) % 4]; feld(s, b.l, 0.1 + i * 0.53, z, 0.48, 0.46, f, licht(f)); } for (let i = 0; i < 2; i++) { const f = [GRUEN, GELB, BLAU][(i + n) % 3]; feld(s, b.r, 0.12 + i * 0.8, z, 0.7, 0.46, f, licht(f)); } }
     for (let i = 0; i < 3; i++) strich(s, b.l, [[0.34 + i * 0.53, h * 0.6], [0.34 + i * 0.53, h * 0.78]], W, 3, licht(W)); tuer(s, b.l, 0.68, S, 0.38, h * 0.44);
     const p: Wand = (a, z) => s.p(x + a, y + w + 0.3, z); for (const a of [0.2, 0.52]) strich(s, p, bogen(a, 0.15, 0.13), S, 1.5); strich(s, p, [[0.2, 0.15], [0.34, 0.34], [0.46, 0.34], [0.36, 0.15], [0.2, 0.15]], ROT, 1.6);
     const [m, n] = mast(b, 0.5, 0.2, 18); s.aus.push({ d: `M${m - 6} ${n - 3}L${m + 5} ${n + 4}`, s: GRAU, sw: 1.6 }); s.kreis(m - 2, n, 5, W, { s: '#c6d2da', sw: 1.4 }, 4); },
@@ -144,9 +146,9 @@ const BESONDERS: Record<string, (b: Bau) => void> = {
     const [m, n] = mast(b, 0.35, 0.35, 32, GRAU, 2.2); s.aus.push({ d: `M${m - 11} ${n}H${m + 10}M${m + 5} ${n - 4}L${m + 11} ${n}L${m + 5} ${n + 4}`, s: ROT, sw: 2.6 }, { d: `M${m - 7} ${n + 9}H${m + 7}`, s: GRAU, sw: 1.6 }); s.kreis(m - 8, n + 9, 2.4, W); s.kreis(m + 8, n + 9, 2.4, W); tuer(s, b.r, 0.66, S); },
   anleihehaus(b) { const { s } = b, p = b.l; feld(s, p, 0.26, 0.62, 1.24, 1.42, '#fff6dd', { s: '#d9b872', sw: 2.4, licht: '#FFF3C9' }); for (let i = 0; i < 4; i++) strich(s, p, [[0.44, 1.8 - i * 0.18], [i % 2 ? 1.12 : 1.32, 1.8 - i * 0.18]], '#c9a45c', 1.6); // Eine Urkunde mit Siegel
     eck(s, p, [[1.02, 0.96], [1.12, 0.5], [1.2, 0.6], [1.3, 0.52], [1.32, 0.96]], ROT); scheibe(s, p, 1.18, 0.98, 0.21, ROT, { s: W, sw: 1.4, ...licht(ROT) }); scheibe(s, p, 1.18, 0.98, 0.09, W); tuer(s, b.r, 0.66, S); flagge(b, 0.25, 0.25, 32, ['#1b2333', '#e63c2f', GELB]); },
-  leuchtturm(b) { const { s, x, y, w, h } = b; for (let i = 0; i < 6; i++) s.koerper(x, y, (i * h) / 6, w, w, h / 6, i % 2 ? TON : material(b.c), w / 2 - 0.001); // Ringel
-    const m = b.z; if (b.stufe < 2) s.koerper(x + 0.36, y + 0.36, m, 0.78, 0.78, 0.5, ['#ffffff', '#ffe9a8', '#ffd45e'], 0.389); s.koerper(x + 0.26, y + 0.26, m + (b.stufe < 2 ? 0.5 : 0), 0.98, 0.98, 0.14, material(ROT), 0.489);
-    const [p, q] = welt(s.mitte, x + w / 2, y + w / 2, m - (b.stufe < 2 ? -0.28 : 0.4)); s.schein(p, q, 30, 24); s.aus.push({ d: `M${p} ${q}L${p + 74} ${q - 17}L${p + 74} ${q + 13}ZM${p} ${q}L${p - 74} ${q - 13}L${p - 74} ${q + 17}Z`, f: '#FFF3C9', o: 0.26, nurNachts: true }); tuer(s, (a, z) => b.vorn(a - 0.18, z), 0, BLAU, 0.36, 0.34); },
+  leuchtturm(b) { const { s, x, y, w, h } = b, n = 6 + 2 * Math.max(0, b.stufe - 1); for (let i = 0; i < n; i++) s.koerper(x, y, (i * h) / n, w, w, h / n, i % 2 ? TON : material(b.c), w / 2 - 0.001); // Ringel
+    const m = b.z; s.koerper(x + 0.36, y + 0.36, m, 0.78, 0.78, 0.5, ['#ffffff', '#ffe9a8', '#ffd45e'], 0.389); s.koerper(x + 0.26, y + 0.26, m + 0.5, 0.98, 0.98, 0.14, material(ROT), 0.489);
+    const [p, q] = welt(s.mitte, x + w / 2, y + w / 2, m + 0.28); s.schein(p, q, 30, 24); s.aus.push({ d: `M${p} ${q}L${p + 74} ${q - 17}L${p + 74} ${q + 13}ZM${p} ${q}L${p - 74} ${q - 13}L${p - 74} ${q + 17}Z`, f: '#FFF3C9', o: 0.26, nurNachts: true }); tuer(s, (a, z) => b.vorn(a - 0.18, z), 0, BLAU, 0.36, 0.34); },
   rechenzentrum(b) { const { s, x, y } = b; for (const p of [b.l, b.r]) { feld(s, p, 0.12, 0.08, 1.5, 0.78, S); for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) { feld(s, p, 0.18 + i * 0.36, 0.14 + k * 0.23, 0.31, 0.17, '#3a424d'); strich(s, p, [[0.23 + i * 0.36, 0.22 + k * 0.23], [0.25 + i * 0.36, 0.22 + k * 0.23]], (i + k) % 3 ? '#4be08d' : GELB, 2.4, licht('#4be08d')); } } // Serverschränke mit Lämpchen
     const w = [0.2, 0.72]; for (const i of w) { s.koerper(x + i, y + 0.16, b.z, 0.44, 0.44, 0.3, TON, 0.219); const [m, n] = welt(s.mitte, x + i + 0.22, y + 0.38, b.z + 0.3); s.kreis(m, n, 6, S, {}, 3); s.aus.push({ d: `M${m - 5} ${n}h10M${m - 2} ${n - 2.4}l4 4.8`, s: '#c6d2da', sw: 1.2 }); } // Lüfter
     const [m, n] = mast(b, 0.16, 0.7, 20); for (const r of [4, 8]) s.aus.push({ d: `M${m - r} ${n - r * 0.5}Q${m} ${n - r * 1.6} ${m + r} ${n - r * 0.5}`, s: BLAU, sw: 1.6 }); },
@@ -177,13 +179,15 @@ function uhr2(s: Stift, a: number, b: number, r: number) { s.kreis(a, b, r, W, {
 const HELL = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return (r * 0.3 + g * 0.59 + b * 0.11) / 255; };
 const blass = (c?: string) => (c?.startsWith('#') ? misch('#a9b8c4', '#ffffff', 0.12 + 0.88 * HELL(c)) : c);
 
-/** z: Höhe, auf der das Dach liegt. */
-export function zeichneBesonderes(m: Punkt, g: Gebaeude, x: number, y: number, w: number, z: number, stufe: number): Flaeche[] {
+/** front: Maße des Hauses in seiner Stufe, d: so viel breiter ist es geworden. z: Höhe, auf der das Dach liegt. */
+export function zeichneBesonderes(m: Punkt, g: Gebaeude, { d, h: hoch, ...front }: { x: number; y: number; w: number; d: number; h: number }, z: number, stufe: number): Flaeche[] {
   const f = BESONDERS[g.id];
   if (!f) return [];
+  // Säulenhäuser zeichnen über die ganze Breite. Bei allen anderen bleibt der Schmuck gleich groß und rückt mit der Wand nach vorn.
+  const breit = g.form === 'saeulen', x = front.x + (breit ? 0 : 2 * d), y = front.y + (breit ? 0 : 2 * d), w = front.w - (breit ? 0 : 2 * d);
   const s = new Stift(m), r = w / 2;
   const vorn: Wand = (a, h) => { const t = ((45 - a * 52) * Math.PI) / 180; return s.p(x + r + r * Math.cos(t), y + r + r * Math.sin(t), h); };
-  f({ s, x, y, w, h: g.hoehe, z, c: GRUND[g.farbe], stufe, l: (a, h) => s.p(x + a, y + w, h), r: (a, h) => s.p(x + w, y + w - a, h), vorn });
+  f({ s, x, y, w, front, h: hoch, z, c: GRUND[g.farbe], stufe, l: (a, h) => s.p(x + a, y + w, h), r: (a, h) => s.p(x + w, y + w - a, h), vorn });
   return stufe > 0 ? s.aus : s.aus.filter((q) => !q.nurNachts).map((q) => ({ ...q, licht: undefined, f: blass(q.f), s: blass(q.s) }));
 }
 /** Für den Test: Jedes Gebäude soll eigene Merkmale haben. */
