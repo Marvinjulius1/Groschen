@@ -24,6 +24,8 @@ iPhone per Kabel anschließen, entsperren, „Vertrauen“ tippen und den Entwic
 npx expo run:ios --device --configuration Release
 ```
 
+Nach Änderungen an Icon, Ladebild oder `app.json` vorher `npx expo prebuild --platform ios --clean` ausführen, sonst bleibt das alte Icon.
+
 So läuft die App auch ohne Mac und ohne WLAN. Zum Entwickeln mit sofortiger Aktualisierung `--configuration Release` weglassen.
 
 ## Prüfen

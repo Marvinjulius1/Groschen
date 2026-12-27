@@ -2,39 +2,46 @@ import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, us
 import { router, Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KontoProvider, useKonto } from '@/konto/Konto';
 import { StandProvider, useStand } from '@/state/stand';
 import { useRuhig } from '@/lib/gefuehl';
+import { Start } from '@/ui/Start';
 import { F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+const ladebildWeg = () => { SplashScreen.hideAsync().catch(() => {}); };
 
 /** Diese Seiten bleiben immer offen, auch wenn ein Konto nötig ist. */
 const OFFEN = /^\/($|willkommen|stadt|konto$|einstellungen|quellen|regeln|besuch\/)/;
 
 function Seiten() {
-  const { bereit } = useStand(), ruhig = useRuhig();
+  const { bereit, stand } = useStand(), ruhig = useRuhig();
   const [schrift, schriftFehler] = useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold });
   const { bereit: kontoDa, muss } = useKonto(), pfad = usePathname(), sperre = useRef(muss);
   const los = bereit && kontoDa && (schrift || !!schriftFehler);
-  useEffect(() => { if (los) SplashScreen.hideAsync().catch(() => {}); }, [los]);
+  // Beim Öffnen zwinkert Groschen einmal. Mit "Bewegung reduzieren" geht es sofort los.
+  const [start, setStart] = useState<'zwinkert' | 'frei' | 'weg'>('zwinkert');
+  useEffect(() => { if (los && ruhig) ladebildWeg(); }, [los, ruhig]);
   useEffect(() => { sperre.current = muss; }, [muss]);
   // Geprüft wird nur beim Seitenwechsel. So kann man eine Lektion immer in Ruhe zu Ende bringen.
   useEffect(() => { if (los && sperre.current && !OFFEN.test(pfad)) router.replace('/konto'); }, [los, pfad]);
   if (!los) return null;
   const blatt = { presentation: 'modal' as const };
-  return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' }}>
+  // Beim allerersten Öffnen wartet die Begrüßung, damit man ihre Bewegung von Anfang an sieht.
+  const seiten = ruhig || stand.begruesst || start !== 'zwinkert';
+  return (<>
+    {seiten && <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="willkommen" options={{ animation: 'fade' }} />
       <Stack.Screen name="stadt" options={{ animation: 'fade' }} />
       <Stack.Screen name="besuch/[name]" />
       <Stack.Screen name="lektion/[id]" options={{ gestureEnabled: false }} />
       {['mehr', 'mythos', 'erfolge', 'missionen', 'rechner', 'lexikon', 'frag', 'pro', 'deko', 'einstellungen', 'quellen', 'konto', 'bahnhof', 'profil', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'park', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
-    </Stack>
-  );
+    </Stack>}
+    {!ruhig && start !== 'weg' && <Start onDa={ladebildWeg} onFrei={() => setStart('frei')} onWeg={() => setStart('weg')} />}
+  </>);
 }
 export default function Wurzel() {
   return <SafeAreaProvider><StandProvider><KontoProvider><StatusBar style="dark" /><Seiten /></KontoProvider></StandProvider></SafeAreaProvider>;
