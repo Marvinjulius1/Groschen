@@ -138,7 +138,7 @@ function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
           </View>
         ))}
       </View>
-      <Knopf text="Prüfen" disabled={!t || gesperrt} onPress={() => onAntwort({ richtig: Math.abs(alsZahl(t) - frage.ergebnis) < 0.005, meine: `${alsEuro(alsZahl(t))} ${frage.einheit}`, warum: frage.warum })} />
+      <Knopf text="Prüfen" disabled={!t || gesperrt} onPress={() => onAntwort({ richtig: Math.abs(alsZahl(t) - frage.ergebnis) < 0.005, meine: `${frage.einheit === '€' ? alsEuro(alsZahl(t)) : gruppiert} ${frage.einheit}`, warum: frage.warum })} />
     </View>
   );
 }

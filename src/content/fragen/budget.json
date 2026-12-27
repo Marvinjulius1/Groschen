@@ -1,0 +1,55 @@
+{
+ "lektion": "budget",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Welche App brauche ich für mein Budget?",
+   "stichworte": [
+    "app",
+    "haushaltsbuch",
+    "tool"
+   ],
+   "antwort": "Keine bestimmte. Notizen oder ein Zettel reichen. Wichtig ist nur, dass du es einen Monat lang machst.",
+   "beispiel": "Eine Notiz mit drei Zeilen pro Tag: Was, wie viel, war es das wert?"
+  },
+  {
+   "id": "a2",
+   "frage": "Was sind variable Kosten?",
+   "stichworte": [
+    "variabel",
+    "flexibel",
+    "schwanken"
+   ],
+   "antwort": "Ausgaben, die jeden Monat anders ausfallen, zum Beispiel Essen, Kleidung oder Freizeit.",
+   "beispiel": "Im Sommer mehr Eis, im Winter mehr Kino."
+  },
+  {
+   "id": "a3",
+   "frage": "Was mache ich, wenn das Geld nie reicht?",
+   "stichworte": [
+    "reicht nicht",
+    "schulden",
+    "zu wenig"
+   ],
+   "antwort": "Schau zuerst, was fix ist und was du kündigen kannst. Wird es eng, gibt es kostenlose Schuldnerberatung, zum Beispiel bei Caritas, Diakonie oder der Stadt.",
+   "beispiel": "Du schreibst einen Monat alles auf und findest zwei Abos, die du nie nutzt."
+  },
+  {
+   "id": "a4",
+   "frage": "Darf ich mir auch mal was gönnen?",
+   "stichworte": [
+    "gönnen",
+    "spaß",
+    "wunsch"
+   ],
+   "antwort": "Unbedingt. Ein Budget sagt dir nicht \"Nein\", sondern \"So viel geht entspannt\".",
+   "beispiel": "45 € in der Woche frei heißt: Kino und Pizza sind drin, ohne zu grübeln."
+  }
+ ]
+}

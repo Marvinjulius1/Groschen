@@ -1,0 +1,572 @@
+{
+ "id": "sozialversicherung",
+ "titel": "Wer hilft, wenn es brennt?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "kv",
+  "pv",
+  "rv",
+  "av",
+  "efz"
+ ],
+ "gelernt": [
+  "Fünf Versicherungen fangen dich auf: krank, Pflege, Rente, Job weg, Arbeitsunfall.",
+  "Bei Krankheit zahlt dein Betrieb meistens bis zu 6 Wochen weiter.",
+  "Viele zahlen ein, damit wenige nicht allein dastehen."
+ ],
+ "begriffe": [
+  {
+   "name": "Sozialversicherung",
+   "text": "Fünf Pflichtversicherungen für Krankheit, Pflege, Alter, Arbeitslosigkeit und Arbeitsunfälle."
+  },
+  {
+   "name": "Lohnfortzahlung",
+   "text": "Bist du krank, zahlt dein Betrieb dein Gehalt bis zu 6 Wochen weiter."
+  },
+  {
+   "name": "Krankengeld",
+   "text": "Danach kann die Krankenkasse einspringen. Es ist niedriger als dein Gehalt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du rutschst auf der Treppe aus.",
+   "text": "Arm gebrochen. OP. Sechs Wochen kein Job.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Und wer zahlt das alles?",
+   "text": "Eine OP kann Tausende Euro kosten. Dein Konto hat 312 €.",
+   "figur": "denkt",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Dein Konto",
+      "betrag": 312,
+      "text": "312 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "OP",
+      "betrag": 4000,
+      "text": "4.000 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Eine Idee: Alle legen zusammen.",
+   "text": "Jeden Monat zahlen Millionen Menschen ein. Wer Hilfe braucht, bekommt sie. Das heißt Solidarprinzip.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Viele zahlen ein",
+     "Gemeinsamer Topf",
+     "Hilfe für den Fall"
+    ]
+   }
+  },
+  {
+   "titel": "Es gibt fünf Töpfe.",
+   "text": "Jeder ist für einen anderen Ernstfall da.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Krankenversicherung",
+      "Arzt, OP"
+     ],
+     [
+      "Pflegeversicherung",
+      "Hilfe im Alltag"
+     ],
+     [
+      "Rentenversicherung",
+      "Alter"
+     ],
+     [
+      "Arbeitslosenversicherung",
+      "Job weg"
+     ],
+     [
+      "Unfallversicherung",
+      "Unfall bei der Arbeit"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Vier teilt ihr euch, einen zahlt der Betrieb.",
+   "text": "Die Unfallversicherung zahlt dein Betrieb allein. Darum steht sie nicht als Abzug auf deiner Abrechnung.",
+   "figur": "neutral",
+   "bild": {
+    "art": "haelften",
+    "links": "Du",
+    "rechts": "Dein Betrieb"
+   }
+  },
+  {
+   "titel": "Krank heißt nicht pleite.",
+   "text": "Dein Betrieb zahlt dein Gehalt bis zu 6 Wochen weiter. Danach kann Krankengeld von der Kasse kommen.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "6 Wochen",
+    "text": "zahlt dein Betrieb bei Krankheit weiter. Neu im Job gilt das erst nach 4 Wochen.",
+    "farbe": "gruen"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Du brichst dir privat den Arm. Wer zahlt die Behandlung?",
+   "antworten": [
+    {
+     "text": "Die Krankenversicherung",
+     "richtig": true,
+     "warum": "Genau dafür zahlst du jeden Monat ein. Du zeigst nur deine Karte vor."
+    },
+    {
+     "text": "Dein Betrieb",
+     "warum": "Der zahlt dein Gehalt weiter. Die Behandlung übernimmt die Krankenversicherung."
+    },
+    {
+     "text": "Du allein",
+     "warum": "Zum Glück nicht. Die Krankenversicherung übernimmt die Behandlung."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Karte vorzeigen",
+    "satz": "Arzt und OP zahlt im Normalfall die ___.",
+    "woerter": [
+     "Krankenversicherung",
+     "Rentenversicherung",
+     "Hausbank"
+    ],
+    "richtig": "Krankenversicherung",
+    "warum": "Ein paar Zuzahlungen kannst du ab 18 trotzdem haben, etwa bei Medikamenten."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Welcher Topf hilft?",
+   "paare": [
+    [
+     "Unfall auf dem Weg zur Arbeit",
+     "Unfallversicherung"
+    ],
+    [
+     "Job verloren",
+     "Arbeitslosenversicherung"
+    ],
+    [
+     "Mit 70 im Ruhestand",
+     "Rentenversicherung"
+    ]
+   ],
+   "warum": "Jeder Topf hat genau eine Aufgabe. Zusammen sind sie dein Netz.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du stürzt auf dem direkten Weg zur Arbeit. Wer ist zuständig?",
+    "antworten": [
+     {
+      "text": "Die Unfallversicherung",
+      "richtig": true,
+      "warum": "Der direkte Weg zur Arbeit zählt mit. Sag beim Arzt, dass es ein Wegeunfall war."
+     },
+     {
+      "text": "Die Rentenversicherung",
+      "warum": "Die ist vor allem fürs Alter da. Hier hilft die Unfallversicherung."
+     },
+     {
+      "text": "Niemand",
+      "warum": "Doch, die Unfallversicherung. Auch der direkte Arbeitsweg zählt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Welche Versicherung zahlt dein Betrieb allein?",
+   "antworten": [
+    {
+     "text": "Die Unfallversicherung",
+     "richtig": true,
+     "warum": "Darum taucht sie nicht bei deinen Abzügen auf."
+    },
+    {
+     "text": "Die Krankenversicherung",
+     "warum": "Die teilt ihr euch. Allein zahlt er die Unfallversicherung."
+    },
+    {
+     "text": "Alle fünf",
+     "warum": "Das wär was. Vier teilt ihr euch, nur die Unfallversicherung zahlt er allein."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Einer zahlt allein",
+    "satz": "Die Unfallversicherung zahlt nur der ___.",
+    "woerter": [
+     "Betrieb",
+     "Azubi",
+     "Staat"
+    ],
+    "richtig": "Betrieb",
+    "warum": "Deshalb siehst du sie nicht auf deiner Abrechnung."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Du bist länger krank. Was passiert wann?",
+   "reihenfolge": [
+    "Du meldest dich krank",
+    "Betrieb zahlt Gehalt weiter",
+    "Nach 6 Wochen endet die Fortzahlung",
+    "Krankenkasse kann Krankengeld zahlen"
+   ],
+   "warum": "Dein Einkommen fällt also nicht sofort weg.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Du bist 8 Wochen krank. Was gilt in Woche 7?",
+    "antworten": [
+     {
+      "text": "Die Krankenkasse kann Krankengeld zahlen",
+      "richtig": true,
+      "warum": "Es ist etwas niedriger als dein Gehalt."
+     },
+     {
+      "text": "Der Betrieb zahlt voll weiter",
+      "warum": "Nur bis zu 6 Wochen. Danach kann Krankengeld kommen."
+     },
+     {
+      "text": "Du bekommst nie wieder Geld",
+      "warum": "Doch. Nach 6 Wochen kann die Kasse Krankengeld zahlen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du warst drei Jahre nie krank. Waren die Beiträge umsonst?",
+   "antworten": [
+    {
+     "text": "Nein, sie haben anderen geholfen und dich geschützt",
+     "richtig": true,
+     "warum": "So funktioniert Versicherung. Du zahlst fürs Netz, nicht fürs Fallen."
+    },
+    {
+     "text": "Ja, ich will sie zurück",
+     "warum": "Eine Versicherung ist kein Sparkonto. Du warst die ganze Zeit geschützt."
+    },
+    {
+     "text": "Ja, komplett",
+     "warum": "Du hattest jeden Tag Schutz. Und dein Geld hat anderen geholfen."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Das Prinzip",
+    "satz": "Alle zahlen ein, wer Hilfe braucht, bekommt sie. Das heißt ___.",
+    "woerter": [
+     "Solidarprinzip",
+     "Glücksprinzip",
+     "Rabattprinzip"
+    ],
+    "richtig": "Solidarprinzip",
+    "warum": "Heute hilfst du anderen, morgen vielleicht andere dir."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "rechnung",
+   "frage": "Wie viel fließt für dich in die Rentenversicherung?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Brutto",
+     "1.000 €"
+    ],
+    [
+     "Dein Anteil",
+     "9,3 %"
+    ],
+    [
+     "Anteil Betrieb",
+     "9,3 %"
+    ]
+   ],
+   "ergebnis": 186,
+   "einheit": "€",
+   "formel": "1000*0.186",
+   "tipp": "Beide Anteile zusammen sind 18,6 %.",
+   "warum": "18,6 % von 1.000 € sind 186 €. Die Hälfte davon zahlt dein Betrieb.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Dein Anteil an der Rentenversicherung ist 93 €. Was kommt insgesamt an?",
+    "antworten": [
+     {
+      "text": "186 €",
+      "richtig": true,
+      "warum": "Dein Betrieb legt noch einmal genauso viel dazu."
+     },
+     {
+      "text": "93 €",
+      "warum": "Das ist nur dein Teil. Der Betrieb zahlt auch 93 €."
+     },
+     {
+      "text": "100 €",
+      "warum": "Der Betrieb zahlt genauso viel wie du. Zusammen 186 €."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "zuordnen",
+   "frage": "Topf und Fall",
+   "paare": [
+    [
+     "Krankenversicherung",
+     "Zahn-OP"
+    ],
+    [
+     "Pflegeversicherung",
+     "Oma braucht Hilfe beim Anziehen"
+    ],
+    [
+     "Arbeitslosenversicherung",
+     "Firma macht zu"
+    ]
+   ],
+   "warum": "Merk dir den Fall, dann findest du den Topf.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Deine Oma braucht dauerhaft Hilfe im Alltag. Welcher Topf ist dafür da?",
+    "antworten": [
+     {
+      "text": "Pflegeversicherung",
+      "richtig": true,
+      "warum": "Sie beteiligt sich an den Kosten, wenn ein Pflegegrad festgestellt wurde."
+     },
+     {
+      "text": "Krankenversicherung",
+      "warum": "Die ist für Behandlungen da. Hilfe im Alltag gehört zur Pflegeversicherung."
+     },
+     {
+      "text": "Unfallversicherung",
+      "warum": "Die hilft bei Arbeitsunfällen. Hier passt die Pflegeversicherung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Du wachst mit Fieber auf. Was machst du zuerst?",
+   "antworten": [
+    {
+     "text": "Im Betrieb Bescheid geben",
+     "richtig": true,
+     "warum": "Und zwar sofort, möglichst vor Arbeitsbeginn. Den Grund musst du nicht nennen."
+    },
+    {
+     "text": "Erst nach drei Tagen melden",
+     "warum": "Zu spät. Bescheid geben musst du sofort. Die drei Tage betreffen das Attest."
+    },
+    {
+     "text": "Eine Story posten",
+     "warum": "Lustig, aber zu wenig. Ruf im Betrieb an."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Sofort",
+    "satz": "Krank? Dann gibst du dem Betrieb ___ Bescheid.",
+    "woerter": [
+     "sofort",
+     "nächste Woche",
+     "nie"
+    ],
+    "richtig": "sofort",
+    "warum": "So kann dein Team planen, und du bist auf der sicheren Seite."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Bekommst du die Rente ausgezahlt, die du selbst eingezahlt hast?",
+   "antworten": [
+    {
+     "text": "Nein, die Beiträge von heute zahlen die Renten von heute",
+     "richtig": true,
+     "warum": "Das heißt Umlageverfahren. Du sammelst dabei eigene Ansprüche für später."
+    },
+    {
+     "text": "Ja, liegt alles auf meinem Konto",
+     "warum": "Ein persönliches Konto mit Geld gibt es nicht. Du sammelst Ansprüche."
+    },
+    {
+     "text": "Nein, sie ist weg",
+     "warum": "Weg ist sie nicht. Du sammelst Ansprüche für später."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Das Umlageverfahren",
+    "satz": "Mit den Beiträgen von heute werden die ___ von heute bezahlt.",
+    "woerter": [
+     "Renten",
+     "Urlaube",
+     "Kredite"
+    ],
+    "richtig": "Renten",
+    "warum": "Später zahlen andere für dich ein."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "luecke",
+   "frage": "Neu im Job",
+   "satz": "Lohnfortzahlung bei Krankheit gibt es erst, wenn du ___ dabei bist.",
+   "woerter": [
+    "4 Wochen",
+    "4 Jahre",
+    "4 Stunden"
+   ],
+   "richtig": "4 Wochen",
+   "warum": "Vorher kann die Krankenkasse einspringen.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Du bist seit 2 Wochen im Job und wirst krank. Wer kann einspringen?",
+    "antworten": [
+     {
+      "text": "Die Krankenkasse mit Krankengeld",
+      "richtig": true,
+      "warum": "In den ersten 4 Wochen muss der Betrieb noch nicht weiterzahlen."
+     },
+     {
+      "text": "Der Betrieb, immer",
+      "warum": "Erst nach 4 Wochen im Job. Vorher kann die Kasse helfen."
+     },
+     {
+      "text": "Die Bank",
+      "warum": "Die hat damit nichts zu tun. Frag bei deiner Krankenkasse nach."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Alle Abzüge zusammen: Wie viel Prozent sind es bei dir?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Krankenversicherung",
+     "8,75 %"
+    ],
+    [
+     "Pflege",
+     "1,8 %"
+    ],
+    [
+     "Rente",
+     "9,3 %"
+    ],
+    [
+     "Arbeitslosen",
+     "1,3 %"
+    ]
+   ],
+   "ergebnis": 21.15,
+   "einheit": "%",
+   "formel": "8.75+1.8+9.3+1.3",
+   "tipp": "Addiere die vier Sätze.",
+   "warum": "Zusammen sind es 21,15 % vom Brutto. Gut ein Fünftel. Beim Zusatzbeitrag ist der Durchschnitt angenommen.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "21,15 % von 1.000 € Brutto. Wie viel geht ab?",
+    "antworten": [
+     {
+      "text": "211,50 €",
+      "richtig": true,
+      "warum": "1 % sind 10 €. Mal 21,15 sind 211,50 €."
+     },
+     {
+      "text": "21,15 €",
+      "warum": "Das wären 21,15 % von 100 €. Richtig sind 211,50 €."
+     },
+     {
+      "text": "788,50 €",
+      "warum": "Das ist, was übrig bleibt. Ab gehen 211,50 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Warum darf eine gesetzliche Kasse Kranke nicht teurer machen?",
+   "antworten": [
+    {
+     "text": "Der Beitrag richtet sich nach dem Einkommen",
+     "richtig": true,
+     "warum": "Nicht nach Krankheiten. Wer mehr verdient, zahlt mehr, bis zu einer Obergrenze."
+    },
+    {
+     "text": "Weil alle gleich viel zahlen",
+     "warum": "Der Prozentsatz ist gleich, der Betrag nicht. Er hängt vom Einkommen ab."
+    },
+    {
+     "text": "Darf sie doch",
+     "warum": "Nein. Der Beitrag richtet sich nach dem Einkommen, nicht nach der Gesundheit."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Nach welcher Zahl?",
+    "satz": "Der Beitrag zur gesetzlichen Kasse hängt vom ___ ab.",
+    "woerter": [
+     "Einkommen",
+     "Gewicht",
+     "Alter der Eltern"
+    ],
+    "richtig": "Einkommen",
+    "warum": "Private Kassen rechnen anders. Dort zählt auch die Gesundheit."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Beitragssätze mit Stand 2027, siehe Quellen."
+}

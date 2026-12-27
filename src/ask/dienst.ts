@@ -2,7 +2,7 @@
  * "Frag Groschen": Die Oberfläche kennt nur FragDienst.
  * Für eine echte KI wird unten ServerDienst statt DemoDienst eingesetzt. Der API-Schlüssel liegt nur auf dem Server.
  */
-import { fragenZu } from '@/content';
+import { ALLE_ANTWORTEN, BERATUNG, fragenZu } from '@/content';
 
 export type Quelle = 'demo' | 'ki';
 export interface FragAnfrage { frage: string; lektion?: string }
@@ -12,9 +12,10 @@ export interface FragDienst { readonly quelle: Quelle; frage(a: FragAnfrage): Pr
 const klein = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}%]+/gu, ' ')} `;
 const REGELN: ['anlage' | 'steuer' | 'recht' | 'anbieter', RegExp][] = [
   ['anbieter', /(welche|beste|bester|bestes|empfiehl|empfehl|gute|günstigste|wechseln).*(bank|konto|kasse|versicherung|broker|depot|karte|app|anbieter)/],
-  ['anlage', /(aktie|etf|fonds|krypto|bitcoin|depot|anlegen|investier|trading|gold).*|(kaufen|verkaufen).*(jetzt|wann|soll)/],
+  // Nur Fragen nach Rat. "Was ist ein ETF?" darf erklärt werden.
+  ['anlage', /((soll|sollte|lohnt|lohnen|welche|welcher|welchen|beste|besten|kaufen|verkaufen|empfiehl|empfehl|tipp|wann|jetzt|reich).*(aktie|etf|fonds|krypto|bitcoin|depot|anlegen|investier|trading|gold|anleihe))|((aktie|etf|fonds|krypto|bitcoin|anlegen|investier|trading|gold|anleihe).*(soll|sollte|lohnt|lohnen|beste|kaufen|verkaufen|empfiehl|empfehl|tipp|wann|jetzt|reich))/],
   ['steuer', /(absetzen|steuererklärung|meine steuer|steuern sparen|wie viel steuern (muss|zahle) ich)/],
-  ['recht', /(verklag|anwalt|darf mein (chef|betrieb)|ist das (legal|erlaubt)|kündig|recht auf|mein recht)/],
+  ['recht', /(verklag|anwalt|darf mein (chef|betrieb|vermieter)|ist das (legal|erlaubt)|habe ich recht|mein recht)/],
 ];
 /** Erkennt Fragen nach persönlicher Beratung. Läuft immer vor dem Dienst und ist auf dem Server zu wiederholen. */
 export function beratungsArt(frage: string) {
@@ -27,13 +28,16 @@ export class DemoDienst implements FragDienst {
   async frage({ frage, lektion }: FragAnfrage): Promise<FragAntwort> {
     await new Promise((r) => setTimeout(r, 650));
     const d = fragenZu(lektion), f = klein(frage);
+    // Vorbereitete Fragen sind redaktionell geprüft und kommen zuerst.
+    const genau = [...d.antworten, ...ALLE_ANTWORTEN].find((a) => klein(a.frage) === f);
     const art = beratungsArt(frage);
-    if (art) return { ...d.beratung[art], quelle: 'demo', beratung: true };
-    const genau = d.antworten.find((a) => klein(a.frage) === f);
+    if (art && !genau) return { ...BERATUNG.beratung[art], quelle: 'demo', beratung: true };
     // Längere Stichworte zählen mehr, damit "zusatzbeitrag" vor "beitrag" gewinnt.
     const punkte = (a: (typeof d.antworten)[number]) => a.stichworte.reduce((s, w) => s + (f.includes(w) ? w.length : 0), 0);
-    const beste = genau ?? [...d.antworten].sort((a, b) => punkte(b) - punkte(a))[0];
-    const { antwort, beispiel } = genau || punkte(beste) > 0 ? beste : d.unbekannt;
+    const suche = (liste: typeof d.antworten) => [...liste].sort((a, b) => punkte(b) - punkte(a))[0];
+    // Erst im Thema der Lektion suchen, dann überall.
+    const hier = suche(d.antworten), beste = genau ?? (punkte(hier) > 0 ? hier : suche(ALLE_ANTWORTEN));
+    const { antwort, beispiel } = genau || punkte(beste) > 0 ? beste : BERATUNG.unbekannt;
     return { antwort, beispiel, quelle: 'demo' };
   }
 }
@@ -44,7 +48,7 @@ export class ServerDienst implements FragDienst {
   constructor(private adresse: string) {}
   async frage(a: FragAnfrage): Promise<FragAntwort> {
     const art = beratungsArt(a.frage);
-    if (art) return { ...fragenZu(a.lektion).beratung[art], quelle: 'ki', beratung: true };
+    if (art) return { ...BERATUNG.beratung[art], quelle: 'ki', beratung: true };
     const r = await fetch(`${this.adresse}/frage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) });
     if (!r.ok) throw new Error(`Server antwortet mit ${r.status}`);
     return { ...((await r.json()) as Omit<FragAntwort, 'quelle'>), quelle: 'ki' };

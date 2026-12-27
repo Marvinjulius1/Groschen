@@ -1,0 +1,56 @@
+{
+ "lektion": "sozialversicherung",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist der Unterschied zwischen Krankengeld und Lohnfortzahlung?",
+   "stichworte": [
+    "krankengeld",
+    "lohnfortzahlung",
+    "krank"
+   ],
+   "antwort": "Die ersten 6 Wochen zahlt meistens dein Betrieb das volle Gehalt weiter. Danach kann die Krankenkasse Krankengeld zahlen, das ist weniger.",
+   "beispiel": "Du fällst 8 Wochen aus: 6 Wochen Gehalt vom Betrieb, 2 Wochen Krankengeld."
+  },
+  {
+   "id": "a2",
+   "frage": "Brauche ich ein Attest?",
+   "stichworte": [
+    "attest",
+    "krankschreibung",
+    "krankmeldung",
+    "au"
+   ],
+   "antwort": "Bist du länger als 3 Kalendertage krank, brauchst du eine ärztliche Bescheinigung. Dein Betrieb darf sie auch früher verlangen.",
+   "beispiel": "Krank von Montag bis Donnerstag: Das sind 4 Tage, also Attest."
+  },
+  {
+   "id": "a3",
+   "frage": "Bin ich über meine Eltern versichert?",
+   "stichworte": [
+    "familienversicherung",
+    "eltern",
+    "mitversichert"
+   ],
+   "antwort": "In der gesetzlichen Kasse oft ja, solange du zur Schule gehst und wenig verdienst. Mit der Ausbildung bist du selbst versichert.",
+   "beispiel": "Start der Ausbildung im August: Ab dann zahlst du eigene Beiträge und suchst dir eine Kasse aus."
+  },
+  {
+   "id": "a4",
+   "frage": "Lohnt sich die Rentenversicherung für Junge?",
+   "stichworte": [
+    "rente",
+    "lohnt",
+    "jung"
+   ],
+   "antwort": "Du sammelst nicht nur für später. Sie kann auch helfen, wenn du wegen Krankheit kaum noch arbeiten kannst, und bei Rehas.",
+   "beispiel": "Nach einem schweren Unfall kann sie eine Reha bezahlen."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "lektion": "karte",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Ist meine Girocard eine Kreditkarte?",
+   "stichworte": [
+    "girocard",
+    "ec",
+    "kreditkarte"
+   ],
+   "antwort": "Nein. Bei der Girocard geht das Geld direkt vom Konto ab. Sie ist eine Debitkarte.",
+   "beispiel": "Du zahlst 10 € mit der Girocard. Kurz darauf fehlen 10 € auf dem Konto."
+  },
+  {
+   "id": "a2",
+   "frage": "Ist kontaktlos zahlen sicher?",
+   "stichworte": [
+    "kontaktlos",
+    "handy",
+    "nfc"
+   ],
+   "antwort": "Ja, ziemlich. Die Karte muss ganz nah ans Gerät, und bei höheren Beträgen fragt es nach der PIN.",
+   "beispiel": "Beim Zahlen mit dem Handy bestätigst du zusätzlich mit Gesicht oder Finger."
+  },
+  {
+   "id": "a3",
+   "frage": "Warum heißt es Debit?",
+   "stichworte": [
+    "debit",
+    "wort",
+    "bedeutet"
+   ],
+   "antwort": "Debit kommt aus der Buchhaltung und heißt hier: direkt vom Konto abgezogen.",
+   "beispiel": "Auf vielen neuen Karten steht \"Debit\" klein auf der Vorderseite."
+  },
+  {
+   "id": "a4",
+   "frage": "Brauche ich eine Kreditkarte?",
+   "stichworte": [
+    "brauche",
+    "kreditkarte",
+    "reise"
+   ],
+   "antwort": "Das hängt davon ab, was du vorhast. Für den Alltag reicht vielen die Debitkarte. Auf Reisen kann eine Kreditkarte nötig sein.",
+   "beispiel": "Manche Autovermietungen buchen die Kaution nur auf eine Kreditkarte."
+  }
+ ]
+}

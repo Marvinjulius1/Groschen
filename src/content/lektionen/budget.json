@@ -1,0 +1,580 @@
+{
+ "id": "budget",
+ "titel": "Mit Geld auskommen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Fixkosten kommen jeden Monat, ob du willst oder nicht.",
+  "Frei ist, was nach Fixkosten und Sparen bleibt.",
+  "Kleine Ausgaben zählen, wenn sie oft kommen."
+ ],
+ "begriffe": [
+  {
+   "name": "Fixkosten",
+   "text": "Ausgaben, die regelmäßig und meist gleich hoch kommen, zum Beispiel Miete oder Handy."
+  },
+  {
+   "name": "Variable Kosten",
+   "text": "Ausgaben, die schwanken: Essen, Freizeit, Kleidung."
+  },
+  {
+   "name": "Budget",
+   "text": "Dein Plan, wofür dein Geld in einem Monat da ist."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Der 20. ist da. Dein Geld nicht mehr.",
+   "text": "Wohin ist es verschwunden? Du weißt es ehrlich nicht.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Spoiler: Es war kein großer Kauf.",
+   "text": "Es waren viele kleine.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Döner",
+      "7,50 €"
+     ],
+     [
+      "Bubble Tea",
+      "5,50 €"
+     ],
+     [
+      "In-App-Kauf",
+      "4,99 €"
+     ],
+     [
+      "Und das jede Woche",
+      "18 €"
+     ]
+    ],
+    "hell": [
+     "Und das jede Woche"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Teil eins: Was fix ist.",
+   "text": "Handy, Fahrkarte, Fitnessstudio. Diese Ausgaben kommen jeden Monat. Zieh sie zuerst ab.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Handy",
+      "15 €"
+     ],
+     [
+      "Fahrkarte",
+      "40 €"
+     ],
+     [
+      "Gym",
+      "25 €"
+     ]
+    ],
+    "hell": [
+     "Handy",
+     "Fahrkarte",
+     "Gym"
+    ]
+   }
+  },
+  {
+   "titel": "Teil zwei: Was du sparst.",
+   "text": "Behandle Sparen wie eine feste Rechnung. Nur schickst du sie dir selbst.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Fix",
+      "betrag": 80,
+      "text": "80 €",
+      "farbe": "koralle"
+     },
+     {
+      "name": "Sparen",
+      "betrag": 40,
+      "text": "40 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Frei",
+      "betrag": 180,
+      "text": "180 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Teil drei: Was frei ist.",
+   "text": "Teile den Rest durch die Wochen. Dann weißt du jeden Montag, was geht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "45 €",
+    "text": "pro Woche, wenn 180 € frei sind.",
+    "farbe": "gelb"
+   }
+  },
+  {
+   "titel": "Du brauchst kein perfektes Haushaltsbuch.",
+   "text": "Schreib einen Monat lang alles auf. Danach kennst du deine Geldfresser.",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was sind Fixkosten?",
+   "antworten": [
+    {
+     "text": "Ausgaben, die jeden Monat kommen",
+     "richtig": true,
+     "warum": "Handy, Fahrkarte, Miete. Du kannst mit ihnen rechnen, weil sie gleich bleiben."
+    },
+    {
+     "text": "Alles, was teuer ist",
+     "warum": "Der Preis ist egal. Fix heißt: Sie kommen regelmäßig."
+    },
+    {
+     "text": "Spontane Käufe",
+     "warum": "Die sind das Gegenteil. Fixkosten kommen regelmäßig."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Regelmäßig",
+    "satz": "Kosten, die jeden Monat gleich kommen, heißen ___.",
+    "woerter": [
+     "Fixkosten",
+     "Frühkosten",
+     "Freikosten"
+    ],
+    "richtig": "Fixkosten",
+    "warum": "Mit ihnen fängt jedes Budget an."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Fix oder flexibel?",
+   "paare": [
+    [
+     "Handyvertrag",
+     "Fix"
+    ],
+    [
+     "Döner",
+     "Flexibel"
+    ],
+    [
+     "Dauerauftrag Sparen",
+     "Fix, für dich selbst"
+    ]
+   ],
+   "warum": "An den flexiblen Ausgaben kannst du am schnellsten drehen.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du musst diesen Monat 30 € einsparen. Wo geht das am schnellsten?",
+    "antworten": [
+     {
+      "text": "Bei Essen unterwegs",
+      "richtig": true,
+      "warum": "Flexible Ausgaben kannst du sofort ändern. Fixkosten brauchen oft eine Kündigung."
+     },
+     {
+      "text": "Beim Handyvertrag",
+      "warum": "Auf Dauer gut, aber der läuft erst mal weiter. Schnell geht es bei flexiblen Ausgaben."
+     },
+     {
+      "text": "Bei der Fahrkarte zur Arbeit",
+      "warum": "Die brauchst du. Schneller geht es bei Essen unterwegs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Was ist frei?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Geld im Monat",
+     "300 €"
+    ],
+    [
+     "Fixkosten",
+     "− 80 €"
+    ],
+    [
+     "Sparen",
+     "− 40 €"
+    ]
+   ],
+   "ergebnis": 180,
+   "einheit": "€",
+   "formel": "300-80-40",
+   "tipp": "Zieh beides ab.",
+   "warum": "300 € minus 80 € minus 40 € sind 180 €.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "500 € im Monat, 210 € Fixkosten, 50 € Sparen. Was ist frei?",
+    "antworten": [
+     {
+      "text": "240 €",
+      "richtig": true,
+      "warum": "500 € minus 210 € minus 50 € sind 240 €."
+     },
+     {
+      "text": "290 €",
+      "warum": "Da fehlt das Sparen. Frei sind 240 €."
+     },
+     {
+      "text": "260 €",
+      "warum": "Das sind Fixkosten plus Sparen. Frei sind 240 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Und pro Woche?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Frei im Monat",
+     "180 €"
+    ],
+    [
+     "Wochen",
+     "4"
+    ]
+   ],
+   "ergebnis": 45,
+   "einheit": "€",
+   "formel": "180/4",
+   "tipp": "Teile durch 4.",
+   "warum": "180 € geteilt durch 4 sind 45 € pro Woche.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Wochenbudget",
+    "satz": "120 € frei im Monat sind ___ pro Woche.",
+    "woerter": [
+     "30 €",
+     "12 €",
+     "60 €"
+    ],
+    "richtig": "30 €",
+    "warum": "120 € geteilt durch 4 Wochen."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Jeden Tag ein Getränk für 3 €. Was macht das an 20 Tagen im Monat?",
+   "antworten": [
+    {
+     "text": "60 €",
+     "richtig": true,
+     "warum": "3 € mal 20 sind 60 €. Klein ist nur der einzelne Preis."
+    },
+    {
+     "text": "3 €",
+     "warum": "Das ist ein Tag. An 20 Tagen sind es 60 €."
+    },
+    {
+     "text": "23 €",
+     "warum": "Hier wurde addiert. 3 € mal 20 sind 60 €."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Kleinvieh",
+    "satz": "Viele kleine Ausgaben ergeben zusammen eine ___ Summe.",
+    "woerter": [
+     "große",
+     "geheime",
+     "runde"
+    ],
+    "richtig": "große",
+    "warum": "Das heißt nicht, dass du nichts kaufen darfst. Nur, dass du es weißt."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Bau dein Budget.",
+   "reihenfolge": [
+    "Einnahmen aufschreiben",
+    "Fixkosten abziehen",
+    "Sparen abziehen",
+    "Rest auf Wochen verteilen"
+   ],
+   "warum": "Vier Schritte, ein Zettel. Fertig ist dein Plan.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was ziehst du als Erstes von deinen Einnahmen ab?",
+    "antworten": [
+     {
+      "text": "Die Fixkosten",
+      "richtig": true,
+      "warum": "Die kommen auf jeden Fall. Danach siehst du, womit du planen kannst."
+     },
+     {
+      "text": "Das Geld für Spaß",
+      "warum": "Das kommt zum Schluss. Erst Fixkosten, dann Sparen."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Dann wird es am 20. eng. Fang mit den Fixkosten an."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Eine Rechnung kommt nur einmal im Jahr: 120 €. Was hilft?",
+   "antworten": [
+    {
+     "text": "Jeden Monat 10 € zurücklegen",
+     "richtig": true,
+     "warum": "120 € geteilt durch 12 sind 10 €. Dann tut die Rechnung nicht weh."
+    },
+    {
+     "text": "Hoffen, dass sie nicht kommt",
+     "warum": "Sie kommt. Mit 10 € im Monat bist du vorbereitet."
+    },
+    {
+     "text": "Im selben Monat nichts essen",
+     "warum": "Bitte nicht. 10 € im Monat zurücklegen reicht."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Jahreskosten zähmen",
+    "satz": "120 € im Jahr sind ___ im Monat.",
+    "woerter": [
+     "10 €",
+     "12 €",
+     "20 €"
+    ],
+    "richtig": "10 €",
+    "warum": "Leg den Betrag auf ein Extrakonto oder in einen eigenen Topf."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Drei Wochen sind rum. Was bleibt für Woche vier?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Frei im Monat",
+     "200 €"
+    ],
+    [
+     "Schon weg",
+     "− 164 €"
+    ]
+   ],
+   "ergebnis": 36,
+   "einheit": "€",
+   "formel": "200-164",
+   "tipp": "Zieh ab, was weg ist.",
+   "warum": "200 € minus 164 € sind 36 €. Kein Drama, jetzt weißt du Bescheid.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "160 € frei, 115 € ausgegeben. Was bleibt?",
+    "antworten": [
+     {
+      "text": "45 €",
+      "richtig": true,
+      "warum": "160 € minus 115 € sind 45 €."
+     },
+     {
+      "text": "55 €",
+      "warum": "Knapp verrechnet. Es bleiben 45 €."
+     },
+     {
+      "text": "275 €",
+      "warum": "Hier wurde addiert. Es bleiben 45 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Du kennst die 50-30-20-Regel? Wofür stehen die Zahlen?",
+   "antworten": [
+    {
+     "text": "50 % Nötiges, 30 % Wünsche, 20 % Sparen",
+     "richtig": true,
+     "warum": "Eine Faustregel, kein Gesetz. Wohnst du noch zu Hause, kann viel mehr Sparen drin sein."
+    },
+    {
+     "text": "50 % Sparen, 30 % Miete, 20 % Essen",
+     "warum": "Andersrum. Die Hälfte ist für Nötiges, 20 % fürs Sparen."
+    },
+    {
+     "text": "Drei Lottozahlen",
+     "warum": "Die bringen dir weniger. Es geht um Nötiges, Wünsche und Sparen."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "50, 30, ...",
+    "satz": "Bei der 50-30-20-Regel sind die 20 % fürs ___.",
+    "woerter": [
+     "Sparen",
+     "Kino",
+     "Finanzamt"
+    ],
+    "richtig": "Sparen",
+    "warum": "Eine Faustregel zum Anpassen, keine Pflicht."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Was gehört wohin?",
+   "paare": [
+    [
+     "Miete",
+     "Nötiges"
+    ],
+    [
+     "Konzert",
+     "Wunsch"
+    ],
+    [
+     "Notgroschen",
+     "Sparen"
+    ]
+   ],
+   "warum": "Drei Schubladen reichen fürs Erste.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Wozu gehört das neue Gaming-Headset?",
+    "antworten": [
+     {
+      "text": "Zu den Wünschen",
+      "richtig": true,
+      "warum": "Und das ist völlig okay, solange es ins Budget passt."
+     },
+     {
+      "text": "Zu den Fixkosten",
+      "warum": "Fixkosten kommen jeden Monat. Das hier ist ein Wunsch."
+     },
+     {
+      "text": "Zum Sparen",
+      "warum": "Schön gedacht. Es ist ein Wunsch, und das ist okay."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Wie viel Prozent deines Geldes sind Fixkosten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Geld im Monat",
+     "800 €"
+    ],
+    [
+     "Fixkosten",
+     "280 €"
+    ]
+   ],
+   "ergebnis": 35,
+   "einheit": "%",
+   "formel": "280/800*100",
+   "tipp": "Fixkosten geteilt durch Einnahmen, mal 100.",
+   "warum": "280 geteilt durch 800 sind 0,35. Das sind 35 %.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "600 € Einnahmen, 150 € Fixkosten. Anteil?",
+    "antworten": [
+     {
+      "text": "25 %",
+      "richtig": true,
+      "warum": "150 ist ein Viertel von 600."
+     },
+     {
+      "text": "40 %",
+      "warum": "40 % wären 240 €. 150 € sind 25 %."
+     },
+     {
+      "text": "15 %",
+      "warum": "15 % wären 90 €. 150 € sind 25 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Du bekommst 100 € mehr Gehalt. Was hilft dir am längsten?",
+   "antworten": [
+    {
+     "text": "Die Sparrate direkt miterhöhen",
+     "richtig": true,
+     "warum": "Sonst gewöhnst du dich an mehr Ausgaben und merkst die Erhöhung nach drei Monaten nicht mehr."
+    },
+    {
+     "text": "Sofort einen neuen Vertrag abschließen",
+     "warum": "Dann ist das Plus gleich wieder verplant. Erhöh lieber erst die Sparrate."
+    },
+    {
+     "text": "So tun, als wäre nichts",
+     "warum": "Geht auch, aber dann versickert es leicht. Erhöh die Sparrate direkt mit."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Mehr Geld, mehr Ausgaben",
+    "satz": "Steigt dein Gehalt, steigen oft auch die ___. Außer du planst vorher.",
+    "woerter": [
+     "Ausgaben",
+     "Treppen",
+     "Noten"
+    ],
+    "richtig": "Ausgaben",
+    "warum": "Leg einen Teil vom Plus gleich fest."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachtes Budget eines Azubis."
+}

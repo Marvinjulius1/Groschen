@@ -1,0 +1,54 @@
+{
+ "lektion": "vertrag",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Darf ich mein Gehalt verhandeln?",
+   "stichworte": [
+    "verhandeln",
+    "mehr gehalt",
+    "gehaltsgespräch"
+   ],
+   "antwort": "In vielen Jobs ja. In der Ausbildung steht die Höhe oft fest, etwa durch Tarif. Nach der Ausbildung ist ein guter Moment.",
+   "beispiel": "\"Ich habe die Prüfung mit 1,8 bestanden und übernehme schon zwei Kunden. Ich stelle mir 2.700 € vor.\""
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist ein Tarifvertrag?",
+   "stichworte": [
+    "tarif",
+    "tarifvertrag",
+    "gewerkschaft"
+   ],
+   "antwort": "Eine Vereinbarung zwischen Gewerkschaft und Arbeitgebern. Sie regelt Gehalt, Urlaub und Zeiten für viele Betriebe auf einmal.",
+   "beispiel": "Steht in deinem Vertrag \"nach Tarif\", kannst du die Tabelle meistens online finden."
+  },
+  {
+   "id": "a3",
+   "frage": "Wie viel Urlaub habe ich unter 18?",
+   "stichworte": [
+    "unter 18",
+    "jugendlich",
+    "minderjährig"
+   ],
+   "antwort": "Mehr als Erwachsene: mindestens 30 Werktage unter 16, 27 unter 17 und 25 unter 18. Es zählt dein Alter am 1. Januar, und Samstage zählen als Werktage mit.",
+   "beispiel": "Bist du am 1. Januar 16, stehen dir mindestens 27 Werktage zu."
+  },
+  {
+   "id": "a4",
+   "frage": "Was sind Überstunden?",
+   "stichworte": [
+    "überstunden",
+    "länger arbeiten"
+   ],
+   "antwort": "Zeit, die du über die vereinbarte Arbeitszeit hinaus arbeitest. In der Ausbildung müssen sie bezahlt oder mit Freizeit ausgeglichen werden.",
+   "beispiel": "Schreib dir Datum und Uhrzeit auf. Dann gibt es keine Diskussion."
+  }
+ ]
+}

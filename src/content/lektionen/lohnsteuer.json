@@ -1,0 +1,544 @@
+{
+ "id": "lohnsteuer",
+ "titel": "Die Sache mit der Steuer",
+ "minuten": 5,
+ "stand": "2026-12-26",
+ "werte": [
+  "gfb",
+  "anp"
+ ],
+ "gelernt": [
+  "Bis zum Grundfreibetrag zahlst du keine Einkommensteuer.",
+  "Höhere Steuersätze gelten nur für den Teil darüber.",
+  "Mit einer Steuererklärung bekommst du oft Geld zurück."
+ ],
+ "begriffe": [
+  {
+   "name": "Lohnsteuer",
+   "text": "Eine Vorauszahlung auf deine Einkommensteuer. Dein Betrieb zieht sie jeden Monat ab."
+  },
+  {
+   "name": "Grundfreibetrag",
+   "text": "Der Teil deines Einkommens, auf den du keine Einkommensteuer zahlst."
+  },
+  {
+   "name": "Steuerklasse",
+   "text": "Sie bestimmt, wie viel Lohnsteuer im Monat abgezogen wird. Ledig ohne Kind heißt meistens Klasse I."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "\"Pass auf, sonst rutschst du in einen höheren Steuersatz!\"",
+   "text": "Sagt dein Onkel, als du von der Gehaltserhöhung erzählst.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Hast du am Ende etwa weniger?",
+   "text": "Keine Sorge. Dieser Mythos ist fast so alt wie dein Onkel.",
+   "figur": "froh"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Der erste Teil bleibt steuerfrei.",
+   "text": "Er heißt Grundfreibetrag. 2026 sind das 12.348 € im Jahr.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "12.348 €",
+    "text": "Grundfreibetrag 2026. Für 2027 ist mehr geplant.",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Besteuert wird nur, was darüber liegt.",
+   "text": "Steigt dein Gehalt, zahlst du nur auf das Plus mehr. Was darunter liegt, bleibt, wie es war.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Steuerfrei",
+      "betrag": 12348,
+      "text": "12.348 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Darauf Steuer",
+      "betrag": 5652,
+      "text": "5.652 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Lohnsteuer ist eine Anzahlung.",
+   "text": "Dein Betrieb schätzt jeden Monat und überweist ans Finanzamt. Abgerechnet wird am Jahresende.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Monat für Monat",
+     "Schätzung",
+     "Steuererklärung",
+     "Ausgleich"
+    ]
+   }
+  },
+  {
+   "titel": "Oft kommt Geld zurück.",
+   "text": "Fahrten, Arbeitskleidung, Fortbildung: So etwas senkt deine Steuer. 1.230 € rechnet das Finanzamt automatisch an, so ist der Stand 2026.",
+   "figur": "froh",
+   "bild": {
+    "art": "konto",
+    "betrag": "+ 240 €",
+    "von": "Finanzamt"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was ist der Grundfreibetrag?",
+   "antworten": [
+    {
+     "text": "Der Teil, auf den du keine Einkommensteuer zahlst",
+     "richtig": true,
+     "warum": "Er soll sichern, dass das Nötigste zum Leben steuerfrei bleibt."
+    },
+    {
+     "text": "Ein Geschenk vom Betrieb",
+     "warum": "Er steht im Steuerrecht und gilt für alle. Bis dahin zahlst du keine Einkommensteuer."
+    },
+    {
+     "text": "Die Höchststeuer",
+     "warum": "Andersrum. Bis zu dieser Grenze zahlst du gar keine Einkommensteuer."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Steuerfrei",
+    "satz": "Bis zum ___ fällt keine Einkommensteuer an.",
+    "woerter": [
+     "Grundfreibetrag",
+     "Feierabend",
+     "Kontostand"
+    ],
+    "richtig": "Grundfreibetrag",
+    "warum": "Er steigt fast jedes Jahr ein bisschen."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viel vom Einkommen wird besteuert?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Zu versteuern",
+     "15.000 €"
+    ],
+    [
+     "Grundfreibetrag",
+     "12.348 €"
+    ]
+   ],
+   "ergebnis": 2652,
+   "einheit": "€",
+   "formel": "15000-12348",
+   "tipp": "Zieh den Freibetrag ab.",
+   "warum": "15.000 € minus 12.348 € sind 2.652 €. Nur darauf fällt Steuer an.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du hast 11.000 € zu versteuern, der Grundfreibetrag ist 12.348 €. Wie viel Einkommensteuer?",
+    "antworten": [
+     {
+      "text": "0 €",
+      "richtig": true,
+      "warum": "Du liegst unter dem Freibetrag."
+     },
+     {
+      "text": "1.348 €",
+      "warum": "Das ist nur der Abstand zur Grenze. Du liegst darunter und zahlst 0 €."
+     },
+     {
+      "text": "11.000 €",
+      "warum": "So viel nimmt niemand. Unter dem Freibetrag sind es 0 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Du bekommst 100 € mehr brutto. Kann dein Netto dadurch sinken?",
+   "antworten": [
+    {
+     "text": "Nein, nur das Plus wird höher besteuert",
+     "richtig": true,
+     "warum": "Dein altes Einkommen wird genauso besteuert wie vorher. Vom Plus bleibt immer etwas übrig."
+    },
+    {
+     "text": "Ja, wegen des höheren Satzes",
+     "warum": "Das ist der Mythos. Der höhere Satz gilt nur für das Plus."
+    },
+    {
+     "text": "Ja, immer",
+     "warum": "Zum Glück nicht. Vom Plus bleibt immer etwas übrig."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Der Onkel-Mythos",
+    "satz": "Ein höherer Steuersatz gilt nur für den ___ Teil.",
+    "woerter": [
+     "zusätzlichen",
+     "gesamten",
+     "ersten"
+    ],
+    "richtig": "zusätzlichen",
+    "warum": "Darum lohnt sich eine Gehaltserhöhung."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was ist was?",
+   "paare": [
+    [
+     "Lohnsteuer",
+     "Monatliche Anzahlung"
+    ],
+    [
+     "Steuererklärung",
+     "Abrechnung am Jahresende"
+    ],
+    [
+     "Erstattung",
+     "Zu viel Gezahltes kommt zurück"
+    ]
+   ],
+   "warum": "Erst zahlst du an, dann wird abgerechnet.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Warum bekommen viele Azubis Steuern zurück?",
+    "antworten": [
+     {
+      "text": "Weil im Monat zu viel abgezogen wurde",
+      "richtig": true,
+      "warum": "Der Betrieb kennt nicht alle deine Ausgaben. Die gibst du in der Steuererklärung an."
+     },
+     {
+      "text": "Weil das Finanzamt Mitleid hat",
+      "warum": "Es rechnet nur nach. Hast du zu viel angezahlt, bekommst du es zurück."
+     },
+     {
+      "text": "Weil sie jung sind",
+      "warum": "Das Alter ist egal. Es geht um zu viel gezahlte Lohnsteuer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Was könnte deine Steuer senken?",
+   "antworten": [
+    {
+     "text": "Fahrten zur Arbeit",
+     "richtig": true,
+     "warum": "Dafür gibt es die Entfernungspauschale. Auch Arbeitsmittel und Fortbildungen zählen."
+    },
+    {
+     "text": "Pizza am Wochenende",
+     "warum": "Leider privat. Fahrten zur Arbeit zählen dagegen."
+    },
+    {
+     "text": "Streaming-Abos",
+     "warum": "Meistens privat. Fahrten zur Arbeit zählen dagegen."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Kosten für den Job",
+    "satz": "Ausgaben für deine Arbeit heißen in der Steuer ___.",
+    "woerter": [
+     "Werbungskosten",
+     "Spaßkosten",
+     "Wegwerfkosten"
+    ],
+    "richtig": "Werbungskosten",
+    "warum": "Mit Werbung hat das nichts zu tun. Der Name ist einfach alt."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "So läuft das Steuerjahr.",
+   "reihenfolge": [
+    "Betrieb zieht Lohnsteuer ab",
+    "Jahr endet",
+    "Du gibst die Erklärung ab",
+    "Bescheid und vielleicht Geld"
+   ],
+   "warum": "Freiwillig kannst du dir dafür bis zu vier Jahre Zeit lassen.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Du musst keine Steuererklärung abgeben. Kann sie sich trotzdem lohnen?",
+    "antworten": [
+     {
+      "text": "Ja, oft gibt es Geld zurück",
+      "richtig": true,
+      "warum": "Freiwillig hast du dafür bis zu vier Jahre Zeit."
+     },
+     {
+      "text": "Nein, das ist verboten",
+      "warum": "Freiwillig abgeben ist erlaubt und lohnt sich oft."
+     },
+     {
+      "text": "Nur für Reiche",
+      "warum": "Gerade bei Ausbildung und Nebenjob kommt oft etwas zurück."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Deine Steuerklasse ist I. Was heißt das meistens?",
+   "antworten": [
+    {
+     "text": "Ledig, ohne Kind im Haushalt",
+     "richtig": true,
+     "warum": "Die Steuerklasse sagt nichts über gut oder schlecht. Sie passt nur den Abzug an deine Lage an."
+    },
+    {
+     "text": "Bester Kunde beim Finanzamt",
+     "warum": "Schön wär's. Klasse I heißt meistens: ledig und ohne Kind."
+    },
+    {
+     "text": "Erstes Jahr im Job",
+     "warum": "Mit dem Berufsjahr hat es nichts zu tun. Es geht um ledig oder verheiratet."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Klasse I",
+    "satz": "Bist du ledig und ohne Kind, hast du meistens Steuerklasse ___.",
+    "woerter": [
+     "I",
+     "V",
+     "X"
+    ],
+    "richtig": "I",
+    "warum": "Im Nebenjob neben dem Hauptjob kann Klasse VI dazukommen."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Wie viel kommt zurück?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Lohnsteuer gezahlt",
+     "310 €"
+    ],
+    [
+     "Steuer laut Bescheid",
+     "− 95 €"
+    ]
+   ],
+   "ergebnis": 215,
+   "einheit": "€",
+   "formel": "310-95",
+   "tipp": "Gezahlt minus geschuldet.",
+   "warum": "310 € minus 95 € sind 215 €. Die überweist dir das Finanzamt.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "180 € Lohnsteuer gezahlt, laut Bescheid schuldest du 0 €. Was passiert?",
+    "antworten": [
+     {
+      "text": "Ich bekomme 180 € zurück",
+      "richtig": true,
+      "warum": "Du hattest zu viel angezahlt."
+     },
+     {
+      "text": "Ich zahle noch 180 €",
+      "warum": "Andersrum. Du hattest zu viel gezahlt und bekommst alles zurück."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Doch, 180 € kommen zurück. Dafür musst du aber die Erklärung abgeben."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "luecke",
+   "frage": "Deine Nummer fürs Leben",
+   "satz": "Beim Jobstart fragt der Betrieb nach deiner ___.",
+   "woerter": [
+    "Steuer-ID",
+    "Schuhgröße",
+    "PIN"
+   ],
+   "richtig": "Steuer-ID",
+   "warum": "Die Steuer-ID hat 11 Ziffern und bleibt immer gleich.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Du findest deine Steuer-ID nicht. Was hilft?",
+    "antworten": [
+     {
+      "text": "Beim Bundeszentralamt für Steuern anfragen",
+      "richtig": true,
+      "warum": "Du bekommst sie per Post. Oft steht sie auch auf Briefen vom Finanzamt."
+     },
+     {
+      "text": "Eine ausdenken",
+      "warum": "Dann landet deine Steuer im Nirgendwo. Frag beim Bundeszentralamt für Steuern an."
+     },
+     {
+      "text": "Die IBAN nehmen",
+      "warum": "Das ist eine andere Nummer. Frag beim Bundeszentralamt für Steuern an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Welche Nummer wofür?",
+   "paare": [
+    [
+     "Steuer-ID",
+     "Finanzamt"
+    ],
+    [
+     "IBAN",
+     "Konto"
+    ],
+    [
+     "Sozialversicherungsnummer",
+     "Rente und Co."
+    ]
+   ],
+   "warum": "Beim Jobstart braucht dein Betrieb alle drei.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Welche Nummer braucht dein Betrieb für die Lohnsteuer?",
+    "antworten": [
+     {
+      "text": "Die Steuer-ID",
+      "richtig": true,
+      "warum": "Damit ruft er deine Steuerdaten ab."
+     },
+     {
+      "text": "Die Kartennummer",
+      "warum": "Die braucht niemand im Betrieb. Gefragt ist die Steuer-ID."
+     },
+     {
+      "text": "Die Handynummer",
+      "warum": "Praktisch, aber nicht für die Steuer. Gefragt ist die Steuer-ID."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Der letzte Euro: Was bleibt von 100 € Plus?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Plus brutto",
+     "100 €"
+    ],
+    [
+     "Sozialabgaben",
+     "− 21 €"
+    ],
+    [
+     "Steuer auf das Plus",
+     "− 16 €"
+    ]
+   ],
+   "ergebnis": 63,
+   "einheit": "€",
+   "formel": "100-21-16",
+   "tipp": "Zieh beides vom Plus ab.",
+   "warum": "Von 100 € bleiben in diesem Beispiel 63 €. Weniger als 100, aber immer ein Plus.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Der Satz auf den obersten Teil heißt Grenzsteuersatz. Was sagt er?",
+    "antworten": [
+     {
+      "text": "Wie viel vom nächsten Euro an Steuer weggeht",
+      "richtig": true,
+      "warum": "Der Durchschnitt über alles ist immer niedriger."
+     },
+     {
+      "text": "Wie viel vom ganzen Gehalt weggeht",
+      "warum": "Das ist der Durchschnittssteuersatz. Der Grenzsteuersatz gilt nur für den nächsten Euro."
+     },
+     {
+      "text": "Wie viel Zoll ich zahle",
+      "warum": "Klingt so, ist aber falsch. Es geht um den nächsten verdienten Euro."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Du hast 800 € Werbungskosten. Der Pauschbetrag liegt bei 1.230 €. Was zählt?",
+   "antworten": [
+    {
+     "text": "Die 1.230 €",
+     "richtig": true,
+     "warum": "Der höhere Betrag wird automatisch genommen. Belege lohnen sich erst darüber."
+    },
+    {
+     "text": "Die 800 €",
+     "warum": "Das Finanzamt nimmt den höheren Betrag: 1.230 €."
+    },
+    {
+     "text": "Beides zusammen",
+     "warum": "Entweder oder. Es zählt der höhere Betrag, also 1.230 €."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Automatisch dabei",
+    "satz": "Ohne Belege rechnet das Finanzamt den ___ an.",
+    "woerter": [
+     "Pauschbetrag",
+     "Höchstbetrag",
+     "Kaufpreis"
+    ],
+    "richtig": "Pauschbetrag",
+    "warum": "Erst wenn deine Kosten höher sind, lohnen sich Belege."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Werte für 2026. Für 2027 sind Erhöhungen geplant, die beim Schreiben noch nicht endgültig waren."
+}

@@ -1,0 +1,24 @@
+{
+  "beratung": {
+    "anlage": {
+      "antwort": "Dazu gebe ich keine Empfehlung, weder für Produkte noch für den richtigen Zeitpunkt. Das Prinzip erkläre ich dir gern: Mehr Chance heißt fast immer auch mehr Risiko.",
+      "beispiel": "Eine einzelne Aktie kann stark steigen oder viel verlieren. Verteilst du dein Geld auf viele Firmen, trifft dich ein einzelner Ausfall weniger."
+    },
+    "steuer": {
+      "antwort": "Deinen eigenen Steuerfall darf ich nicht beurteilen. Dafür gibt es Steuerberatung, Lohnsteuerhilfevereine und das Finanzamt. Das Prinzip: Steuern zahlst du nur auf den Teil über dem Grundfreibetrag.",
+      "beispiel": "Liegt dein Einkommen darunter, fällt keine Einkommensteuer an."
+    },
+    "recht": {
+      "antwort": "Eine Rechtsberatung kann ich nicht geben. Hilfe bekommst du zum Beispiel bei einer Anwältin, der Gewerkschaft oder der zuständigen Kammer. Das Prinzip: Es zählt, was im Vertrag und im Gesetz steht.",
+      "beispiel": "Leg Vertrag und Abrechnung nebeneinander und notier dir, was nicht passt. Damit gehst du ins Gespräch."
+    },
+    "anbieter": {
+      "antwort": "Ich empfehle keine Anbieter. Ich zeige dir aber, worauf du beim Vergleichen achten kannst: Kosten, Leistungen und wie leicht du wieder rauskommst.",
+      "beispiel": "Schreib für zwei Angebote auf: Was kostet es im Jahr? Was bekomme ich dafür? Wie kündige ich?"
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dafür habe ich in der Demo noch keine Antwort. Probier eine der Fragen unten, da bin ich fit.",
+    "beispiel": "Frag mich zum Beispiel: Was ist der Zusatzbeitrag?"
+  }
+}

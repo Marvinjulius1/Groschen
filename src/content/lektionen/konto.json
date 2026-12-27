@@ -1,0 +1,563 @@
+{
+ "id": "konto",
+ "titel": "Dein erstes Konto",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "lastschrift",
+  "echtzeit"
+ ],
+ "gelernt": [
+  "Das Girokonto ist dein Platz für alles, was rein- und rausgeht.",
+  "Die IBAN ist die Adresse deines Kontos.",
+  "Eine falsche Lastschrift kannst du zurückholen."
+ ],
+ "begriffe": [
+  {
+   "name": "Girokonto",
+   "text": "Ein Konto für den Alltag: Geld bekommen, überweisen, abheben, mit Karte zahlen."
+  },
+  {
+   "name": "IBAN",
+   "text": "Die Adresse deines Kontos. In Deutschland hat sie 22 Stellen und beginnt mit DE."
+  },
+  {
+   "name": "Lastschrift",
+   "text": "Jemand bucht Geld von deinem Konto ab, weil du es vorher erlaubt hast."
+  },
+  {
+   "name": "Dauerauftrag",
+   "text": "Eine Überweisung, die deine Bank regelmäßig von allein ausführt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Dein Kumpel will dir 20 € schicken.",
+   "text": "\"Schick mal deine Kontodaten.\" Welche Zahl braucht er eigentlich?",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Du öffnest die App.",
+   "text": "IBAN, BIC, Kontonummer, Kartennummer. Ganz schön viele Zahlen für 20 €.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "IBAN",
+      "DE12 …"
+     ],
+     [
+      "Kartennummer",
+      "4871 …"
+     ],
+     [
+      "PIN",
+      "nur für dich"
+     ]
+    ],
+    "hell": [
+     "IBAN"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Das Girokonto ist deine Drehscheibe.",
+   "text": "Hier kommt Geld an, hier geht es raus. Zum Sparen ist es nicht gemacht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Geld kommt rein",
+     "Girokonto",
+     "Geld geht raus"
+    ]
+   }
+  },
+  {
+   "titel": "Die IBAN ist die Adresse.",
+   "text": "Wer dir Geld schicken will, braucht deinen Namen und deine IBAN. Mehr nicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "22",
+    "text": "Stellen hat eine deutsche IBAN. Sie beginnt mit DE.",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Geld geht auf drei Wegen raus.",
+   "text": "Du überweist einmal. Der Dauerauftrag überweist regelmäßig. Bei der Lastschrift holt der andere das Geld ab.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Überweisung",
+      "du, einmal"
+     ],
+     [
+      "Dauerauftrag",
+      "du, regelmäßig"
+     ],
+     [
+      "Lastschrift",
+      "der andere bucht ab"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Falsch abgebucht? Zurück damit.",
+   "text": "Eine Lastschrift kannst du bis zu 8 Wochen lang ohne Grund zurückgeben. Eine Überweisung ist dagegen meistens weg.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "8 Wochen",
+    "text": "hast du Zeit, eine Lastschrift zurückzugeben.",
+    "farbe": "gruen"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was gibst du deinem Kumpel für die 20 €?",
+   "antworten": [
+    {
+     "text": "Name und IBAN",
+     "richtig": true,
+     "warum": "Genau. Damit findet das Geld zu dir. Abheben kann damit niemand am Automaten."
+    },
+    {
+     "text": "Kartennummer und PIN",
+     "warum": "Die PIN gibst du nie weiter. Für eine Überweisung reichen Name und IBAN."
+    },
+    {
+     "text": "Mein Passwort fürs Onlinebanking",
+     "warum": "Damit käme er in dein Konto. Er braucht nur Name und IBAN."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Was gehört in die Lücke?",
+    "satz": "Die Adresse deines Kontos heißt ___.",
+    "woerter": [
+     "IBAN",
+     "PIN",
+     "TAN"
+    ],
+    "richtig": "IBAN",
+    "warum": "Die IBAN darfst du weitergeben. PIN und TAN bleiben bei dir."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Wer macht was?",
+   "paare": [
+    [
+     "Überweisung",
+     "Du schickst einmal Geld"
+    ],
+    [
+     "Dauerauftrag",
+     "Du schickst jeden Monat dasselbe"
+    ],
+    [
+     "Lastschrift",
+     "Der andere bucht ab"
+    ]
+   ],
+   "warum": "Bei Überweisung und Dauerauftrag schickst du. Bei der Lastschrift holt der andere.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Die Handyrechnung ist jeden Monat anders hoch. Was passt?",
+    "antworten": [
+     {
+      "text": "Lastschrift",
+      "richtig": true,
+      "warum": "Der Anbieter bucht genau den Betrag ab, der anfällt. Du musst an nichts denken."
+     },
+     {
+      "text": "Dauerauftrag",
+      "warum": "Der schickt immer denselben Betrag. Bei wechselnden Rechnungen passt die Lastschrift besser."
+     },
+     {
+      "text": "Bargeld im Brief",
+      "warum": "Das kann verloren gehen. Eine Lastschrift ist sicherer und einfacher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Ein Shop hat 40 € zu viel abgebucht. Was geht?",
+   "antworten": [
+    {
+     "text": "Die Lastschrift in der App zurückgeben",
+     "richtig": true,
+     "warum": "Bis zu 8 Wochen nach der Abbuchung geht das ohne Begründung. Klär es trotzdem auch mit dem Shop."
+    },
+    {
+     "text": "Nichts, Geld weg",
+     "warum": "Zum Glück nicht. Eine Lastschrift kannst du 8 Wochen lang zurückgeben."
+    },
+    {
+     "text": "Eine neue Karte bestellen",
+     "warum": "Die ändert an der Abbuchung nichts. Gib die Lastschrift zurück."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Wie lange hast du Zeit?",
+    "satz": "Eine erlaubte Lastschrift kannst du ___ lang zurückgeben.",
+    "woerter": [
+     "8 Wochen",
+     "2 Tage",
+     "5 Jahre"
+    ],
+    "richtig": "8 Wochen",
+    "warum": "Schau deshalb ruhig einmal im Monat auf deine Umsätze."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Du überweist zum ersten Mal. Was kommt wann?",
+   "reihenfolge": [
+    "Name und IBAN eingeben",
+    "Betrag eingeben",
+    "Alles noch mal prüfen",
+    "Freigeben"
+   ],
+   "warum": "Nach dem Freigeben lässt sich eine Überweisung kaum noch stoppen. Prüfen kommt also vorher.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Wann prüfst du die IBAN?",
+    "antworten": [
+     {
+      "text": "Bevor ich freigebe",
+      "richtig": true,
+      "warum": "Danach ist das Geld oft schon unterwegs, manchmal in Sekunden."
+     },
+     {
+      "text": "Am nächsten Tag",
+      "warum": "Dann ist das Geld meistens schon da. Prüf vor dem Freigeben."
+     },
+     {
+      "text": "Gar nicht",
+      "warum": "Ein Zahlendreher kann dein Geld woanders landen lassen. Prüf kurz vor dem Freigeben."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "rechnung",
+   "frage": "Was bleibt auf dem Konto?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kontostand",
+     "85,00 €"
+    ],
+    [
+     "Handy",
+     "− 15,00 €"
+    ],
+    [
+     "Kino",
+     "− 12,50 €"
+    ]
+   ],
+   "ergebnis": 57.5,
+   "einheit": "€",
+   "formel": "85-15-12.5",
+   "tipp": "Zieh erst 15 € ab, dann 12,50 €.",
+   "warum": "85 € minus 15 € sind 70 €. Minus 12,50 € bleiben 57,50 €.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "60 € auf dem Konto, 24,50 € gehen ab. Was bleibt?",
+    "antworten": [
+     {
+      "text": "35,50 €",
+      "richtig": true,
+      "warum": "60 € minus 24,50 € sind 35,50 €."
+     },
+     {
+      "text": "84,50 €",
+      "warum": "Hier wurde addiert. 60 € minus 24,50 € sind 35,50 €."
+     },
+     {
+      "text": "36,50 €",
+      "warum": "Knapp. 60 € minus 24,50 € sind 35,50 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Deine App zeigt: \"Name passt nicht zur IBAN.\" Was machst du?",
+   "antworten": [
+    {
+     "text": "Stoppen und nachfragen",
+     "richtig": true,
+     "warum": "Banken vergleichen Name und IBAN. Passt etwas nicht, ist vielleicht ein Tippfehler drin. Oder jemand will dich reinlegen."
+    },
+    {
+     "text": "Trotzdem freigeben",
+     "warum": "Der Hinweis ist dein Schutz. Frag lieber nach, bevor das Geld weg ist."
+    },
+    {
+     "text": "Den Betrag verdoppeln",
+     "warum": "Das hilft leider nicht. Stopp kurz und frag nach."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Dein Schutz",
+    "satz": "Die Bank prüft vor dem Freigeben, ob ___ und IBAN zusammenpassen.",
+    "woerter": [
+     "Name",
+     "Wetter",
+     "Kontostand"
+    ],
+    "richtig": "Name",
+    "warum": "Passt es nicht, siehst du eine Warnung. Dann erst mal stoppen."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Deine Oma will dir jeden Monat 25 € schicken. Was richtet sie ein?",
+   "antworten": [
+    {
+     "text": "Einen Dauerauftrag",
+     "richtig": true,
+     "warum": "Einmal einrichten, danach läuft es jeden Monat von allein."
+    },
+    {
+     "text": "Eine Lastschrift",
+     "warum": "Bei der Lastschrift holt der Empfänger das Geld ab. Hier will Oma schicken: Dauerauftrag."
+    },
+    {
+     "text": "Eine neue IBAN",
+     "warum": "Die IBAN ist nur die Adresse. Fürs Regelmäßige gibt es den Dauerauftrag."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Regelmäßig derselbe Betrag",
+    "satz": "Für immer den gleichen Betrag nimmst du einen ___.",
+    "woerter": [
+     "Dauerauftrag",
+     "Kredit",
+     "Kassenzettel"
+    ],
+    "richtig": "Dauerauftrag",
+    "warum": "Der passt gut für Miete oder Sparen."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Welche Zahl bleibt immer geheim?",
+   "antworten": [
+    {
+     "text": "Die PIN",
+     "richtig": true,
+     "warum": "Die PIN kennt nur eine Person: du. Auch die Bank fragt nie danach."
+    },
+    {
+     "text": "Die IBAN",
+     "warum": "Die IBAN darfst du weitergeben. Geheim bleibt die PIN."
+    },
+    {
+     "text": "Die Postleitzahl",
+     "warum": "Die kennt jeder. Geheim bleibt die PIN."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Geheim bleibt geheim",
+    "satz": "Deine Bank fragt dich nie nach deiner ___.",
+    "woerter": [
+     "PIN",
+     "Meinung",
+     "Adresse"
+    ],
+    "richtig": "PIN",
+    "warum": "Fragt jemand am Telefon danach, leg auf."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Was passt?",
+   "paare": [
+    [
+     "IBAN",
+     "Adresse vom Konto"
+    ],
+    [
+     "PIN",
+     "Geheimzahl"
+    ],
+    [
+     "Umsatz",
+     "Geld rein oder raus"
+    ]
+   ],
+   "warum": "Mit diesen drei Wörtern verstehst du deine Banking-App.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Was ist ein Umsatz in deiner Banking-App?",
+    "antworten": [
+     {
+      "text": "Geld, das rein- oder rausging",
+      "richtig": true,
+      "warum": "Jede Bewegung auf dem Konto heißt Umsatz."
+     },
+     {
+      "text": "Der Gewinn der Bank",
+      "warum": "Bei Firmen heißt Umsatz etwas anderes. In deiner App ist es eine Bewegung auf dem Konto."
+     },
+     {
+      "text": "Eine Gebühr",
+      "warum": "Gebühren sind auch Umsätze, aber nicht alle Umsätze sind Gebühren."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "rechnung",
+   "frage": "Reicht es? Was bleibt übrig?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kontostand",
+     "120,00 €"
+    ],
+    [
+     "Lastschrift Handy",
+     "− 20,00 €"
+    ],
+    [
+     "Lastschrift Gym",
+     "− 25,00 €"
+    ]
+   ],
+   "ergebnis": 75,
+   "einheit": "€",
+   "formel": "120-20-25",
+   "tipp": "Erst beide Abbuchungen zusammenzählen.",
+   "warum": "20 € plus 25 € sind 45 €. 120 € minus 45 € sind 75 €.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "100 € Kontostand, Abbuchungen von 30 € und 25 €. Rest?",
+    "antworten": [
+     {
+      "text": "45 €",
+      "richtig": true,
+      "warum": "30 € plus 25 € sind 55 €. 100 € minus 55 € sind 45 €."
+     },
+     {
+      "text": "55 €",
+      "warum": "Das ist die Summe der Abbuchungen. Übrig bleiben 45 €."
+     },
+     {
+      "text": "70 €",
+      "warum": "Da fehlt die zweite Abbuchung. Es bleiben 45 €."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Eine Lastschrift platzt, weil zu wenig Geld da ist. Was droht?",
+   "antworten": [
+    {
+     "text": "Gebühren vom Empfänger und eine Mahnung",
+     "richtig": true,
+     "warum": "Das Geld fehlt dem Empfänger. Er darf dir seine Kosten berechnen und mahnen. Ein kleiner Puffer auf dem Konto verhindert das."
+    },
+    {
+     "text": "Die Bank zahlt es für mich",
+     "warum": "Darauf kannst du dich nicht verlassen. Meistens geht die Lastschrift zurück und kostet dich etwas."
+    },
+    {
+     "text": "Gar nichts",
+     "warum": "Leider doch. Der Empfänger mahnt und darf Kosten berechnen."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Der kleine Puffer",
+    "satz": "Ein Puffer auf dem Konto schützt vor geplatzten ___.",
+    "woerter": [
+     "Lastschriften",
+     "Reifen",
+     "Träumen"
+    ],
+    "richtig": "Lastschriften",
+    "warum": "Schon ein kleiner Betrag hilft."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "sortieren",
+   "frage": "Ein Anruf: \"Hier ist deine Bank, wir brauchen eine TAN.\" Was tust du?",
+   "reihenfolge": [
+    "Auflegen",
+    "Nummer der Bank selbst raussuchen",
+    "Bank anrufen",
+    "Vorfall schildern"
+   ],
+   "warum": "Echte Banken fragen nie nach einer TAN. Die Nummer auf dem Display kann gefälscht sein. Darum suchst du sie selbst heraus.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Warum rufst du nicht einfach zurück?",
+    "antworten": [
+     {
+      "text": "Die angezeigte Nummer kann gefälscht sein",
+      "richtig": true,
+      "warum": "Betrüger können fremde Nummern anzeigen lassen. Such die echte Nummer selbst heraus."
+     },
+     {
+      "text": "Rückrufe sind verboten",
+      "warum": "Verboten nicht, aber riskant. Die angezeigte Nummer kann gefälscht sein."
+     },
+     {
+      "text": "Banken haben kein Telefon",
+      "warum": "Doch. Nur solltest du die Nummer selbst heraussuchen."
+     }
+    ]
+   }
+  }
+ ]
+}

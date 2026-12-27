@@ -2,19 +2,19 @@
   "viertel": [
     { "id": "taschengeld", "name": "Taschengeld", "thema": "Konto, Karte, Sparen", "status": "gestaltet", "pro": false,
       "gebaeude": [
-        { "id": "filiale", "name": "Bankfiliale", "thema": "Dein erstes Konto", "platz": [0, 0], "hoehe": 2.6, "form": "haus", "farbe": "blau" },
-        { "id": "kiosk", "name": "Kartenkiosk", "thema": "Girocard und Kreditkarte", "platz": [0, 1], "hoehe": 1, "form": "laden", "farbe": "koralle" },
-        { "id": "sparturm", "name": "Sparturm", "thema": "Sparen mit Ziel", "platz": [1, 0], "hoehe": 1.7, "form": "rund", "farbe": "gruen" },
-        { "id": "handyladen", "name": "Handyladen", "thema": "Abos und kleine Verträge", "platz": [2, 0], "hoehe": 1.2, "form": "haus", "farbe": "gelb" },
-        { "id": "markthalle", "name": "Markthalle", "thema": "Mit Geld auskommen", "platz": [0, 2], "hoehe": 0.9, "form": "laden", "farbe": "gruen" }
+        { "id": "filiale", "name": "Bankfiliale", "thema": "Dein erstes Konto", "platz": [0, 0], "hoehe": 2.6, "form": "haus", "farbe": "blau", "lektion": "konto" },
+        { "id": "kiosk", "name": "Kartenkiosk", "thema": "Girocard und Kreditkarte", "platz": [0, 1], "hoehe": 1, "form": "laden", "farbe": "koralle", "lektion": "karte" },
+        { "id": "sparturm", "name": "Sparturm", "thema": "Sparen mit Ziel", "platz": [1, 0], "hoehe": 1.7, "form": "rund", "farbe": "gruen", "lektion": "sparen" },
+        { "id": "handyladen", "name": "Handyladen", "thema": "Abos und kleine Verträge", "platz": [2, 0], "hoehe": 1.2, "form": "haus", "farbe": "gelb", "lektion": "abo" },
+        { "id": "markthalle", "name": "Markthalle", "thema": "Mit Geld auskommen", "platz": [0, 2], "hoehe": 0.9, "form": "laden", "farbe": "gruen", "lektion": "budget" }
       ] },
     { "id": "gehalt", "name": "Erstes Gehalt", "thema": "Brutto, netto, Abzüge", "status": "gestaltet", "pro": false,
       "gebaeude": [
         { "id": "lohnbuero", "name": "Lohnbüro", "thema": "Deine Gehaltsabrechnung", "platz": [1, 1], "hoehe": 2, "form": "haus", "farbe": "gelb", "lektion": "gehaltsabrechnung" },
-        { "id": "klinik", "name": "Klinik", "thema": "Wofür Sozialversicherung da ist", "platz": [0, 0], "hoehe": 2.7, "form": "haus", "farbe": "koralle" },
-        { "id": "finanzamt", "name": "Finanzamt", "thema": "Lohnsteuer und Steuerklassen", "platz": [2, 0], "hoehe": 1.7, "form": "haus", "farbe": "blau" },
-        { "id": "vertragshaus", "name": "Vertragshaus", "thema": "Dein Arbeitsvertrag", "platz": [0, 2], "hoehe": 1.4, "form": "haus", "farbe": "blau" },
-        { "id": "minijob", "name": "Café Nebenjob", "thema": "Minijob neben Schule und Ausbildung", "platz": [1, 0], "hoehe": 1, "form": "laden", "farbe": "gruen" }
+        { "id": "klinik", "name": "Klinik", "thema": "Wofür Sozialversicherung da ist", "platz": [0, 0], "hoehe": 2.7, "form": "haus", "farbe": "koralle", "lektion": "sozialversicherung" },
+        { "id": "finanzamt", "name": "Finanzamt", "thema": "Lohnsteuer und Steuerklassen", "platz": [2, 0], "hoehe": 1.7, "form": "haus", "farbe": "blau", "lektion": "lohnsteuer" },
+        { "id": "vertragshaus", "name": "Vertragshaus", "thema": "Dein Arbeitsvertrag", "platz": [0, 2], "hoehe": 1.4, "form": "haus", "farbe": "blau", "lektion": "vertrag" },
+        { "id": "minijob", "name": "Café Nebenjob", "thema": "Minijob neben Schule und Ausbildung", "platz": [1, 0], "hoehe": 1, "form": "laden", "farbe": "gruen", "lektion": "minijob" }
       ] },
     { "id": "wohnung", "name": "Eigene Wohnung", "thema": "Miete, Verträge, Schufa", "status": "ausblick", "pro": false, "gebaeude": [] },
     { "id": "bank", "name": "Bank von innen", "thema": "Zinsen, Kredite, Inflation", "status": "ausblick", "pro": false, "gebaeude": [] },

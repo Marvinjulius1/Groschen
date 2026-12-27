@@ -1,0 +1,578 @@
+{
+ "id": "abo",
+ "titel": "Abo-Falle? Nicht mit dir",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "agb",
+  "widerruf"
+ ],
+ "gelernt": [
+  "Rechne immer den Gesamtpreis aus, nicht nur den ersten Monat.",
+  "Online kannst du viele Verträge 14 Tage lang widerrufen.",
+  "Unter 18 brauchst du für Abos das Okay deiner Eltern."
+ ],
+ "begriffe": [
+  {
+   "name": "Mindestlaufzeit",
+   "text": "So lange bist du mindestens an einen Vertrag gebunden."
+  },
+  {
+   "name": "Kündigungsfrist",
+   "text": "So lange vorher musst du Bescheid geben, wenn du raus willst."
+  },
+  {
+   "name": "Widerruf",
+   "text": "Du trittst von einem Vertrag zurück, ohne Grund und innerhalb von meist 14 Tagen."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "\"Nur 4,99 € im Monat!\"",
+   "text": "Klingt nach geschenkt. Du tippst fast schon auf \"Jetzt holen\".",
+   "figur": "frech"
+  },
+  {
+   "titel": "Kleingedruckt darunter:",
+   "text": "\"In den ersten 3 Monaten. Danach 19,99 €. Laufzeit 24 Monate.\"",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Monat 1 bis 3",
+      "4,99 €"
+     ],
+     [
+      "Monat 4 bis 24",
+      "19,99 €"
+     ]
+    ],
+    "hell": [
+     "Monat 4 bis 24"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Der Gesamtpreis zählt.",
+   "text": "Rechne alle Monate zusammen und leg die Anschlussgebühr dazu. Erst dann vergleichst du.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Dachte ich",
+      "betrag": 120,
+      "text": "120 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Kostet es",
+      "betrag": 435,
+      "text": "435 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Laufzeit heißt: So lange bleibst du.",
+   "text": "Viele Verträge binden dich bis zu 24 Monate. Danach kommst du bei den meisten mit einem Monat Frist raus.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Start",
+     "Bis 24 Monate gebunden",
+     "Danach monatlich kündbar"
+    ]
+   }
+  },
+  {
+   "titel": "Doch nicht? 14 Tage Zeit.",
+   "text": "Online oder am Telefon abgeschlossen? Dann kannst du meistens 14 Tage lang ohne Grund widerrufen.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "14 Tage",
+    "text": "Widerrufsfrist bei den meisten Online-Verträgen.",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Unter 18 gilt: Eltern fragen.",
+   "text": "Ein Abo ohne Okay der Eltern ist meistens nicht gültig. Etwas sofort vom Taschengeld kaufen geht dagegen.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Kinokarte vom Taschengeld",
+      "geht"
+     ],
+     [
+      "Abo mit 24 Monaten",
+      "nur mit Okay"
+     ]
+    ],
+    "hell": [
+     "Abo mit 24 Monaten"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "4,99 € im ersten Monat, danach 19,99 €. Worauf schaust du?",
+   "antworten": [
+    {
+     "text": "Auf den Gesamtpreis über die Laufzeit",
+     "richtig": true,
+     "warum": "Der erste Monat ist Werbung. Was du zahlst, zeigt nur die ganze Rechnung."
+    },
+    {
+     "text": "Auf den ersten Monat",
+     "warum": "Der ist absichtlich billig. Schau auf alle Monate zusammen."
+    },
+    {
+     "text": "Auf die Farbe vom Logo",
+     "warum": "Hübsch, aber teuer. Schau auf den Gesamtpreis."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "So vergleichst du",
+    "satz": "Verträge vergleichst du am besten mit dem ___.",
+    "woerter": [
+     "Gesamtpreis",
+     "Startpreis",
+     "Bauchgefühl"
+    ],
+    "richtig": "Gesamtpreis",
+    "warum": "Alle Monate plus einmalige Gebühren."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Was kostet der Vertrag im ersten Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "3 Monate zu 5 €",
+     "15 €"
+    ],
+    [
+     "9 Monate zu 20 €",
+     "180 €"
+    ],
+    [
+     "Anschluss",
+     "30 €"
+    ]
+   ],
+   "ergebnis": 225,
+   "einheit": "€",
+   "formel": "15+180+30",
+   "tipp": "Alle drei Zeilen zusammenzählen.",
+   "warum": "15 € plus 180 € plus 30 € sind 225 €. Das sind fast 19 € im Monat, nicht 5 €.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "12 Monate zu 15 € und 20 € Anschlussgebühr. Gesamtpreis?",
+    "antworten": [
+     {
+      "text": "200 €",
+      "richtig": true,
+      "warum": "12 mal 15 € sind 180 €. Plus 20 € sind 200 €."
+     },
+     {
+      "text": "180 €",
+      "warum": "Da fehlt die Anschlussgebühr. Es sind 200 €."
+     },
+     {
+      "text": "35 €",
+      "warum": "Das ist nur der erste Monat mit Gebühr. Im Jahr sind es 200 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Du hast gestern online ein Abo abgeschlossen und bereust es. Was geht?",
+   "antworten": [
+    {
+     "text": "Widerrufen",
+     "richtig": true,
+     "warum": "Bei den meisten Online-Verträgen hast du 14 Tage Zeit. Einen Grund brauchst du nicht."
+    },
+    {
+     "text": "Nichts, Vertrag ist Vertrag",
+     "warum": "Online gilt meistens ein Widerrufsrecht von 14 Tagen."
+    },
+    {
+     "text": "Einfach nicht zahlen",
+     "warum": "Dann kommen Mahnungen. Widerruf lieber richtig, das ist kostenlos."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Zeit zum Nachdenken",
+    "satz": "Online-Verträge kannst du meistens innerhalb von ___ widerrufen.",
+    "woerter": [
+     "14 Tagen",
+     "14 Stunden",
+     "14 Monaten"
+    ],
+    "richtig": "14 Tagen",
+    "warum": "Schreib den Widerruf und heb dir die Bestätigung auf."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das?",
+   "paare": [
+    [
+     "Laufzeit",
+     "So lange bist du gebunden"
+    ],
+    [
+     "Frist",
+     "So lange vorher Bescheid geben"
+    ],
+    [
+     "Widerruf",
+     "Ohne Grund zurücktreten"
+    ]
+   ],
+   "warum": "Diese drei Wörter findest du in fast jedem Vertrag.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Deine Kündigungsfrist ist ein Monat. Der Vertrag endet am 31. Mai. Bis wann kündigst du?",
+    "antworten": [
+     {
+      "text": "Bis Ende April",
+      "richtig": true,
+      "warum": "Einen Monat vorher muss die Kündigung da sein."
+     },
+     {
+      "text": "Am 31. Mai",
+      "warum": "Dann ist es zu spät. Sie muss einen Monat vorher da sein, also bis Ende April."
+     },
+     {
+      "text": "Ende Juni",
+      "warum": "Da ist der Vertrag schon weitergelaufen. Kündige bis Ende April."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du bist 16 und klickst dir ein Abo mit 24 Monaten. Ist es gültig?",
+   "antworten": [
+    {
+     "text": "Meistens nur, wenn deine Eltern zustimmen",
+     "richtig": true,
+     "warum": "Unter 18 brauchst du für laufende Verträge das Okay deiner Eltern."
+    },
+    {
+     "text": "Ja, Klick ist Klick",
+     "warum": "Unter 18 reicht der Klick meistens nicht. Deine Eltern müssen zustimmen."
+    },
+    {
+     "text": "Ja, ab 16 darf man alles",
+     "warum": "Für Verträge zählt der 18. Geburtstag. Vorher brauchst du das Okay der Eltern."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Unter 18",
+    "satz": "Ein Abo brauchst du mit 16 nicht heimlich abzuschließen. Ohne Zustimmung der ___ ist es meistens nicht gültig.",
+    "woerter": [
+     "Eltern",
+     "Nachbarn",
+     "Lehrkraft"
+    ],
+    "richtig": "Eltern",
+    "warum": "Das Gesetz schützt dich hier vor teuren Versprechen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Du willst ein Abo loswerden. Reihenfolge?",
+   "reihenfolge": [
+    "Frist nachschauen",
+    "Kündigung abschicken",
+    "Bestätigung speichern",
+    "Letzte Abbuchung prüfen"
+   ],
+   "warum": "Die Bestätigung ist dein Beweis. Ein Screenshot reicht oft schon.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Warum speicherst du die Kündigungsbestätigung?",
+    "antworten": [
+     {
+      "text": "Als Beweis, falls weiter abgebucht wird",
+      "richtig": true,
+      "warum": "Dann kannst du zeigen, dass du rechtzeitig raus warst."
+     },
+     {
+      "text": "Weil es Pflicht ist",
+      "warum": "Pflicht ist es nicht, aber klug. Sie ist dein Beweis."
+     },
+     {
+      "text": "Für die Steuer",
+      "warum": "Dafür brauchst du sie meistens nicht. Sie ist dein Beweis gegenüber dem Anbieter."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Drei kleine Abos. Was kosten sie im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Musik",
+     "11 € im Monat"
+    ],
+    [
+     "Serien",
+     "9 € im Monat"
+    ],
+    [
+     "Gaming",
+     "5 € im Monat"
+    ]
+   ],
+   "ergebnis": 300,
+   "einheit": "€",
+   "formel": "(11+9+5)*12",
+   "tipp": "Erst alle drei addieren, dann mal 12.",
+   "warum": "Zusammen sind es 25 € im Monat. Mal 12 sind das 300 € im Jahr.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Ein Abo für 8 € im Monat. Was kostet es im Jahr?",
+    "antworten": [
+     {
+      "text": "96 €",
+      "richtig": true,
+      "warum": "8 € mal 12 sind 96 €."
+     },
+     {
+      "text": "80 €",
+      "warum": "Ein Jahr hat 12 Monate, nicht 10. Es sind 96 €."
+     },
+     {
+      "text": "8 €",
+      "warum": "Das ist ein Monat. Im Jahr sind es 96 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Ein Probemonat ist kostenlos. Was machst du am besten?",
+   "antworten": [
+    {
+     "text": "Gleich einen Kalendereintrag zum Kündigen",
+     "richtig": true,
+     "warum": "Viele Probemonate werden danach kostenpflichtig. Mit Erinnerung entscheidest du selbst."
+    },
+    {
+     "text": "Vergessen, passt schon",
+     "warum": "Dann zahlst du vielleicht ab Monat zwei. Trag dir das Ende ein."
+    },
+    {
+     "text": "Drei neue E-Mail-Adressen anlegen",
+     "warum": "Kreativ, aber anstrengend. Ein Kalendereintrag reicht."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Der Trick mit dem Probemonat",
+    "satz": "Direkt beim Start trage ich mir das ___ in den Kalender ein.",
+    "woerter": [
+     "Ende",
+     "Logo",
+     "Passwort"
+    ],
+    "richtig": "Ende",
+    "warum": "So wird aus Testen kein Dauerzahlen."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Wo findest du online oft den schnellsten Weg raus?",
+   "antworten": [
+    {
+     "text": "Beim Knopf \"Verträge hier kündigen\"",
+     "richtig": true,
+     "warum": "Wer online Abos verkauft, muss so einen Knopf auf der Website haben."
+    },
+    {
+     "text": "In der Werbung",
+     "warum": "Da geht es nur rein. Raus geht es über den Kündigungsknopf auf der Website."
+    },
+    {
+     "text": "Nur per Fax",
+     "warum": "Zum Glück nicht. Such auf der Website nach \"Verträge hier kündigen\"."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Der Knopf",
+    "satz": "Auf der Website muss ein Knopf wie \"Verträge hier ___\" stehen.",
+    "woerter": [
+     "kündigen",
+     "feiern",
+     "verlängern"
+    ],
+    "richtig": "kündigen",
+    "warum": "Er steht oft ganz unten auf der Seite."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Vor dem Klick prüfen",
+   "paare": [
+    [
+     "Preis",
+     "Wie teuer wird es insgesamt?"
+    ],
+    [
+     "Laufzeit",
+     "Wie lange hänge ich drin?"
+    ],
+    [
+     "Kündigung",
+     "Wie komme ich raus?"
+    ]
+   ],
+   "warum": "Drei Fragen, zehn Sekunden, viel Geld gespart.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Welche Frage stellst du dir vor jedem Abo?",
+    "antworten": [
+     {
+      "text": "Wie komme ich wieder raus?",
+      "richtig": true,
+      "warum": "Wer den Ausgang kennt, kann entspannt reingehen."
+     },
+     {
+      "text": "Wer hat es noch?",
+      "warum": "Beliebt heißt nicht passend. Frag dich, wie du wieder rauskommst."
+     },
+     {
+      "text": "Ist das Bild schön?",
+      "warum": "Darum geht es nicht. Frag dich, wie du wieder rauskommst."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Handy mit Vertrag oder einzeln? Was kostet der Vertrag mehr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Vertrag",
+     "24 Monate zu 40 €"
+    ],
+    [
+     "Handy einzeln",
+     "480 €"
+    ],
+    [
+     "Tarif einzeln",
+     "24 Monate zu 10 €"
+    ]
+   ],
+   "ergebnis": 240,
+   "einheit": "€",
+   "formel": "24*40-(480+24*10)",
+   "tipp": "Rechne beide Wege komplett aus.",
+   "warum": "Vertrag: 960 €. Einzeln: 480 € plus 240 € sind 720 €. Der Vertrag kostet 240 € mehr.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Vertrag: 24 mal 30 €. Einzeln: Handy 400 €, Tarif 24 mal 10 €. Was ist günstiger?",
+    "antworten": [
+     {
+      "text": "Einzeln, um 80 €",
+      "richtig": true,
+      "warum": "Vertrag 720 €, einzeln 640 €."
+     },
+     {
+      "text": "Der Vertrag",
+      "warum": "Der kostet 720 €. Einzeln sind es 640 €."
+     },
+     {
+      "text": "Beides gleich",
+      "warum": "720 € gegen 640 €. Einzeln ist 80 € günstiger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Dein Vertrag läuft seit 3 Jahren weiter. Wie schnell kommst du bei neueren Verträgen meistens raus?",
+   "antworten": [
+    {
+     "text": "Mit einem Monat Frist",
+     "richtig": true,
+     "warum": "Nach der ersten Laufzeit darf sich ein Vertrag nur noch so verlängern, dass du monatlich rauskommst. Das gilt für Verträge seit März 2022."
+    },
+    {
+     "text": "Erst nach weiteren 12 Monaten",
+     "warum": "So war das früher. Bei Verträgen seit März 2022 reicht ein Monat."
+    },
+    {
+     "text": "Nie",
+     "warum": "Doch. Bei neueren Verträgen reicht nach der ersten Laufzeit ein Monat."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Nach der ersten Laufzeit",
+    "satz": "Neuere Verträge kannst du nach der Mindestlaufzeit mit einer Frist von ___ kündigen.",
+    "woerter": [
+     "einem Monat",
+     "einem Jahr",
+     "fünf Jahren"
+    ],
+    "richtig": "einem Monat",
+    "warum": "Schau zur Sicherheit in deinen Vertrag."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachter Handyvertrag, Preise frei gewählt."
+}

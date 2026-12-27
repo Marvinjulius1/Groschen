@@ -1,0 +1,56 @@
+{
+ "lektion": "abo",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Kann ich im Laden gekaufte Sachen widerrufen?",
+   "stichworte": [
+    "laden",
+    "umtausch",
+    "zurückgeben"
+   ],
+   "antwort": "Ein Widerrufsrecht gibt es vor allem online und an der Haustür. Im Laden ist Umtausch meistens freiwillig. Kaputte Ware ist etwas anderes, da hast du Rechte.",
+   "beispiel": "Der Pulli gefällt dir nicht mehr: Kulanz. Die Naht reißt nach einer Woche: Reklamation."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist der Taschengeldparagraf?",
+   "stichworte": [
+    "taschengeldparagraf",
+    "taschengeld",
+    "unter 18",
+    "minderjährig"
+   ],
+   "antwort": "Kaufst du unter 18 etwas und zahlst es sofort komplett mit deinem Taschengeld, ist der Kauf meistens gültig. Für Raten und Abos gilt das nicht.",
+   "beispiel": "Ein Spiel für 20 € bar bezahlt: meistens okay. Ein Abo für 10 € im Monat: Eltern fragen."
+  },
+  {
+   "id": "a3",
+   "frage": "Woran erkenne ich eine Abo-Falle?",
+   "stichworte": [
+    "abo-falle",
+    "falle",
+    "abzocke"
+   ],
+   "antwort": "An winzigen Preisen mit Sternchen, an langen Laufzeiten und daran, dass der Weg raus nirgends steht.",
+   "beispiel": "\"1 € testen*\" und unten steht: \"*danach 29,90 € pro Woche\"."
+  },
+  {
+   "id": "a4",
+   "frage": "Was passiert, wenn ich nicht zahle?",
+   "stichworte": [
+    "nicht zahlen",
+    "mahnung",
+    "inkasso"
+   ],
+   "antwort": "Erst kommt eine Erinnerung, dann Mahnungen, später vielleicht ein Inkassobüro. Das wird immer teurer. Melde dich früh, dann findet sich oft eine Lösung.",
+   "beispiel": "\"Ich kann diesen Monat nicht alles zahlen. Können wir zwei Raten machen?\""
+  }
+ ]
+}

@@ -17,22 +17,41 @@ function frage(f, wo) {
     pruefe(f.antworten.every((a) => a.warum), `${p}: jede Antwort braucht warum`);
   } else {
     pruefe(f.warum, `${p}: warum fehlt`);
-    if (f.art === 'luecke') pruefe(f.satz.includes('___') && f.woerter.includes(f.richtig), `${p}: Lücke oder richtiges Wort fehlt`);
+    if (f.art === 'luecke') pruefe(f.satz.includes('___') && f.woerter.includes(f.richtig) && new Set(f.woerter).size === f.woerter.length, `${p}: Lücke oder richtiges Wort fehlt`);
     else if (f.art === 'zuordnen') pruefe(f.paare.length > 1 && new Set(f.paare.map((x) => x[1])).size === f.paare.length, `${p}: Paare nicht eindeutig`);
     else if (f.art === 'sortieren') pruefe(new Set(f.reihenfolge).size === f.reihenfolge.length && f.reihenfolge.length > 1, `${p}: Reihenfolge nicht eindeutig`);
     else if (f.art === 'rechnung') {
       const z = f.zeilen.map((r) => r[1]);
-      const erwartet = z.some((t) => t.includes('%')) ? (zahl(z[0]) * zahl(z.find((t) => t.includes('%')))) / 100
+      pruefe(!f.formel || /^[\d.+\-*/() ]+$/.test(f.formel.replaceAll('floor', '')), `${p}: formel enthält unerlaubte Zeichen`);
+      const erwartet = f.formel ? Function('floor', `return ${f.formel}`)(Math.floor) : z.some((t) => t.includes('%')) ? (zahl(z[0]) * zahl(z.find((t) => t.includes('%')))) / 100
         : f.zeilen[1][0] === 'Netto' ? zahl(z[0]) - zahl(z[1]) : z.reduce((s, t) => s + zahl(t), 0);
       pruefe(cent(erwartet) === cent(f.ergebnis), `${p}: Ergebnis ${f.ergebnis}, gerechnet ${erwartet}`);
     } else pruefe(false, `${p}: unbekannte art ${f.art}`);
   }
+}
+const FARBEN = ['gruen', 'blau', 'gelb', 'koralle', 'rosa'];
+function bild(b, p) {
+  if (!b) return;
+  if (b.art === 'balken') pruefe(b.teile.length > 1 && b.teile.every((t) => t.betrag > 0 && FARBEN.includes(t.farbe)), `${p}: balken unvollständig`);
+  else if (b.art === 'zahl') pruefe(b.wert && b.text && FARBEN.includes(b.farbe), `${p}: zahl unvollständig`);
+  else if (b.art === 'liste') pruefe(b.zeilen.every((z) => z.length === 2 && z[0] && z[1]) && b.hell.every((h) => b.zeilen.some((z) => z[0] === h)), `${p}: liste unvollständig`);
+  else if (b.art === 'kette') pruefe(b.teile.length > 1 && b.teile.length <= 4, `${p}: kette braucht 2 bis 4 Teile`);
+  else if (b.art === 'linie') pruefe(b.linien.every((l) => l.punkte.length > 1 && l.punkte.every(Number.isFinite) && FARBEN.includes(l.farbe)), `${p}: linie unvollständig`);
+  else pruefe(['konto', 'abrechnung', 'haelften'].includes(b.art), `${p}: unbekanntes bild ${b.art}`);
 }
 const ids = new Set();
 for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
   const l = lies(`lektionen/${datei}`);
   ids.add(l.id);
   pruefe(l.fragen.length >= 5 && l.fragen.length <= 7, `${l.id}: 5 bis 7 Fragen nötig`);
+  pruefe(!ids.has(l.id) || datei === `${l.id}.json`, `${datei}: id und Dateiname passen nicht`);
+  pruefe(l.titel && l.minuten >= 3 && l.minuten <= 5 && l.gelernt.length, `${l.id}: Titel, Minuten (3 bis 5) oder gelernt fehlt`);
+  pruefe(l.einstieg.length && l.erklaerung.length && l.wiederholung.length && l.profi.length, `${l.id}: ein Abschnitt ist leer`);
+  for (const [n, k] of [...l.einstieg, ...l.erklaerung].entries()) {
+    pruefe(k.titel && k.text, `${l.id}: Karte ${n + 1} unvollständig`);
+    pruefe(k.text.length <= 190, `${l.id}: Karte ${n + 1} ist zu lang (${k.text.length} Zeichen)`);
+    bild(k.bild, `${l.id}/Karte ${n + 1}`);
+  }
   for (const id of l.werte) pruefe(w[id], `${l.id}: Wert ${id} fehlt in werte.json`);
   for (const teil of ['fragen', 'wiederholung', 'profi']) for (const f of l[teil]) {
     frage(f, `${l.id}/${teil}`);

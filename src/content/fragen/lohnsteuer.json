@@ -1,0 +1,54 @@
+{
+ "lektion": "lohnsteuer",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Muss ich eine Steuererklärung machen?",
+   "stichworte": [
+    "muss",
+    "pflicht",
+    "steuererklärung"
+   ],
+   "antwort": "Viele Angestellte mit nur einem Job müssen nicht. Freiwillig geht es trotzdem und lohnt sich oft. Ob du musst, sagt dir das Finanzamt.",
+   "beispiel": "Du hattest nur von August bis Dezember Gehalt: Da kommt oft etwas zurück."
+  },
+  {
+   "id": "a2",
+   "frage": "Was sind Werbungskosten?",
+   "stichworte": [
+    "werbungskosten",
+    "absetzen allgemein",
+    "pauschbetrag"
+   ],
+   "antwort": "Kosten, die du wegen deines Jobs hast. Mit Werbung hat das nichts zu tun.",
+   "beispiel": "Fahrten zur Arbeit, Arbeitsschuhe, Fachbücher."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist die Kirchensteuer?",
+   "stichworte": [
+    "kirchensteuer",
+    "kirche"
+   ],
+   "antwort": "Eine Steuer für Mitglieder bestimmter Kirchen. Sie beträgt 8 oder 9 % der Einkommensteuer, je nach Bundesland.",
+   "beispiel": "Zahlst du 50 € Lohnsteuer, wären 9 % davon 4,50 €."
+  },
+  {
+   "id": "a4",
+   "frage": "Wofür werden Steuern genutzt?",
+   "stichworte": [
+    "wofür",
+    "wohin",
+    "staat"
+   ],
+   "antwort": "Für alles, was wir gemeinsam nutzen: Schulen, Straßen, Polizei, Soziales. Einen festen Zweck pro Steuer gibt es meistens nicht.",
+   "beispiel": "Deine Berufsschule wird zum großen Teil aus Steuern bezahlt."
+  }
+ ]
+}

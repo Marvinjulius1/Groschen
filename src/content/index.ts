@@ -1,7 +1,8 @@
+import beratungDatei from './beratung.json';
 import dekoDatei from './deko.json';
 import stadtDatei from './stadt.json';
 import werteDatei from './werte.json';
-import type { Deko, FragenDatei, Gebaeude, Lektion, Viertel, Wert } from './typen';
+import type { BeratungsDatei, Deko, FragenDatei, Gebaeude, Lektion, Viertel, Wert } from './typen';
 
 /** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
 const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
@@ -23,6 +24,8 @@ export const WERTE_ABGERUFEN = werteDatei.abgerufen;
 
 export const lektion = (id?: string) => LEKTIONEN.find((l) => l.id === id);
 export const fragenZu = (id?: string) => FRAGEN.find((f) => f.lektion === id) ?? FRAGEN[0];
+export const ALLE_ANTWORTEN = FRAGEN.flatMap((f) => f.antworten);
+export const BERATUNG = beratungDatei as BeratungsDatei;
 export const GEBAEUDE: (Gebaeude & { viertel: Viertel })[] = VIERTEL.flatMap((v) => v.gebaeude.map((g) => ({ ...g, viertel: v })));
 export const gebaeude = (id?: string) => GEBAEUDE.find((g) => g.id === id);
 export const gebaeudeZuLektion = (id: string) => GEBAEUDE.find((g) => g.lektion === id);

@@ -6,7 +6,11 @@ export type Bild =
   | { art: 'konto'; betrag: string; von: string }
   | { art: 'balken'; teile: { name: string; betrag: number; text: string; farbe: Farbname }[] }
   | { art: 'abrechnung'; hell: string[] }
-  | { art: 'haelften'; links: string; rechts: string };
+  | { art: 'haelften'; links: string; rechts: string }
+  | { art: 'zahl'; wert: string; text: string; farbe: Farbname }
+  | { art: 'liste'; zeilen: [string, string][]; hell: string[] }
+  | { art: 'kette'; teile: string[] }
+  | { art: 'linie'; von: string; bis: string; linien: { name: string; farbe: Farbname; punkte: number[] }[] };
 
 export interface Karte { titel: string; text: string; bild?: Bild; figur?: Mimik; beispiel?: boolean }
 
@@ -15,13 +19,13 @@ export interface AuswahlFrage extends FrageBasis { art: 'auswahl'; antworten: { 
 export interface ZuordnenFrage extends FrageBasis { art: 'zuordnen'; paare: [string, string][]; warum: string }
 export interface SortierenFrage extends FrageBasis { art: 'sortieren'; reihenfolge: string[]; warum: string }
 export interface LueckeFrage extends FrageBasis { art: 'luecke'; satz: string; woerter: string[]; richtig: string; warum: string }
-export interface RechnungFrage extends FrageBasis { art: 'rechnung'; zeilen: [string, string][]; ergebnis: number; einheit: string; tipp: string; warum: string }
+export interface RechnungFrage extends FrageBasis { art: 'rechnung'; zeilen: [string, string][]; ergebnis: number; einheit: string; tipp: string; warum: string; /** Rechenweg für die automatische Prüfung, z. B. "600/12" */ formel?: string }
 export type EinzelFrage = AuswahlFrage | ZuordnenFrage | SortierenFrage | LueckeFrage | RechnungFrage;
 /** Jede Frage bringt eine zweite Form mit. Sie kommt am Ende dran, wenn die erste nicht saß. */
 export type Frage = EinzelFrage & { nochmal: EinzelFrage };
 
 export interface Lektion {
-  id: string; titel: string; minuten: number; stand: string; werte: string[]; beispiel?: string; gelernt: string[];
+  id: string; titel: string; minuten: number; stand: string; werte: string[]; beispiel?: string; gelernt: string[]; begriffe?: { name: string; text: string }[];
   beispielrechnung?: { brutto: number; kv: number; pv: number; rv: number; av: number; abzuege: number; netto: number };
   einstieg: Karte[]; erklaerung: Karte[]; fragen: Frage[]; wiederholung: Frage[]; profi: Frage[];
 }
@@ -33,5 +37,5 @@ export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {
   lektion: string; vorschlaege: string[];
   antworten: (DemoAntwort & { id: string; frage: string; stichworte: string[] })[];
-  beratung: Record<'anlage' | 'steuer' | 'recht' | 'anbieter', DemoAntwort>; unbekannt: DemoAntwort;
 }
+export interface BeratungsDatei { beratung: Record<'anlage' | 'steuer' | 'recht' | 'anbieter', DemoAntwort>; unbekannt: DemoAntwort }

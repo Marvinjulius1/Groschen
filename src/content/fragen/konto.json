@@ -1,0 +1,56 @@
+{
+ "lektion": "konto",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist der Unterschied zwischen Dauerauftrag und Lastschrift?",
+   "stichworte": [
+    "dauerauftrag",
+    "lastschrift",
+    "unterschied"
+   ],
+   "antwort": "Beim Dauerauftrag schickst du das Geld. Bei der Lastschrift holt es der andere ab.",
+   "beispiel": "Miete läuft oft per Dauerauftrag, die Handyrechnung oft per Lastschrift."
+  },
+  {
+   "id": "a2",
+   "frage": "Kann jemand mit meiner IBAN Geld klauen?",
+   "stichworte": [
+    "iban",
+    "klauen",
+    "sicher",
+    "betrug"
+   ],
+   "antwort": "Mit der IBAN allein kommt niemand in dein Konto. Jemand könnte aber eine falsche Lastschrift versuchen. Die gibst du zurück.",
+   "beispiel": "Du siehst eine Abbuchung, die du nicht kennst: Lastschrift zurückgeben und der Bank Bescheid sagen."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist ein Basiskonto?",
+   "stichworte": [
+    "basiskonto",
+    "anspruch",
+    "kein konto"
+   ],
+   "antwort": "Ein einfaches Girokonto, auf das fast alle in der EU ein Recht haben. Es läuft auf Guthaben.",
+   "beispiel": "Lehnt eine Bank dich ab, kannst du nach dem Basiskonto fragen."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist eine TAN?",
+   "stichworte": [
+    "tan",
+    "freigabe",
+    "freigeben"
+   ],
+   "antwort": "Eine einmalige Freigabe für genau einen Auftrag. Heute läuft das meistens in der App.",
+   "beispiel": "Du überweist 20 € und bestätigst mit Fingerabdruck. Das ist deine Freigabe."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "lektion": "sparen",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie viel soll ich sparen?",
+   "stichworte": [
+    "wie viel",
+    "prozent",
+    "sparen"
+   ],
+   "antwort": "Das hängt von deinem Leben ab. Eine bekannte Faustregel nennt 20 % vom Netto. Weniger ist auch völlig okay.",
+   "beispiel": "Bei 900 € Netto wären 20 % genau 180 €. Mit 30 € anzufangen ist besser als gar nicht."
+  },
+  {
+   "id": "a2",
+   "frage": "Ist mein Geld auf dem Sparkonto sicher?",
+   "stichworte": [
+    "sicher",
+    "pleite",
+    "einlagensicherung"
+   ],
+   "antwort": "In der EU sind Einlagen bis 100.000 € pro Person und Bank gesetzlich geschützt.",
+   "beispiel": "Geht eine Bank pleite, bekommst du dein Guthaben bis zu dieser Grenze zurück."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist der Unterschied zwischen Tagesgeld und Festgeld?",
+   "stichworte": [
+    "tagesgeld",
+    "festgeld",
+    "unterschied"
+   ],
+   "antwort": "Ans Tagesgeld kommst du jederzeit. Festgeld ist für eine feste Zeit gebunden, dafür steht der Zins fest.",
+   "beispiel": "Notgroschen: Tagesgeld. Geld, das du sicher ein Jahr nicht brauchst: Festgeld ist möglich."
+  },
+  {
+   "id": "a4",
+   "frage": "Wie halte ich durch?",
+   "stichworte": [
+    "durchhalten",
+    "motivation",
+    "schwer"
+   ],
+   "antwort": "Mach es automatisch und gib deinem Ziel einen Namen. Dann musst du dich nicht jeden Monat neu entscheiden.",
+   "beispiel": "Nenn dein Sparkonto \"Sommer in Portugal\" statt \"Sparkonto 2\"."
+  }
+ ]
+}

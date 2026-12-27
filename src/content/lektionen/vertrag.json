@@ -1,0 +1,559 @@
+{
+ "id": "vertrag",
+ "titel": "Dein Arbeitsvertrag",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "urlaub",
+  "mav",
+  "probezeit",
+  "efz"
+ ],
+ "gelernt": [
+  "Prüf vor dem Unterschreiben Gehalt, Zeit, Urlaub und Probezeit.",
+  "Mindestens 4 Wochen Urlaub im Jahr stehen dir zu.",
+  "Kündigen geht nur auf Papier mit Unterschrift."
+ ],
+ "begriffe": [
+  {
+   "name": "Probezeit",
+   "text": "Die Kennenlernzeit am Anfang. Kündigen geht dann schneller."
+  },
+  {
+   "name": "Kündigungsfrist",
+   "text": "Die Zeit zwischen Kündigung und letztem Arbeitstag."
+  },
+  {
+   "name": "Mindestausbildungsvergütung",
+   "text": "Die gesetzliche Untergrenze für das Gehalt in der Ausbildung."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Der Vertrag liegt vor dir.",
+   "text": "Sechs Seiten. Alle warten, dass du unterschreibst.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "\"Lies es dir in Ruhe durch.\"",
+   "text": "Guter Satz. Nimm ihn wörtlich. Du darfst den Vertrag auch mit nach Hause nehmen.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Vier Dinge prüfst du immer.",
+   "text": "Stehen sie drin und passen sie, ist das Wichtigste geschafft.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Gehalt",
+      "brutto im Monat"
+     ],
+     [
+      "Arbeitszeit",
+      "Stunden pro Woche"
+     ],
+     [
+      "Urlaub",
+      "Tage im Jahr"
+     ],
+     [
+      "Probezeit",
+      "wie lange"
+     ]
+    ],
+    "hell": [
+     "Gehalt",
+     "Arbeitszeit",
+     "Urlaub",
+     "Probezeit"
+    ]
+   }
+  },
+  {
+   "titel": "Beim Gehalt gibt es Untergrenzen.",
+   "text": "Startest du 2027 eine Ausbildung im Betrieb, sind es im ersten Jahr meist mindestens 764 € brutto.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "764 €",
+    "text": "brutto im ersten Ausbildungsjahr, Start 2027.",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Urlaub ist Pflicht, nicht Gnade.",
+   "text": "Vier Wochen im Jahr sind das Minimum. Unter 18 sind es mehr.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "5 Tage pro Woche",
+      "mindestens 20 Tage"
+     ],
+     [
+      "6 Tage pro Woche",
+      "mindestens 24 Tage"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Probezeit heißt: beide testen.",
+   "text": "In der Ausbildung dauert sie 1 bis 4 Monate. In normalen Jobs meist höchstens 6.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Start",
+     "Probezeit",
+     "Fest dabei"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was prüfst du im Vertrag zuerst?",
+   "antworten": [
+    {
+     "text": "Gehalt, Zeit, Urlaub, Probezeit",
+     "richtig": true,
+     "warum": "Diese vier bestimmen deinen Alltag. Alles andere liest du danach."
+    },
+    {
+     "text": "Das Firmenlogo",
+     "warum": "Hübsch, aber egal. Prüf Gehalt, Zeit, Urlaub und Probezeit."
+    },
+    {
+     "text": "Nur das Startdatum",
+     "warum": "Wichtig, aber zu wenig. Prüf auch Gehalt, Zeit, Urlaub und Probezeit."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Der Vierer-Check",
+    "satz": "Gehalt, Arbeitszeit, Urlaub und ___.",
+    "woerter": [
+     "Probezeit",
+     "Parkplatz",
+     "Pausenbrot"
+    ],
+    "richtig": "Probezeit",
+    "warum": "Fehlt etwas davon, frag vor der Unterschrift nach."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das?",
+   "paare": [
+    [
+     "Probezeit",
+     "Beide testen, ob es passt"
+    ],
+    [
+     "Kündigungsfrist",
+     "Zeit bis zum letzten Tag"
+    ],
+    [
+     "Überstunden",
+     "Mehr als vereinbart gearbeitet"
+    ]
+   ],
+   "warum": "Drei Wörter, die in fast jedem Vertrag stehen.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du merkst nach drei Wochen Ausbildung: Das passt gar nicht. Was gilt in der Probezeit?",
+    "antworten": [
+     {
+      "text": "Ich kann jederzeit ohne Frist kündigen",
+      "richtig": true,
+      "warum": "In der Ausbildung geht das in der Probezeit für beide Seiten. Schriftlich muss es trotzdem sein."
+     },
+     {
+      "text": "Ich muss drei Jahre bleiben",
+      "warum": "Nein. In der Probezeit kannst du ohne Frist kündigen."
+     },
+     {
+      "text": "Ich brauche einen Anwalt",
+      "warum": "Nicht nötig. In der Probezeit reicht eine schriftliche Kündigung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Mindesturlaub: Wie viele Tage sind es bei 5 Arbeitstagen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Urlaub",
+     "4 Wochen"
+    ],
+    [
+     "Arbeitstage pro Woche",
+     "5"
+    ]
+   ],
+   "ergebnis": 20,
+   "einheit": "Tage",
+   "formel": "4*5",
+   "tipp": "Wochen mal Tage pro Woche.",
+   "warum": "4 mal 5 sind 20 Tage. Viele Betriebe geben mehr.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Du arbeitest 3 Tage pro Woche. Wie viel Mindesturlaub hast du?",
+    "antworten": [
+     {
+      "text": "12 Tage",
+      "richtig": true,
+      "warum": "4 Wochen mal 3 Tage. Frei hast du trotzdem 4 Wochen."
+     },
+     {
+      "text": "20 Tage",
+      "warum": "Das gilt bei 5 Tagen pro Woche. Bei 3 Tagen sind es 12."
+     },
+     {
+      "text": "0 Tage",
+      "warum": "Auch in Teilzeit gibt es Urlaub: hier 12 Tage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Dein Ausbildungsvertrag 2027 nennt 650 € im ersten Jahr. Was fällt auf?",
+   "antworten": [
+    {
+     "text": "Das liegt unter der Mindestvergütung",
+     "richtig": true,
+     "warum": "Meist gelten mindestens 764 €. Es gibt Ausnahmen, etwa durch Tarifverträge. Frag bei der Kammer oder Gewerkschaft nach."
+    },
+    {
+     "text": "Alles normal",
+     "warum": "Schau genauer hin. Meist gelten 2027 mindestens 764 €."
+    },
+    {
+     "text": "Das ist zu viel",
+     "warum": "Eher zu wenig. Meist gelten 2027 mindestens 764 €."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Untergrenze",
+    "satz": "Für Azubis gibt es eine ___, unter die das Gehalt meist nicht fallen darf.",
+    "woerter": [
+     "Mindestvergütung",
+     "Höchstvergütung",
+     "Tagesvergütung"
+    ],
+    "richtig": "Mindestvergütung",
+    "warum": "2027 sind es im ersten Jahr 764 € brutto."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Du willst kündigen. Reihenfolge?",
+   "reihenfolge": [
+    "Frist nachlesen",
+    "Kündigung auf Papier schreiben",
+    "Unterschreiben",
+    "Abgeben und Eingang bestätigen lassen"
+   ],
+   "warum": "Per Mail oder Chat zählt eine Kündigung beim Arbeitsvertrag nicht.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Dein Chef schreibt \"Du bist gekündigt\" per Chat. Gilt das?",
+    "antworten": [
+     {
+      "text": "Nein, es braucht Papier und Unterschrift",
+      "richtig": true,
+      "warum": "Melde dich trotzdem schnell bei einer Beratung, zum Beispiel der Gewerkschaft."
+     },
+     {
+      "text": "Ja, sofort",
+      "warum": "Im Chat gilt eine Kündigung nicht. Es braucht Papier und Unterschrift."
+     },
+     {
+      "text": "Ja, mit Emoji",
+      "warum": "Auch das macht sie nicht gültig. Es braucht Papier und Unterschrift."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Etwas im Vertrag verstehst du nicht. Was ist klug?",
+   "antworten": [
+    {
+     "text": "Vor der Unterschrift nachfragen",
+     "richtig": true,
+     "warum": "Nachfragen wirkt nicht dumm, sondern aufmerksam."
+    },
+    {
+     "text": "Unterschreiben und hoffen",
+     "warum": "Dann gilt es. Frag lieber vorher."
+    },
+    {
+     "text": "Den Satz durchstreichen",
+     "warum": "Einseitig bringt das Ärger. Frag erst nach und einigt euch."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Vorher",
+    "satz": "Unklare Stellen klärst du ___ der Unterschrift.",
+    "woerter": [
+     "vor",
+     "nach",
+     "statt"
+    ],
+    "richtig": "vor",
+    "warum": "Danach gilt, was drinsteht."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Wie lang darf die Probezeit in der Ausbildung sein?",
+   "antworten": [
+    {
+     "text": "1 bis 4 Monate",
+     "richtig": true,
+     "warum": "So steht es im Berufsbildungsgesetz."
+    },
+    {
+     "text": "1 Jahr",
+     "warum": "Zu lang. Höchstens 4 Monate."
+    },
+    {
+     "text": "Gar keine",
+     "warum": "Mindestens einen Monat gibt es immer, höchstens vier."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Höchstens",
+    "satz": "In der Ausbildung dauert die Probezeit höchstens ___.",
+    "woerter": [
+     "4 Monate",
+     "4 Jahre",
+     "4 Tage"
+    ],
+    "richtig": "4 Monate",
+    "warum": "Mindestens ist es ein Monat."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Stundenlohn: Was verdienst du im Monat brutto?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Stunden im Monat",
+     "60"
+    ],
+    [
+     "Lohn pro Stunde",
+     "15 €"
+    ]
+   ],
+   "ergebnis": 900,
+   "einheit": "€",
+   "formel": "60*15",
+   "tipp": "Stunden mal Lohn.",
+   "warum": "60 mal 15 € sind 900 € brutto.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "40 Stunden im Monat zu 16 €. Brutto?",
+    "antworten": [
+     {
+      "text": "640 €",
+      "richtig": true,
+      "warum": "40 mal 16 € sind 640 €."
+     },
+     {
+      "text": "560 €",
+      "warum": "Knapp daneben. 40 mal 16 € sind 640 €."
+     },
+     {
+      "text": "56 €",
+      "warum": "Hier wurde addiert. Richtig sind 640 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Nach der Probezeit willst du den Beruf wechseln. Welche Frist gilt in der Ausbildung?",
+   "antworten": [
+    {
+     "text": "4 Wochen",
+     "richtig": true,
+     "warum": "Du musst schriftlich kündigen und den Grund nennen."
+    },
+    {
+     "text": "Keine, einfach wegbleiben",
+     "warum": "Das gibt Ärger. Es gelten 4 Wochen, schriftlich und mit Grund."
+    },
+    {
+     "text": "1 Jahr",
+     "warum": "So lange nicht. Es sind 4 Wochen."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Beruf wechseln",
+    "satz": "Gibst du die Ausbildung auf, gilt nach der Probezeit eine Frist von ___.",
+    "woerter": [
+     "4 Wochen",
+     "4 Jahren",
+     "1 Tag"
+    ],
+    "richtig": "4 Wochen",
+    "warum": "Sprich vorher mit jemandem, dem du vertraust. Oft gibt es auch andere Lösungen."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Wer hilft bei Fragen?",
+   "paare": [
+    [
+     "IHK oder HWK",
+     "Ausbildung"
+    ],
+    [
+     "Gewerkschaft",
+     "Arbeitsrecht für Mitglieder"
+    ],
+    [
+     "Jugendvertretung",
+     "Ansprechperson im Betrieb"
+    ]
+   ],
+   "warum": "Du musst nichts allein klären.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Es gibt Streit in der Ausbildung. Wer kann neutral vermitteln?",
+    "antworten": [
+     {
+      "text": "Die zuständige Kammer",
+      "richtig": true,
+      "warum": "IHK und HWK haben dafür eigene Ausbildungsberatungen, kostenlos."
+     },
+     {
+      "text": "Die Bank",
+      "warum": "Die kann da nichts tun. Frag bei der Kammer nach."
+     },
+     {
+      "text": "Niemand",
+      "warum": "Doch. Die Kammern beraten Azubis kostenlos."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Im Vertrag steht \"Überstunden sind mit dem Gehalt abgegolten\". Was denkst du?",
+   "antworten": [
+    {
+     "text": "So pauschal ist das oft unwirksam",
+     "richtig": true,
+     "warum": "Es muss klar sein, wie viele Überstunden gemeint sind. Lass es dir erklären oder beraten."
+    },
+    {
+     "text": "Pech gehabt",
+     "warum": "Nicht unbedingt. So pauschale Sätze sind oft unwirksam."
+    },
+    {
+     "text": "Dann arbeite ich nie wieder",
+     "warum": "Drastisch. Lass dir erst erklären, was gemeint ist."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Zu pauschal",
+    "satz": "Ein Satz im Vertrag muss ___ sein, damit du weißt, was auf dich zukommt.",
+    "woerter": [
+     "klar",
+     "kurz",
+     "gereimt"
+    ],
+    "richtig": "klar",
+    "warum": "Unklare Klauseln sind oft unwirksam."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Mehr Gehalt oder mehr Urlaub? Was ist ein Arbeitstag wert?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Brutto im Monat",
+     "2.100 €"
+    ],
+    [
+     "Arbeitstage im Monat",
+     "21"
+    ]
+   ],
+   "ergebnis": 100,
+   "einheit": "€",
+   "formel": "2100/21",
+   "tipp": "Monatsgehalt geteilt durch Arbeitstage.",
+   "warum": "Ein Tag ist hier 100 € brutto wert. Fünf Tage mehr Urlaub sind also rund 500 €.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Job A zahlt 50 € mehr im Monat. Job B gibt 6 Tage mehr Urlaub, ein Tag ist 100 € wert. Was ist rechnerisch gleich?",
+    "antworten": [
+     {
+      "text": "Beides ist 600 € im Jahr wert",
+      "richtig": true,
+      "warum": "12 mal 50 € sind 600 €. 6 mal 100 € auch. Jetzt entscheidet, was dir wichtiger ist."
+     },
+     {
+      "text": "Job A ist viel besser",
+      "warum": "12 mal 50 € sind 600 €. 6 Tage Urlaub sind auch 600 €."
+     },
+     {
+      "text": "Job B ist wertlos",
+      "warum": "Urlaub hat einen Wert: 6 mal 100 € sind 600 €."
+     }
+    ]
+   }
+  }
+ ]
+}

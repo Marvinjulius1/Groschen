@@ -11,6 +11,7 @@ export default function Quellen() {
   const liste = l ? WERTE.filter((w) => l.werte.includes(w.id)) : WERTE;
   return (
     <Seite titel="Quellen und Stand">
+      {l && liste.length === 0 && <Text style={[T.neben, { marginBottom: 12 }]}>Diese Lektion erklärt nur Prinzipien. Sie nutzt keine Werte, die sich ändern.</Text>}
       {l?.beispiel && <Text style={[T.text, { fontSize: 18, lineHeight: 26, marginBottom: 14 }]}>{l.beispiel}</Text>}
       <Text style={[T.neben, { marginBottom: 12 }]}>Abgerufen am {WERTE_ABGERUFEN.split('-').reverse().join('.')}. Mit PRÜFEN markierte Werte werden vor der Veröffentlichung noch bestätigt.</Text>
       {liste.map((w) => (

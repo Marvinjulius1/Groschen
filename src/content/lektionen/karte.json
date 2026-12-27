@@ -1,0 +1,555 @@
+{
+ "id": "karte",
+ "titel": "Karte, aber welche?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Bei der Debitkarte geht das Geld sofort weg.",
+  "Bei der Kreditkarte kommt die Rechnung später.",
+  "Karte weg? Sofort sperren, zum Beispiel über 116 116."
+ ],
+ "begriffe": [
+  {
+   "name": "Debitkarte",
+   "text": "Eine Karte, bei der das Geld direkt vom Konto abgeht. Die Girocard gehört dazu."
+  },
+  {
+   "name": "Kreditkarte",
+   "text": "Eine Karte, bei der du erst später zahlst, meist einmal im Monat."
+  },
+  {
+   "name": "Sperr-Notruf",
+   "text": "Unter 116 116 kannst du viele Karten Tag und Nacht sperren lassen."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "An der Kasse: \"Mit Karte?\"",
+   "text": "Klar. Aber in deinem Portemonnaie stecken zwei. Welche nimmst du?",
+   "figur": "frech"
+  },
+  {
+   "titel": "Beide piepsen.",
+   "text": "Trotzdem passiert mit deinem Geld etwas ganz Verschiedenes.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Karte 1",
+      "Geld sofort weg"
+     ],
+     [
+      "Karte 2",
+      "Rechnung kommt später"
+     ]
+    ],
+    "hell": []
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Debit heißt: sofort.",
+   "text": "Zahlst du mit der Debitkarte, geht das Geld direkt vom Konto ab. Auch die Girocard arbeitet so.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du zahlst",
+     "Konto sinkt sofort"
+    ]
+   }
+  },
+  {
+   "titel": "Kredit heißt: später.",
+   "text": "Die Kreditkarte sammelt deine Käufe. Einmal im Monat wird alles zusammen fällig.",
+   "figur": "denkt",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du zahlst",
+     "Karte sammelt",
+     "Rechnung kommt"
+    ]
+   }
+  },
+  {
+   "titel": "Später ist verlockend.",
+   "text": "Du siehst nicht sofort, was fehlt. Zahlst du die Rechnung nur in Teilen, kommen oft hohe Zinsen dazu.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Schon ausgegeben",
+      "betrag": 180,
+      "text": "180 €",
+      "farbe": "koralle"
+     },
+     {
+      "name": "Noch da",
+      "betrag": 220,
+      "text": "220 €",
+      "farbe": "gruen"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Karte weg? Keine Panik.",
+   "text": "Sperr sie sofort in der App oder unter 116 116. Danach sagst du der Bank Bescheid.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "116 116",
+    "text": "ist der Sperr-Notruf, rund um die Uhr.",
+    "farbe": "koralle"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Du zahlst mit der Debitkarte 12 €. Was passiert?",
+   "antworten": [
+    {
+     "text": "Die 12 € gehen gleich vom Konto ab",
+     "richtig": true,
+     "warum": "Debit bedeutet: direkt abgebucht. So siehst du sofort, was noch da ist."
+    },
+    {
+     "text": "Ich zahle nächsten Monat",
+     "warum": "So arbeitet eine Kreditkarte. Bei Debit geht das Geld gleich weg."
+    },
+    {
+     "text": "Der Laden zahlt",
+     "warum": "Schön wär's. Die 12 € gehen direkt von deinem Konto ab."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Sofort oder später?",
+    "satz": "Bei der Debitkarte geht das Geld ___ vom Konto ab.",
+    "woerter": [
+     "sofort",
+     "nie",
+     "in einem Jahr"
+    ],
+    "richtig": "sofort",
+    "warum": "Deshalb behältst du damit leichter den Überblick."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Welche Karte ist das?",
+   "paare": [
+    [
+     "Debitkarte",
+     "Konto sinkt direkt"
+    ],
+    [
+     "Kreditkarte",
+     "Rechnung einmal im Monat"
+    ],
+    [
+     "Prepaid-Karte",
+     "Erst aufladen, dann zahlen"
+    ]
+   ],
+   "warum": "Es geht immer um die Frage: Wann ist das Geld weg?",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du lädst 50 € auf eine Karte und kannst nur die ausgeben. Was ist das?",
+    "antworten": [
+     {
+      "text": "Eine Prepaid-Karte",
+      "richtig": true,
+      "warum": "Erst aufladen, dann zahlen. Mehr als das Guthaben geht nicht."
+     },
+     {
+      "text": "Eine Kreditkarte",
+      "warum": "Bei der zahlst du erst später. Hier wurde vorher aufgeladen: Prepaid."
+     },
+     {
+      "text": "Ein Dauerauftrag",
+      "warum": "Der überweist regelmäßig Geld. Hier geht es um eine Prepaid-Karte."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "sortieren",
+   "frage": "Deine Karte ist weg. Was tust du zuerst?",
+   "reihenfolge": [
+    "Karte sperren",
+    "Umsätze prüfen",
+    "Bank Bescheid geben",
+    "Neue Karte bekommen"
+   ],
+   "warum": "Sperren kommt immer zuerst. Danach kann niemand mehr damit zahlen.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Was ist bei einer verlorenen Karte das Wichtigste?",
+    "antworten": [
+     {
+      "text": "Sofort sperren",
+      "richtig": true,
+      "warum": "Jede Minute zählt. In der App oder über 116 116."
+     },
+     {
+      "text": "Erst mal eine Woche suchen",
+      "warum": "In der Zeit könnte jemand damit zahlen. Sperr sie sofort."
+     },
+     {
+      "text": "Die PIN ändern",
+      "warum": "Kontaktlos geht oft auch ohne PIN. Sperr die Karte sofort."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Wo bewahrst du deine PIN auf?",
+   "antworten": [
+    {
+     "text": "Nur im Kopf",
+     "richtig": true,
+     "warum": "Oder in einem sicheren Passwort-Manager. Liegt sie bei der Karte, haftest du im Ernstfall oft selbst."
+    },
+    {
+     "text": "Auf einem Zettel im Portemonnaie",
+     "warum": "Dann findet ein Dieb beides zusammen. Merk sie dir lieber."
+    },
+    {
+     "text": "Als Foto im Familienchat",
+     "warum": "Da lesen viele mit. Merk sie dir lieber."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Nie zusammen",
+    "satz": "Karte und ___ gehören nie an denselben Ort.",
+    "woerter": [
+     "PIN",
+     "Handy",
+     "Kassenbon"
+    ],
+    "richtig": "PIN",
+    "warum": "Sonst kann ein Finder direkt Geld abheben."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "rechnung",
+   "frage": "Die Kreditkartenrechnung kommt. Wie hoch ist sie?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Sneaker",
+     "79,00 €"
+    ],
+    [
+     "Pizza",
+     "14,50 €"
+    ],
+    [
+     "Konzert",
+     "46,00 €"
+    ]
+   ],
+   "ergebnis": 139.5,
+   "einheit": "€",
+   "formel": "79+14.5+46",
+   "tipp": "Alles zusammenzählen.",
+   "warum": "79 € plus 14,50 € plus 46 € sind 139,50 €. Drei Käufe, eine Rechnung.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "35 €, 18 € und 22 € mit Kreditkarte. Was wird fällig?",
+    "antworten": [
+     {
+      "text": "75 €",
+      "richtig": true,
+      "warum": "35 plus 18 plus 22 sind 75 €. Kleine Käufe summieren sich."
+     },
+     {
+      "text": "35 €",
+      "warum": "Das ist nur der größte Kauf. Fällig wird alles zusammen: 75 €."
+     },
+     {
+      "text": "57 €",
+      "warum": "Da fehlt ein Kauf. Zusammen sind es 75 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Du zahlst von 300 € Kreditkartenrechnung nur 30 €. Was passiert mit dem Rest?",
+   "antworten": [
+    {
+     "text": "Er bleibt offen und kostet meist Zinsen",
+     "richtig": true,
+     "warum": "Das nennt sich Teilzahlung. Bequem, aber oft teuer. Besser ist es, alles zu zahlen."
+    },
+    {
+     "text": "Er verfällt",
+     "warum": "Leider nein. Der Rest bleibt offen und kostet meist Zinsen."
+    },
+    {
+     "text": "Die Bank schenkt ihn mir",
+     "warum": "Netter Gedanke. Der Rest bleibt offen und kostet meist Zinsen."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Der Haken an der Teilzahlung",
+    "satz": "Zahlst du nur einen Teil der Rechnung, kommen auf den Rest meist ___ dazu.",
+    "woerter": [
+     "Zinsen",
+     "Punkte",
+     "Geschenke"
+    ],
+    "richtig": "Zinsen",
+    "warum": "Stell in der App nach, ob bei dir Voll- oder Teilzahlung eingestellt ist."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Du willst immer sehen, was wirklich noch da ist. Welche Karte hilft?",
+   "antworten": [
+    {
+     "text": "Die Debitkarte",
+     "richtig": true,
+     "warum": "Jeder Kauf ist gleich auf dem Konto zu sehen."
+    },
+    {
+     "text": "Die Kreditkarte",
+     "warum": "Da siehst du den Kontostand vor der Rechnung. Debit zeigt es dir direkt."
+    },
+    {
+     "text": "Beide gleich gut",
+     "warum": "Bei der Kreditkarte kommt die Abbuchung erst später. Debit ist hier klarer."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Überblick behalten",
+    "satz": "Den ehrlichsten Kontostand hast du mit der ___.",
+    "woerter": [
+     "Debitkarte",
+     "Kundenkarte",
+     "Kreditkarte"
+    ],
+    "richtig": "Debitkarte",
+    "warum": "Weil jeder Kauf gleich abgeht."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "zuordnen",
+   "frage": "Was hilft wobei?",
+   "paare": [
+    [
+     "Karte verloren",
+     "116 116 anrufen"
+    ],
+    [
+     "PIN vergessen",
+     "Bank fragen"
+    ],
+    [
+     "Unbekannte Zahlung",
+     "Bei der Bank reklamieren"
+    ]
+   ],
+   "warum": "Für jedes Kartenproblem gibt es einen klaren nächsten Schritt.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Du siehst eine Kartenzahlung, die du nicht kennst. Was tust du?",
+    "antworten": [
+     {
+      "text": "Karte sperren und bei der Bank reklamieren",
+      "richtig": true,
+      "warum": "Je schneller du dich meldest, desto besser."
+     },
+     {
+      "text": "Abwarten, ob noch mehr kommt",
+      "warum": "Dann wird der Schaden vielleicht größer. Melde dich gleich."
+     },
+     {
+      "text": "Dem Händler die PIN schicken",
+      "warum": "Niemals. Die PIN gibst du niemandem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "rechnung",
+   "frage": "Was bleibt nach der Kreditkartenrechnung?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kontostand",
+     "400,00 €"
+    ],
+    [
+     "Kreditkarte",
+     "− 180,00 €"
+    ]
+   ],
+   "ergebnis": 220,
+   "einheit": "€",
+   "formel": "400-180",
+   "tipp": "Zieh die Rechnung schon im Kopf ab.",
+   "warum": "400 € minus 180 € sind 220 €. Nur die kannst du noch ausgeben.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "250 € auf dem Konto, 90 € offene Kreditkartenrechnung. Was ist wirklich frei?",
+    "antworten": [
+     {
+      "text": "160 €",
+      "richtig": true,
+      "warum": "250 € minus 90 € sind 160 €."
+     },
+     {
+      "text": "250 €",
+      "warum": "Die Rechnung kommt noch. Frei sind nur 160 €."
+     },
+     {
+      "text": "340 €",
+      "warum": "Hier wurde addiert. Frei sind 160 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "luecke",
+   "frage": "Kaution fürs Mietauto",
+   "satz": "Für die Kaution beim Mietwagen verlangen Anbieter oft eine ___.",
+   "woerter": [
+    "Kreditkarte",
+    "Bibliothekskarte",
+    "Kundenkarte"
+   ],
+   "richtig": "Kreditkarte",
+   "warum": "Schau vor der Reise nach, welche Karte akzeptiert wird.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Warum fragst du vor der Reise nach der Kartenart?",
+    "antworten": [
+     {
+      "text": "Nicht jede Karte wird überall akzeptiert",
+      "richtig": true,
+      "warum": "Hotels und Autovermietungen nehmen manchmal nur echte Kreditkarten."
+     },
+     {
+      "text": "Weil Karten im Ausland verboten sind",
+      "warum": "Verboten sind sie nicht. Nur nicht jede wird überall akzeptiert."
+     },
+     {
+      "text": "Weil sie dort anders aussehen",
+      "warum": "Es geht um die Akzeptanz. Nicht jede Karte geht überall."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Teilzahlung: Was kostet ein Monat Zinsen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Offener Rest",
+     "600,00 €"
+    ],
+    [
+     "Zinsen im Jahr",
+     "18 %"
+    ]
+   ],
+   "ergebnis": 9,
+   "einheit": "€",
+   "formel": "600*0.18/12",
+   "tipp": "18 % im Jahr sind 1,5 % im Monat.",
+   "warum": "1,5 % von 600 € sind 9 €. Jeden Monat, bis alles bezahlt ist. Der Zinssatz ist ein Beispiel.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "1.000 € bleiben offen, 18 % Zinsen im Jahr. Was kostet ein Monat?",
+    "antworten": [
+     {
+      "text": "15 €",
+      "richtig": true,
+      "warum": "18 % geteilt durch 12 sind 1,5 % im Monat. Das sind 15 €."
+     },
+     {
+      "text": "180 €",
+      "warum": "Das wäre ein ganzes Jahr. Pro Monat sind es 15 €."
+     },
+     {
+      "text": "1,50 €",
+      "warum": "Ein Komma verrutscht. 1,5 % von 1.000 € sind 15 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Im Urlaub fragt das Kartengerät: \"In Euro oder in Landeswährung zahlen?\"",
+   "antworten": [
+    {
+     "text": "Landeswährung",
+     "richtig": true,
+     "warum": "Dann rechnet deine Bank um. Bei \"Euro\" rechnet der Automatenbetreiber, oft zu einem schlechteren Kurs."
+    },
+    {
+     "text": "Euro, da weiß ich, was es kostet",
+     "warum": "Klingt logisch, ist aber oft teurer. Der Betreiber nimmt gern einen schlechten Kurs."
+    },
+    {
+     "text": "Egal, gleich teuer",
+     "warum": "Oft nicht. Mit Landeswährung fährst du meistens günstiger."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Der Umrechnungs-Trick",
+    "satz": "Im Ausland zahlst du meistens günstiger in ___.",
+    "woerter": [
+     "Landeswährung",
+     "Euro",
+     "Münzen"
+    ],
+    "richtig": "Landeswährung",
+    "warum": "Den Kurs bestimmt sonst der Betreiber des Geräts."
+   }
+  }
+ ]
+}

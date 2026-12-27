@@ -1,0 +1,555 @@
+{
+ "id": "minijob",
+ "titel": "Minijob: Was bleibt hängen?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "mindestlohn",
+  "minijob",
+  "minirv"
+ ],
+ "gelernt": [
+  "Bis 633 € im Monat ist es 2027 ein Minijob.",
+  "Ab 18 gilt meistens der Mindestlohn: 14,60 € pro Stunde.",
+  "Auch im Minijob hast du Urlaub und Lohn bei Krankheit."
+ ],
+ "begriffe": [
+  {
+   "name": "Minijob",
+   "text": "Ein Job bis zu einer festen Verdienstgrenze. 2027 sind es im Schnitt 633 € im Monat."
+  },
+  {
+   "name": "Mindestlohn",
+   "text": "So viel müssen Betriebe mindestens pro Stunde zahlen. 2027 sind es 14,60 €."
+  },
+  {
+   "name": "Midijob",
+   "text": "Ein Job knapp über der Minijob-Grenze mit niedrigeren eigenen Beiträgen."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Das Café um die Ecke sucht Leute.",
+   "text": "\"Minijob, zahlen gut.\" Klingt entspannt neben Schule oder Ausbildung.",
+   "figur": "froh"
+  },
+  {
+   "titel": "Was heißt gut?",
+   "text": "Und was kommt davon bei dir an? Ein paar Zahlen helfen beim Gespräch.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Die Grenze heißt 633 €.",
+   "text": "So viel darfst du 2027 im Monat verdienen, im Durchschnitt übers Jahr. Dann ist es ein Minijob.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "633 €",
+    "text": "im Monat, Minijob-Grenze 2027.",
+    "farbe": "gelb"
+   }
+  },
+  {
+   "titel": "Pro Stunde gibt es ein Minimum.",
+   "text": "Der Mindestlohn liegt 2027 bei 14,60 €. Unter 18 ohne fertige Ausbildung gilt er leider nicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "14,60 €",
+    "text": "Mindestlohn pro Stunde, 2027.",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Fast alles bleibt bei dir.",
+   "text": "Meist gehen nur 3,6 % für die Rentenversicherung ab. Davon kannst du dich befreien lassen.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Für dich",
+      "betrag": 96.4,
+      "text": "96,4 %",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Rente",
+      "betrag": 3.6,
+      "text": "3,6 %",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Mini heißt nicht rechtlos.",
+   "text": "Bezahlter Urlaub und Lohn bei Krankheit gelten auch hier.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Urlaub",
+      "ja"
+     ],
+     [
+      "Lohn bei Krankheit",
+      "ja"
+     ],
+     [
+      "Schriftliche Bedingungen",
+      "ja"
+     ]
+    ],
+    "hell": [
+     "Urlaub",
+     "Lohn bei Krankheit",
+     "Schriftliche Bedingungen"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Du verdienst 2027 jeden Monat 500 €. Ist das ein Minijob?",
+   "antworten": [
+    {
+     "text": "Ja, unter 633 €",
+     "richtig": true,
+     "warum": "Die Grenze gilt im Durchschnitt pro Monat."
+    },
+    {
+     "text": "Nein, zu viel",
+     "warum": "Die Grenze liegt 2027 bei 633 €. 500 € passen."
+    },
+    {
+     "text": "Nur im Café",
+     "warum": "Die Branche ist egal. Es zählt der Verdienst."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Die Grenze",
+    "satz": "2027 darf ein Minijob im Schnitt höchstens ___ im Monat bringen.",
+    "woerter": [
+     "633 €",
+     "1.200 €",
+     "99 €"
+    ],
+    "richtig": "633 €",
+    "warum": "Sie steigt automatisch mit dem Mindestlohn."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Was verdienst du im Monat?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Stunden im Monat",
+     "30"
+    ],
+    [
+     "Mindestlohn",
+     "14,60 €"
+    ]
+   ],
+   "ergebnis": 438,
+   "einheit": "€",
+   "formel": "30*14.6",
+   "tipp": "Stunden mal Lohn.",
+   "warum": "30 mal 14,60 € sind 438 €. Das passt in einen Minijob.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "20 Stunden zum Mindestlohn von 14,60 €. Wie viel ist das?",
+    "antworten": [
+     {
+      "text": "292 €",
+      "richtig": true,
+      "warum": "20 mal 14,60 € sind 292 €."
+     },
+     {
+      "text": "146 €",
+      "warum": "Das wären 10 Stunden. Bei 20 sind es 292 €."
+     },
+     {
+      "text": "34,60 €",
+      "warum": "Hier wurde addiert. Richtig sind 292 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Du bist 19 und bekommst 12 € pro Stunde. Was sagst du dazu?",
+   "antworten": [
+    {
+     "text": "Das liegt unter dem Mindestlohn",
+     "richtig": true,
+     "warum": "Ab 18 gelten 2027 meistens 14,60 €. Sprich es an. Hilfe gibt es beim Zoll oder der Gewerkschaft."
+    },
+    {
+     "text": "Passt schon",
+     "warum": "Ab 18 gelten 2027 meistens 14,60 €. Da fehlen 2,60 € pro Stunde."
+    },
+    {
+     "text": "Im Minijob gilt das nicht",
+     "warum": "Doch. Der Mindestlohn gilt auch im Minijob."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Gilt auch hier",
+    "satz": "Ab 18 gilt der ___ auch im Minijob.",
+    "woerter": [
+     "Mindestlohn",
+     "Höchstlohn",
+     "Schichtplan"
+    ],
+    "richtig": "Mindestlohn",
+    "warum": "Ausnahmen gibt es zum Beispiel für manche Praktika."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Minijob-Fakten",
+   "paare": [
+    [
+     "633 €",
+     "Grenze pro Monat"
+    ],
+    [
+     "14,60 €",
+     "Mindestlohn pro Stunde"
+    ],
+    [
+     "3,6 %",
+     "Dein Beitrag zur Rente"
+    ]
+   ],
+   "warum": "Mit diesen drei Zahlen kannst du jedes Angebot prüfen.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Was geht im Minijob meistens von deinem Lohn ab?",
+    "antworten": [
+     {
+      "text": "3,6 % für die Rentenversicherung",
+      "richtig": true,
+      "warum": "Und auch das nur, wenn du dich nicht befreien lässt."
+     },
+     {
+      "text": "Etwa die Hälfte",
+      "warum": "Viel zu viel. Meistens nur 3,6 %."
+     },
+     {
+      "text": "Kranken- und Pflegeversicherung",
+      "warum": "Die ziehen sie dir im Minijob nicht ab. Du brauchst aber trotzdem eine Krankenversicherung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du hast im Minijob Grippe. Bekommst du Lohn?",
+   "antworten": [
+    {
+     "text": "Ja, für die ausgefallenen Schichten",
+     "richtig": true,
+     "warum": "Nach 4 Wochen im Job gilt die Lohnfortzahlung auch hier."
+    },
+    {
+     "text": "Nein, Minijobber nicht",
+     "warum": "Doch. Die Regeln gelten auch im Minijob."
+    },
+    {
+     "text": "Nur die Hälfte",
+     "warum": "Du bekommst den vollen Lohn für die ausgefallenen Schichten."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Gleiche Rechte",
+    "satz": "Auch im Minijob hast du Anspruch auf bezahlten ___.",
+    "woerter": [
+     "Urlaub",
+     "Parkplatz",
+     "Friseur"
+    ],
+    "richtig": "Urlaub",
+    "warum": "Wie viel, hängt davon ab, wie viele Tage pro Woche du arbeitest."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Vor dem ersten Arbeitstag",
+   "reihenfolge": [
+    "Stundenlohn klären",
+    "Bedingungen schriftlich geben lassen",
+    "Anmeldung durch den Betrieb",
+    "Losarbeiten"
+   ],
+   "warum": "Ohne Anmeldung wäre es Schwarzarbeit. Das schadet am Ende dir.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "\"Anmelden brauchen wir dich nicht, gibt's bar.\" Was denkst du?",
+    "antworten": [
+     {
+      "text": "Finger weg, das ist Schwarzarbeit",
+      "richtig": true,
+      "warum": "Ohne Anmeldung hast du bei einem Unfall schnell große Probleme."
+     },
+     {
+      "text": "Super, mehr Geld",
+      "warum": "Kurzfristig vielleicht. Ohne Anmeldung ist es Schwarzarbeit."
+     },
+     {
+      "text": "Bar ist immer verboten",
+      "warum": "Bar ist okay, wenn du angemeldet bist. Ohne Anmeldung nicht."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Was geht für die Rente ab?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Verdienst",
+     "500 €"
+    ],
+    [
+     "Beitrag",
+     "3,6 %"
+    ]
+   ],
+   "ergebnis": 18,
+   "einheit": "€",
+   "formel": "500*0.036",
+   "tipp": "1 % von 500 € sind 5 €.",
+   "warum": "5 € mal 3,6 sind 18 €. Dir bleiben 482 €.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "3,6 % von 300 €. Wie viel ist das?",
+    "antworten": [
+     {
+      "text": "10,80 €",
+      "richtig": true,
+      "warum": "1 % sind 3 €. Mal 3,6 sind 10,80 €."
+     },
+     {
+      "text": "36 €",
+      "warum": "Das wären 12 %. Richtig sind 10,80 €."
+     },
+     {
+      "text": "3,60 €",
+      "warum": "Das wären 3,6 % von 100 €. Bei 300 € sind es 10,80 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Du hast zwei Minijobs: 400 € und 350 €. Was gilt 2027?",
+   "antworten": [
+    {
+     "text": "Zusammen zu viel für einen Minijob",
+     "richtig": true,
+     "warum": "Mehrere Minijobs werden zusammengezählt. 750 € liegen über 633 €. Dann fallen Beiträge an."
+    },
+    {
+     "text": "Beides bleibt Minijob",
+     "warum": "Die Verdienste werden zusammengezählt: 750 € sind über der Grenze."
+    },
+    {
+     "text": "Zwei Jobs sind verboten",
+     "warum": "Erlaubt ist es. Nur wird alles zusammengezählt."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Alles zusammen",
+    "satz": "Hast du mehrere Minijobs, werden die Verdienste ___.",
+    "woerter": [
+     "zusammengezählt",
+     "verlost",
+     "halbiert"
+    ],
+    "richtig": "zusammengezählt",
+    "warum": "Sag deinen Betrieben deshalb, dass du noch einen Job hast."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Was ist der Vorteil, wenn du die 3,6 % für die Rente zahlst?",
+   "antworten": [
+    {
+     "text": "Du sammelst volle Ansprüche",
+     "richtig": true,
+     "warum": "Die Monate zählen dann ganz für deine Rente und zum Beispiel für Rehas."
+    },
+    {
+     "text": "Du bekommst Rabatt im Café",
+     "warum": "Den musst du selbst verhandeln. Es geht um deine Rentenansprüche."
+    },
+    {
+     "text": "Keiner",
+     "warum": "Doch. Die Monate zählen dann voll für die Rentenversicherung."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Freiwillig verzichten",
+    "satz": "Von den 3,6 % kannst du dich ___ lassen.",
+    "woerter": [
+     "befreien",
+     "scheiden",
+     "fotografieren"
+    ],
+    "richtig": "befreien",
+    "warum": "Überleg es dir gut. Du verzichtest damit auf Ansprüche."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Welcher Job ist das 2027?",
+   "paare": [
+    [
+     "450 € im Monat",
+     "Minijob"
+    ],
+    [
+     "900 € im Monat",
+     "Midijob"
+    ],
+    [
+     "Ausbildung für 900 €",
+     "Kein Midijob"
+    ]
+   ],
+   "warum": "Bei Azubis gelten eigene Regeln, egal wie hoch das Gehalt ist.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Du machst eine Ausbildung und verdienst 600 € im Monat. Minijob?",
+    "antworten": [
+     {
+      "text": "Nein, Ausbildung ist nie ein Minijob",
+      "richtig": true,
+      "warum": "Für Azubis gelten die normalen Abzüge."
+     },
+     {
+      "text": "Ja, unter 633 €",
+      "warum": "Bei einer Ausbildung zählt diese Grenze nicht."
+     },
+     {
+      "text": "Nur im ersten Jahr",
+      "warum": "In keinem Jahr. Für Azubis gelten die normalen Regeln."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Wie viele volle Stunden passen 2027 im Monat in einen Minijob?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Grenze",
+     "633 €"
+    ],
+    [
+     "Mindestlohn",
+     "14,60 €"
+    ]
+   ],
+   "ergebnis": 43,
+   "einheit": "Std",
+   "formel": "floor(633/14.6)",
+   "tipp": "633 geteilt durch 14,60 und abrunden.",
+   "warum": "633 geteilt durch 14,60 sind rund 43,4. Also 43 volle Stunden, etwa 10 pro Woche.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Dein Lohn steigt auf 16 €. Wie viele volle Stunden passen dann unter 633 €?",
+    "antworten": [
+     {
+      "text": "39",
+      "richtig": true,
+      "warum": "633 geteilt durch 16 sind rund 39,6."
+     },
+     {
+      "text": "43",
+      "warum": "Das gilt bei 14,60 €. Bei 16 € sind es nur 39."
+     },
+     {
+      "text": "45",
+      "warum": "Bei mehr Lohn passen weniger Stunden. Es sind 39."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Im Dezember springst du ein und verdienst 800 €. Ist der Minijob weg?",
+   "antworten": [
+    {
+     "text": "Nicht unbedingt, wenn das selten und ungeplant ist",
+     "richtig": true,
+     "warum": "Bis zu zwei Monate im Jahr darf es unvorhergesehen mehr sein, bis zum Doppelten der Grenze."
+    },
+    {
+     "text": "Ja, sofort",
+     "warum": "Seltene, ungeplante Ausreißer sind erlaubt, höchstens zweimal im Jahr."
+    },
+    {
+     "text": "Nein, das ist immer egal",
+     "warum": "Nicht immer. Es muss selten und unvorhergesehen sein."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Ausnahme",
+    "satz": "Unvorhergesehen darfst du in bis zu ___ Monaten im Jahr über der Grenze liegen.",
+    "woerter": [
+     "zwei",
+     "elf",
+     "sechs"
+    ],
+    "richtig": "zwei",
+    "warum": "Zum Beispiel, wenn jemand krank wird und du einspringst."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Werte für 2027, gewerblicher Minijob, nicht im Privathaushalt."
+}

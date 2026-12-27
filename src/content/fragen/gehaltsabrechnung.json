@@ -1,23 +1,120 @@
 {
   "lektion": "gehaltsabrechnung",
   "hinweis": "Vorbereitete Demo-Antworten für 'Frag Groschen'. stichworte: Kleinschreibung, ein Treffer zählt.",
-  "vorschlaege": ["b-n", "sozial", "steuer", "mehr-netto"],
-  "antworten": [
-    { "id": "b-n", "frage": "Was ist der Unterschied zwischen brutto und netto?", "stichworte": ["brutto", "netto", "unterschied"], "antwort": "Brutto ist dein Gehalt vor den Abzügen. Netto ist das, was ankommt.", "beispiel": "1.200 € brutto, 253,80 € Abzüge, 946,20 € netto." },
-    { "id": "sozial", "frage": "Wofür zahle ich Sozialversicherung?", "stichworte": ["sozialversicherung", "wofür", "beiträge", "beitrag", "abzüge"], "antwort": "Für vier Fälle: krank, pflegebedürftig, arbeitslos, alt. Viele zahlen ein, und wer Hilfe braucht, bekommt sie.", "beispiel": "Du brichst dir den Arm. Die Behandlung zahlt im Normalfall deine Krankenkasse." },
-    { "id": "steuer", "frage": "Warum zahle ich im Beispiel keine Lohnsteuer?", "stichworte": ["lohnsteuer", "steuer", "freibetrag", "finanzamt"], "antwort": "Ein Teil deines Einkommens bleibt steuerfrei. Er heißt Grundfreibetrag. Liegst du darunter, fällt keine Lohnsteuer an.", "beispiel": "Bei 1.200 € brutto im Monat und Steuerklasse I sind es 0 €." },
-    { "id": "mehr-netto", "frage": "Warum hat meine Freundin mehr Netto als ich?", "stichworte": ["freundin", "freund", "kollege", "kollegin", "mehr netto", "weniger"], "antwort": "Gleiches Brutto heißt nicht gleiches Netto. Der Zusatzbeitrag der Krankenkasse, die Steuerklasse und die Kirchensteuer machen einen Unterschied.", "beispiel": "Verlangt eine Kasse 1 Prozentpunkt mehr Zusatzbeitrag, zahlst du bei 1.200 € brutto 6 € mehr im Monat. Die andere Hälfte zahlt der Betrieb." },
-    { "id": "rente", "frage": "Warum zahle ich schon jetzt für die Rente?", "stichworte": ["rente", "rentenversicherung", "alt"], "antwort": "Mit den Beiträgen werden die Renten von heute bezahlt. Du sammelst dafür eigene Ansprüche für später.", "beispiel": "Von 1.200 € brutto gehen 111,60 € von dir und 111,60 € vom Betrieb an die Rentenversicherung." },
-    { "id": "betrieb", "frage": "Was zahlt mein Betrieb?", "stichworte": ["betrieb", "arbeitgeber", "chef", "hälfte"], "antwort": "Meistens die Hälfte der Beiträge, zusätzlich zu deinem Brutto.", "beispiel": "Du zahlst 111,60 € für die Rentenversicherung. Dein Betrieb legt noch einmal 111,60 € drauf." },
-    { "id": "fehler", "frage": "Was mache ich, wenn etwas nicht stimmt?", "stichworte": ["fehler", "falsch", "stimmt nicht", "nachfragen", "prüfen"], "antwort": "Vergleich zuerst das Brutto mit deinem Vertrag. Passt es nicht, frag freundlich im Betrieb nach.", "beispiel": "\"Hi, in meinem Vertrag stehen 1.200 € brutto, auf der Abrechnung 1.150 €. Können wir da mal draufschauen?\"" },
-    { "id": "kv", "frage": "Was ist der Zusatzbeitrag?", "stichworte": ["zusatzbeitrag", "krankenkasse", "krankenversicherung"], "antwort": "Alle gesetzlichen Kassen haben denselben Grundbeitrag. Dazu kommt ein Zusatzbeitrag, den jede Kasse selbst festlegt.", "beispiel": "2027 liegt er im Durchschnitt bei 2,9 %. Du und dein Betrieb zahlen je die Hälfte." },
-    { "id": "minijob", "frage": "Ist das im Minijob auch so?", "stichworte": ["minijob", "nebenjob", "aushilfe"], "antwort": "Nein, im Minijob gelten eigene Regeln. Dort gehen meistens deutlich weniger Abzüge weg. Dazu kommt bald eine eigene Lektion.", "beispiel": "Eine Ausbildung ist kein Minijob, auch wenn sie wenig einbringt." }
+  "vorschlaege": [
+    "b-n",
+    "sozial",
+    "steuer",
+    "mehr-netto"
   ],
-  "beratung": {
-    "anlage": { "antwort": "Dazu gebe ich keine Empfehlung, weder für Produkte noch für den richtigen Zeitpunkt. Das Prinzip erkläre ich dir gern: Mehr Chance heißt fast immer auch mehr Risiko.", "beispiel": "Eine einzelne Aktie kann stark steigen oder viel verlieren. Verteilst du dein Geld auf viele Firmen, trifft dich ein einzelner Ausfall weniger." },
-    "steuer": { "antwort": "Deinen eigenen Steuerfall darf ich nicht beurteilen. Dafür gibt es Steuerberatung, Lohnsteuerhilfevereine und das Finanzamt. Das Prinzip: Steuern zahlst du nur auf den Teil über dem Grundfreibetrag.", "beispiel": "Liegt dein Einkommen darunter, fällt keine Einkommensteuer an." },
-    "recht": { "antwort": "Eine Rechtsberatung kann ich nicht geben. Hilfe bekommst du zum Beispiel bei einer Anwältin, der Gewerkschaft oder der zuständigen Kammer. Das Prinzip: Es zählt, was im Vertrag und im Gesetz steht.", "beispiel": "Leg Vertrag und Abrechnung nebeneinander und notier dir, was nicht passt. Damit gehst du ins Gespräch." },
-    "anbieter": { "antwort": "Ich empfehle keine Anbieter. Ich zeige dir aber, worauf du beim Vergleichen achten kannst: Kosten, Leistungen und wie leicht du wieder rauskommst.", "beispiel": "Schreib für zwei Angebote auf: Was kostet es im Jahr? Was bekomme ich dafür? Wie kündige ich?" }
-  },
-  "unbekannt": { "antwort": "Dafür habe ich in der Demo noch keine Antwort. Probier eine der Fragen unten, da bin ich fit.", "beispiel": "Frag mich zum Beispiel: Was ist der Zusatzbeitrag?" }
+  "antworten": [
+    {
+      "id": "b-n",
+      "frage": "Was ist der Unterschied zwischen brutto und netto?",
+      "stichworte": [
+        "brutto",
+        "netto",
+        "unterschied"
+      ],
+      "antwort": "Brutto ist dein Gehalt vor den Abzügen. Netto ist das, was ankommt.",
+      "beispiel": "1.200 € brutto, 253,80 € Abzüge, 946,20 € netto."
+    },
+    {
+      "id": "sozial",
+      "frage": "Wofür zahle ich Sozialversicherung?",
+      "stichworte": [
+        "sozialversicherung",
+        "wofür",
+        "beiträge",
+        "beitrag",
+        "abzüge"
+      ],
+      "antwort": "Für vier Fälle: krank, pflegebedürftig, arbeitslos, alt. Viele zahlen ein, und wer Hilfe braucht, bekommt sie.",
+      "beispiel": "Du brichst dir den Arm. Die Behandlung zahlt im Normalfall deine Krankenkasse."
+    },
+    {
+      "id": "steuer",
+      "frage": "Warum zahle ich im Beispiel keine Lohnsteuer?",
+      "stichworte": [
+        "lohnsteuer",
+        "steuer",
+        "freibetrag",
+        "finanzamt"
+      ],
+      "antwort": "Ein Teil deines Einkommens bleibt steuerfrei. Er heißt Grundfreibetrag. Liegst du darunter, fällt keine Lohnsteuer an.",
+      "beispiel": "Bei 1.200 € brutto im Monat und Steuerklasse I sind es 0 €."
+    },
+    {
+      "id": "mehr-netto",
+      "frage": "Warum hat meine Freundin mehr Netto als ich?",
+      "stichworte": [
+        "freundin",
+        "freund",
+        "kollege",
+        "kollegin",
+        "mehr netto",
+        "weniger"
+      ],
+      "antwort": "Gleiches Brutto heißt nicht gleiches Netto. Der Zusatzbeitrag der Krankenkasse, die Steuerklasse und die Kirchensteuer machen einen Unterschied.",
+      "beispiel": "Verlangt eine Kasse 1 Prozentpunkt mehr Zusatzbeitrag, zahlst du bei 1.200 € brutto 6 € mehr im Monat. Die andere Hälfte zahlt der Betrieb."
+    },
+    {
+      "id": "rente",
+      "frage": "Warum zahle ich schon jetzt für die Rente?",
+      "stichworte": [
+        "rente",
+        "rentenversicherung",
+        "alt"
+      ],
+      "antwort": "Mit den Beiträgen werden die Renten von heute bezahlt. Du sammelst dafür eigene Ansprüche für später.",
+      "beispiel": "Von 1.200 € brutto gehen 111,60 € von dir und 111,60 € vom Betrieb an die Rentenversicherung."
+    },
+    {
+      "id": "betrieb",
+      "frage": "Was zahlt mein Betrieb?",
+      "stichworte": [
+        "betrieb",
+        "arbeitgeber",
+        "chef",
+        "hälfte"
+      ],
+      "antwort": "Meistens die Hälfte der Beiträge, zusätzlich zu deinem Brutto.",
+      "beispiel": "Du zahlst 111,60 € für die Rentenversicherung. Dein Betrieb legt noch einmal 111,60 € drauf."
+    },
+    {
+      "id": "fehler",
+      "frage": "Was mache ich, wenn etwas nicht stimmt?",
+      "stichworte": [
+        "fehler",
+        "falsch",
+        "stimmt nicht",
+        "nachfragen",
+        "prüfen"
+      ],
+      "antwort": "Vergleich zuerst das Brutto mit deinem Vertrag. Passt es nicht, frag freundlich im Betrieb nach.",
+      "beispiel": "\"Hi, in meinem Vertrag stehen 1.200 € brutto, auf der Abrechnung 1.150 €. Können wir da mal draufschauen?\""
+    },
+    {
+      "id": "kv",
+      "frage": "Was ist der Zusatzbeitrag?",
+      "stichworte": [
+        "zusatzbeitrag",
+        "krankenkasse",
+        "krankenversicherung"
+      ],
+      "antwort": "Alle gesetzlichen Kassen haben denselben Grundbeitrag. Dazu kommt ein Zusatzbeitrag, den jede Kasse selbst festlegt.",
+      "beispiel": "2027 liegt er im Durchschnitt bei 2,9 %. Du und dein Betrieb zahlen je die Hälfte."
+    },
+    {
+      "id": "minijob",
+      "frage": "Ist das im Minijob auch so?",
+      "stichworte": [
+        "minijob",
+        "nebenjob",
+        "aushilfe"
+      ],
+      "antwort": "Nein, im Minijob gelten eigene Regeln. Dort gehen meistens deutlich weniger Abzüge weg. Dazu kommt bald eine eigene Lektion.",
+      "beispiel": "Eine Ausbildung ist kein Minijob, auch wenn sie wenig einbringt."
+    }
+  ]
 }

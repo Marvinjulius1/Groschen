@@ -1,0 +1,554 @@
+{
+ "id": "sparen",
+ "titel": "Sparen, das funktioniert",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "einlagen"
+ ],
+ "gelernt": [
+  "Erst sparen, dann ausgeben.",
+  "Ein Notgroschen fängt Überraschungen ab.",
+  "Ein Ziel durch Monate geteilt gibt deine Sparrate."
+ ],
+ "begriffe": [
+  {
+   "name": "Sparrate",
+   "text": "Der Betrag, den du regelmäßig zur Seite legst."
+  },
+  {
+   "name": "Notgroschen",
+   "text": "Geld für Überraschungen, schnell erreichbar. Faustregel: 2 bis 3 Monatsausgaben."
+  },
+  {
+   "name": "Tagesgeld",
+   "text": "Ein Sparkonto mit Zinsen, von dem du jederzeit Geld zurückholen kannst."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Monatsende. Konto leer. Schon wieder.",
+   "text": "Dabei wolltest du doch was zurücklegen für den Führerschein.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Du bist nicht zu blöd zum Sparen.",
+   "text": "Du sparst nur zum falschen Zeitpunkt.",
+   "figur": "frech",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Geld kommt",
+     "Ausgeben",
+     "Rest sparen?"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Dreh die Reihenfolge um.",
+   "text": "Leg am Tag, an dem Geld kommt, zuerst etwas weg. Dann gib den Rest aus.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Geld kommt",
+     "Sparen",
+     "Ausgeben"
+    ]
+   }
+  },
+  {
+   "titel": "Lass es automatisch laufen.",
+   "text": "Ein Dauerauftrag aufs Sparkonto denkt für dich mit. Was du nicht siehst, gibst du auch nicht aus.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Zum Leben",
+      "betrag": 170,
+      "text": "170 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Weg",
+      "betrag": 30,
+      "text": "30 €",
+      "farbe": "gruen"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Zuerst der Notgroschen.",
+   "text": "Er zahlt die kaputte Waschmaschine oder das neue Display. Eine Faustregel sagt: zwei bis drei Monatsausgaben.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "2 bis 3",
+    "text": "Monatsausgaben als Notgroschen. Anfangen darfst du mit 50 €.",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Dann kommt das Ziel.",
+   "text": "Teile den Preis durch die Monate. Schon weißt du, was du jeden Monat brauchst.",
+   "figur": "froh",
+   "bild": {
+    "art": "linie",
+    "von": "Heute",
+    "bis": "12 Monate",
+    "linien": [
+     {
+      "name": "Gespart",
+      "farbe": "gruen",
+      "punkte": [
+       0,
+       50,
+       100,
+       150,
+       200,
+       250,
+       300,
+       350,
+       400,
+       450,
+       500,
+       550,
+       600
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Wann sparst du am besten?",
+   "antworten": [
+    {
+     "text": "Gleich, wenn Geld kommt",
+     "richtig": true,
+     "warum": "Dann ist es weg, bevor es ausgegeben ist. Den Rest darfst du ohne schlechtes Gewissen nutzen."
+    },
+    {
+     "text": "Am Monatsende, was übrig ist",
+     "warum": "Oft ist dann nichts übrig. Leg lieber gleich am Anfang etwas weg."
+    },
+    {
+     "text": "Wenn ich mal reich bin",
+     "warum": "Dann fängst du nie an. Kleine Beträge am Monatsanfang reichen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Die richtige Reihenfolge",
+    "satz": "Erst ___, dann ausgeben.",
+    "woerter": [
+     "sparen",
+     "shoppen",
+     "schlafen"
+    ],
+    "richtig": "sparen",
+    "warum": "So hängt Sparen nicht davon ab, was am Ende übrig bleibt."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Sparziel: Was brauchst du pro Monat?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Ziel",
+     "600 €"
+    ],
+    [
+     "Zeit",
+     "12 Monate"
+    ]
+   ],
+   "ergebnis": 50,
+   "einheit": "€",
+   "formel": "600/12",
+   "tipp": "Ziel geteilt durch Monate.",
+   "warum": "600 € geteilt durch 12 sind 50 € im Monat.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du willst in 10 Monaten 400 € haben. Wie viel legst du im Monat weg?",
+    "antworten": [
+     {
+      "text": "40 €",
+      "richtig": true,
+      "warum": "400 € geteilt durch 10 sind 40 €."
+     },
+     {
+      "text": "4 €",
+      "warum": "Damit hättest du nach 10 Monaten 40 €. Es braucht 40 € im Monat."
+     },
+     {
+      "text": "100 €",
+      "warum": "Damit wärst du schon nach 4 Monaten fertig. 40 € reichen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Welches Geld wofür?",
+   "paare": [
+    [
+     "Notgroschen",
+     "Das Handy ist kaputt"
+    ],
+    [
+     "Sparziel",
+     "Führerschein nächstes Jahr"
+    ],
+    [
+     "Girokonto",
+     "Einkauf heute"
+    ]
+   ],
+   "warum": "Drei Töpfe, drei Aufgaben. So plünderst du den Führerschein nicht fürs Handy.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Dein Fahrrad wird geklaut. Welcher Topf hilft?",
+    "antworten": [
+     {
+      "text": "Der Notgroschen",
+      "richtig": true,
+      "warum": "Genau dafür ist er da: für alles, was du nicht planen kannst."
+     },
+     {
+      "text": "Das Geld für die Klassenfahrt",
+      "warum": "Das ist verplant. Für Überraschungen gibt es den Notgroschen."
+     },
+     {
+      "text": "Ein Kredit",
+      "warum": "Der kostet Zinsen. Mit Notgroschen brauchst du ihn nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Bau dir ein Sparsystem.",
+   "reihenfolge": [
+    "Ziel festlegen",
+    "Sparrate ausrechnen",
+    "Dauerauftrag einrichten",
+    "Laufen lassen"
+   ],
+   "warum": "Einmal zehn Minuten Arbeit. Danach spart es sich von allein.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Automatisch sparen",
+    "satz": "Damit Sparen von allein läuft, richtest du einen ___ ein.",
+    "woerter": [
+     "Dauerauftrag",
+     "Wecker",
+     "Kredit"
+    ],
+    "richtig": "Dauerauftrag",
+    "warum": "Am besten für den Tag, an dem Geld kommt."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Wo parkst du den Notgroschen?",
+   "antworten": [
+    {
+     "text": "Auf einem Tagesgeldkonto",
+     "richtig": true,
+     "warum": "Du kommst schnell ran und bekommst meistens etwas Zinsen."
+    },
+    {
+     "text": "In Aktien",
+     "warum": "Die können genau dann im Minus sein, wenn du das Geld brauchst. Der Notgroschen muss sicher liegen."
+    },
+    {
+     "text": "Fest angelegt für 5 Jahre",
+     "warum": "Dann kommst du im Notfall nicht dran. Tagesgeld passt besser."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Schnell erreichbar",
+    "satz": "Vom ___ kannst du jederzeit Geld zurückholen.",
+    "woerter": [
+     "Tagesgeldkonto",
+     "Festgeldkonto",
+     "Sparziel"
+    ],
+    "richtig": "Tagesgeldkonto",
+    "warum": "Festgeld liegt dagegen für eine feste Zeit fest."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Du kannst gerade nur 10 € im Monat sparen. Lohnt sich das?",
+   "antworten": [
+    {
+     "text": "Ja, die Gewohnheit zählt",
+     "richtig": true,
+     "warum": "Nach einem Jahr sind es 120 €. Und wenn mehr reinkommt, erhöhst du einfach."
+    },
+    {
+     "text": "Nein, erst ab 100 €",
+     "warum": "Eine Untergrenze gibt es nicht. 10 € im Monat sind im Jahr 120 €."
+    },
+    {
+     "text": "Nur mit Bankberatung",
+     "warum": "Einen Dauerauftrag richtest du selbst ein. 10 € reichen zum Anfangen."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Klein anfangen",
+    "satz": "10 € im Monat sind nach einem Jahr ___.",
+    "woerter": [
+     "120 €",
+     "12 €",
+     "1.000 €"
+    ],
+    "richtig": "120 €",
+    "warum": "Die Gewohnheit ist am Anfang wichtiger als der Betrag."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Wie viel hast du nach 8 Monaten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Sparrate",
+     "35 € im Monat"
+    ],
+    [
+     "Zeit",
+     "8 Monate"
+    ]
+   ],
+   "ergebnis": 280,
+   "einheit": "€",
+   "formel": "35*8",
+   "tipp": "Sparrate mal Monate.",
+   "warum": "35 € mal 8 sind 280 €.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "25 € im Monat, ein halbes Jahr lang. Wie viel ist das?",
+    "antworten": [
+     {
+      "text": "150 €",
+      "richtig": true,
+      "warum": "25 € mal 6 Monate sind 150 €."
+     },
+     {
+      "text": "300 €",
+      "warum": "Das wäre ein ganzes Jahr. Ein halbes sind 150 €."
+     },
+     {
+      "text": "125 €",
+      "warum": "Da fehlt ein Monat. 25 € mal 6 sind 150 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Was macht den Notgroschen besonders?",
+   "antworten": [
+    {
+     "text": "Er ist schnell erreichbar",
+     "richtig": true,
+     "warum": "Im Notfall zählt, dass du sofort drankommst."
+    },
+    {
+     "text": "Er bringt den höchsten Gewinn",
+     "warum": "Darum geht es nicht. Er soll sicher und schnell da sein."
+    },
+    {
+     "text": "Man darf ihn nie anfassen",
+     "warum": "Doch, im Notfall. Danach füllst du ihn wieder auf."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Nach dem Notfall",
+    "satz": "Hast du den Notgroschen gebraucht, füllst du ihn danach wieder ___.",
+    "woerter": [
+     "auf",
+     "ab",
+     "ein"
+    ],
+    "richtig": "auf",
+    "warum": "Kein Drama. Genau dafür war er da."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "sortieren",
+   "frage": "Was kommt zuerst?",
+   "reihenfolge": [
+    "Kleiner Notgroschen",
+    "Sparziel",
+    "Geld für später anlegen"
+   ],
+   "warum": "Erst das Sicherheitsnetz, dann die Wünsche, dann die lange Reise.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Du hast noch keinen Notgroschen. Womit fängst du an?",
+    "antworten": [
+     {
+      "text": "Mit einem kleinen Notgroschen",
+      "richtig": true,
+      "warum": "Er verhindert, dass dich die erste Überraschung in Schulden bringt."
+     },
+     {
+      "text": "Mit Aktien",
+      "warum": "Die können fallen, wenn du das Geld brauchst. Erst das Sicherheitsnetz."
+     },
+     {
+      "text": "Mit einem größeren Fernseher",
+      "warum": "Fair. Aber erst das Sicherheitsnetz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Du bekommst 200 € zum Geburtstag und willst ein Drittel sparen. Gute Idee?",
+   "antworten": [
+    {
+     "text": "Ja, so bleibt auch Spaß drin",
+     "richtig": true,
+     "warum": "Sparen klappt am besten, wenn es sich nicht wie Verzicht anfühlt."
+    },
+    {
+     "text": "Nein, alles oder nichts",
+     "warum": "Mittelwege funktionieren oft länger. Ein Teil sparen ist völlig okay."
+    },
+    {
+     "text": "Geschenktes Geld darf man nicht sparen",
+     "warum": "Doch. Es ist dein Geld."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Mit Spaß",
+    "satz": "Sparen klappt länger, wenn auch Geld für ___ übrig bleibt.",
+    "woerter": [
+     "Spaß",
+     "Mahnungen",
+     "Zinsen"
+    ],
+    "richtig": "Spaß",
+    "warum": "Ein Plan, der nervt, hält nicht."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Du willst 900 € in 9 Monaten. 180 € hast du schon. Was brauchst du monatlich?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Ziel",
+     "900 €"
+    ],
+    [
+     "Schon da",
+     "180 €"
+    ],
+    [
+     "Zeit",
+     "9 Monate"
+    ]
+   ],
+   "ergebnis": 80,
+   "einheit": "€",
+   "formel": "(900-180)/9",
+   "tipp": "Zieh erst ab, was du schon hast.",
+   "warum": "900 € minus 180 € sind 720 €. Geteilt durch 9 sind das 80 €.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Ziel 500 €, schon gespart 140 €, 6 Monate Zeit. Sparrate?",
+    "antworten": [
+     {
+      "text": "60 €",
+      "richtig": true,
+      "warum": "Es fehlen 360 €. Geteilt durch 6 sind das 60 €."
+     },
+     {
+      "text": "83,33 €",
+      "warum": "Das wäre ohne die 140 €, die du schon hast. Richtig sind 60 €."
+     },
+     {
+      "text": "36 €",
+      "warum": "360 € geteilt durch 6 sind 60 €, nicht 36 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Zinsen aufs Tagesgeld: 2 %. Die Preise steigen um 3 %. Was heißt das?",
+   "antworten": [
+    {
+     "text": "Mein Geld wächst, kauft aber etwas weniger",
+     "richtig": true,
+     "warum": "Du hast mehr Euro, aber die Preise sind schneller gestiegen. Für den Notgroschen ist das okay, denn er soll sicher sein."
+    },
+    {
+     "text": "Ich werde reicher",
+     "warum": "In Euro ja. Kaufen kannst du damit trotzdem etwas weniger."
+    },
+    {
+     "text": "Die Bank klaut mir 1 %",
+     "warum": "Niemand nimmt dir etwas weg. Die Preise steigen nur schneller als deine Zinsen."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Wer ist schneller?",
+    "satz": "Steigen Preise schneller als deine Zinsen, sinkt die ___.",
+    "woerter": [
+     "Kaufkraft",
+     "Kontonummer",
+     "Laune"
+    ],
+    "richtig": "Kaufkraft",
+    "warum": "Die Zahl auf dem Konto wächst trotzdem."
+   }
+  }
+ ]
+}

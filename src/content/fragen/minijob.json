@@ -1,0 +1,52 @@
+{
+ "lektion": "minijob",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Darf ich neben der Ausbildung einen Minijob haben?",
+   "stichworte": [
+    "neben",
+    "ausbildung",
+    "nebenjob erlaubt"
+   ],
+   "antwort": "Meistens ja. Du solltest deinen Ausbildungsbetrieb informieren, und die Arbeitszeiten dürfen zusammen nicht zu lang werden.",
+   "beispiel": "Schau in deinen Ausbildungsvertrag. Dort steht oft, ob du fragen oder nur Bescheid geben musst."
+  },
+  {
+   "id": "a2",
+   "frage": "Muss ich den Minijob versteuern?",
+   "stichworte": [
+    "steuer minijob",
+    "versteuern",
+    "pauschal"
+   ],
+   "antwort": "Oft zahlt der Betrieb eine kleine Pauschalsteuer, und für dich ist die Sache erledigt. Frag vorher nach, wie es läuft.",
+   "beispiel": "\"Zahlt ihr die Pauschalsteuer oder läuft es über meine Steuerklasse?\""
+  },
+  {
+   "id": "a3",
+   "frage": "Verliere ich mein Kindergeld?",
+   "stichworte": [
+    "kindergeld",
+    "eltern"
+   ],
+   "antwort": "Das Kindergeld bekommen deine Eltern. In der ersten Ausbildung spielt dein Verdienst dafür normalerweise keine Rolle. Bei Zweifeln hilft die Familienkasse.",
+   "beispiel": "Du machst eine Ausbildung und jobbst am Wochenende: Das Kindergeld läuft meistens weiter."
+  },
+  {
+   "id": "a4",
+   "frage": "Bekomme ich Trinkgeld extra?",
+   "stichworte": [
+    "trinkgeld"
+   ],
+   "antwort": "Freiwilliges Trinkgeld von Gästen gehört dir und ist normalerweise steuerfrei. Es ersetzt nicht den Mindestlohn.",
+   "beispiel": "14,60 € pro Stunde plus Trinkgeld, nicht 10 € plus Trinkgeld."
+  }
+ ]
+}
