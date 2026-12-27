@@ -225,3 +225,45 @@ export function zeichneDeko(k: number, d: Deko): Flaeche[] {
   }
   return s.aus;
 }
+
+/** Der Bahnhof am Stadtrand. Von hier fährt man zu den Städten der Freunde. */
+export const BAHNHOF: Punkt = [318, 622];
+export function zeichneBahnhof(): Flaeche[] {
+  const s = new Stift(BAHNHOF), eben = (x: number, y: number, w: number, d: number, r: number) => s.umriss(x, y, w, d, r).map((q) => [...q, 0] as [number, number, number]);
+  s.flaeche(eben(-2.1, -2.1, 4.2, 4.2, 0.6), '#f4fbf6');
+  // Gleis und Zug
+  s.flaeche(eben(1.05, -2.1, 0.75, 4.2, 0.05), '#d5dde2');
+  for (const q of [1.22, 1.56]) s.flaeche([[q, -2.1, 0], [q + 0.06, -2.1, 0], [q + 0.06, 2.1, 0], [q, 2.1, 0]], '#8a96a0');
+  // Empfangsgebäude mit Uhrturm
+  s.schatten(-1.75, -1.5, 1.5, 2.9, 1.2);
+  s.koerper(-1.75, -1.5, 0, 1.5, 2.9, 1.15, TON, 0.12);
+  s.fenster('r', -0.25, [-1.25, -0.65, 0.95], [0.2], 0.36, 0.55, misch('#0a55f5', '#ffffff', 0.45));
+  s.koerper(-1.85, -1.6, 1.15, 1.75, 3.1, 0.2, material('#ff5c49'), 0.12);
+  s.koerper(-1.55, 0.05, 1.35, 1, 1, 1.25, TON, 0.1);
+  s.koerper(-1.65, -0.05, 2.6, 1.2, 1.2, 0.2, material('#ff5c49'), 0.12);
+  const [u, v] = welt(BAHNHOF, -0.55, 0.55, 2.05);
+  s.kreis(u, v, 5.4, '#111318', {}, 6.2); s.kreis(u, v, 4, '#ffffff', {}, 4.8); s.aus.push({ d: `M${u} ${v - 2.8}V${v}L${u + 2} ${v + 1}`, s: '#111318', sw: 1.3 });
+  s.schatten(1.08, -1.5, 0.66, 2.7, 0.7, 0.2);
+  s.koerper(1.08, -1.5, 0.1, 0.66, 2.7, 0.72, material('#0a55f5'), 0.2);
+  s.fenster('r', 1.74, [-1.2, -0.72, -0.24, 0.24, 0.72], [0.42], 0.3, 0.24, '#dfe9ff');
+  s.fenster('l', 1.2, [1.2], [0.42], 0.4, 0.24, '#ffffff');
+  return s.aus;
+}
+
+/** Der gemeinsame Park. teil: 0 bis 12, mit jedem Schritt kommt etwas dazu. */
+export function zeichnePark(teil: number): Flaeche[] {
+  const s = new Stift([150, 104]), eben = (x: number, y: number, w: number, d: number, r: number, f: string) => s.flaeche(s.umriss(x, y, w, d, r).map((q) => [...q, 0] as [number, number, number]), f);
+  s.koerper(-3.7, -3.7, -0.35, 7.4, 7.4, 0.35, ['#a9e3b8', '#7fcf97', '#5fb87c'], 0.9);
+  const dinge: [number, () => void][] = [
+    [1, () => eben(-0.45, -3.7, 0.9, 7.4, 0.1, '#f4fbf6')], [2, () => eben(-3.7, -0.45, 7.4, 0.9, 0.1, '#f4fbf6')],
+    [3, () => s.baum(-2.6, -2.6, 1.3)], [4, () => s.baum(2.6, -2.5, 1.2, '#ff9ec4')], [9, () => s.baum(-1.5, -2.7, 1.1, '#12a35c')],
+    [5, () => { s.koerper(-0.95, -0.95, 0, 1.9, 1.9, 0.3, TON, 0.949); const [a, b] = welt([150, 104], 0, 0, 0.32); s.kreis(a, b, 19, '#8db6ff', {}, 9.5); s.aus.push({ d: `M${a} ${b}V${b - 20}M${a} ${b - 18}Q${a - 7} ${b - 28} ${a - 12} ${b - 4}M${a} ${b - 18}Q${a + 7} ${b - 28} ${a + 12} ${b - 4}`, s: '#dfe9ff', sw: 3 }); }],
+    [6, () => s.baum(-2.7, 1.6, 1.25, '#ff9ec4')], [10, () => s.baum(1.6, -1.7, 1, '#1fb267')],
+    [7, () => { s.koerper(1.2, 0.75, 0.24, 1.4, 0.45, 0.12, material('#ff5c49'), 0.05); }], [8, () => { s.koerper(-2.3, 0.75, 0.24, 1.4, 0.45, 0.12, material('#0a55f5'), 0.05); }],
+    [11, () => { s.koerper(1.3, 1.7, 0, 1.3, 1.3, 0.14, ['#4fc47e', '#35a865', '#268a51'], 0.4); for (const [i, j] of [[1.6, 2], [2.1, 1.95], [1.7, 2.5], [2.25, 2.45], [1.95, 2.25]]) { const [a, b] = welt([150, 104], i, j, 0.14); s.kreis(a, b - 5, 3.6, '#ffc800'); } }],
+    [12, () => { muenze(s, 0, 0, 1.1, 0.5); }],
+  ];
+  // Reihenfolge der Liste ist hinten nach vorn, die Zahl sagt, ab wann es steht.
+  for (const [ab, f] of dinge) if (teil >= ab) f();
+  return s.aus;
+}

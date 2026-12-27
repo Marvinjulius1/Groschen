@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 import { KONTEN_AN, KONTOPFLICHT } from '@/config/konto';
 import { useStand } from '@/state/stand';
-import { alsFehler, server, supabase, type Schalter } from './dienst';
+import { alsFehler, KontoFehler, server, supabase, type Schalter } from './dienst';
 import { mussKonto } from './pflicht';
 import type { MeinKonto } from './typen';
 
@@ -18,9 +18,10 @@ interface KontoWert {
   muss: boolean; netz: 'ok' | 'offline' | 'neu_anmelden';
   setzeIch: (k: MeinKonto) => void;
   /** Nach dem Anmelden: true, wenn schon ein Profil da ist. Holt dann den Stand vom Server. */
-  verbinde: () => Promise<boolean>;
+  verbinde: (trotzdem?: boolean) => Promise<boolean>;
   abgleichen: () => Promise<void>;
-  abmelden: () => Promise<void>;
+  /** Wirft 'wartet_noch', wenn etwas ungesichert ist. Mit trotzdem = true geht es verloren. */
+  abmelden: (trotzdem?: boolean) => Promise<void>;
   loeschen: (behalten: boolean) => Promise<void>;
 }
 const Kontext = createContext<KontoWert | null>(null);
@@ -68,20 +69,22 @@ export function KontoProvider({ children }: { children: ReactNode }) {
   useEffect(() => { if (!standDa || !stand.konto) return; const t = setTimeout(() => abgleichRef.current(), wartet ? 1200 : 0); return () => clearTimeout(t); }, [standDa, stand.konto, wartet]);
   useEffect(() => { const a = AppState.addEventListener('change', (s) => { if (s === 'active') abgleichRef.current(); }); return () => { a.remove(); clearTimeout(wecker.current); }; }, []);
 
-  const verbinde = useCallback(async () => {
+  const verbinde = useCallback(async (trotzdem = false) => {
     let ich = await server.meinStand();
     if (!ich) return false;
     const s = aktuell.current;
+    if (s.konto && s.konto !== ich.id && s.warteliste.length && !trotzdem) throw new KontoFehler('anderes_konto');
     // Nur ein Stand ohne Besitzer wird übernommen. So landet nie der Fortschritt einer anderen Person im Konto.
-    if (!s.konto) ich = await server.uebernehmen(s);
+    if (!s.konto && (s.groschen || Object.keys(s.stufen).length || Object.keys(s.mythen).length)) ich = await server.uebernehmen(s);
     tu({ t: 'server', stand: ich, erledigt: [] });
     setzeIch(ich); setNetz('ok');
+    if (s.konto) setTimeout(() => abgleichRef.current(), 100);
     return true;
   }, [tu, setzeIch]);
   const raus = useCallback(async () => { await server.abmelden().catch(() => {}); setM((x) => ({ ...x, ich: null })); setNetz('ok'); }, []);
-  const abmelden = useCallback(async () => {
-    await abgleichen();
-    if (aktuell.current.warteliste.length) await abgleichen();
+  const abmelden = useCallback(async (trotzdem = false) => {
+    for (let i = 0; i < 3 && aktuell.current.warteliste.length; i++) { await abgleichen(); await new Promise((r) => setTimeout(r, 60)); }
+    if (aktuell.current.warteliste.length && !trotzdem) throw new KontoFehler('wartet_noch');
     tu({ t: 'abgemeldet' }); await raus();
   }, [abgleichen, raus, tu]);
   const loeschen = useCallback(async (behalten: boolean) => { await server.loeschen(); tu({ t: 'kontoGeloescht', behalten }); await raus(); }, [raus, tu]);

@@ -6,8 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Stadt, type Auswahl } from '@/city/Stadt';
 import { mitte, ortVon, WELT } from '@/city/zeichnen';
+import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
+import { useKonto } from '@/konto/Konto';
+import { ladeEin } from '@/konto/pflicht';
 import { mythosHeute } from '@/lesson/mythos';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { useStand, type Modus, type Stand } from '@/state/stand';
@@ -18,7 +21,7 @@ import { BREITE, F, T } from '@/ui/theme';
 const lerne = (id: string, modus: Modus) => router.push({ pathname: '/lektion/[id]', params: { id, modus } });
 
 export default function StadtSeite() {
-  const { stand } = useStand(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
+  const { stand } = useStand(), { ich } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string }>();
   const neu = useMemo(() => (p.neu ? { id: p.neu, alt: Number(p.alt ?? 0) } : undefined), [p.neu, p.alt]);
@@ -50,6 +53,9 @@ export default function StadtSeite() {
     const x = VIERTEL[k].gebaeude.find((y) => y.id === ziel);
     zeige(x ? ortVon(k, x).fuss + 14 : mitte(k)[1] + 30, true);
   }, [ziel, vWahl, zeige]);
+  // Nach dem Anmelden liegt ein anderes Blatt unten, dann rückt das aktuelle Viertel wieder ins Bild.
+  const kNaechstes = VIERTEL.indexOf(naechstes(stand).viertel), mitKonto = !!stand.konto;
+  useEffect(() => { if (!mitKonto || ziel || vWahl) return; const t = setTimeout(() => zeige(mitte(kNaechstes)[1] + 30, true), 80); return () => clearTimeout(t); }, [mitKonto, ziel, vWahl, kNaechstes, zeige]);
   const gebaut = useCallback(() => {
     if (!neu) return;
     const v = gebaeude(neu.id)?.viertel.id;
@@ -67,7 +73,7 @@ export default function StadtSeite() {
       <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
-          <Stadt stand={stand} breite={breite} auswahl={wahl} onWahl={(a) => { g.tipp(); setFrisch(undefined); setWahl(a); }} neu={neu} onGebaut={gebaut} />
+          <Stadt stand={stand} breite={breite} auswahl={wahl} onWahl={(a) => { g.tipp(); setFrisch(undefined); setWahl(a); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
         </View>
       </ScrollView>
 
@@ -101,7 +107,18 @@ const NACH: Record<number, { knopf: string; modus: Modus }> = {
 const FRISCH: Record<number, string> = { 1: 'Das ist jetzt deins. Es bleibt stehen.', 2: 'Ein Stockwerk mehr. Es sitzt.', 3: 'Der Groschen liegt auf dem Dach. Mehr geht nicht.' };
 
 function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: () => void }) {
-  const { stand } = useStand(), { stufen } = stand;
+  const { stand } = useStand(), { stufen } = stand, { muss, netz } = useKonto(), [spaeter, setSpaeter] = useState(false);
+  if (KONTEN_AN && (muss || (frisch && !spaeter && ladeEin(stand, frisch)))) return (
+    <Rahmen titel={frisch ? `${gebaeude(frisch)?.name} steht.` : Object.keys(stufen).length ? 'Deine Stadt wartet.' : 'Schön, dass du da bist.'}>
+      <Text style={T.text}>Sichere deine Stadt und finde deine Freunde.</Text>
+      <Text style={[T.neben, { marginTop: -6 }]}>{muss ? 'Ab jetzt geht es mit einem kostenlosen Konto weiter. Dauert etwa eine Minute.' : 'Ein kostenloses Konto dauert etwa eine Minute.'}</Text>
+      <Knopf text="Konto anlegen oder anmelden" onPress={() => router.push('/konto')} />
+      {!muss && <Knopf art="leise" text="Später" onPress={() => setSpaeter(true)} />}
+    </Rahmen>
+  );
+  if (netz === 'neu_anmelden' && !wahl && !frisch) return (
+    <Rahmen titel="Bitte melde dich neu an."><Text style={T.neben}>Alles, was du lernst, bleibt hier gespeichert und wird danach gesichert.</Text><Knopf text="Neu anmelden" onPress={() => router.push('/konto')} /><Knopf art="leise" text="Erst mal weiterlernen" onPress={() => { const x = SPIELBAR.find((y) => !(stufen[y.id] > 0)) ?? SPIELBAR[0]; lerne(x.lektion!, stufen[x.id] ? 'wiederholung' : 'lektion'); }} /></Rahmen>
+  );
   const v = VIERTEL.find((x) => x.id === wahl?.viertel);
   if (v && !wahl?.gebaeude) return (
     <Rahmen titel={v.name} onZu={onZu}>

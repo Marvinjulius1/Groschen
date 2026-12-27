@@ -55,3 +55,7 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 Beitragssätze und Freibeträge stehen mit Quelle und Stand in `src/content/werte.json`. Was nicht an einer offiziellen Quelle geprüft ist, bekommt `"status": "PRÜFEN"` und ist in der App so markiert. Beispielrechnungen brauchen `beispiel`.
 
 **Jeden Januar** die Werte neu prüfen, `abgerufen` ändern und die Beispiele anpassen.
+
+## Server
+
+Mit eingeschalteten Konten danach `npm run katalog` und `npx supabase db push` ausführen, siehe [EINRICHTEN.md](EINRICHTEN.md).

@@ -10,7 +10,7 @@ import type { Stand } from '@/state/stand';
 import { BewegteFigur } from '@/ui/Figur';
 import { F, FARBE, schrift } from '@/ui/theme';
 import { Leute } from './Leute';
-import { mitte, ortVon, vonHintenNachVorn, WELT, zeichneBoden, zeichneDeko, zeichneGebaeude, welt, type Flaeche } from './zeichnen';
+import { mitte, ortVon, vonHintenNachVorn, BAHNHOF, WELT, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGebaeude, welt, type Flaeche } from './zeichnen';
 
 const Bild = memo(function Bild({ flaechen }: { flaechen: Flaeche[] }) {
   return (
@@ -20,10 +20,14 @@ const Bild = memo(function Bild({ flaechen }: { flaechen: Flaeche[] }) {
   );
 });
 
+const GLEISE = zeichneBahnhof();
+
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
-export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut }: {
-  stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut: () => void;
+export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch }: {
+  stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut?: () => void;
+  /** Nur mit Konten: Ein Bahnhof am Stadtrand führt zu den Freunden. */
+  onBahnhof?: () => void; anfragen?: number; /** Fremde Stadt: ohne den eigenen Groschen. */ zuBesuch?: boolean;
 }) {
   const m = breite / WELT.b;
   const { stufen, deko } = stand;
@@ -52,10 +56,18 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut }: {
     <View style={{ width: breite, height: WELT.h * m }}>
       <Bild flaechen={boden} />
       <Bild flaechen={hinten} />
-      {neu && <Neubau key={`${neu.id}${stufen[neu.id]}`} id={neu.id} alt={neu.alt} stufe={stufen[neu.id] ?? 0} m={m} flaechen={ziel} onGebaut={onGebaut} />}
+      {neu && <Neubau key={`${neu.id}${stufen[neu.id]}`} id={neu.id} alt={neu.alt} stufe={stufen[neu.id] ?? 0} m={m} flaechen={ziel} onGebaut={onGebaut ?? (() => {})} />}
       {vorn.length > 0 && <Bild flaechen={vorn} />}
       {!ruhig && <Leute stufen={stufen} m={m} />}
-      <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} /></View>
+      {!zuBesuch && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} /></View>}
+      {onBahnhof && <>
+        <Bild flaechen={GLEISE} />
+        <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 60) * m, width: 124 * m, height: 112 * m, alignItems: 'center', justifyContent: 'flex-end' }}>
+          <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: F.weiss }}>
+            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: F.tinte }]}>Bahnhof</Text>{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: F.koralle }} />}
+          </View>
+        </Pressable>
+      </>}
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
       {VIERTEL.map((v, k) => vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />))}

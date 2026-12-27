@@ -1,10 +1,10 @@
 # Konten, Freunde, Erfolge: der Plan
 
-Stand: 27. Dezember 2026. Noch nichts davon ist gebaut. Gebaut wird erst nach deinem OK.
+Stand: 27. Dezember 2026. **Gebaut und mit einer lokalen Testdatenbank geprüft.** Einrichten: [EINRICHTEN.md](EINRICHTEN.md). Noch offen: Mitteilungen aufs Handy, Apple- und Google-Anmeldung im echten Einsatz, Webseite zum Löschen des Kontos.
 
-## Drei Entscheidungen, die ich von dir brauche
+## Drei Entscheidungen
 
-1. **Kontopflicht: Ich empfehle, sie zum Start auszuschalten.** Du wolltest ein Pflichtkonto nach dem ersten Viertel. Apple schreibt aber: Hat eine App keine wesentlichen Konto-Funktionen, muss man sie ohne Anmeldung nutzen können ([Regel 5.1.1](https://developer.apple.com/app-store/review/guidelines/)). Lernen braucht kein Konto. Eine Pflicht dafür kann zur Ablehnung führen. Freunde und Profil brauchen ein Konto, das ist unproblematisch. Der Schalter kommt trotzdem, du kannst ihn jederzeit umlegen.
+1. **Kontopflicht: nach der ersten Lektion. So hast du entschieden.** Die erste Lektion ist frei, danach braucht es ein Konto. Das Risiko bleibt: Apple schreibt, dass Apps ohne wesentliche Konto-Funktionen auch ohne Anmeldung laufen müssen ([Regel 5.1.1](https://developer.apple.com/app-store/review/guidelines/)). Lernen allein braucht kein Konto, das kann zur Ablehnung führen. Der Schalter `kontopflicht` lässt sich ohne App-Update auf `aus` stellen.
 2. **Nicht alles lässt sich gegen Schummeln schützen.** Wer offline lernt, dessen Antworten sieht der Server nicht. Er prüft Reihenfolge, Tempo und Höchstmengen und vergibt feste Beträge. Ein Bastler könnte trotzdem eine Lektion vortäuschen. Da Groschen keinen Geldwert haben und es kein Ranking gibt, halte ich das für vertretbar.
 3. **Schwache Fragen bleiben auf dem Gerät.** Welche Fragen bei dir wackeln, wird nicht hochgeladen. Das schützt am besten. Der Nachteil: Auf einem neuen Handy fängt der Übungsmix ohne dieses Wissen an.
 
@@ -109,7 +109,7 @@ Wer „Später“ tippt, sieht die Karte erst wieder nach dem ersten fertigen Vi
 | Fehler | „Das hat nicht geklappt. Deine Stadt ist sicher.“ Knopf „Nochmal“ |
 | Offline | Lernen geht normal weiter. Bahnhof: „Gerade fährt kein Zug. Sobald du Netz hast, geht es weiter.“ |
 
-**Kontopflicht-Schalter** in `app_config`: `aus` (Empfehlung), `nach_erstem_gebaeude`, `nach_erstem_viertel`. Ohne Internet gilt immer `aus`, damit niemand ausgesperrt wird.
+**Kontopflicht-Schalter** in `app_config`: `nach_erster_lektion` (eingestellt), `nach_erstem_viertel`, `aus`. Wer angemeldet ist, lernt auch ohne Internet weiter. Wer noch kein Konto hat, braucht nach der ersten Lektion kurz Internet.
 
 **Löschen und mitnehmen**
 - „Meine Daten“ erzeugt eine Datei mit allem, was der Server über dich weiß.
@@ -152,13 +152,13 @@ Zum Anfangen reicht Supabase. Der E-Mail-Code läuft ohne Apple und Google, und 
 
 | Thema | Was gilt | Folge für uns |
 | --- | --- | --- |
-| Kontopflicht | Apple: ohne wesentliche Konto-Funktionen muss die App ohne Anmeldung nutzbar sein | Schalter aus |
+| Kontopflicht | Apple: ohne wesentliche Konto-Funktionen muss die App ohne Anmeldung nutzbar sein | Pflicht ist an. Lehnt Apple ab, Schalter auf `aus` |
 | Konto löschen | [Apple](https://developer.apple.com/support/offering-account-deletion-in-your-app): in der App möglich. [Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en): in der App **und** über einen Link im Web | Wir brauchen eine kleine Webseite |
 | Google-Anmeldung | Apple 4.8: dazu eine gleichwertige, datensparsame Anmeldung | Apple-Anmeldung kommt mit |
 | Inhalte von Nutzern | Apple 1.2: Filter, Melden mit zeitnaher Reaktion, Blockieren, Kontaktdaten. [Google](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en): Regeln vorher bestätigen lassen | Alles eingeplant. Du musst Meldungen wirklich bearbeiten |
 | Alter | Beide: Zielgruppe und Altersfragen ehrlich ausfüllen ([Google](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)) | 16 bis 25 angeben |
 
-## 8. So baue ich, wenn du OK sagst
+## 8. Reihenfolge beim Bauen
 
 1. Datenbank, Regeln und automatische Tests für die Regeln
 2. Konto mit E-Mail-Code, Nutzername, Avatar, Löschen, Export

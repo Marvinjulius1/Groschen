@@ -1,0 +1,93 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Stadt, type Auswahl } from '@/city/Stadt';
+import { WELT } from '@/city/zeichnen';
+import { gebaeude } from '@/content';
+import { server } from '@/konto/dienst';
+import { useKonto } from '@/konto/Konto';
+import { useAktion, useLaden } from '@/konto/laden';
+import { Abzeichenwand, Viertelleiste, Zahlen } from '@/konto/ProfilTeile';
+import { Fehler, Laden, Wahl, Zustand } from '@/konto/Teile';
+import type { Meldegrund, Profil } from '@/konto/typen';
+import { GRUND } from '@/konto/worte';
+import { START } from '@/state/regeln';
+import { useStand } from '@/state/stand';
+import { Avatar } from '@/ui/Avatar';
+import { Knopf, RundKnopf, Zeichen } from '@/ui/Bausteine';
+import { zurueck } from '@/ui/Seite';
+import { BREITE, F, T } from '@/ui/theme';
+
+/** Zu Besuch in einer anderen Stadt: ansehen ja, verändern nein. */
+export default function Besuch() {
+  const { stand } = useStand(), { merkeEinladung } = useKonto(), r = useSafeAreaInsets();
+  const name = String(useLocalSearchParams<{ name: string }>().name ?? '').replace(/^@/, '').toLowerCase(), gueltig = /^[a-z0-9_.]{3,20}$/.test(name);
+  useEffect(() => { if (!stand.konto && gueltig) merkeEinladung(name); }, [stand.konto, gueltig, name, merkeEinladung]);
+  return (
+    <View style={{ flex: 1, backgroundColor: F.weiss }}>
+      {stand.konto && gueltig ? <Drin key={name} name={name} /> : (
+        <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>
+          {!gueltig ? <Zustand mimik="denkt" titel="Diese Stadt gibt es nicht." knopf="Zurück" onPress={zurueck} />
+            : <Zustand mimik="froh" titel={`@${name} lädt dich ein.`} text={Object.keys(stand.stufen).length ? 'Mit einem kostenlosen Konto könnt ihr euch besuchen.' : 'Spiel erst mal deine erste Lektion, ganz ohne Konto. Die Einladung heben wir für dich auf.'} knopf={Object.keys(stand.stufen).length ? 'Konto anlegen' : 'Los geht’s'} onPress={() => router.replace(Object.keys(stand.stufen).length ? '/konto' : '/')} />}
+        </View>
+      )}
+      <View style={{ position: 'absolute', top: Math.max(r.top, 14), left: 14 }}><RundKnopf name="zu" label="Schließen" onPress={zurueck} /></View>
+    </View>
+  );
+}
+function Drin({ name }: { name: string }) {
+  const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width } = useWindowDimensions(), r = useSafeAreaInsets();
+  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), a = useAktion();
+  if (!p) return <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>{!laedt && !fehler ? <Zustand mimik="denkt" titel="Hier wohnt niemand." text="Vielleicht hat sich der Name geändert. Oder das Konto gibt es nicht mehr." knopf="Zurück" onPress={zurueck} /> : <Laden fehler={fehler} neu={neu} was="Der Zug rollt los." />}</View>;
+  const wer = p.anzeige ?? `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
+  const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
+  return (
+    <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
+      {p.stufen ? <View style={{ width: '100%', backgroundColor: F.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
+        : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: F.wiese }} />}
+      <View style={[st.breit, st.blatt]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+          <Avatar a={p.avatar} groesse={92} />
+          <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text>{p.anzeige && <Text style={T.neben}>@{p.username}</Text>}<Zahlen follower={p.follower} gefolgt={p.gefolgt} /></View>
+        </View>
+        {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
+        <Fehler f={a.fehler} />
+        {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.replace('/profil')} />
+          : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Anfragen' : 'Folgen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />
+          : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Nicht mehr folgen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
+        {p.folgt_mir === 'angefragt' && <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>{wer} möchte dich besuchen.</Text><Knopf text="Annehmen" onPress={() => tu(() => server.antworten(p.id, true))} /><Knopf art="leise" text="Ablehnen" onPress={() => tu(() => server.antworten(p.id, false))} /></View>}
+        {p.privat && p.beziehung !== 'bestaetigt' && !p.ich && <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}><Zeichen name="schloss" /><Text style={[T.neben, { flex: 1 }]}>{p.beziehung === 'angefragt' ? 'Deine Anfrage ist unterwegs. Nach der Bestätigung siehst du die Stadt.' : 'Dieses Profil ist privat. Die Stadt siehst du nach der Bestätigung.'}</Text></View>}
+        {p.stufen && <Viertelleiste stufen={p.stufen} />}
+        {!p.stufen && (p.beziehung === 'bestaetigt' || !p.privat) && <Text style={T.neben}>Die Stadt ist gerade nicht freigegeben.</Text>}
+        {p.erfolge && <View style={{ gap: 12 }}><Text accessibilityRole="header" style={T.titel}>Abzeichen</Text><Abzeichenwand ids={p.erfolge} oben={p.angeheftet ?? []} /></View>}
+        {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}
+      </View>
+    </ScrollView>
+  );
+}
+function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Promise<unknown>) => Promise<boolean> }) {
+  const [teil, setTeil] = useState<'menue' | 'melden' | 'gemeldet'>('menue'), [grund, setGrund] = useState<Meldegrund>();
+  if (teil === 'gemeldet') return <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>Danke für den Hinweis.</Text><Text style={T.neben}>Wir schauen es uns an. {wer} erfährt nicht, wer gemeldet hat.</Text><Knopf text={`${wer} auch blockieren`} onPress={async () => { if (await tu(() => server.blockieren(p.id))) zurueck(); }} /></View>;
+  if (teil === 'melden') return (
+    <View style={{ gap: 10 }} accessibilityRole="radiogroup">
+      <Text style={T.titel}>Was ist los?</Text>
+      {(Object.keys(GRUND) as Meldegrund[]).map((g) => <Wahl key={g} titel={GRUND[g]} an={grund === g} onPress={() => setGrund(g)} />)}
+      <Knopf text="Melden" disabled={!grund} onPress={async () => { if (grund && await tu(() => server.melden(p.id, grund))) setTeil('gemeldet'); }} />
+      <Knopf art="leise" text="Abbrechen" onPress={() => setTeil('menue')} />
+    </View>
+  );
+  return (
+    <View style={{ gap: 10 }}>
+      <Text style={T.neben}>Blockieren wirkt sofort: Ihr seht euch gegenseitig nicht mehr. {wer} bekommt keine Nachricht darüber.</Text>
+      <Knopf text={`${wer} blockieren`} onPress={async () => { if (await tu(() => server.blockieren(p.id))) zurueck(); }} />
+      <Knopf art="leise" text="Profil melden" onPress={() => setTeil('melden')} />
+      {p.folgt_mir === 'bestaetigt' && <Knopf art="leise" text="Als Follower entfernen" onPress={() => tu(() => server.followerEntfernen(p.id))} />}
+    </View>
+  );
+}
+const st = StyleSheet.create({
+  breit: { width: '100%', maxWidth: BREITE, alignSelf: 'center', paddingHorizontal: 22 },
+  blatt: { backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, marginTop: -40, paddingTop: 24, gap: 20 },
+  haus: { backgroundColor: F.feld, borderRadius: 26, padding: 18, gap: 3 },
+});

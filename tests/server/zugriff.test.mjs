@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import test, { describe } from 'node:test';
-import { AVATAR, anmelden, befreunden, ereignis, lerne, lies, neuerClient, person, ruf, sql } from './hilfe.mjs';
+import { AVATAR, befreunden, ereignis, lerne, lies, neuerClient, person, ruf, sql } from './hilfe.mjs';
 
 const INHALT = ['city_buildings', 'city_items', 'user_achievements', 'activities'];
 const GEHEIM = ['coin_transactions', 'lesson_progress', 'learning_counts', 'privacy_settings', 'consents', 'entitlements'];

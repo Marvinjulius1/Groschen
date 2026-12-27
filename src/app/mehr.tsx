@@ -1,19 +1,25 @@
 import { router, type Href } from 'expo-router';
 import { Text, View } from 'react-native';
+import { KONTEN_AN } from '@/config/konto';
 import { MARKE } from '@/config/marke';
 import { LEKTIONEN, LEXIKON, MYTHEN } from '@/content';
+import { useKonto } from '@/konto/Konto';
 import { ERFOLGE } from '@/state/erfolge';
 import { einwohner, useStand } from '@/state/stand';
-import { Tipp, Zeichen } from '@/ui/Bausteine';
+import { Zeile } from '@/ui/Bausteine';
 import { Figur } from '@/ui/Figur';
 import { Seite } from '@/ui/Seite';
 import { F, T } from '@/ui/theme';
 
 export default function Mehr() {
-  const { stand } = useStand();
+  const { stand } = useStand(), { ich } = useKonto();
   const kann = LEKTIONEN.length > 0 && Object.values(stand.stufen).some((s) => s > 0), leute = einwohner(stand);
   const mythen = Object.keys(stand.mythen).length;
-  const zeilen: { titel: string; text: string; ziel: Href; aus?: boolean }[] = [
+  const zeilen: { titel: string; text: string; ziel: Href; aus?: boolean; marke?: number }[] = [
+    ...(!KONTEN_AN ? [] : stand.konto ? [
+      { titel: 'Bahnhof', text: 'Freunde besuchen und einladen', ziel: '/bahnhof' as const, marke: ich?.anfragen },
+      { titel: 'Dein Profil', text: ich ? `@${ich.username}` : 'Avatar, Abzeichen, Sichtbarkeit', ziel: '/profil' as const },
+    ] : [{ titel: 'Konto anlegen oder anmelden', text: 'Sichere deine Stadt und finde deine Freunde', ziel: '/konto' as const }]),
     { titel: 'Bunt gemischt üben', text: !kann ? 'Geht nach deiner ersten Lektion' : stand.wackler.length ? `${stand.wackler.length} ${stand.wackler.length === 1 ? 'Frage wackelt' : 'Fragen wackeln'} noch` : '7 Fragen aus allem, was du kannst', ziel: '/lektion/mix', aus: !kann },
     { titel: 'Stimmt das?', text: `Geldmythen prüfen, ${mythen} von ${MYTHEN.length}`, ziel: '/mythos' },
     { titel: 'Abzeichen', text: `${Object.keys(stand.erfolge).length} von ${ERFOLGE.length}`, ziel: '/erfolge' },
@@ -30,10 +36,7 @@ export default function Mehr() {
         <View style={{ flex: 1 }}><Text style={T.titel}>{leute ? `${leute} Leute wohnen hier.` : 'Noch wohnt hier niemand.'}</Text><Text style={T.neben}>{leute ? 'Mit jedem Können ziehen mehr ein.' : 'Bau das erste Gebäude, dann zieht jemand ein.'}</Text></View>
       </View>
       {zeilen.map((z) => (
-        <Tipp key={z.titel} disabled={z.aus} onPress={() => router.push(z.ziel)} style={{ minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderColor: F.linie, paddingVertical: 12 }}>
-          <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 20, lineHeight: 26 }, z.aus && { color: F.grau }]}>{z.titel}</Text><Text style={T.klein}>{z.text}</Text></View>
-          {!z.aus && <Zeichen name="weiter" groesse={22} farbe={F.grau} />}
-        </Tipp>
+        <Zeile key={z.titel} titel={z.titel} text={z.text} aus={z.aus} marke={z.marke} onPress={() => router.push(z.ziel)} />
       ))}
     </Seite>
   );

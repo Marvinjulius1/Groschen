@@ -1,7 +1,7 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import type { Mimik } from '@/content/typen';
+import type { Farbname, Mimik } from '@/content/typen';
 import { useRuhig } from '@/lib/gefuehl';
 import { F } from './theme';
 
@@ -17,26 +17,43 @@ export function Figur({ groesse = 100, mimik = 'neutral', schatten = true }: { g
     runde();
     return () => clearTimeout(t);
   }, [ruhig]);
+  return (
+    <Svg width={groesse} height={groesse} viewBox="0 0 120 120" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+      {schatten && <Ellipse cx={62} cy={113} rx={34} ry={5} fill={F.tinte} opacity={0.12} />}
+      <Koerper id={id} mimik={mimik} zu={zu} />
+    </Svg>
+  );
+}
+export type Gesicht = Mimik | 'zwinkert';
+/** Hell, dunkel und Rand je Farbe. Gelb ist Groschen selbst, die anderen gibt es für Avatare. */
+const LACK: Record<Farbname, [string, string, string, string]> = {
+  gelb: ['#FFE066', '#FFC100', '#FFB300', '#E88700'], gruen: ['#6FE3A5', '#1FC274', '#12A35C', '#00743B'], blau: ['#8DB6FF', '#4C86FF', '#2B66F0', '#0A3FBF'],
+  koralle: ['#FFA598', '#FF7766', '#F55642', '#C93624'], rosa: ['#FFD0E3', '#FF9EC4', '#F47FAD', '#CF5588'],
+};
+/** Die Münze selbst, ohne eigene Zeichenfläche. So kann ein Avatar noch etwas aufsetzen. */
+export function Koerper({ id, mimik, zu, farbe = 'gelb', children }: { id: string; mimik: Gesicht; zu?: boolean; farbe?: Farbname; children?: ReactNode }) {
   const auge = (x: number, y: number, w = 9, h = 21, dreh = 0) => {
     const hh = zu && h > 10 ? 4 : h;
     return <Rect x={x - w / 2} y={y - hh / 2} width={w} height={hh} rx={Math.min(w, hh) / 2} fill={F.tinte} transform={dreh ? `rotate(${dreh} ${x} ${y})` : undefined} />;
   };
+  const [a, b, c, d] = LACK[farbe];
   return (
-    <Svg width={groesse} height={groesse} viewBox="0 0 120 120" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+    <>
       <Defs>
-        <RadialGradient id={`a${id}`} cx="0.32" cy="0.25" r="0.85"><Stop offset="0" stopColor="#FFE066" /><Stop offset="1" stopColor="#FFC100" /></RadialGradient>
-        <LinearGradient id={`b${id}`} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#FFB300" /><Stop offset="1" stopColor="#E88700" /></LinearGradient>
+        <RadialGradient id={`a${id}`} cx="0.32" cy="0.25" r="0.85"><Stop offset="0" stopColor={a} /><Stop offset="1" stopColor={b} /></RadialGradient>
+        <LinearGradient id={`b${id}`} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={c} /><Stop offset="1" stopColor={d} /></LinearGradient>
       </Defs>
-      {schatten && <Ellipse cx={62} cy={113} rx={34} ry={5} fill={F.tinte} opacity={0.12} />}
       <G transform="rotate(-7 60 60)">
         <Rect x={17} y={12} width={96} height={96} rx={47} fill={`url(#b${id})`} />
         <Rect x={9} y={11} width={96} height={96} rx={47} fill={`url(#a${id})`} />
         {mimik === 'froh' ? <Path d="M40 60 Q47 49 54 60 M65 60 Q72 49 79 60" stroke={F.tinte} strokeWidth={7} strokeLinecap="round" fill="none" />
           : mimik === 'frech' ? <>{auge(47, 56)}{auge(72, 59, 15, 7, -8)}</>
+          : mimik === 'zwinkert' ? <>{auge(47, 56)}<Path d="M64 60 Q72 50 80 60" stroke={F.tinte} strokeWidth={7} strokeLinecap="round" fill="none" /></>
           : mimik === 'denkt' ? <>{auge(52, 48, 9, 17)}{auge(77, 48, 9, 17)}</>
           : <>{auge(47, 56)}{auge(72, 56)}</>}
+        {children}
       </G>
-    </Svg>
+    </>
   );
 }
 
