@@ -45,7 +45,10 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 ## Stadt, Deko und Mythen
 
 - **Gebäude** in `stadt.json`: `platz` ist Spalte und Reihe im Viertel (0 bis 2, jeder Platz nur einmal), `hoehe` meist 0.9 bis 2.2. `form`: `haus`, `laden`, `rund`, `giebel`, `saeulen`, `stufen`.
-- **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund` oder `platz`. `ort` ist die Stelle im Viertel.
+- **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund`, `katze`, `fahrraeder`, `wagen`, `markt`, `cafe` oder `platz`. `ort` ist die Stelle im Viertel.
+  - Große Stücke (`spielplatz`, `sportplatz`, `teich`, `windrad`, `riesenrad`, `buehne`) stehen im Park daneben. Ihr `ort` ist `[5.85, -6.55]` im 1., 3. und 5. Viertel und `[-6.55, 5.85]` im 2., 4. und 6. Viertel. Hohe Stücke (`windrad`, `riesenrad`) stehen etwas weiter vorn, damit das Schild sie nicht verdeckt: `[7.9, -4.5]` oder `[-4.5, 7.9]`. Je Viertel passt eins.
+  - Für Dächer gibt es `fahne`, `dachgarten` und `solar`. Dort steht in `haus` die Kennung des Gebäudes, es braucht ein flaches Dach.
+  - Nach Änderungen an Deko `npm run katalog` ausführen, damit der Server sie kennt.
 - **Mythen** in `mythen.json`: `satz`, `wahr` und `warum`.
 - **Sprüche** in `sprueche.json`: was Groschen nach einer Antwort und am Ende sagt. Kurz, höchstens 26 Zeichen bei Antworten, nie hämisch.
 - **Beratungsfragen** in `beratung.json`: Stichworte, bei denen „Frag Groschen“ keine Empfehlung gibt, sondern das Prinzip erklärt.

@@ -73,6 +73,14 @@ pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.id))).length, `st
 pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.lektion))).length, 'stadt.json: eine Lektion gehört zu zwei Gebäuden');
 for (const v of viertel) pruefe(!doppelt(v.gebaeude.map((g) => String(g.platz))).length, `stadt.json: doppelter Platz in ${v.id}`);
 for (const [datei, feld] of [['deko.json', 'deko'], ['mythen.json', 'mythen'], ['werte.json', 'werte']]) pruefe(!doppelt(lies(datei)[feld].map((x) => x.id)).length, `${datei}: doppelte Kennung`);
+// Dach-Deko braucht ein Gebäude mit flachem Dach im selben Viertel, alles andere einen Ort.
+for (const d of lies('deko.json').deko) {
+  const v = viertel.find((x) => x.id === d.viertel), aufDach = ['fahne', 'dachgarten', 'solar'].includes(d.art);
+  pruefe(v, `Deko ${d.id}: Viertel ${d.viertel} fehlt`);
+  pruefe(aufDach === !!d.haus, `Deko ${d.id}: haus ist nur für fahne, dachgarten und solar da, dort aber Pflicht`);
+  if (d.haus) { const g = v?.gebaeude.find((x) => x.id === d.haus); pruefe(g && !['giebel', 'rund'].includes(g.form), `Deko ${d.id}: ${d.haus} hat kein flaches Dach oder steht nicht im Viertel`); }
+  pruefe(Array.isArray(d.ort) && d.ort.length === 2 && d.preis > 0, `Deko ${d.id}: Ort oder Preis fehlt`);
+}
 for (const v of viertel) for (const g of v.gebaeude) if (g.lektion) pruefe(ids.has(g.lektion), `Gebäude ${g.id}: Lektion ${g.lektion} fehlt`);
 for (const datei of readdirSync(new URL('../src/content/fragen', import.meta.url))) {
   const f = lies(`fragen/${datei}`);

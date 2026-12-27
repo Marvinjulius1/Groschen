@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import type { AuswahlFrage, EinzelFrage, LueckeFrage, RechnungFrage, SortierenFrage, ZuordnenFrage } from '@/content/typen';
 import { Knopf, Tipp, Zeichen } from '@/ui/Bausteine';
-import { F, schrift, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { F, schrift, T, stil } from '@/ui/theme';
 import { alsEuro, alsZahl, gemischt, silben } from './ablauf';
 
 export interface Antwort { richtig: boolean; meine: string; warum: string; loesung?: string }
@@ -20,9 +21,10 @@ export function FrageAnsicht(p: P<EinzelFrage>) {
   }
 }
 function Feld({ text, onPress, an, farbe, disabled, vorn, label }: { text: string; onPress: () => void; an?: boolean; farbe?: string; disabled?: boolean; vorn?: string; label?: string }) {
+  useThema();
   return (
-    <Tipp onPress={onPress} disabled={disabled} label={label ?? text} state={{ selected: an }} style={[st.feld, { backgroundColor: farbe ?? (an ? F.blauHell : F.feld), borderColor: an ? F.blau : 'transparent' }]}>
-      {vorn !== undefined && <View style={[st.nummer, an && { backgroundColor: F.blau }]}><Text style={[schrift(700), { fontSize: 15, color: an ? F.weiss : F.grau }]}>{vorn}</Text></View>}
+    <Tipp onPress={onPress} disabled={disabled} label={label ?? text} state={{ selected: an }} style={[st.feld, { backgroundColor: farbe ?? (an ? F.blauHell : F.feld), borderColor: an ? F.blauText : 'transparent' }]}>
+      {vorn !== undefined && <View style={[st.nummer, an && { backgroundColor: F.blau }]}><Text style={[schrift(700), { fontSize: 15, color: an ? F.rein : F.grau }]}>{vorn}</Text></View>}
       <Text style={[T.fett, { flexShrink: 1 }]}>{text}</Text>
     </Tipp>
   );
@@ -37,13 +39,14 @@ function Auswahl({ frage, schluessel, gesperrt, onAntwort }: P<AuswahlFrage>) {
   );
 }
 function Luecke({ frage, schluessel, gesperrt, onAntwort }: P<LueckeFrage>) {
+  useThema();
   const liste = useMemo(() => gemischt(frage.woerter, schluessel), [frage, schluessel]);
   const [wahl, setWahl] = useState<string>();
   const [vor, nach] = frage.satz.split('___');
   return (
     <View style={{ gap: 28 }}>
       <Text style={[T.titel, { fontSize: 24, lineHeight: 40 }]} accessibilityLabel={`${vor} ${wahl ?? 'Lücke'} ${nach}`}>
-        {vor}<Text style={{ backgroundColor: wahl ? F.gelb : F.blauHell, color: wahl ? F.tinte : F.blau }}>{wahl ? ` ${wahl} ` : ' \u2003?\u2003 '}</Text>{nach}
+        {vor}<Text style={{ backgroundColor: wahl ? F.gelb : F.blauHell, color: wahl ? F.schwarz : F.blauText }}>{wahl ? ` ${wahl} ` : ' \u2003?\u2003 '}</Text>{nach}
       </Text>
       <View style={{ gap: 12 }}>
         {liste.map((w) => <Feld key={w} text={w} disabled={gesperrt} an={wahl === w} onPress={() => { setWahl(w); onAntwort({ richtig: w === frage.richtig, meine: `Deine Antwort: ${w}`, warum: frage.warum, loesung: `Richtig ist: ${frage.richtig}.` }); }} />)}
@@ -53,6 +56,7 @@ function Luecke({ frage, schluessel, gesperrt, onAntwort }: P<LueckeFrage>) {
 }
 const PAARFARBEN = [F.gelb, '#7FA6FF', '#7FDDAA', '#FFAA9F'];
 function Zuordnen({ frage, schluessel, gesperrt, onAntwort }: P<ZuordnenFrage>) {
+  useThema();
   const rechts = useMemo(() => gemischt(frage.paare.map((p) => p[1]), schluessel), [frage, schluessel]);
   const [offen, setOffen] = useState<number | null>(0);
   const [zu, setZu] = useState<Record<number, string>>({});
@@ -84,13 +88,15 @@ function Zuordnen({ frage, schluessel, gesperrt, onAntwort }: P<ZuordnenFrage>) 
   );
 }
 function Paar({ text, farbe, an, onPress, disabled, label }: { text: string; farbe?: string; an?: boolean; onPress: () => void; disabled?: boolean; label: string }) {
+  useThema();
   return (
-    <Tipp onPress={onPress} disabled={disabled} label={label} state={{ selected: an }} style={[st.paar, { backgroundColor: farbe ?? F.feld, borderColor: an ? F.blau : 'transparent' }]}>
-      <Text maxFontSizeMultiplier={1.25} style={[schrift(600), { fontSize: 16, lineHeight: 22, color: F.tinte }]}>{silben(text)}</Text>
+    <Tipp onPress={onPress} disabled={disabled} label={label} state={{ selected: an }} style={[st.paar, { backgroundColor: farbe ?? F.feld, borderColor: an ? F.blauText : 'transparent' }]}>
+      <Text maxFontSizeMultiplier={1.25} style={[schrift(600), { fontSize: 16, lineHeight: 22, color: farbe ? F.schwarz : F.tinte }]}>{silben(text)}</Text>
     </Tipp>
   );
 }
 function Sortieren({ frage, schluessel, gesperrt, onAntwort }: P<SortierenFrage>) {
+  useThema();
   const liste = useMemo(() => gemischt(frage.reihenfolge, schluessel), [frage, schluessel]);
   const [folge, setFolge] = useState<string[]>([]);
   return (
@@ -109,6 +115,7 @@ function Sortieren({ frage, schluessel, gesperrt, onAntwort }: P<SortierenFrage>
   );
 }
 function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
+  useThema();
   const [t, setT] = useState('');
   const [tipp, setTipp] = useState(false);
   const druck = (z: string) => setT((alt) => {
@@ -128,9 +135,9 @@ function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
         ))}
       </View>
       <View style={st.anzeige} accessible accessibilityLabel={`Deine Eingabe: ${t || 'leer'} ${frage.einheit}`}>
-        <Text maxFontSizeMultiplier={1.2} style={[T.gross, { flex: 1, color: t ? F.tinte : '#6A717B' }]}>{gruppiert || '0'}</Text><Text style={T.gross}>{frage.einheit}</Text>
+        <Text maxFontSizeMultiplier={1.2} style={[T.gross, { flex: 1, color: t ? F.tinte : F.grau }]}>{gruppiert || '0'}</Text><Text style={T.gross}>{frage.einheit}</Text>
       </View>
-      {tipp ? <Text style={T.neben}>{frage.tipp}</Text> : <Tipp onPress={() => setTipp(true)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[T.fett, { fontSize: 17, color: F.blau }]}>Tipp zeigen</Text></Tipp>}
+      {tipp ? <Text style={T.neben}>{frage.tipp}</Text> : <Tipp onPress={() => setTipp(true)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[T.fett, { fontSize: 17, color: F.blauText }]}>Tipp zeigen</Text></Tipp>}
       <View style={{ gap: 8 }}>
         {[['1', '2', '3', 'x'], ['4', '5', '6', ','], ['7', '8', '9', '0']].map((r) => (
           <View key={r[0]} style={{ flexDirection: 'row', gap: 8 }}>
@@ -142,10 +149,10 @@ function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
     </View>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   feld: { minHeight: 68, borderRadius: 24, borderWidth: 2.5, paddingHorizontal: 20, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   nummer: { width: 32, height: 32, borderRadius: 16, backgroundColor: F.weiss, alignItems: 'center', justifyContent: 'center' },
   paar: { minHeight: 64, borderRadius: 20, borderWidth: 2.5, paddingHorizontal: 14, paddingVertical: 12, justifyContent: 'center' },
   anzeige: { flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 3, borderColor: F.tinte, paddingVertical: 6, paddingHorizontal: 4 },
   taste: { height: 50, borderRadius: 18, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
-});
+}));

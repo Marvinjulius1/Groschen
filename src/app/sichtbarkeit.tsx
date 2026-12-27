@@ -7,12 +7,15 @@ import { Fehler, Klein, Wahl } from '@/konto/Teile';
 import type { MeinKonto, Sicht } from '@/konto/typen';
 import { Knopf } from '@/ui/Bausteine';
 import { Seite, zurueck } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { T } from '@/ui/theme';
 
 const WER: Record<Sicht, string> = { alle: 'Alle', follower: 'Follower', niemand: 'Niemand' };
 const WAS = { stadt: ['Deine Stadt', 'Gebäude, Viertel und Deko'], erfolge: ['Deine Abzeichen', 'Alle verdienten und angehefteten'], aktivitaet: ['Neuigkeiten', 'Wenn du etwas gebaut oder ein Abzeichen geholt hast'] } as const;
-export default function Sichtbarkeit() { const { ich } = useKonto(); return ich ? <Regler ich={ich} /> : <Seite titel="Wer sieht was?"><Text style={T.neben}>Moment …</Text></Seite>; }
+export default function Sichtbarkeit() {
+  useThema(); const { ich } = useKonto(); return ich ? <Regler ich={ich} /> : <Seite titel="Wer sieht was?"><Text style={T.neben}>Moment …</Text></Seite>; }
 function Regler({ ich }: { ich: MeinKonto }) {
+  useThema();
   const { setzeIch } = useKonto(), a = useAktion(), [offen, setOffen] = useState(ich.oeffentlich), [sicht, setSicht] = useState(ich.sicht);
   const privat = () => { setOffen(false); setSicht((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, v === 'alle' ? 'follower' : v])) as typeof s); };
   return (

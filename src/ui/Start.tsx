@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { Figur, type Gesicht } from './Figur';
+import { useThema } from '@/ui/Thema';
 import { F } from './theme';
 
 /**
@@ -9,6 +10,7 @@ import { F } from './theme';
  * Groschen zwinkert einmal, dann gibt das Blatt die App frei. Zusammen keine Sekunde, die App lädt darunter weiter.
  */
 export function Start({ onDa, onFrei, onWeg }: { onDa: () => void; onFrei: () => void; onWeg: () => void }) {
+  useThema();
   const [mimik, setMimik] = useState<Gesicht>('neutral');
   const neigt = useSharedValue(0), sicht = useSharedValue(1);
   useEffect(() => {

@@ -10,10 +10,12 @@ import { LOHN_FEST, useStand } from '@/state/stand';
 import { Knopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { Seite, zurueck } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
 /** Kurze Runde für zwischendurch: ein Satz, zwei Knöpfe, eine Erklärung. */
 export default function MythosSeite() {
+  useThema();
   const { stand, tu } = useStand(), g = useGefuehl(), ruhig = useRuhig();
   const [m, setM] = useState(() => mythosHeute(stand.mythen));
   const [wahl, setWahl] = useState<boolean>();
@@ -27,7 +29,7 @@ export default function MythosSeite() {
         <View style={{ alignItems: 'center' }}><BewegteFigur key={`${m.id}${wahl}`} auftritt={wahl === undefined ? 'da' : richtig ? 'faellt' : 'kante'} funken={wahl !== undefined && richtig} groesse={120} mimik={wahl === undefined ? 'denkt' : richtig ? 'froh' : 'frech'} /></View>
         <Text style={[T.titel, { fontSize: 28, lineHeight: 35, textAlign: 'center' }]}>{m.satz}</Text>
         {wahl === undefined ? <View style={{ flexDirection: 'row', gap: 12 }}>
-          {[true, false].map((a) => <Tipp key={String(a)} onPress={() => antworte(a)} style={{ flex: 1, minHeight: 92, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: a ? '#7FDDAA' : '#FFAA9F' }}><Text style={[T.titel, { fontSize: 23 }]}>{a ? 'Stimmt' : 'Quatsch'}</Text></Tipp>)}
+          {[true, false].map((a) => <Tipp key={String(a)} onPress={() => antworte(a)} style={{ flex: 1, minHeight: 92, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: a ? '#7FDDAA' : '#FFAA9F' }}><Text style={[T.titel, { fontSize: 23, color: F.schwarz }]}>{a ? 'Stimmt' : 'Quatsch'}</Text></Tipp>)}
         </View> : <Animated.View entering={ruhig ? undefined : FadeInDown.duration(260)} accessibilityLiveRegion="polite" style={{ backgroundColor: richtig ? F.gruenHell : F.koralleHell, borderRadius: 30, padding: 20, gap: 8 }}>
           <Text style={T.titel}>{richtig ? 'Richtig erkannt.' : 'Reingefallen. Passiert.'}</Text>
           <Text style={T.fett}>{m.wahr ? 'Das stimmt.' : 'Das ist Quatsch.'}</Text>

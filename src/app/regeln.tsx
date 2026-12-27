@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 import { REGELN_STAND } from '@/config/konto';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
 const TEILE: [string, string[]][] = [
@@ -10,6 +11,7 @@ const TEILE: [string, string[]][] = [
   ['Das kannst du jederzeit', ['Alle Daten exportieren.', 'Dein Konto in der App vollständig löschen.', 'Einstellen, wer was sieht.']],
 ];
 export default function Regeln() {
+  useThema();
   return (
     <Seite titel="Regeln und Datenschutz">
       <View style={{ backgroundColor: F.gelbHell, borderRadius: 26, padding: 18, marginBottom: 24 }}><Text style={T.fett}>Entwurf für den Prototyp</Text><Text style={T.neben}>Stand {REGELN_STAND.split('-').reverse().join('.')}. Vor dem Start kommt hier der geprüfte rechtliche Text mit Anbieter und Kontakt hin.</Text></View>

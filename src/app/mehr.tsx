@@ -9,9 +9,11 @@ import { einwohner, useStand } from '@/state/stand';
 import { Zeile } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
 export default function Mehr() {
+  useThema();
   const { stand } = useStand(), { ich } = useKonto();
   const kann = LEKTIONEN.length > 0 && Object.values(stand.stufen).some((s) => s > 0), leute = einwohner(stand);
   const mythen = Object.keys(stand.mythen).length;

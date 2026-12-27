@@ -7,9 +7,11 @@ import { useStand } from '@/state/stand';
 import { Avatar } from '@/ui/Avatar';
 import { Zeile } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { T } from '@/ui/theme';
 
 export default function ProfilSeite() {
+  useThema();
   const { ich } = useKonto(), { stand } = useStand();
   if (!ich) return <Seite titel="Dein Profil"><Zustand mimik="denkt" titel={stand.konto ? 'Dein Profil lädt noch.' : 'Du hast noch kein Konto.'} text={stand.konto ? 'Dafür braucht es kurz Internet.' : undefined} knopf={stand.konto ? undefined : 'Konto anlegen'} onPress={() => router.push('/konto')} /></Seite>;
   return (

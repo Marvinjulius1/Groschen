@@ -3,11 +3,13 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Kopf } from './Bausteine';
+import { useThema } from '@/ui/Thema';
 import { BREITE, F } from './theme';
 
 export const zurueck = () => (router.canGoBack() ? router.back() : router.replace('/'));
 /** Einfache Seite mit Titel und Schließen-Knopf. */
 export function Seite({ titel, children, unten }: { titel: string; children: ReactNode; unten?: ReactNode }) {
+  useThema();
   const r = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>

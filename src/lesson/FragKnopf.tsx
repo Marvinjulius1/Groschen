@@ -1,14 +1,16 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { MARKE } from '@/config/marke';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { Figur } from '@/ui/Figur';
-import { F, schrift } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { F, schrift, stil } from '@/ui/theme';
 
 const KANTE = 4;
 /** Blauer Knopf mit echter Kante. Groschen schaut heraus und duckt sich beim Drücken. winkt = kurz auf sich aufmerksam machen. */
 export function FragKnopf({ onPress, winkt }: { onPress: () => void; winkt?: boolean }) {
+  useThema();
   const g = useGefuehl(), ruhig = useRuhig(), { width } = useWindowDimensions();
   const tief = useSharedValue(0), kopf = useSharedValue(0);
   useEffect(() => {
@@ -24,14 +26,14 @@ export function FragKnopf({ onPress, winkt }: { onPress: () => void; winkt?: boo
       onPressIn={() => { g.tipp(); tief.set(ruhig ? KANTE : withTiming(KANTE, { duration: 60 })); }} onPressOut={() => { tief.set(ruhig ? 0 : withSpring(0, { damping: 12, stiffness: 420, mass: 1 })); }}>
       <View style={st.kante} />
       <Animated.View style={[st.deckel, deckel]}>
-        <Text maxFontSizeMultiplier={1.15} style={[schrift(700), { fontSize: 15.5, color: F.weiss }]}>Frag {width < 370 ? 'mich' : MARKE.figur}</Text>
+        <Text maxFontSizeMultiplier={1.15} style={[schrift(700), { fontSize: 15.5, color: F.rein }]}>Frag {width < 370 ? 'mich' : MARKE.figur}</Text>
       </Animated.View>
       <Animated.View pointerEvents="none" style={[st.kopf, kopfStil]}><Figur groesse={42} mimik="frech" schatten={false} /></Animated.View>
     </Pressable>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   kante: { position: 'absolute', left: 0, right: 0, top: KANTE, bottom: 0, borderRadius: 21, backgroundColor: '#0639AD' },
   deckel: { height: 42, marginBottom: KANTE, borderRadius: 21, backgroundColor: F.blau, paddingLeft: 44, paddingRight: 16, justifyContent: 'center' },
   kopf: { position: 'absolute', left: -1, top: -6 },
-});
+}));

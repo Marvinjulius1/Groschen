@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Share, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { REGELN_STAND } from '@/config/konto';
 import { server } from '@/konto/dienst';
@@ -13,13 +13,15 @@ import { useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Schalter, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { Qr } from '@/ui/Qr';
-import { BREITE, F, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { BREITE, F, T, stil } from '@/ui/theme';
 
 type Schritt = 'email' | 'code' | 'name' | 'avatar' | 'sichtbar' | 'freunde';
 const FOLGE: Schritt[] = ['name', 'avatar', 'sichtbar', 'freunde'];
 const NAME = { frei: undefined, vergeben: 'Der Name ist schon weg.', gesperrt: 'Der Name geht leider nicht. Er darf nicht beleidigen oder offiziell wirken.', form: '3 bis 20 Zeichen: Buchstaben ohne Umlaute, Zahlen, Punkt und Unterstrich.' };
 
 export default function Konto() {
+  useThema();
   const { stand, tu } = useStand(), { ich, schalter, einladung, merkeEinladung, verbinde, setzeIch, netz } = useKonto(), r = useSafeAreaInsets();
   const { schonda } = useLocalSearchParams<{ schonda?: string }>();
   const [schritt, setSchritt] = useState<Schritt>('email'), { laeuft, fehler, los, setFehler } = useAktion();
@@ -100,12 +102,13 @@ export default function Konto() {
       {schritt === 'freunde' && <>
         <Text accessibilityRole="header" style={T.gross}>Deine Stadt ist sicher.</Text>
         <Text style={T.neben}>Magst du jemanden einladen? Zeig den Code oder teile den Link. Geht auch jederzeit später am Bahnhof.</Text>
-        <View style={{ backgroundColor: F.gelb, borderRadius: 34, padding: 24, gap: 12, alignItems: 'center' }}><Qr text={einladungslink(name)} groesse={180} label={`QR-Code zu deiner Stadt, ${name}`} /><Text style={T.titel}>@{name}</Text></View>
+        <View style={{ backgroundColor: F.gelb, borderRadius: 34, padding: 24, gap: 12, alignItems: 'center' }}><Qr text={einladungslink(name)} groesse={180} label={`QR-Code zu deiner Stadt, ${name}`} /><Text style={[T.titel, { color: F.schwarz }]}>@{name}</Text></View>
       </>}
     </Rahmen>
   );
 }
 function Rahmen({ children, oben, unten }: { children: React.ReactNode; oben?: React.ReactNode; unten?: React.ReactNode }) {
+  useThema();
   const r = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={st.seite}>
@@ -115,4 +118,4 @@ function Rahmen({ children, oben, unten }: { children: React.ReactNode; oben?: R
     </KeyboardAvoidingView>
   );
 }
-const st = StyleSheet.create({ seite: { flex: 1, backgroundColor: F.weiss, alignItems: 'center' }, breit: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22 } });
+const st = stil((F) => ({ seite: { flex: 1, backgroundColor: F.weiss, alignItems: 'center' }, breit: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22 } }));

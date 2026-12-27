@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stadt, type Auswahl } from '@/city/Stadt';
-import { WELT } from '@/city/zeichnen';
+import { useNacht } from '@/city/useNacht';
+import { HIMMEL, WELT } from '@/city/zeichnen';
 import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
 import { useKonto } from '@/konto/Konto';
@@ -17,10 +18,12 @@ import { useStand } from '@/state/stand';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf, RundKnopf, Zeichen } from '@/ui/Bausteine';
 import { zurueck } from '@/ui/Seite';
-import { BREITE, F, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { BREITE, F, T, stil } from '@/ui/theme';
 
 /** Zu Besuch in einer anderen Stadt: ansehen ja, verändern nein. */
 export default function Besuch() {
+  useThema();
   const { stand } = useStand(), { merkeEinladung } = useKonto(), r = useSafeAreaInsets();
   const name = String(useLocalSearchParams<{ name: string }>().name ?? '').replace(/^@/, '').toLowerCase(), gueltig = /^[a-z0-9_.]{3,20}$/.test(name);
   useEffect(() => { if (!stand.konto && gueltig) merkeEinladung(name); }, [stand.konto, gueltig, name, merkeEinladung]);
@@ -37,15 +40,17 @@ export default function Besuch() {
   );
 }
 function Drin({ name }: { name: string }) {
+  useThema();
   const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width } = useWindowDimensions(), r = useSafeAreaInsets();
-  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), a = useAktion();
+  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), a = useAktion(), nacht = useNacht();
   if (!p) return <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>{!laedt && !fehler ? <Zustand mimik="denkt" titel="Hier wohnt niemand." text="Vielleicht hat sich der Name geändert. Oder das Konto gibt es nicht mehr." knopf="Zurück" onPress={zurueck} /> : <Laden fehler={fehler} neu={neu} was="Der Zug rollt los." />}</View>;
+  const himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const wer = p.anzeige ?? `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
   return (
     <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
-      {p.stufen ? <View style={{ width: '100%', backgroundColor: F.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
-        : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: F.wiese }} />}
+      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
+        : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: himmel.wiese }} />}
       <View style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <Avatar a={p.avatar} groesse={92} />
@@ -67,6 +72,7 @@ function Drin({ name }: { name: string }) {
   );
 }
 function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Promise<unknown>) => Promise<boolean> }) {
+  useThema();
   const [teil, setTeil] = useState<'menue' | 'melden' | 'gemeldet'>('menue'), [grund, setGrund] = useState<Meldegrund>();
   if (teil === 'gemeldet') return <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>Danke für den Hinweis.</Text><Text style={T.neben}>Wir schauen es uns an. {wer} erfährt nicht, wer gemeldet hat.</Text><Knopf text={`${wer} auch blockieren`} onPress={async () => { if (await tu(() => server.blockieren(p.id))) zurueck(); }} /></View>;
   if (teil === 'melden') return (
@@ -86,8 +92,8 @@ function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Prom
     </View>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   breit: { width: '100%', maxWidth: BREITE, alignSelf: 'center', paddingHorizontal: 22 },
   blatt: { backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, marginTop: -40, paddingTop: 24, gap: 20 },
   haus: { backgroundColor: F.feld, borderRadius: 26, padding: 18, gap: 3 },
-});
+}));

@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, View, type AccessibilityState, type StyleP
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
-import { F, T } from './theme';
+import { useThema } from '@/ui/Thema';
+import { F, T, stil } from './theme';
 
 /** Grundknopf: gibt beim Drücken nach und federt zurück. */
 export function Tipp({ onPress, children, style, label, role = 'button', state, disabled, hitSlop }: {
@@ -22,6 +23,7 @@ export function Tipp({ onPress, children, style, label, role = 'button', state, 
   );
 }
 export function Knopf({ text, onPress, art = 'voll', disabled, style }: { text: string; onPress: () => void; art?: 'voll' | 'leise'; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
+  useThema();
   return (
     <Tipp onPress={onPress} disabled={disabled} style={[st.knopf, art === 'leise' && st.leise, disabled && st.aus, style]}>
       <Text style={[T.fett, { textAlign: 'center', color: disabled ? F.grau : art === 'voll' ? F.weiss : F.tinte }]}>{text}</Text>
@@ -38,12 +40,15 @@ export function Zeichen({ name, groesse = 24, farbe = F.tinte }: { name: keyof t
   return <Svg width={groesse} height={groesse} viewBox="0 0 24 24" aria-hidden><Path d={PFADE[name]} stroke={farbe} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg>;
 }
 export function RundKnopf({ name, label, onPress, leer }: { name: keyof typeof PFADE; label: string; onPress: () => void; leer?: boolean }) {
+  useThema();
   return <Tipp onPress={onPress} label={label} style={[st.rund, leer && { backgroundColor: 'transparent' }]}><Zeichen name={name} groesse={22} /></Tipp>;
 }
 export function MiniMuenze({ groesse = 20 }: { groesse?: number }) {
+  useThema();
   return <Svg width={groesse} height={groesse} viewBox="0 0 20 20" aria-hidden><Rect x={3} y={1} width={17} height={18} rx={9} fill="#E88700" /><Rect x={0} y={1} width={17.5} height={18} rx={9} fill={F.gelb} /></Svg>;
 }
 export function Kopf({ titel, onZurueck }: { titel: string; onZurueck: () => void }) {
+  useThema();
   return (
     <View style={{ gap: 14, marginBottom: 18 }}>
       <View style={{ marginLeft: -10, alignSelf: 'flex-start' }}><RundKnopf name="zu" label="Schließen" onPress={onZurueck} leer /></View>
@@ -53,26 +58,28 @@ export function Kopf({ titel, onZurueck }: { titel: string; onZurueck: () => voi
 }
 /** Zeile mit Schalter. */
 export function Schalter({ titel, text, an, onPress, disabled }: { titel: string; text?: string; an: boolean; onPress: () => void; disabled?: boolean }) {
+  useThema();
   return (
     <Tipp role="switch" state={{ checked: an }} label={titel} onPress={onPress} disabled={disabled} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, borderBottomWidth: 1, borderColor: F.linie }}>
       <View style={{ flex: 1 }}><Text style={T.fett}>{titel}</Text>{text && <Text style={T.klein}>{text}</Text>}</View>
-      <View style={{ width: 58, height: 34, borderRadius: 17, padding: 4, backgroundColor: an ? F.gruen : '#8A919B', alignItems: an ? 'flex-end' : 'flex-start' }}><View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: F.weiss }} /></View>
+      <View style={{ width: 58, height: 34, borderRadius: 17, padding: 4, backgroundColor: an ? F.gruen : F.rand, alignItems: an ? 'flex-end' : 'flex-start' }}><View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: F.rein }} /></View>
     </Tipp>
   );
 }
 /** Zeile, die irgendwohin führt. */
 export function Zeile({ titel, text, onPress, aus, marke }: { titel: string; text?: string; onPress: () => void; aus?: boolean; marke?: number }) {
+  useThema();
   return (
     <Tipp disabled={aus} onPress={onPress} style={{ minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderColor: F.linie, paddingVertical: 12 }}>
       <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 20, lineHeight: 26 }, aus && { color: F.grau }]}>{titel}</Text>{text && <Text style={T.klein}>{text}</Text>}</View>
-      {!!marke && <View style={{ minWidth: 30, height: 30, borderRadius: 15, paddingHorizontal: 9, backgroundColor: F.gelb, alignItems: 'center', justifyContent: 'center' }}><Text style={[T.fett, { fontSize: 16 }]}>{marke}</Text></View>}
+      {!!marke && <View style={{ minWidth: 30, height: 30, borderRadius: 15, paddingHorizontal: 9, backgroundColor: F.gelb, alignItems: 'center', justifyContent: 'center' }}><Text style={[T.fett, { fontSize: 16, color: F.schwarz }]}>{marke}</Text></View>}
       {!aus && <Zeichen name="weiter" groesse={22} farbe={F.grau} />}
     </Tipp>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   knopf: { minHeight: 56, borderRadius: 28, backgroundColor: F.tinte, justifyContent: 'center', paddingHorizontal: 22, paddingVertical: 12 },
   leise: { backgroundColor: F.feld },
   aus: { backgroundColor: F.feld },
   rund: { width: 44, height: 44, borderRadius: 22, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
-});
+}));

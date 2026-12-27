@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInRight, SlideInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MARKE } from '@/config/marke';
@@ -19,7 +19,8 @@ import { belohnung, LOHN_FEST, useStand, type Modus } from '@/state/stand';
 import { Knopf, MiniMuenze, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
-import { BREITE, F, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { BREITE, F, T, stil } from '@/ui/theme';
 
 export default function LektionSeite() {
   const p = useLocalSearchParams<{ id: string; modus?: Modus }>();
@@ -41,6 +42,7 @@ export default function LektionSeite() {
 const AUF = 240, LOS = 190;
 /** Ohne l ist es der Übungsmix aus mehreren Lektionen. */
 function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan: Schritt[]; i: number } }) {
+  useThema();
   const g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets(), { tu } = useStand();
   const [plan, setPlan] = useState(anfang.plan);
   const [i, setI] = useState(anfang.i);
@@ -118,13 +120,15 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
   );
 }
 function Fortschritt({ teil }: { teil: number }) {
+  useThema();
   const ruhig = useRuhig(), w = useSharedValue(teil);
   useEffect(() => { w.value = ruhig ? teil : withTiming(teil, { duration: 350 }); }, [teil, ruhig, w]);
   const stil = useAnimatedStyle(() => ({ width: `${Math.max(3, w.value * 100)}%` }));
-  return <View accessibilityRole="progressbar" accessibilityLabel="Fortschritt" accessibilityValue={{ min: 0, max: 100, now: Math.round(teil * 100) }} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: '#E8EAED', overflow: 'hidden' }}><Animated.View style={[{ height: 8, borderRadius: 4, backgroundColor: F.gruen }, stil]} /></View>;
+  return <View accessibilityRole="progressbar" accessibilityLabel="Fortschritt" accessibilityValue={{ min: 0, max: 100, now: Math.round(teil * 100) }} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: F.linie, overflow: 'hidden' }}><Animated.View style={[{ height: 8, borderRadius: 4, backgroundColor: F.gruen }, stil]} /></View>;
 }
 
 function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
+  useThema();
   const { stand, tu } = useStand(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   // Die Belohnung wird einmal berechnet und sofort gespeichert. So geht sie auch mit der Zurück-Taste nicht verloren.
   const [b] = useState(() => (l ? belohnung(stand, l.id, modus) : { gebaeude: undefined, alt: 0, neu: 0, groschen: LOHN_FEST.mix }));
@@ -166,7 +170,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
     </View>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   neu: { flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.weiss, borderRadius: 28, padding: 18 },
   leiste: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 12 },
   fuss: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingTop: 10 },
@@ -174,4 +178,4 @@ const st = StyleSheet.create({
   loesung: { backgroundColor: F.weiss, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 13, marginTop: 4 },
   sitzt: { position: 'absolute', right: 26 },
   lohn: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.weiss, borderRadius: 28, paddingHorizontal: 22, height: 56 },
-});
+}));

@@ -3,9 +3,11 @@ import { SPIELBAR, lektion } from '@/content';
 import { useStand } from '@/state/stand';
 import { Mission } from '@/ui/Mission';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { T } from '@/ui/theme';
 
 export default function Missionen() {
+  useThema();
   const { stand } = useStand();
   const da = SPIELBAR.filter((g) => stand.stufen[g.id] > 0 && lektion(g.lektion)?.mission);
   const sortiert = [...da].sort((a, b) => Number(stand.missionen.includes(a.lektion!)) - Number(stand.missionen.includes(b.lektion!)));

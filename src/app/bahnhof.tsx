@@ -15,11 +15,13 @@ import { Avatar } from '@/ui/Avatar';
 import { Knopf, Tipp, Zeichen, Zeile } from '@/ui/Bausteine';
 import { Qr } from '@/ui/Qr';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
 
-const Titel = ({ text }: { text: string }) => <Text accessibilityRole="header" style={[T.titel, { marginTop: 30, marginBottom: 6 }]}>{text}</Text>;
+const Titel = ({ text }: { text: string }) => { useThema(); return <Text accessibilityRole="header" style={[T.titel, { marginTop: 30, marginBottom: 6 }]}>{text}</Text>; };
 
 export default function Bahnhof() {
+  useThema();
   const { ich, abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion();
   const [code, setCode] = useState(false), [gewaehlt, setListe] = useState<'ich_folge' | 'follower'>();
   useFocusEffect(useCallback(() => { neu(); }, [neu]));
@@ -68,13 +70,14 @@ export default function Bahnhof() {
   );
 }
 function Suche() {
+  useThema();
   const [name, setName] = useState(''), [leer, setLeer] = useState(false), a = useAktion(), n = name.trim().replace(/^@/, '').toLowerCase();
   const los = () => a.los(async () => { setLeer(false); if (await server.profil(n)) { setName(''); besuche(n); } else setLeer(true); });
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
         <View style={{ flex: 1 }}><Feld titel="Nutzername" value={name} onChangeText={(x) => { setName(x); setLeer(false); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" placeholder="Genauer Name" onSubmitEditing={() => n.length > 2 && los()} returnKeyType="search" /></View>
-        <Tipp label="Suchen" disabled={a.laeuft || n.length < 3} onPress={los} style={{ width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: n.length < 3 ? '#C9CED4' : F.blau }}><Zeichen name="suche" farbe={F.weiss} /></Tipp>
+        <Tipp label="Suchen" disabled={a.laeuft || n.length < 3} onPress={los} style={{ width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: n.length < 3 ? F.matt : F.blau }}><Zeichen name="suche" farbe={F.rein} /></Tipp>
       </View>
       {leer && <Text accessibilityLiveRegion="polite" style={T.neben}>Unter diesem Namen haben wir niemanden gefunden. Stimmt jeder Buchstabe?</Text>}
       <Fehler f={a.fehler} />
@@ -83,13 +86,14 @@ function Suche() {
 }
 /** Eine Neuigkeit als Postkarte mit Briefmarke. */
 function Postkarte({ n, onReaktion }: { n: Neuigkeit; onReaktion: (w: Reaktion) => void }) {
+  useThema();
   const e = n.art === 'erfolg' ? ERFOLGE.find((x) => x.id === n.ref) : undefined, g = gebaeude(n.ref);
   return (
     <View style={{ borderWidth: 2, borderColor: F.linie, borderRadius: 28, padding: 16, gap: 12, marginTop: 10 }}>
       <Tipp onPress={() => besuche(n.von.username)} label={`${n.von.anzeige ?? n.von.username} ${wasPassiert(n)}. Besuchen`} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
         <Avatar a={n.von.avatar} groesse={48} />
         <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 24 }]}><Text style={T.fett}>{n.von.anzeige ?? n.von.username}</Text> {wasPassiert(n)}</Text>
-        {e ? <Abzeichen e={e} groesse={56} /> : <View style={{ width: 46, height: 54, borderRadius: 8, backgroundColor: FARBE[g?.farbe ?? 'blau'], alignItems: 'center', justifyContent: 'center' }}><Zeichen name={n.art === 'fertig' ? 'haken' : 'plus'} farbe={g?.farbe === 'gelb' ? F.tinte : F.weiss} /></View>}
+        {e ? <Abzeichen e={e} groesse={56} /> : <View style={{ width: 46, height: 54, borderRadius: 8, backgroundColor: FARBE[g?.farbe ?? 'blau'], alignItems: 'center', justifyContent: 'center' }}><Zeichen name={n.art === 'fertig' ? 'haken' : 'plus'} farbe={g?.farbe === 'gelb' ? F.schwarz : F.rein} /></View>}
       </Tipp>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{(Object.keys(REAKTION) as Reaktion[]).map((w) => <Klein key={w} text={REAKTION[w]} an={n.meine === w} onPress={() => onReaktion(w)} />)}</View>
     </View>

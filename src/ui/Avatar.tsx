@@ -10,9 +10,9 @@ const DUNKEL = '#1B2027';
 const HUT: Record<AvatarBau['hut'], ReactNode> = {
   ohne: null,
   kappe: <><Path d="M20 34 Q24 0 58 0 Q92 0 95 34 Z" fill={F.koralle} /><Path d="M20 34 Q24 0 58 0 Q42 6 40 34 Z" fill="#FF8A7B" /><Path d="M54 27 H100 Q122 28 121 38 Q120 42 113 41 L54 38 Z" fill="#C93624" /></>,
-  muetze: <><Path d="M17 38 Q18 -6 57 -6 Q96 -6 97 38 Z" fill={F.blau} /><Path d="M38 34 Q38 6 50 -4 M58 34 V-5 M77 34 Q77 6 65 -4" stroke="#0A3FBF" strokeWidth={4} fill="none" /><Rect x={12} y={27} width={90} height={16} rx={8} fill="#8DB6FF" /><Circle cx={57} cy={-9} r={10} fill={F.weiss} /></>,
+  muetze: <><Path d="M17 38 Q18 -6 57 -6 Q96 -6 97 38 Z" fill={F.blau} /><Path d="M38 34 Q38 6 50 -4 M58 34 V-5 M77 34 Q77 6 65 -4" stroke="#0A3FBF" strokeWidth={4} fill="none" /><Rect x={12} y={27} width={90} height={16} rx={8} fill="#8DB6FF" /><Circle cx={57} cy={-9} r={10} fill={F.rein} /></>,
   kopfhoerer: <><Path d="M10 58 Q8 4 57 4 Q106 4 104 58" stroke={DUNKEL} strokeWidth={8} fill="none" strokeLinecap="round" /><Rect x={0} y={44} width={20} height={36} rx={10} fill={F.gruen} /><Rect x={94} y={44} width={20} height={36} rx={10} fill="#00743B" /></>,
-  blume: <><Path d="M84 22 Q92 30 88 38" stroke="#12A35C" strokeWidth={5} fill="none" strokeLinecap="round" />{[0, 72, 144, 216, 288].map((w) => <Circle key={w} cx={84 + 10 * Math.sin((w * Math.PI) / 180)} cy={12 - 10 * Math.cos((w * Math.PI) / 180)} r={8.5} fill={F.weiss} />)}<Circle cx={84} cy={12} r={6.5} fill={F.koralle} /></>,
+  blume: <><Path d="M84 22 Q92 30 88 38" stroke="#12A35C" strokeWidth={5} fill="none" strokeLinecap="round" />{[0, 72, 144, 216, 288].map((w) => <Circle key={w} cx={84 + 10 * Math.sin((w * Math.PI) / 180)} cy={12 - 10 * Math.cos((w * Math.PI) / 180)} r={8.5} fill={F.rein} />)}<Circle cx={84} cy={12} r={6.5} fill={F.koralle} /></>,
   brille: <G stroke={DUNKEL} strokeWidth={5} fill="#FFFFFF" fillOpacity={0.35}><Circle cx={46} cy={56} r={15} /><Circle cx={75} cy={56} r={15} /><Path d="M10 52 L31 54 M90 54 L104 51" fill="none" /></G>,
   helm: <><Path d="M16 36 Q18 -2 57 -2 Q96 -2 98 36 Z" fill={F.gelb} /><Path d="M46 34 V0 Q57 -7 68 0 V34 Z" fill="#FFE066" /><Rect x={8} y={29} width={98} height={12} rx={6} fill="#E88700" /></>,
 };

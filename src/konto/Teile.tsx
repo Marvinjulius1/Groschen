@@ -1,8 +1,9 @@
 /** Bausteine für alles rund um Konten und Freunde. */
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
-import { FARBE, F, schrift, T } from '@/ui/theme';
+import { Text, TextInput, View, type TextInputProps } from 'react-native';
+import { useThema } from '@/ui/Thema';
+import { FARBE, F, schrift, T, stil } from '@/ui/theme';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { Figur, type Gesicht } from '@/ui/Figur';
@@ -12,18 +13,20 @@ import { FARBEN, GESICHTER, HUETE, type AvatarBau, type Karte } from './typen';
 export const besuche = (name: string) => router.push({ pathname: '/besuch/[name]', params: { name } });
 
 export function Feld({ titel, hinweis, fehler, ...rest }: TextInputProps & { titel: string; hinweis?: string; fehler?: string }) {
+  useThema();
   return (
     <View style={{ gap: 7 }}>
       <Text style={T.fett}>{titel}</Text>
-      <TextInput accessibilityLabel={titel} placeholderTextColor={F.grau} {...rest} style={[st.feld, !!fehler && { borderColor: '#C22A18' }, rest.style]} />
-      {(fehler || hinweis) && <Text accessibilityLiveRegion="polite" style={[T.klein, !!fehler && { color: '#B02513' }]}>{fehler ?? hinweis}</Text>}
+      <TextInput accessibilityLabel={titel} placeholderTextColor={F.grau} {...rest} style={[st.feld, !!fehler && { borderColor: F.rotText }, rest.style]} />
+      {(fehler || hinweis) && <Text accessibilityLiveRegion="polite" style={[T.klein, !!fehler && { color: F.rotText }]}>{fehler ?? hinweis}</Text>}
     </View>
   );
 }
-export const Fehler = ({ f }: { f?: KontoFehler }) => f ? <View accessibilityLiveRegion="polite" accessibilityRole="alert" style={st.fehler}><Text style={T.text}>{f.text}</Text></View> : null;
+export const Fehler = ({ f }: { f?: KontoFehler }) => { useThema(); return f ? <View accessibilityLiveRegion="polite" accessibilityRole="alert" style={st.fehler}><Text style={T.text}>{f.text}</Text></View> : null; };
 
 /** Eine Figur, ein Satz, höchstens ein Knopf. Für leere, ladende und gestörte Seiten. */
 export function Zustand({ mimik, titel, text, knopf, onPress }: { mimik: Gesicht; titel: string; text?: string; knopf?: string; onPress?: () => void }) {
+  useThema();
   return (
     <View style={{ alignItems: 'center', gap: 10, paddingVertical: 26 }}>
       <Figur groesse={104} mimik={mimik === 'zwinkert' ? 'frech' : mimik} />
@@ -39,6 +42,7 @@ export function Laden({ fehler, neu, was }: { fehler?: KontoFehler; neu: () => v
   return <Zustand mimik="denkt" titel={fehler.art === 'offline' ? 'Du bist gerade offline.' : 'Hier klemmt etwas.'} text={fehler.art === 'offline' ? 'Lernen geht trotzdem. Freunde siehst du, sobald du wieder Netz hast.' : fehler.text} knopf="Noch mal versuchen" onPress={neu} />;
 }
 export function Person({ p, rechts, unter, onPress }: { p: Karte; rechts?: ReactNode; unter?: string; onPress?: () => void }) {
+  useThema();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8 }}>
       <Tipp onPress={onPress ?? (() => besuche(p.username))} label={`${p.anzeige ?? p.username} besuchen`} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 58 }}>
@@ -49,11 +53,12 @@ export function Person({ p, rechts, unter, onPress }: { p: Karte; rechts?: React
     </View>
   );
 }
-export const Klein = ({ text, onPress, voll, label, an }: { text: string; onPress: () => void; voll?: boolean; label?: string; an?: boolean }) => (
-  <Tipp onPress={onPress} label={label} state={an === undefined ? undefined : { selected: an }} style={[st.klein, voll && { backgroundColor: F.tinte }, an && { backgroundColor: F.gelb }]}><Text style={[T.fett, { fontSize: 16 }, voll && { color: F.weiss }]}>{text}</Text></Tipp>
-);
+export const Klein = ({ text, onPress, voll, label, an }: { text: string; onPress: () => void; voll?: boolean; label?: string; an?: boolean }) => { useThema(); return (
+  <Tipp onPress={onPress} label={label} state={an === undefined ? undefined : { selected: an }} style={[st.klein, voll && { backgroundColor: F.tinte }, an && { backgroundColor: F.gelb }]}><Text style={[T.fett, { fontSize: 16 }, voll && { color: F.weiss }, an && { color: F.schwarz }]}>{text}</Text></Tipp>
+); };
 /** Auswahl mit Erklärung, eine von mehreren. */
 export function Wahl({ titel, text, an, onPress, disabled }: { titel: string; text?: string; an: boolean; onPress: () => void; disabled?: boolean }) {
+  useThema();
   return (
     <Tipp role="radio" state={{ checked: an }} label={text ? `${titel}. ${text}` : titel} disabled={disabled} onPress={onPress} style={[st.wahl, an && { borderColor: F.tinte, backgroundColor: F.gruenHell }]}>
       <View style={{ flex: 1, gap: 2 }}><Text style={[T.fett, disabled && { color: F.grau }]}>{titel}</Text>{text && <Text style={T.neben}>{text}</Text>}</View>
@@ -62,6 +67,7 @@ export function Wahl({ titel, text, an, onPress, disabled }: { titel: string; te
   );
 }
 export function Haken({ an, onPress, children, label }: { an: boolean; onPress: () => void; children: ReactNode; label: string }) {
+  useThema();
   return (
     <Tipp role="checkbox" state={{ checked: an }} label={label} onPress={onPress} style={{ flexDirection: 'row', gap: 13, alignItems: 'center', minHeight: 48 }}>
       <View style={[st.punkt, { borderRadius: 9 }, an && { backgroundColor: F.tinte, borderColor: F.tinte }]}>{an && <Zeichen name="haken" groesse={18} farbe={F.weiss} />}</View>
@@ -74,6 +80,7 @@ const GESICHT = { neutral: 'Ruhig', froh: 'Froh', frech: 'Frech', denkt: 'Denkt'
 const FARBNAME = { gelb: 'Gelb', gruen: 'Grün', blau: 'Blau', koralle: 'Koralle', rosa: 'Rosa' };
 const FAECHER = { hut: 'Dazu', gesicht: 'Gesicht', farbe: 'Münze', grund: 'Hintergrund' } as const;
 export function Baukasten({ a, onChange }: { a: AvatarBau; onChange: (a: AvatarBau) => void }) {
+  useThema();
   const [fach, setFach] = useState<keyof typeof FAECHER>('hut');
   const teile: { wert: AvatarBau; name: string; an: boolean }[] = fach === 'hut' ? HUETE.map((hut) => ({ wert: { ...a, hut }, name: HUT[hut], an: a.hut === hut }))
     : fach === 'gesicht' ? GESICHTER.map((gesicht) => ({ wert: { ...a, gesicht }, name: GESICHT[gesicht], an: a.gesicht === gesicht }))
@@ -92,11 +99,11 @@ export function Baukasten({ a, onChange }: { a: AvatarBau; onChange: (a: AvatarB
     </View>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   feld: { minHeight: 58, borderRadius: 22, borderWidth: 2, borderColor: 'transparent', backgroundColor: F.feld, paddingHorizontal: 18, fontSize: 19, color: F.tinte, ...schrift(500) },
   fehler: { backgroundColor: F.koralleHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 14 },
   klein: { minHeight: 46, borderRadius: 23, paddingHorizontal: 17, backgroundColor: F.feld, justifyContent: 'center' },
   wahl: { flexDirection: 'row', gap: 12, alignItems: 'center', borderWidth: 2, borderColor: F.linie, borderRadius: 26, paddingHorizontal: 18, paddingVertical: 16 },
-  punkt: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: '#8A919B', alignItems: 'center', justifyContent: 'center' },
+  punkt: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: F.rand, alignItems: 'center', justifyContent: 'center' },
   teil: { padding: 5, borderRadius: 40, borderWidth: 3, borderColor: 'transparent' },
-});
+}));

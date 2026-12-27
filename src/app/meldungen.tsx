@@ -7,10 +7,12 @@ import { GRUND } from '@/konto/worte';
 import { Knopf } from '@/ui/Bausteine';
 import { Qr } from '@/ui/Qr';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
 /** Nur für das Team. Die Rechte prüft der Server: Eintrag in intern.admins und zweiter Faktor. */
 export default function Meldungen() {
+  useThema();
   const l = useLaden(async () => { try { return { liste: await server.meldungen() }; } catch (e) { if (alsFehler(e).art === 'zweiter_faktor') return { faktor: await server.faktor() }; throw e; } });
   const a = useAktion(), [code, setCode] = useState(''), d = l.daten;
   if (!d) return <Seite titel="Meldungen"><Laden fehler={l.fehler} neu={l.neu} was="Wird geladen" /></Seite>;

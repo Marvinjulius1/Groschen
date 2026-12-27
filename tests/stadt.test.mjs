@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
+import { beleuchtet, DREHT, GROSS, zeichneAuto, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, zeichneStrasse } from '@/city/zeichnen';
+import { bisWechsel, istNacht, jahreszeit } from '@/city/zeit';
+import { ergaenzt, START, weiter } from '@/state/regeln';
+
+const um = (h, m = 0, s = 0) => new Date(2026, 11, 27, h, m, s);
+test('Tag ist von 8:00 bis 17:59 Uhr', () => {
+  for (const [h, m, soll] of [[0, 0, true], [7, 59, true], [8, 0, false], [12, 0, false], [17, 59, false], [18, 0, true], [23, 59, true]]) assert.equal(istNacht(um(h, m)), soll, `${h}:${m}`);
+});
+test('der nächste Wechsel wird genau getroffen, auch über Mitternacht', () => {
+  for (const d of [um(7, 59, 30), um(8), um(17, 30), um(18), um(23, 15)]) {
+    const w = new Date(d.getTime() + bisWechsel(d));
+    assert.equal(istNacht(w), !istNacht(d)); assert.equal(istNacht(new Date(w - 1000)), istNacht(d));
+  }
+});
+test('Jahreszeiten', () => assert.deepEqual([0, 3, 6, 9, 11].map((m) => jahreszeit(new Date(2026, m, 15))), ['winter', 'fruehling', 'sommer', 'herbst', 'winter']));
+
+const alles = () => [...zeichneBoden({}, ['bank']), ...VIERTEL.flatMap((v, k) => [...v.gebaeude.flatMap((g) => [0, 1, 2, 3].flatMap((s) => zeichneGebaeude(k, g, s))), ...zeichneStrasse(k, true)]),
+  ...DEKO.flatMap((d) => { const k = VIERTEL.findIndex((v) => v.id === d.viertel); return d.haus ? zeichneDach(k, GEBAEUDE.find((g) => g.id === d.haus), 3, d.art, d.farbe) : zeichneDeko(k, d); }),
+  ...Object.keys(DREHT).flatMap((a) => zeichneRad(a, 'koralle')), ...zeichneAuto('x', 1, 'blau', true), ...zeichneAuto('y', -1, 'gelb', false)];
+test('jede Zeichnung ist bei Tag und Nacht gültig', () => {
+  for (const nacht of [false, true]) for (const f of beleuchtet(alles(), nacht)) {
+    assert.doesNotMatch(f.d, /NaN|undefined|Infinity/);
+    for (const c of [f.f, f.s]) if (c) assert.match(c, /^(#[0-9a-f]{6}|none|schein)$/i);
+  }
+});
+test('Lampen sind am Tag aus, nachts brennt Licht nur in gebauten Häusern', () => {
+  assert.ok(!beleuchtet(alles(), false).some((f) => f.f === 'schein'));
+  const licht = (s) => zeichneGebaeude(1, VIERTEL[1].gebaeude[0], s).filter((f) => f.licht).length;
+  assert.equal(licht(0), 0); assert.ok(licht(1) > 0);
+});
+test('jede Deko ist sichtbar gezeichnet, große gibt es je Viertel höchstens einmal', () => {
+  for (const d of DEKO) if (d.art !== 'platz' && !d.haus) assert.ok(zeichneDeko(0, d).length, d.id);
+  for (const v of VIERTEL) assert.ok(DEKO.filter((d) => d.viertel === v.id && GROSS.includes(d.art)).length <= 1);
+});
+test('Aussehen: Standard ist wie das Handy, alte Stände und Neustart behalten die Wahl', () => {
+  assert.equal(ergaenzt({ einstellungen: { ton: false } }).einstellungen.aussehen, 'auto');
+  const s = weiter(START, { t: 'aussehen', wert: 'dunkel' });
+  assert.equal(s.einstellungen.aussehen, 'dunkel'); assert.equal(weiter(s, { t: 'neustart' }).einstellungen.aussehen, 'dunkel');
+});

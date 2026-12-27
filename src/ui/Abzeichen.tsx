@@ -1,6 +1,7 @@
 import Svg, { G, Path } from 'react-native-svg';
 import type { Erfolg, Zeichnung } from '@/state/erfolge';
 import { misch } from '@/city/zeichnen';
+import { useThema } from '@/ui/Thema';
 import { F, FARBE } from './theme';
 
 const bogen = (n: number, r1: number, r2: number) => {
@@ -39,8 +40,9 @@ const MOTIV: Record<Zeichnung, { d: string; f?: 'w' | 't' | 'h'; s?: 'w' | 't'; 
 };
 /** offen: noch nicht verdient. Das Motiv ist zu sehen, aber ohne Farbe. */
 export function Abzeichen({ e, groesse = 92, offen }: { e: Erfolg; groesse?: number; offen?: boolean }) {
-  const c = offen ? '#E4E8EC' : FARBE[e.farbe], rand = offen ? '#CDD4DA' : misch(FARBE[e.farbe], '#0b1a4a', 0.24);
-  const ton = { w: F.weiss, t: offen ? '#B4BDC6' : F.tinte, h: misch(c, '#ffffff', 0.55) };
+  useThema();
+  const c = offen ? F.linie : FARBE[e.farbe], rand = offen ? F.matt : misch(FARBE[e.farbe], '#0b1a4a', 0.24);
+  const ton = { w: offen ? F.weiss : F.rein, t: offen ? F.rand : F.schwarz, h: misch(c, '#ffffff', 0.55) };
   return (
     <Svg width={groesse} height={groesse} viewBox="0 0 102 98" aria-hidden>
       <G transform="translate(5 3)"><Path d={FORM[e.form]} fill={rand} /></G>

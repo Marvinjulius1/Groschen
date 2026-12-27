@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fragDienst, type FragAntwort } from '@/ask/dienst';
 import { MARKE } from '@/config/marke';
@@ -9,10 +9,12 @@ import { KI_FRAGEN_FREI, kiUebrig, useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
-import { BREITE, F, schrift, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { BREITE, F, schrift, T, stil } from '@/ui/theme';
 
 interface Runde { frage: string; antwort?: FragAntwort; fehler?: boolean }
 export default function Frag() {
+  useThema();
   const { lektion } = useLocalSearchParams<{ lektion?: string }>();
   const { stand, tu } = useStand(), r = useSafeAreaInsets();
   const [runden, setRunden] = useState<Runde[]>([]), [text, setText] = useState(''), [wartet, setWartet] = useState(false);
@@ -33,7 +35,7 @@ export default function Frag() {
       <View style={[st.kopf, { paddingTop: Math.max(r.top, 14) }]}>
         <View style={{ marginLeft: -10 }}><RundKnopf name="zu" label="Zurück zur Lektion" onPress={zurueck} leer /></View>
         <Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>Frag {MARKE.figur}</Text>
-        {fragDienst.quelle === 'demo' && <View style={st.demo}><Text style={[T.fett, { fontSize: 15 }]}>Demo</Text></View>}
+        {fragDienst.quelle === 'demo' && <View style={st.demo}><Text style={[T.fett, { fontSize: 15, color: F.schwarz }]}>Demo</Text></View>}
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 10, gap: 18 }} onContentSizeChange={() => { if (runden.length) rolle.current?.scrollToEnd({ animated: true }); }}>
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
@@ -57,14 +59,14 @@ export default function Frag() {
       <View style={[st.fuss, { paddingBottom: Math.max(r.bottom, 14) }]}>
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
           <TextInput value={text} onChangeText={setText} onSubmitEditing={() => stelle(text)} editable={uebrig > 0} placeholder="Deine Frage" placeholderTextColor={F.grau} accessibilityLabel="Deine Frage" returnKeyType="send" maxLength={200} style={st.eingabe} />
-          <Tipp onPress={() => stelle(text)} disabled={!text.trim() || wartet || uebrig === 0} label="Frage senden" style={[st.senden, !text.trim() && { backgroundColor: '#C9CED4' }]}><Zeichen name="senden" farbe={F.weiss} /></Tipp>
+          <Tipp onPress={() => stelle(text)} disabled={!text.trim() || wartet || uebrig === 0} label="Frage senden" style={[st.senden, !text.trim() && { backgroundColor: F.matt }]}><Zeichen name="senden" farbe={F.rein} /></Tipp>
         </View>
         <Text style={[T.klein, { textAlign: 'center' }]}>Noch {uebrig} von {KI_FRAGEN_FREI} Fragen heute. Keine Anlage-, Steuer- oder Rechtsberatung.</Text>
       </View>
     </KeyboardAvoidingView>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   kopf: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 6 },
   demo: { backgroundColor: F.gelb, borderRadius: 16, paddingHorizontal: 13, height: 32, justifyContent: 'center' },
   ich: { alignSelf: 'flex-end', maxWidth: '86%', backgroundColor: F.tinte, borderRadius: 24, borderBottomRightRadius: 8, paddingHorizontal: 17, paddingVertical: 12 },
@@ -74,4 +76,4 @@ const st = StyleSheet.create({
   fuss: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingTop: 10, gap: 8 },
   eingabe: { flex: 1, minWidth: 0, height: 54, borderRadius: 27, backgroundColor: F.feld, paddingHorizontal: 20, fontSize: 18, color: F.tinte, ...schrift(500) },
   senden: { width: 54, height: 54, borderRadius: 27, backgroundColor: F.blau, alignItems: 'center', justifyContent: 'center' },
-});
+}));

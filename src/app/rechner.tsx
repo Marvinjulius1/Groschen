@@ -5,6 +5,7 @@ import { kredit, sozialabgaben, sparMonate, sparplan } from '@/tools/rechnen';
 import { Tipp } from '@/ui/Bausteine';
 import { Regler } from '@/ui/Regler';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { BREITE, F, passend, T } from '@/ui/theme';
 
 const euro = (n: number) => `${alsEuro(Math.round(n)).replace(',00', '')}\u00a0€`, cent = (n: number) => `${alsEuro(n)}\u00a0€`;
@@ -13,6 +14,7 @@ const ARTEN = { ziel: 'Sparziel', zins: 'Zinseszins', kredit: 'Kredit', netto: '
 type Art = keyof typeof ARTEN;
 
 export default function Rechner() {
+  useThema();
   const [art, setArt] = useState<Art>('ziel');
   return (
     <Seite titel="Rechner">
@@ -25,6 +27,7 @@ export default function Rechner() {
   );
 }
 function Ergebnis({ gross, text, zeilen, grund = F.gruenHell }: { gross: string; text: string; zeilen?: [string, string][]; grund?: string }) {
+  useThema();
   const { width } = useWindowDimensions(), groesse = passend(gross, Math.min(width, BREITE) - 92, 46, 22);
   return (
     <View accessibilityLiveRegion="polite" style={{ backgroundColor: grund, borderRadius: 32, padding: 22, gap: 4 }}>
@@ -48,6 +51,7 @@ function Ziel() {
   </Block>;
 }
 function Zins() {
+  useThema();
   const [rate, setRate] = useState(50), [zins, setZins] = useState(4), [jahre, setJahre] = useState(20);
   const e = sparplan(rate, zins, jahre);
   return <Block>
@@ -59,6 +63,7 @@ function Zins() {
   </Block>;
 }
 function Kredit() {
+  useThema();
   const [betrag, setBetrag] = useState(3000), [zins, setZins] = useState(7), [monate, setMonate] = useState(36);
   const e = kredit(betrag, zins, monate);
   return <Block>
@@ -70,12 +75,13 @@ function Kredit() {
   </Block>;
 }
 function Netto() {
+  useThema();
   const [brutto, setBrutto] = useState(1200), [ab23, setAb23] = useState(false);
   const e = sozialabgaben(brutto, ab23);
   return <Block>
     <Ergebnis gross={cent(e.rest)} text="nach Sozialabgaben, vor Lohnsteuer" zeilen={e.teile.map(([n, b]) => [n, `− ${cent(b)}`])} />
     <Regler name="Brutto im Monat" wert={brutto} von={700} bis={4500} schritt={10} zeige={euro} onWert={setBrutto} />
-    <Tipp role="checkbox" state={{ checked: ab23 }} onPress={() => setAb23(!ab23)} style={{ minHeight: 56, borderRadius: 24, backgroundColor: ab23 ? F.gelb : F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12 }}><Text style={[T.fett, { fontSize: 17 }]}>{ab23 ? 'Ja: ' : ''}23 oder älter und ohne Kind</Text></Tipp>
+    <Tipp role="checkbox" state={{ checked: ab23 }} onPress={() => setAb23(!ab23)} style={{ minHeight: 56, borderRadius: 24, backgroundColor: ab23 ? F.gelb : F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12 }}><Text style={[T.fett, { fontSize: 17, color: ab23 ? F.schwarz : F.tinte }]}>{ab23 ? 'Ja: ' : ''}23 oder älter und ohne Kind</Text></Tipp>
     <Text style={T.klein}>Sätze für 2027 mit durchschnittlichem Zusatzbeitrag. Lohnsteuer kommt je nach Gehalt dazu, bei vielen Azubis ist sie 0 €. In Sachsen ist die Pflegeversicherung anders aufgeteilt. Außerhalb einer Ausbildung gelten bis 2.000 € brutto oft niedrigere Beiträge.</Text>
   </Block>;
 }

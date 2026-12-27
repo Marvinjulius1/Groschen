@@ -4,9 +4,11 @@ import { ERFOLGE } from '@/state/erfolge';
 import { useStand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
 export default function Erfolge() {
+  useThema();
   const { stand, tu } = useStand();
   useEffect(() => { tu({ t: 'erfolgeGesehen' }); }, [tu]);
   const hat = ERFOLGE.filter((e) => e.id in stand.erfolge), offen = ERFOLGE.filter((e) => !(e.id in stand.erfolge));

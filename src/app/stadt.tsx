@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { Himmel } from '@/city/Himmel';
 import { Stadt, type Auswahl } from '@/city/Stadt';
-import { mitte, ortVon, WELT } from '@/city/zeichnen';
+import { useNacht } from '@/city/useNacht';
+import { HIMMEL, mitte, ortVon, WELT } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
@@ -16,11 +17,13 @@ import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { useStand, type Modus, type Stand } from '@/state/stand';
 import { Mission } from '@/ui/Mission';
 import { Knopf, MiniMuenze, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
-import { BREITE, F, T } from '@/ui/theme';
+import { useThema } from '@/ui/Thema';
+import { BREITE, F, T, stil } from '@/ui/theme';
 
 const lerne = (id: string, modus: Modus) => router.push({ pathname: '/lektion/[id]', params: { id, modus } });
 
 export default function StadtSeite() {
+  useThema();
   const { stand } = useStand(), { ich } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string }>();
@@ -35,6 +38,7 @@ export default function StadtSeite() {
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
   const breite = Math.min(width, 900), m = breite / WELT.b;
 
+  const nacht = useNacht(), himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const kopf = r.top + 108;
   // Vorne liegt der Anfang: Die Karte startet so, dass die ersten Viertel über dem Blatt stehen.
   const zeige = useCallback((weltY: number, sanft: boolean) => {
@@ -69,7 +73,7 @@ export default function StadtSeite() {
   const unter = steht === aktuell.gebaeude.length ? 'Alle Gebäude stehen' : `${steht} von ${aktuell.gebaeude.length}${width < 360 ? '' : ' Gebäuden'} ${steht === 1 ? 'steht' : 'stehen'}`;
 
   return (
-    <View style={{ flex: 1, backgroundColor: F.wiese }}>
+    <View style={{ flex: 1, backgroundColor: himmel.wiese }}>
       <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
@@ -77,12 +81,10 @@ export default function StadtSeite() {
         </View>
       </ScrollView>
 
-      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: kopf + 46 }}>
-        <Svg width="100%" height="100%"><Defs><LinearGradient id="nebel" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#fff" /><Stop offset="0.68" stopColor="#fff" /><Stop offset="1" stopColor="#fff" stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#nebel)" /></Svg>
-      </View>
+      <Himmel hoehe={kopf + 52} oben={r.top} nacht={nacht} />
       <View style={{ position: 'absolute', top: r.top + 14, left: 0, right: 0, alignItems: 'center' }} pointerEvents="box-none">
         <View style={st.kopf} pointerEvents="box-none">
-          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : aktuell.name.length > 13 ? 25 : 30, lineHeight: 40 }]}>{aktuell.name}</Text><Text maxFontSizeMultiplier={1.2} style={T.neben}>{unter}</Text></View>
+          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : aktuell.name.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{aktuell.name}</Text><Text maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>{unter}</Text></View>
           <Tipp onPress={() => router.push('/deko')} label={`${stand.groschen} ${MARKE.waehrung}. Deko ansehen`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{stand.groschen}</Text></Tipp>
           <RundKnopf name="raster" label="Üben, Abzeichen, Rechner und mehr" onPress={() => router.push('/mehr')} />
         </View>
@@ -98,7 +100,7 @@ export default function StadtSeite() {
     </View>
   );
 }
-const Baustelle = ({ name }: { name: string }) => <View style={{ minHeight: 120, justifyContent: 'center' }}><Text style={T.titel}>Hier wird gebaut.</Text><Text style={T.neben}>{name}</Text></View>;
+const Baustelle = ({ name }: { name: string }) => { useThema(); return <View style={{ minHeight: 120, justifyContent: 'center' }}><Text style={T.titel}>Hier wird gebaut.</Text><Text style={T.neben}>{name}</Text></View>; };
 
 const NACH: Record<number, { knopf: string; modus: Modus }> = {
   0: { knopf: 'Starten', modus: 'lektion' }, 1: { knopf: 'Wiederholen und aufstocken', modus: 'wiederholung' },
@@ -107,6 +109,7 @@ const NACH: Record<number, { knopf: string; modus: Modus }> = {
 const FRISCH: Record<number, string> = { 1: 'Das ist jetzt deins. Es bleibt stehen.', 2: 'Ein Stockwerk mehr. Es sitzt.', 3: 'Der Groschen liegt auf dem Dach. Mehr geht nicht.' };
 
 function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: () => void }) {
+  useThema();
   const { stand } = useStand(), { stufen } = stand, { muss, netz } = useKonto(), [spaeter, setSpaeter] = useState(false);
   if (KONTEN_AN && (muss || (frisch && !spaeter && ladeEin(stand, frisch)))) return (
     <Rahmen titel={frisch ? `${gebaeude(frisch)?.name} steht.` : Object.keys(stufen).length ? 'Deine Stadt wartet.' : 'Schön, dass du da bist.'}>
@@ -153,7 +156,7 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   );
   return (
     <Rahmen titel={frisch ? `${x.name} steht.` : x.name} onZu={onZu}>
-      {frisch ? <Text style={T.neben}>{FRISCH[stufe]}</Text> : <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe="#007A3E" /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
+      {frisch ? <Text style={T.neben}>{FRISCH[stufe]}</Text> : <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe={F.gruenText} /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
       <Stufen stufe={stufe} />
       {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
       <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
@@ -161,11 +164,13 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   );
 }
 function ProHinweis() {
+  useThema();
   return PRO_OFFEN ? <Text style={T.neben}>Gehört später zu {MARKE.pro}. Zum Testen ist alles offen.</Text>
     : <><Text style={T.neben}>Dieses Viertel gehört zu {MARKE.pro}.</Text><Knopf art="leise" text={`${MARKE.pro} ansehen`} onPress={() => router.push('/pro')} /></>;
 }
 /** Eine kleine Einladung unter der nächsten Lektion. Nie mehr als eine, nie mit Zeitdruck. */
 function Nebenbei() {
+  useThema();
   const { stand } = useStand(), m = mythosHeute(stand.mythen);
   const wackelt = stand.wackler.length;
   if (wackelt < 3 && !m) return null;
@@ -179,6 +184,7 @@ function Nebenbei() {
 const naechstes = (s: Stand) => SPIELBAR.find((g) => (s.angefangen ? g.lektion === s.angefangen.lektion : !(s.stufen[g.id] > 0))) ?? SPIELBAR[0];
 
 function Rahmen({ titel, children, onZu }: { titel: string; children: React.ReactNode; onZu?: () => void }) {
+  useThema();
   return (
     <View style={{ gap: 14 }}>
       <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}><Text accessibilityRole="header" style={[T.titel, { flex: 1, paddingTop: 6 }]}>{titel}</Text>{onZu && <RundKnopf name="zu" label="Schließen" onPress={onZu} />}</View>
@@ -187,6 +193,7 @@ function Rahmen({ titel, children, onZu }: { titel: string; children: React.Reac
   );
 }
 function Stufen({ stufe }: { stufe: number }) {
+  useThema();
   return (
     <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Stufe ${stufe} von 3`}>
       {['Lektion', 'Wiederholung', 'Profi'].map((n, i) => (
@@ -195,9 +202,9 @@ function Stufen({ stufe }: { stufe: number }) {
     </View>
   );
 }
-const st = StyleSheet.create({
+const st = stil((F) => ({
   kopf: { width: '100%', maxWidth: 620, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   kasse: { height: 44, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 13, borderRadius: 22, backgroundColor: F.feld },
   unten: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
   blatt: { width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingHorizontal: 22, paddingTop: 22, boxShadow: '0 -8px 30px rgba(12,60,36,0.12)' },
-});
+}));

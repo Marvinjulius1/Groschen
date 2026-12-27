@@ -8,10 +8,12 @@ import { useAktion, useLaden } from '@/konto/laden';
 import { Fehler, Haken, Klein, Person } from '@/konto/Teile';
 import { Knopf } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
-const Teil = ({ titel, children }: { titel: string; children: React.ReactNode }) => <View style={{ gap: 10, marginBottom: 30 }}><Text accessibilityRole="header" style={T.titel}>{titel}</Text>{children}</View>;
+const Teil = ({ titel, children }: { titel: string; children: React.ReactNode }) => { useThema(); return <View style={{ gap: 10, marginBottom: 30 }}><Text accessibilityRole="header" style={T.titel}>{titel}</Text>{children}</View>; };
 export default function KontoVerwalten() {
+  useThema();
   const { abmelden, loeschen } = useKonto(), a = useAktion(), bahn = useLaden(server.bahnhof), [kopiert, setKopiert] = useState(false), [weg, setWeg] = useState(false), [behalten, setBehalten] = useState(true);
   const raus = () => { router.dismissTo('/'); router.replace('/stadt'); };
   const exportieren = () => a.los(async () => {

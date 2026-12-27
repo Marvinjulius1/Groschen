@@ -21,6 +21,8 @@ export type Ereignis = { id: string } & (
 /** Der Teil des Stands, den der Server verwaltet. */
 export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; zaehler: { rechnungen: number; gerettet: number } }
 
+/** Aussehen der App. 'auto' folgt den Einstellungen des Handys. */
+export type Aussehen = 'auto' | 'hell' | 'dunkel';
 export interface Stand {
   v: 1; begruesst: boolean; groschen: number; stufen: Record<string, number>; deko: string[];
   /** Fragen, die beim letzten ersten Versuch noch nicht saßen: "lektion/frage". Der Übungsmix nimmt sie zuerst. */
@@ -31,16 +33,16 @@ export interface Stand {
   mythen: Record<string, boolean>; missionen: string[]; angefangen: Angefangen | null;
   /** Kennung des Kontos, zu dem dieser Stand gehört. hatteKonto: Hier war schon einmal jemand angemeldet. */
   konto: string | null; hatteKonto: boolean; warteliste: Ereignis[]; offen: { rechnungen: number; gerettet: number };
-  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean };
+  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus }
   | { t: 'mix' } | { t: 'antwort'; frage: string; richtig: boolean; rechnung: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'erfolgeGesehen' }
-  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: keyof Stand['einstellungen'] } | { t: 'neustart' }
+  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
 export const heute = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -114,6 +116,7 @@ function schritt(s: Stand, a: Aktion): Stand {
     }
     case 'ki': return { ...s, ki: s.ki.tag === heute() ? { ...s.ki, anzahl: s.ki.anzahl + 1 } : { tag: heute(), anzahl: 1 } };
     case 'einstellung': return { ...s, einstellungen: { ...s.einstellungen, [a.name]: !s.einstellungen[a.name] } };
+    case 'aussehen': return { ...s, einstellungen: { ...s.einstellungen, aussehen: a.wert } };
     case 'neustart': return { ...START, hatteKonto: s.hatteKonto, einstellungen: s.einstellungen };
     case 'server': return vomServer(s, a.stand, a.erledigt);
     case 'abgemeldet': return { ...START, begruesst: true, hatteKonto: true, einstellungen: s.einstellungen };

@@ -32,7 +32,8 @@ export interface Lektion {
 export interface Wert { id: string; name: string; gesamt: number; arbeitnehmer?: number; einheit: string; gueltig: string; quelle: string; url: string; status: string; notiz: string }
 export interface Gebaeude { id: string; name: string; thema: string; platz: [number, number]; hoehe: number; form: 'haus' | 'laden' | 'rund' | 'giebel' | 'saeulen' | 'stufen'; farbe: Farbname; lektion?: string }
 export interface Viertel { id: string; name: string; thema: string; pro: boolean; gebaeude: Gebaeude[] }
-export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen' | 'bank' | 'beet' | 'ballon' | 'denkmal'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean }
+export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen' | 'bank' | 'beet' | 'ballon' | 'denkmal'
+  | 'katze' | 'fahrraeder' | 'wagen' | 'markt' | 'cafe' | 'spielplatz' | 'sportplatz' | 'teich' | 'windrad' | 'riesenrad' | 'buehne' | 'fahne' | 'dachgarten' | 'solar'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean; /** Nur für fahne, dachgarten, solar: Kennung des Gebäudes. */ haus?: string }
 export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
 export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {

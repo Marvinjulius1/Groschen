@@ -10,10 +10,13 @@ import { useStand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Knopf, Tipp } from '@/ui/Bausteine';
 import { Seite, zurueck } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
-export default function ProfilBauen() { const { ich } = useKonto(); return ich ? <Bauen ich={ich} /> : <Seite titel="Dein Profil"><Text style={T.neben}>Moment …</Text></Seite>; }
+export default function ProfilBauen() {
+  useThema(); const { ich } = useKonto(); return ich ? <Bauen ich={ich} /> : <Seite titel="Dein Profil"><Text style={T.neben}>Moment …</Text></Seite>; }
 function Bauen({ ich }: { ich: MeinKonto }) {
+  useThema();
   const { setzeIch } = useKonto(), { stand } = useStand(), a = useAktion();
   const [avatar, setAvatar] = useState(ich.avatar), [anzeige, setAnzeige] = useState(ich.anzeige), [name, setName] = useState(ich.username), [oben, setOben] = useState(ich.angeheftet);
   const hat = ERFOLGE.filter((e) => e.id in stand.erfolge);

@@ -4,10 +4,12 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 import Svg, { Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Farbname, Mimik } from '@/content/typen';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
+import { useThema } from '@/ui/Thema';
 import { F } from './theme';
 
 /** Die Figur "Pur": eine glatte Münze. Ihre Mimik steckt nur in den Augen. Sie blinzelt und schaut sich um. */
 export function Figur({ groesse = 100, mimik = 'neutral', schatten = true }: { groesse?: number; mimik?: Gesicht; schatten?: boolean }) {
+  useThema();
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const ruhig = useRuhig();
   const lid = useSharedValue(1), bx = useSharedValue(0), by = useSharedValue(0);
@@ -34,7 +36,7 @@ export function Figur({ groesse = 100, mimik = 'neutral', schatten = true }: { g
   return (
     <View style={{ width: groesse, height: groesse }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
       <Svg width={groesse} height={groesse} viewBox="0 0 120 120">
-        {schatten && <Ellipse cx={62} cy={113} rx={34} ry={5} fill={F.tinte} opacity={0.12} />}
+        {schatten && <Ellipse cx={62} cy={113} rx={34} ry={5} fill={F.schwarz} opacity={0.12} />}
         <Koerper id={id} />
       </Svg>
       <Animated.View style={[{ position: 'absolute', left: 0, top: 0, transformOrigin: '50% 45%' }, blick]}>
@@ -50,8 +52,9 @@ const LACK: Record<Farbname, [string, string, string, string]> = {
   koralle: ['#FFA598', '#FF7766', '#F55642', '#C93624'], rosa: ['#FFD0E3', '#FF9EC4', '#F47FAD', '#CF5588'],
 };
 function Augen({ mimik }: { mimik: Gesicht }) {
-  const auge = (x: number, y: number, w = 9, h = 21, dreh = 0) => <Rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={Math.min(w, h) / 2} fill={F.tinte} transform={dreh ? `rotate(${dreh} ${x} ${y})` : undefined} />;
-  const bogen = (d: string) => <Path d={d} stroke={F.tinte} strokeWidth={7} strokeLinecap="round" fill="none" />;
+  useThema();
+  const auge = (x: number, y: number, w = 9, h = 21, dreh = 0) => <Rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={Math.min(w, h) / 2} fill={F.schwarz} transform={dreh ? `rotate(${dreh} ${x} ${y})` : undefined} />;
+  const bogen = (d: string) => <Path d={d} stroke={F.schwarz} strokeWidth={7} strokeLinecap="round" fill="none" />;
   switch (mimik) {
     case 'froh': return bogen('M40 60 Q47 49 54 60 M65 60 Q72 49 79 60');
     case 'frech': return <>{auge(47, 56)}{auge(72, 59, 15, 7, -8)}</>;
@@ -88,7 +91,8 @@ const rein = Easing.in(Easing.quad), raus = Easing.out(Easing.quad), welle = Eas
  * Die Figur in Bewegung. "faellt" = verstanden (drei Arten zu landen), "kante" = bleibt kurz auf der Kante stehen und kippt dann um.
  * Danach atmet sie, macht ab und zu eine kleine Geste und kichert beim Antippen. Mit "Bewegung reduzieren" steht sie still.
  */
-export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'neutral', schatten = true, funken, warte = 0 }: { auftritt: Auftritt; hoehe?: number; groesse?: number; mimik?: Mimik; schatten?: boolean; funken?: boolean; warte?: number }) {
+export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'neutral', schatten = true, funken, warte = 0, kopf }: { /** Etwas auf dem Kopf, das alle Bewegungen mitmacht. */ kopf?: ReactNode; auftritt: Auftritt; hoehe?: number; groesse?: number; mimik?: Mimik; schatten?: boolean; funken?: boolean; warte?: number }) {
+  useThema();
   const ruhig = useRuhig(), g = useGefuehl();
   // Schon das erste Bild zeigt den Anfang der Bewegung, sonst blitzt die Figur kurz am Ziel auf.
   const y = useSharedValue(ruhig ? 0 : auftritt === 'faellt' ? -hoehe : auftritt === 'kante' ? -hoehe * 0.6 : 0), breit = useSharedValue(auftritt === 'kante' && !ruhig ? 0.16 : 1), hoch = useSharedValue(1), dreh = useSharedValue(0);
@@ -158,9 +162,9 @@ export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'ne
   const salto = auftritt === 'faellt' && art > 0;
   return (
     <Pressable onPress={kitzeln} accessible={false} focusable={false} aria-hidden style={{ width: groesse, height: groesse }}>
-      {schatten && <Animated.View style={[{ position: 'absolute', left: groesse * 0.233, top: groesse * 0.9, width: groesse * 0.567, height: groesse * 0.083 }, boden]}><Svg width="100%" height="100%" viewBox="0 0 68 10"><Ellipse cx={34} cy={5} rx={34} ry={5} fill={F.tinte} /></Svg></Animated.View>}
+      {schatten && <Animated.View style={[{ position: 'absolute', left: groesse * 0.233, top: groesse * 0.9, width: groesse * 0.567, height: groesse * 0.083 }, boden]}><Svg width="100%" height="100%" viewBox="0 0 68 10"><Ellipse cx={34} cy={5} rx={34} ry={5} fill={F.schwarz} /></Svg></Animated.View>}
       {funken && !ruhig && FUNKEN.map(([w, f], i) => <Funke key={i} winkel={w} farbe={f} groesse={groesse} warte={warte} />)}
-      <Animated.View style={[{ transformOrigin: salto ? '50% 50%' : '50% 94%' }, stil]}><Figur groesse={groesse} mimik={kurz ?? mimik} schatten={false} /></Animated.View>
+      <Animated.View style={[{ transformOrigin: salto ? '50% 50%' : '50% 94%' }, stil]}><Figur groesse={groesse} mimik={kurz ?? mimik} schatten={false} />{kopf}</Animated.View>
     </Pressable>
   );
 }

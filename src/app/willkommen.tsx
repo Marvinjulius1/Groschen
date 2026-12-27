@@ -9,6 +9,7 @@ import { KONTEN_AN } from '@/config/konto';
 import { useStand } from '@/state/stand';
 import { Knopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur, type Auftritt } from '@/ui/Figur';
+import { useThema } from '@/ui/Thema';
 import { BREITE, F, T } from '@/ui/theme';
 
 const SEITEN: { titel: string; text: string; knopf: string; mimik: Mimik; auftritt: Auftritt; grund: string }[] = [
@@ -17,6 +18,7 @@ const SEITEN: { titel: string; text: string; knopf: string; mimik: Mimik; auftri
   { titel: 'Dein Wissen baut eine Stadt.', text: 'Was du verstehst, bleibt stehen. Auch wenn du mal lange weg bist.', knopf: 'Zur Stadt', mimik: 'neutral', auftritt: 'faellt', grund: F.blauHell },
 ];
 export default function Willkommen() {
+  useThema();
   const [i, setI] = useState(0), [falls, setFalls] = useState(0);
   const { tu } = useStand(), g = useGefuehl(), r = useSafeAreaInsets();
   const s = SEITEN[i];
@@ -37,7 +39,7 @@ export default function Willkommen() {
         <Knopf text={s.knopf} onPress={weiter} />
         {i === 0 && KONTEN_AN && <Knopf art="leise" text="Ich habe schon ein Konto" onPress={() => router.push({ pathname: '/konto', params: { schonda: '1' } })} />}
         <View style={{ height: 24, flexDirection: 'row', gap: 7, justifyContent: 'center', alignItems: 'center' }} accessible accessibilityLabel={`Seite ${i + 1} von ${SEITEN.length}`}>
-          {SEITEN.map((_, k) => <View key={k} style={{ width: k === i ? 22 : 7, height: 7, borderRadius: 4, backgroundColor: k === i ? F.tinte : '#C9CED4' }} />)}
+          {SEITEN.map((_, k) => <View key={k} style={{ width: k === i ? 22 : 7, height: 7, borderRadius: 4, backgroundColor: k === i ? F.tinte : F.matt }} />)}
         </View>
       </View>
     </View>

@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useGefuehl } from '@/lib/gefuehl';
+import { useThema } from '@/ui/Thema';
 import { F, T } from './theme';
 
 /** Schieberegler. Reagiert auf Ziehen, Tippen und auf die Vorlesehilfe. */
 export function Regler({ name, wert, von, bis, schritt, zeige, onWert }: { name: string; wert: number; von: number; bis: number; schritt: number; zeige: (n: number) => string; onWert: (n: number) => void }) {
+  useThema();
   const [breite, setBreite] = useState(1), start = useRef(0), g = useGefuehl();
   const setze = (n: number) => { const x = Math.min(bis, Math.max(von, von + Math.round((n - von) / schritt) * schritt)); const s = Number(x.toFixed(2)); if (s !== wert) { onWert(s); g.tipp(); } };
   const anteil = (wert - von) / (bis - von);

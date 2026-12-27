@@ -8,6 +8,8 @@ import { KontoProvider, useKonto } from '@/konto/Konto';
 import { StandProvider, useStand } from '@/state/stand';
 import { useRuhig } from '@/lib/gefuehl';
 import { Start } from '@/ui/Start';
+import { useNacht } from '@/city/useNacht';
+import { ThemaProvider, useThema } from '@/ui/Thema';
 import { F } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -17,6 +19,7 @@ const ladebildWeg = () => { SplashScreen.hideAsync().catch(() => {}); };
 const OFFEN = /^\/($|willkommen|stadt|konto$|einstellungen|quellen|regeln|besuch\/)/;
 
 function Seiten() {
+  const dunkel = useThema(), nacht = useNacht();
   const { bereit, stand } = useStand(), ruhig = useRuhig();
   const [schrift, schriftFehler] = useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold });
   const { bereit: kontoDa, muss } = useKonto(), pfad = usePathname(), sperre = useRef(muss);
@@ -31,7 +34,9 @@ function Seiten() {
   const blatt = { presentation: 'modal' as const };
   // Beim allerersten Öffnen wartet die Begrüßung, damit man ihre Bewegung von Anfang an sieht.
   const seiten = ruhig || stand.begruesst || start !== 'zwinkert';
+  // Oben auf der Stadtseite ist Himmel, dort zählt die Tageszeit und nicht das Aussehen der App.
   return (<>
+    <StatusBar style={(pfad === '/stadt' ? nacht : dunkel) ? 'light' : 'dark'} />
     {seiten && <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="willkommen" options={{ animation: 'fade' }} />
@@ -44,5 +49,5 @@ function Seiten() {
   </>);
 }
 export default function Wurzel() {
-  return <SafeAreaProvider><StandProvider><KontoProvider><StatusBar style="dark" /><Seiten /></KontoProvider></StandProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><StandProvider><ThemaProvider><KontoProvider><Seiten /></KontoProvider></ThemaProvider></StandProvider></SafeAreaProvider>;
 }

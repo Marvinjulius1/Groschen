@@ -1,17 +1,20 @@
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { misch, zeichneDeko } from '@/city/zeichnen';
+import { useMemo } from 'react';
+import { Zeichnung } from '@/city/Bild';
+import { DREHT, misch, welt, mitte, ortVon, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, type Flaeche } from '@/city/zeichnen';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
-import { DEKO, VIERTEL } from '@/content';
+import { DEKO, gebaeude, VIERTEL } from '@/content';
 import type { Deko } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
 import { useStand } from '@/state/stand';
 import { MiniMuenze, Tipp } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
+import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
 
 export default function DekoSeite() {
+  useThema();
   const { stand } = useStand();
   return (
     <Seite titel="Deko für deine Stadt">
@@ -27,21 +30,37 @@ export default function DekoSeite() {
   );
 }
 function Zeile({ d }: { d: Deko }) {
+  useThema();
   const { stand, tu } = useStand(), g = useGefuehl();
-  const da = stand.deko.includes(d.id), zu = d.pro && !PRO_OFFEN, fehlt = d.preis - stand.groschen, geht = !da && !zu && fehlt <= 0;
+  const da = stand.deko.includes(d.id), zu = d.pro && !PRO_OFFEN, fehlt = d.preis - stand.groschen;
+  // Ein Dach braucht erst ein Haus.
+  const haus = gebaeude(d.haus), ohneHaus = !!haus && !(stand.stufen[haus.id] > 0), geht = !da && !zu && !ohneHaus && fehlt <= 0;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
-      <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: F.gruenHell, alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
-      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : 'Kannst du aufstellen'}</Text></View>
-      {da ? <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { viertel: d.viertel } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
+      <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: '#D6F5E1', alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
+      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : ohneHaus ? `Baue zuerst: ${haus.name}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
+      {da ? <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
         : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{d.preis}</Text></Tipp>}
     </View>
   );
 }
 const knopf = { minWidth: 78, height: 46, borderRadius: 23, paddingHorizontal: 13, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' } as const;
+/** Ausschnitt je Art: halbe Breite und wie weit die Mitte über dem Boden liegt. */
+const MASS: Partial<Record<Deko['art'], [number, number]>> = { ballon: [54, 48], brunnen: [24, 10], bank: [24, 6], beet: [24, 3], denkmal: [22, 13], fahrraeder: [20, 6], wagen: [26, 13], markt: [27, 13], cafe: [23, 17], spielplatz: [50, 8], sportplatz: [54, 6], teich: [48, 3], windrad: [48, 40], riesenrad: [42, 30], buehne: [46, 14] };
 function DekoBild({ d }: { d: Deko }) {
-  if (d.art === 'platz') return <Svg width={48} height={36} viewBox="0 0 48 36" aria-hidden><Path d="M24 6 L42 15 Q46 18 42 21 L28 29 Q24 31 20 29 L6 21 Q2 18 6 15 L20 7 Q24 5 24 6Z" fill={misch(FARBE[d.farbe], '#ffffff', 0.35)} /></Svg>;
-  // Dieselbe Zeichnung wie in der Stadt, auf den Nullpunkt gerückt.
-  const f = zeichneDeko(0, { ...d, ort: [0, 0] });
-  return <Svg width={50} height={50} viewBox={d.art === 'ballon' ? '78 464 90 108' : d.art === 'brunnen' || d.art === 'bank' || d.art === 'beet' ? '99 532 48 48' : '102 526 42 44'} aria-hidden>{f.map((x, i) => <Path key={i} d={x.d} fill={x.f ?? 'none'} stroke={x.s} strokeWidth={x.sw} opacity={x.o} strokeLinecap="round" />)}</Svg>;
+  const [bild, box] = useMemo((): [Flaeche[], [number, number, number, number]] => {
+    if (d.art === 'platz') return [[{ d: 'M24 6L42 15Q46 18 42 21L28 29Q24 31 20 29L6 21Q2 18 6 15L20 7Q24 5 24 6Z', f: misch(FARBE[d.farbe], '#ffffff', 0.35) }], [0, -6, 48, 48]];
+    const g = gebaeude(d.haus), k = VIERTEL.findIndex((v) => v.id === d.viertel);
+    if (g) { const o = ortVon(k, g, 1), r = 32; return [[...zeichneGebaeude(k, g, 1), ...zeichneDach(k, g, 1, d.art, d.farbe)], [o.x - r, o.y - o.hoehe - r * 1.25, 2 * r, 2 * r]]; }
+    // Dieselbe Zeichnung wie in der Stadt, auf die Mitte des Viertels gerückt.
+    const [x, y] = welt(mitte(0), 0, 0), [r, hoch] = MASS[d.art] ?? [22, 16];
+    return [zeichneDeko(0, { ...d, ort: [0, 0] }), [x - r, y - hoch - r, 2 * r, 2 * r]];
+  }, [d]);
+  const rad = DREHT[d.art], g = 58;
+  return (
+    <View style={{ width: g, height: g, borderRadius: 18, overflow: 'hidden' }}>
+      <Zeichnung flaechen={bild} box={box} />
+      {rad && <View style={{ position: 'absolute', left: ((mitte(0)[0] - rad.r - box[0]) / box[2]) * g, top: ((mitte(0)[1] - rad.hoch - rad.r - box[1]) / box[3]) * g, width: ((2 * rad.r) / box[2]) * g, height: ((2 * rad.r) / box[3]) * g }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>}
+    </View>
+  );
 }
