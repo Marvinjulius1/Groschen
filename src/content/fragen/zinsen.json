@@ -1,0 +1,54 @@
+{
+ "lektion": "zinsen",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Muss ich Zinsen versteuern?",
+   "stichworte": [
+    "versteuern",
+    "steuer zinsen",
+    "freistellungsauftrag"
+   ],
+   "antwort": "Bis 1.000 € Kapitalerträge im Jahr bleiben pro Person steuerfrei, wenn du deiner Bank einen Freistellungsauftrag gibst.",
+   "beispiel": "40 € Zinsen im Jahr und Freistellungsauftrag erteilt: keine Steuer."
+  },
+  {
+   "id": "a2",
+   "frage": "Warum bekomme ich auf dem Girokonto keine Zinsen?",
+   "stichworte": [
+    "girokonto",
+    "keine zinsen"
+   ],
+   "antwort": "Weil das Girokonto für den Alltag gemacht ist. Viele Banken zahlen dort nichts oder sehr wenig.",
+   "beispiel": "1.000 € auf dem Girokonto: oft 0 €. Auf einem Tagesgeldkonto zu 2 %: 20 € im Jahr."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist der effektive Jahreszins?",
+   "stichworte": [
+    "effektiv",
+    "effektivzins",
+    "jahreszins"
+   ],
+   "antwort": "Er rechnet Zinsen und die meisten Pflichtkosten zusammen. Damit kannst du Kredite fair vergleichen.",
+   "beispiel": "Kredit A wirbt mit 4,9 %, effektiv sind es 5,6 %. Vergleiche immer die 5,6 %."
+  },
+  {
+   "id": "a4",
+   "frage": "Können Zinsen negativ sein?",
+   "stichworte": [
+    "negativ",
+    "minuszins",
+    "strafzins"
+   ],
+   "antwort": "Ja, das gab es schon. Dann kostete es Geld, viel Geld zu parken. Im Alltag trifft dich das selten.",
+   "beispiel": "Bis 2022 verlangten manche Banken bei hohen Guthaben ein \"Verwahrentgelt\"."
+  }
+ ]
+}

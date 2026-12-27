@@ -1,0 +1,568 @@
+{
+ "id": "zinsen",
+ "titel": "Der Preis für Geld",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "ezb"
+ ],
+ "gelernt": [
+  "Zinsen sind der Preis dafür, dass jemand Geld nutzen darf.",
+  "Banken leihen teurer aus, als sie fürs Sparen zahlen.",
+  "Prozent im Jahr mal Betrag ergibt den Zins."
+ ],
+ "begriffe": [
+  {
+   "name": "Zinsen",
+   "text": "Der Preis fürs Leihen von Geld. Beim Sparen bekommst du sie, beim Kredit zahlst du sie."
+  },
+  {
+   "name": "Zinsmarge",
+   "text": "Der Unterschied zwischen den Zinsen, die eine Bank nimmt, und denen, die sie zahlt."
+  },
+  {
+   "name": "Rendite",
+   "text": "Wie viel Prozent dein Geld in einem Jahr gebracht hat."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du leihst deiner Schwester 100 €.",
+   "text": "Sie sagt: \"Nächstes Jahr kriegst du 105 € zurück.\"",
+   "figur": "froh"
+  },
+  {
+   "titel": "Warum gibt sie dir mehr?",
+   "text": "Weil du ein Jahr lang auf dein Geld verzichtest. Das ist ihr 5 € wert.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Geliehen",
+      "betrag": 100,
+      "text": "100 €",
+      "farbe": "blau"
+     },
+     {
+      "name": "Zins",
+      "betrag": 5,
+      "text": "5 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Zinsen sind eine Miete für Geld.",
+   "text": "Wer sich Geld leiht, zahlt. Wer Geld verleiht, bekommt etwas.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Du sparst",
+      "Bank zahlt dir"
+     ],
+     [
+      "Du leihst",
+      "du zahlst der Bank"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Auf dem Sparkonto leihst du der Bank.",
+   "text": "Klingt schräg, ist aber so. Die Bank arbeitet mit deinem Geld und zahlt dir dafür Zinsen.",
+   "figur": "denkt",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du sparst 1.000 €",
+     "Bank verleiht Geld",
+     "Jemand baut ein Haus"
+    ]
+   }
+  },
+  {
+   "titel": "Vom Unterschied lebt die Bank.",
+   "text": "Sie zahlt dir zum Beispiel 2 % und nimmt beim Kredit 6 %. Davon bezahlt sie Personal, Filialen und Ausfälle.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "An dich",
+      "betrag": 2,
+      "text": "2 %",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Bank",
+      "betrag": 4,
+      "text": "4 %",
+      "farbe": "blau"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "So rechnest du.",
+   "text": "Betrag mal Prozent, geteilt durch 100. Das gilt für ein ganzes Jahr.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "1.000 € × 2 %",
+    "text": "ergibt 20 € Zinsen im Jahr.",
+    "farbe": "gelb"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was sind Zinsen?",
+   "antworten": [
+    {
+     "text": "Der Preis dafür, Geld zu leihen",
+     "richtig": true,
+     "warum": "Wer leiht, zahlt. Wer verleiht, bekommt."
+    },
+    {
+     "text": "Eine Steuer",
+     "warum": "Zinsen gehen nicht an den Staat. Sie sind der Preis fürs Leihen."
+    },
+    {
+     "text": "Ein Rabatt",
+     "warum": "Eher das Gegenteil. Zinsen sind der Preis fürs Leihen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Wie eine Miete",
+    "satz": "Zinsen sind so etwas wie eine ___ für Geld.",
+    "woerter": [
+     "Miete",
+     "Strafe",
+     "Wette"
+    ],
+    "richtig": "Miete",
+    "warum": "Du zahlst dafür, etwas eine Zeit lang zu nutzen."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viel Zinsen gibt es in einem Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gespart",
+     "1.000 €"
+    ],
+    [
+     "Zinssatz",
+     "3 %"
+    ]
+   ],
+   "ergebnis": 30,
+   "einheit": "€",
+   "formel": "1000*0.03",
+   "tipp": "1 % von 1.000 € sind 10 €.",
+   "warum": "3 mal 10 € sind 30 €.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "500 € zu 2 % für ein Jahr. Wie viel Zinsen?",
+    "antworten": [
+     {
+      "text": "10 €",
+      "richtig": true,
+      "warum": "1 % sind 5 €. Mal 2 sind 10 €."
+     },
+     {
+      "text": "100 €",
+      "warum": "Das wären 20 %. Richtig sind 10 €."
+     },
+     {
+      "text": "2 €",
+      "warum": "Das ist der Prozentsatz. In Euro sind es 10 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Wer bekommt beim Tagesgeld die Zinsen?",
+   "antworten": [
+    {
+     "text": "Du",
+     "richtig": true,
+     "warum": "Du überlässt der Bank dein Geld. Dafür zahlt sie dir etwas."
+    },
+    {
+     "text": "Die Bank von dir",
+     "warum": "Das ist beim Kredit so. Beim Sparen bekommst du sie."
+    },
+    {
+     "text": "Das Finanzamt",
+     "warum": "Das will höchstens einen Teil davon. Die Zinsen bekommst du."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "zuordnen",
+    "frage": "Wer zahlt wem?",
+    "paare": [
+     [
+      "Sparen",
+      "Bank zahlt dir Zinsen"
+     ],
+     [
+      "Kredit",
+      "Du zahlst der Bank Zinsen"
+     ],
+     [
+      "Geld im Schrank",
+      "Niemand zahlt etwas"
+     ]
+    ],
+    "warum": "Die Richtung hängt davon ab, wer wem Geld überlässt."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das?",
+   "paare": [
+    [
+     "Zinssatz",
+     "Prozent pro Jahr"
+    ],
+    [
+     "Zinsen",
+     "Betrag in Euro"
+    ],
+    [
+     "Laufzeit",
+     "Wie lange das Geld gebunden ist"
+    ]
+   ],
+   "warum": "Mit Betrag, Zinssatz und Laufzeit kannst du alles ausrechnen.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Pro Jahr",
+    "satz": "Ein Zinssatz gilt fast immer für ein ___.",
+    "woerter": [
+     "Jahr",
+     "Wochenende",
+     "Leben"
+    ],
+    "richtig": "Jahr",
+    "warum": "Steht nichts anderes dabei, sind Prozent pro Jahr gemeint."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Wie wird aus deinem Ersparten ein Haus?",
+   "reihenfolge": [
+    "Du zahlst Geld ein",
+    "Bank sammelt viele Einlagen",
+    "Bank vergibt einen Kredit",
+    "Jemand baut"
+   ],
+   "warum": "Dein Geld liegt also nicht im Tresor. Es arbeitet.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Was macht die Bank mit deinem Ersparten?",
+    "antworten": [
+     {
+      "text": "Sie verleiht es zum großen Teil weiter",
+      "richtig": true,
+      "warum": "Ein Teil bleibt als Reserve. Dein Guthaben kannst du trotzdem abheben."
+     },
+     {
+      "text": "Sie stapelt es im Tresor",
+      "warum": "Nur sehr wenig. Das meiste verleiht sie weiter."
+     },
+     {
+      "text": "Sie gibt es aus",
+      "warum": "Nein, es bleibt deine Forderung. Sie verleiht es weiter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Eine Bank zahlt 2 % aufs Sparen und nimmt 6 % für Kredite. Wovon lebt sie?",
+   "antworten": [
+    {
+     "text": "Vom Unterschied",
+     "richtig": true,
+     "warum": "Der heißt Zinsmarge. Davon zahlt sie Kosten und Ausfälle."
+    },
+    {
+     "text": "Vom Trinkgeld",
+     "warum": "Wäre lustig. Sie lebt vom Unterschied zwischen den Zinsen."
+    },
+    {
+     "text": "Vom Staat",
+     "warum": "Normalerweise nicht. Sie lebt vom Unterschied zwischen den Zinsen."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Der Unterschied",
+    "satz": "Der Abstand zwischen Kreditzins und Sparzins heißt ___.",
+    "woerter": [
+     "Zinsmarge",
+     "Zinspause",
+     "Zinswitz"
+    ],
+    "richtig": "Zinsmarge",
+    "warum": "Auch Gebühren gehören zu den Einnahmen einer Bank."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Halbes Jahr: Wie viel Zinsen sind das?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gespart",
+     "2.000 €"
+    ],
+    [
+     "Zinssatz",
+     "2 % im Jahr"
+    ],
+    [
+     "Zeit",
+     "6 Monate"
+    ]
+   ],
+   "ergebnis": 20,
+   "einheit": "€",
+   "formel": "2000*0.02/2",
+   "tipp": "Erst fürs ganze Jahr, dann halbieren.",
+   "warum": "Im ganzen Jahr sind es 40 €. In sechs Monaten also 20 €.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "1.200 € zu 3 % für 4 Monate. Wie viel Zinsen?",
+    "antworten": [
+     {
+      "text": "12 €",
+      "richtig": true,
+      "warum": "Im Jahr 36 €. Vier Monate sind ein Drittel: 12 €."
+     },
+     {
+      "text": "36 €",
+      "warum": "Das ist das ganze Jahr. Für 4 Monate sind es 12 €."
+     },
+     {
+      "text": "9 €",
+      "warum": "Das wären 3 Monate. Für 4 Monate sind es 12 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Warum gibt es fürs Festgeld manchmal mehr Zinsen als fürs Tagesgeld?",
+   "antworten": [
+    {
+     "text": "Weil die Bank fest damit planen kann",
+     "richtig": true,
+     "warum": "Du verzichtest dafür darauf, jederzeit dranzukommen."
+    },
+    {
+     "text": "Weil Festgeld schwerer ist",
+     "warum": "Geld wiegt da nichts. Die Bank kann fest damit planen."
+    },
+    {
+     "text": "Weil es riskanter ist",
+     "warum": "Beides ist bis 100.000 € geschützt. Die Bank kann nur besser planen."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Verzicht",
+    "satz": "Bei Festgeld verzichtest du darauf, jederzeit ans ___ zu kommen.",
+    "woerter": [
+     "Geld",
+     "Telefon",
+     "Ziel"
+    ],
+    "richtig": "Geld",
+    "warum": "Dafür steht der Zinssatz für die ganze Zeit fest."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "\"5 % Zinsen!*\" und unten: \"*für 3 Monate, bis 1.000 €\". Wie viel bringt das ungefähr?",
+   "antworten": [
+    {
+     "text": "Etwa 12,50 €",
+     "richtig": true,
+     "warum": "5 % von 1.000 € sind 50 € im Jahr. Für drei Monate ein Viertel davon."
+    },
+    {
+     "text": "50 €",
+     "warum": "Das wäre ein ganzes Jahr. Für drei Monate sind es etwa 12,50 €."
+    },
+    {
+     "text": "500 €",
+     "warum": "Dafür bräuchtest du 10.000 € und ein Jahr. Hier sind es etwa 12,50 €."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Sternchen lesen",
+    "satz": "Bei Aktionszinsen prüfst du immer die ___ und den Höchstbetrag.",
+    "woerter": [
+     "Dauer",
+     "Schriftart",
+     "Filiale"
+    ],
+    "richtig": "Dauer",
+    "warum": "Danach gilt meistens ein viel niedrigerer Satz."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Wie hoch ist der Zins typischerweise?",
+   "paare": [
+    [
+     "Tagesgeld",
+     "Niedrig"
+    ],
+    [
+     "Ratenkredit",
+     "Mittel"
+    ],
+    [
+     "Konto überziehen",
+     "Hoch"
+    ]
+   ],
+   "warum": "Je riskanter und spontaner für die Bank, desto teurer.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Was ist meistens am teuersten?",
+    "antworten": [
+     {
+      "text": "Das Konto überziehen",
+      "richtig": true,
+      "warum": "Der Dispo hat oft einen hohen Zinssatz."
+     },
+     {
+      "text": "Ein Hauskredit",
+      "warum": "Der ist meist günstiger, weil das Haus als Sicherheit dient. Teurer ist der Dispo."
+     },
+     {
+      "text": "Tagesgeld",
+      "warum": "Da bekommst du sogar etwas. Teuer ist der Dispo."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Die EZB erhöht den Leitzins. Was passiert oft mit Tagesgeld und Krediten?",
+   "antworten": [
+    {
+     "text": "Beides wird im Schnitt höher verzinst",
+     "richtig": true,
+     "warum": "Banken bekommen selbst mehr, wenn sie Geld bei der EZB parken. Das geben sie teilweise weiter."
+    },
+    {
+     "text": "Nichts",
+     "warum": "Doch, oft mit etwas Verzögerung. Beide Zinsen steigen eher."
+    },
+    {
+     "text": "Kredite werden gratis",
+     "warum": "Im Gegenteil. Sie werden eher teurer."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Leitzins hoch",
+    "satz": "Steigen die Zinsen der EZB, werden Kredite meistens ___.",
+    "woerter": [
+     "teurer",
+     "billiger",
+     "länger"
+    ],
+    "richtig": "teurer",
+    "warum": "Sparzinsen steigen oft auch, aber langsamer."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Wie hoch war der Zinssatz?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gespart",
+     "800 €"
+    ],
+    [
+     "Zinsen nach einem Jahr",
+     "20 €"
+    ]
+   ],
+   "ergebnis": 2.5,
+   "einheit": "%",
+   "formel": "20/800*100",
+   "tipp": "Zinsen geteilt durch Betrag, mal 100.",
+   "warum": "20 geteilt durch 800 sind 0,025. Das sind 2,5 %.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Aus 400 € wurden in einem Jahr 412 €. Zinssatz?",
+    "antworten": [
+     {
+      "text": "3 %",
+      "richtig": true,
+      "warum": "12 € von 400 € sind 3 %."
+     },
+     {
+      "text": "12 %",
+      "warum": "12 ist der Betrag in Euro. In Prozent sind es 3 %."
+     },
+     {
+      "text": "4 %",
+      "warum": "4 % wären 16 €. Es sind 3 %."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Schau nach, wie viel Zinsen dein Konto oder Sparkonto gerade bringt."
+}

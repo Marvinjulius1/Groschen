@@ -1,0 +1,532 @@
+{
+ "id": "versicherung",
+ "titel": "Welche Versicherung brauchst du?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Versichere zuerst, was dich finanziell ruinieren könnte.",
+  "Eine private Haftpflicht gehört für viele ganz nach oben.",
+  "Kleine Schäden zahlst du besser aus dem Notgroschen."
+ ],
+ "begriffe": [
+  {
+   "name": "Haftpflichtversicherung",
+   "text": "Zahlt, wenn du anderen einen Schaden zufügst."
+  },
+  {
+   "name": "Hausratversicherung",
+   "text": "Zahlt, wenn deine eigenen Sachen zum Beispiel durch Feuer oder Einbruch kaputt oder weg sind."
+  },
+  {
+   "name": "Selbstbeteiligung",
+   "text": "Der Teil eines Schadens, den du selbst zahlst."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du fährst Rad und schaust kurz aufs Handy.",
+   "text": "Jemand weicht aus, stürzt und verletzt sich schwer.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Jetzt wird es ernst.",
+   "text": "Behandlung, Verdienstausfall, Schmerzensgeld. Das können sehr hohe Summen werden. Wer zahlt?",
+   "figur": "denkt"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Wer Schaden macht, haftet.",
+   "text": "Mit allem, was man hat, und oft jahrelang. Genau davor schützt eine Haftpflicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du machst einen Schaden",
+     "Haftpflicht prüft",
+     "Haftpflicht zahlt"
+    ]
+   }
+  },
+  {
+   "titel": "Stell dir eine einzige Frage.",
+   "text": "\"Könnte mich das ruinieren?\" Wenn ja: versichern. Wenn nein: sparen.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Jemanden schwer verletzt",
+      "versichern"
+     ],
+     [
+      "Nicht mehr arbeiten können",
+      "versichern"
+     ],
+     [
+      "Handydisplay kaputt",
+      "selbst zahlen"
+     ]
+    ],
+    "hell": [
+     "Jemanden schwer verletzt",
+     "Nicht mehr arbeiten können"
+    ]
+   }
+  },
+  {
+   "titel": "Hausrat ist für deine Sachen.",
+   "text": "Dreh deine Wohnung in Gedanken um. Alles, was rausfällt, ist Hausrat. Bei wenig Besitz kann das warten.",
+   "figur": "neutral"
+  },
+  {
+   "titel": "Vielleicht bist du schon versichert.",
+   "text": "In der ersten Ausbildung gilt oft noch die Haftpflicht der Eltern. Frag nach, bevor du etwas abschließt.",
+   "figur": "froh"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Du stößt im Laden aus Versehen einen Fernseher um. Welche Versicherung hilft?",
+   "antworten": [
+    {
+     "text": "Die private Haftpflicht",
+     "richtig": true,
+     "warum": "Sie zahlt Schäden, die du anderen zufügst."
+    },
+    {
+     "text": "Die Hausratversicherung",
+     "warum": "Die ist für deine eigenen Sachen. Hier hilft die Haftpflicht."
+    },
+    {
+     "text": "Die Krankenversicherung",
+     "warum": "Dem Fernseher hilft sie nicht. Hier zahlt die Haftpflicht."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Schaden bei anderen",
+    "satz": "Machst du bei anderen etwas kaputt, hilft die ___.",
+    "woerter": [
+     "Haftpflicht",
+     "Hausrat",
+     "Reiserücktritt"
+    ],
+    "richtig": "Haftpflicht",
+    "warum": "Absicht ist nie versichert."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Welche Versicherung passt?",
+   "paare": [
+    [
+     "Fremdes Handy fallen gelassen",
+     "Haftpflicht"
+    ],
+    [
+     "Einbruch in deiner Wohnung",
+     "Hausrat"
+    ],
+    [
+     "Arzt im Urlaub außerhalb der EU",
+     "Auslandskrankenversicherung"
+    ]
+   ],
+   "warum": "Erst der Schaden, dann die passende Versicherung.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Bei dir wird eingebrochen. Welche Versicherung zahlt deinen Laptop?",
+    "antworten": [
+     {
+      "text": "Die Hausratversicherung",
+      "richtig": true,
+      "warum": "Sie ist für deine eigenen Sachen da."
+     },
+     {
+      "text": "Die Haftpflicht",
+      "warum": "Die zahlt nur Schäden bei anderen. Hier passt Hausrat."
+     },
+     {
+      "text": "Die Vermietung",
+      "warum": "Die versichert das Haus, nicht deine Sachen. Hier passt Hausrat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Im Laden bieten sie dir eine Handyversicherung für 9 € im Monat an. Was fragst du dich?",
+   "antworten": [
+    {
+     "text": "Könnte mich ein kaputtes Display ruinieren?",
+     "richtig": true,
+     "warum": "Meistens nicht. 9 € im Monat sind 108 € im Jahr. Dafür kannst du auch sparen."
+    },
+    {
+     "text": "Welche Farbe hat die Police?",
+     "warum": "Entscheidend ist, ob dich der Schaden ruinieren würde."
+    },
+    {
+     "text": "Gibt es das auch für die Hülle?",
+     "warum": "Frag lieber, ob dich der Schaden ruinieren würde."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Kleine Schäden",
+    "satz": "Kleine Schäden zahlst du am besten aus dem ___.",
+    "woerter": [
+     "Notgroschen",
+     "Kredit",
+     "Fenster"
+    ],
+    "richtig": "Notgroschen",
+    "warum": "Dann sparst du dir viele kleine Beiträge."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Was sicherst du zuerst ab?",
+   "reihenfolge": [
+    "Schäden, die mich ruinieren",
+    "Schäden, die richtig wehtun",
+    "Schäden, die nur nerven"
+   ],
+   "warum": "Oben anfangen. Ganz unten brauchst du meistens keine Versicherung.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Was kommt bei Versicherungen zuerst?",
+    "antworten": [
+     {
+      "text": "Was mich finanziell ruinieren könnte",
+      "richtig": true,
+      "warum": "Danach alles andere, wenn überhaupt."
+     },
+     {
+      "text": "Was am häufigsten passiert",
+      "warum": "Häufig heißt oft klein. Wichtig ist, was dich ruinieren könnte."
+     },
+     {
+      "text": "Was die Werbung zeigt",
+      "warum": "Die zeigt, was sich verkauft. Wichtig ist, was dich ruinieren könnte."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du bist 18, in der ersten Ausbildung und wohnst zu Hause. Was machst du?",
+   "antworten": [
+    {
+     "text": "Fragen, ob ich bei den Eltern mitversichert bin",
+     "richtig": true,
+     "warum": "Bei der Haftpflicht ist das oft so. Das spart dir den Beitrag."
+    },
+    {
+     "text": "Sofort drei Verträge abschließen",
+     "warum": "Langsam. Frag erst, ob du schon mitversichert bist."
+    },
+    {
+     "text": "Nichts, mir passiert nichts",
+     "warum": "Hoffentlich. Frag trotzdem nach, ob du mitversichert bist."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Erst fragen",
+    "satz": "In der ersten Ausbildung bist du oft über deine ___ mitversichert.",
+    "woerter": [
+     "Eltern",
+     "Freunde",
+     "Bank"
+    ],
+    "richtig": "Eltern",
+    "warum": "Lass es dir von der Versicherung kurz bestätigen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "rechnung",
+   "frage": "Was kosten drei kleine Versicherungen im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Handy",
+     "9 € im Monat"
+    ],
+    [
+     "Brille",
+     "4 € im Monat"
+    ],
+    [
+     "Fahrrad",
+     "7 € im Monat"
+    ]
+   ],
+   "ergebnis": 240,
+   "einheit": "€",
+   "formel": "(9+4+7)*12",
+   "tipp": "Erst addieren, dann mal 12.",
+   "warum": "20 € im Monat mal 12 sind 240 € im Jahr. Überleg, welche davon du wirklich brauchst.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "12 € im Monat für eine Versicherung. Kosten in 3 Jahren?",
+    "antworten": [
+     {
+      "text": "432 €",
+      "richtig": true,
+      "warum": "12 € mal 36 Monate sind 432 €."
+     },
+     {
+      "text": "144 €",
+      "warum": "Das ist ein Jahr. In drei Jahren sind es 432 €."
+     },
+     {
+      "text": "36 €",
+      "warum": "Das sind die Monate. Richtig sind 432 €."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "\"150 € Selbstbeteiligung.\" Was bedeutet das bei einem Schaden von 500 €?",
+   "antworten": [
+    {
+     "text": "Ich zahle 150 €, die Versicherung 350 €",
+     "richtig": true,
+     "warum": "Mit Selbstbeteiligung ist der Beitrag meistens günstiger."
+    },
+    {
+     "text": "Die Versicherung zahlt 150 €",
+     "warum": "Andersrum. 150 € zahlst du, 350 € die Versicherung."
+    },
+    {
+     "text": "Ich zahle alles",
+     "warum": "Nur 150 €. Den Rest zahlt die Versicherung."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Dein Teil",
+    "satz": "Den Teil, den du selbst zahlst, nennt man ___.",
+    "woerter": [
+     "Selbstbeteiligung",
+     "Selbstbedienung",
+     "Selbstlob"
+    ],
+    "richtig": "Selbstbeteiligung",
+    "warum": "Mehr eigener Anteil heißt meistens weniger Beitrag."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Schaden 800 €, Selbstbeteiligung 150 €. Was zahlt die Versicherung?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Schaden",
+     "800 €"
+    ],
+    [
+     "Selbstbeteiligung",
+     "− 150 €"
+    ]
+   ],
+   "ergebnis": 650,
+   "einheit": "€",
+   "formel": "800-150",
+   "tipp": "Zieh deinen Teil ab.",
+   "warum": "800 € minus 150 € sind 650 €.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Schaden 120 €, Selbstbeteiligung 150 €. Was zahlt die Versicherung?",
+    "antworten": [
+     {
+      "text": "Nichts",
+      "richtig": true,
+      "warum": "Der Schaden ist kleiner als dein eigener Teil."
+     },
+     {
+      "text": "30 €",
+      "warum": "So wird nicht gerechnet. Der Schaden liegt unter deinem Teil, also zahlt sie nichts."
+     },
+     {
+      "text": "120 €",
+      "warum": "Erst ab 150 € springt sie ein. Hier zahlt sie nichts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Du ziehst in deine erste Wohnung. Drei Möbel, ein Laptop. Hausratversicherung?",
+   "antworten": [
+    {
+     "text": "Kann warten, kommt auf den Wert an",
+     "richtig": true,
+     "warum": "Könntest du alles ersetzen, ohne dich zu ruinieren? Dann eilt es nicht."
+    },
+    {
+     "text": "Pflicht in jeder Wohnung",
+     "warum": "Pflicht ist sie nicht. Es kommt auf den Wert deiner Sachen an."
+    },
+    {
+     "text": "Verboten unter 25",
+     "warum": "Eine Altersgrenze gibt es nicht. Es kommt auf den Wert an."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Kein Muss",
+    "satz": "Eine Hausratversicherung ist ___.",
+    "woerter": [
+     "freiwillig",
+     "Pflicht",
+     "verboten"
+    ],
+    "richtig": "freiwillig",
+    "warum": "Je mehr teure Sachen du hast, desto eher lohnt sie sich."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Pflicht oder freiwillig?",
+   "paare": [
+    [
+     "Krankenversicherung",
+     "Pflicht für alle"
+    ],
+    [
+     "Kfz-Haftpflicht",
+     "Pflicht mit Auto"
+    ],
+    [
+     "Private Haftpflicht",
+     "Freiwillig, aber wichtig"
+    ]
+   ],
+   "warum": "Pflicht ist, was andere besonders schützt oder alle betrifft.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Du kaufst dein erstes Auto. Welche Versicherung ist Pflicht?",
+    "antworten": [
+     {
+      "text": "Kfz-Haftpflicht",
+      "richtig": true,
+      "warum": "Ohne sie darf das Auto nicht auf die Straße."
+     },
+     {
+      "text": "Vollkasko",
+      "warum": "Die ist freiwillig. Pflicht ist die Kfz-Haftpflicht."
+     },
+     {
+      "text": "Hausrat",
+      "warum": "Ein Auto passt da nicht rein. Pflicht ist die Kfz-Haftpflicht."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Warum gilt der Schutz bei Berufsunfähigkeit für viele Junge als wichtig?",
+   "antworten": [
+    {
+     "text": "Weil die Arbeitskraft am meisten Geld wert ist",
+     "richtig": true,
+     "warum": "Über 40 Jahre verdienst du oft mehr als eine Million Euro. Fällt das weg, wird es schwer."
+    },
+    {
+     "text": "Weil man dann nie arbeiten muss",
+     "warum": "Darum geht es nicht. Es geht um dein Einkommen, falls du nicht mehr arbeiten kannst."
+    },
+    {
+     "text": "Weil es das nur bis 25 gibt",
+     "warum": "Nein. Aber jung und gesund ist der Beitrag meistens niedriger."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Dein größter Wert",
+    "satz": "Finanziell am meisten wert ist bei jungen Menschen meistens ihre ___.",
+    "woerter": [
+     "Arbeitskraft",
+     "Sneakersammlung",
+     "Konsole"
+    ],
+    "richtig": "Arbeitskraft",
+    "warum": "Lass dich unabhängig beraten, zum Beispiel bei der Verbraucherzentrale."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Was ist ein Arbeitsleben wert?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Netto im Monat",
+     "2.000 €"
+    ],
+    [
+     "Zeit",
+     "40 Jahre"
+    ]
+   ],
+   "ergebnis": 960000,
+   "einheit": "€",
+   "formel": "2000*12*40",
+   "tipp": "Erst mal 12, dann mal 40.",
+   "warum": "24.000 € im Jahr mal 40 sind 960.000 €. Darum ist deine Arbeitskraft so wertvoll.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "1.500 € im Monat, 40 Jahre lang. Wie viel ist das?",
+    "antworten": [
+     {
+      "text": "720.000 €",
+      "richtig": true,
+      "warum": "18.000 € im Jahr mal 40."
+     },
+     {
+      "text": "60.000 €",
+      "warum": "Das sind 1.500 € mal 40 Monate. Richtig sind 720.000 €."
+     },
+     {
+      "text": "72.000 €",
+      "warum": "Das wären 4 Jahre. In 40 Jahren sind es 720.000 €."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Frag deine Eltern, ob du bei ihrer Haftpflicht noch mitversichert bist."
+}

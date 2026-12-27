@@ -20,7 +20,7 @@ export default function Pro() {
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
           <Text style={[T.text, { flex: 1 }]}>Für alle, die tiefer rein wollen. Die Grundlagen bleiben kostenlos.</Text><Figur groesse={84} mimik="frech" />
         </View>
-        <Liste titel="Das ist in Pro dabei" grund={F.gelbHell} punkte={[`Die schweren Viertel: ${PRO}`, `Mehr Fragen an ${MARKE.figur}`, 'Extra-Übungen zu jedem Gebäude', 'Besondere Deko, zum Beispiel ein Brunnen']} />
+        <Liste titel="Das ist in Pro dabei" grund={F.gelbHell} punkte={[`Die schweren Viertel: ${PRO}`, `Mehr Fragen an ${MARKE.figur}`, 'Extra-Übungen zu jedem Gebäude', 'Besondere Deko, zum Beispiel ein Heißluftballon']} />
         <Liste titel="Das hast du ohne Pro" grund={F.feld} punkte={[`Die Viertel ${FREI}`, `${KI_FRAGEN_FREI} Fragen an ${MARKE.figur} pro Tag`, 'Wiederholungen und Profi-Aufgaben', 'Deine Stadt. Sie bleibt immer stehen.']} />
         <View style={{ gap: 4 }}>
           <Text style={T.titel}>X,XX € im Monat</Text>

@@ -1,0 +1,55 @@
+{
+ "lektion": "anlagebetrug",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was macht die BaFin?",
+   "stichworte": [
+    "bafin",
+    "aufsicht"
+   ],
+   "antwort": "Sie überwacht Banken, Versicherungen und Wertpapierhandel in Deutschland. Sie warnt auch vor unerlaubten Angeboten.",
+   "beispiel": "Du suchst \"SuperTrade24\" und findest eine Warnung. Zum Glück vorher geschaut."
+  },
+  {
+   "id": "a2",
+   "frage": "Sind Finfluencer vertrauenswürdig?",
+   "stichworte": [
+    "finfluencer",
+    "influencer",
+    "social media"
+   ],
+   "antwort": "Manche erklären gut. Achte darauf, ob sie Geld für Links bekommen, Risiken nennen und dich drängen.",
+   "beispiel": "\"Werbung\" oder ein Affiliate-Link heißt: Die Person verdient mit, wenn du klickst."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist Phishing?",
+   "stichworte": [
+    "phishing",
+    "falsche mail",
+    "link"
+   ],
+   "antwort": "Gefälschte Nachrichten, die deine Zugangsdaten stehlen sollen. Tippe die Adresse deiner Bank immer selbst ein.",
+   "beispiel": "\"Ihr Konto wird gesperrt, hier klicken\": löschen und in der echten App nachsehen."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist ein Finanzagent?",
+   "stichworte": [
+    "finanzagent",
+    "konto leihen",
+    "geld weiterleiten",
+    "money mule"
+   ],
+   "antwort": "Jemand bittet dich, Geld über dein Konto weiterzuleiten. Das ist meistens Geldwäsche, und du machst dich strafbar.",
+   "beispiel": "\"500 € verdienen, nur kurz dein Konto nutzen\": Finger weg."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "lektion": "versicherung",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist der Unterschied zwischen Haftpflicht und Hausrat?",
+   "stichworte": [
+    "unterschied",
+    "haftpflicht",
+    "hausrat"
+   ],
+   "antwort": "Haftpflicht zahlt Schäden, die du anderen zufügst. Hausrat zahlt, wenn deinen eigenen Sachen etwas passiert.",
+   "beispiel": "Du kippst Saft über Bens Laptop: Haftpflicht. Bei dir wird eingebrochen: Hausrat."
+  },
+  {
+   "id": "a2",
+   "frage": "Kann man zu viele Versicherungen haben?",
+   "stichworte": [
+    "zu viele",
+    "doppelt",
+    "unnötig"
+   ],
+   "antwort": "Ja. Viele zahlen für kleine Schäden, die sie auch selbst tragen könnten.",
+   "beispiel": "Drei Mini-Versicherungen für 20 € im Monat kosten 240 € im Jahr."
+  },
+  {
+   "id": "a3",
+   "frage": "Brauche ich im Urlaub eine Versicherung?",
+   "stichworte": [
+    "urlaub",
+    "reise",
+    "ausland"
+   ],
+   "antwort": "In vielen europäischen Ländern hilft deine Krankenkassenkarte. Außerhalb brauchst du meistens eine Auslandskrankenversicherung. Sie kostet oft nicht viel.",
+   "beispiel": "Trip nach Thailand: vorher abschließen. Trip nach Österreich: Karte mitnehmen."
+  },
+  {
+   "id": "a4",
+   "frage": "Was heißt grob fahrlässig?",
+   "stichworte": [
+    "fahrlässig",
+    "selbst schuld",
+    "absicht"
+   ],
+   "antwort": "Du warst besonders unvorsichtig. Manche Versicherungen zahlen dann weniger. Bei Absicht zahlt keine.",
+   "beispiel": "Kerze brennen lassen und einkaufen gehen gilt oft als grob fahrlässig."
+  }
+ ]
+}

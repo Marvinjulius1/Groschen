@@ -1,0 +1,589 @@
+{
+ "id": "risiko",
+ "titel": "Wie viel Wackeln hältst du aus?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "einlagen"
+ ],
+ "gelernt": [
+  "Sicher, ertragreich, jederzeit verfügbar: Alle drei zusammen gibt es nicht.",
+  "Nach 50 % Minus brauchst du 100 % Plus.",
+  "Zeit und Streuung machen Risiko tragbarer."
+ ],
+ "begriffe": [
+  {
+   "name": "Volatilität",
+   "text": "Wie stark ein Kurs schwankt."
+  },
+  {
+   "name": "Magisches Dreieck",
+   "text": "Ertrag, Sicherheit und Verfügbarkeit. Eine Anlage kann nie alle drei voll erfüllen."
+  },
+  {
+   "name": "Anlagehorizont",
+   "text": "Wie lange dein Geld liegen kann, ohne dass du es brauchst."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Montag: 1.000 €. Freitag: 820 €.",
+   "text": "Du öffnest die App und dir wird kurz schlecht.",
+   "figur": "denkt",
+   "bild": {
+    "art": "linie",
+    "von": "Montag",
+    "bis": "Freitag",
+    "linien": [
+     {
+      "name": "Dein Depot",
+      "farbe": "koralle",
+      "punkte": [
+       1000,
+       980,
+       1010,
+       890,
+       820
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Verkaufen? Aushalten?",
+   "text": "Wer sich das erst jetzt überlegt, entscheidet aus Panik.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Drei Wünsche, zwei davon gehen.",
+   "text": "Hoher Ertrag, volle Sicherheit, jederzeit verfügbar. Alles zusammen gibt es nicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Tagesgeld",
+      "sicher und verfügbar"
+     ],
+     [
+      "Festgeld",
+      "sicher, etwas mehr Zins"
+     ],
+     [
+      "Aktien",
+      "mehr Chance, mehr Wackeln"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Ein Minus ist schwerer als ein Plus.",
+   "text": "Aus 100 € werden bei minus 50 % noch 50 €. Zurück auf 100 € brauchst du plus 100 %.",
+   "figur": "denkt",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Noch da",
+      "betrag": 50,
+      "text": "50 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Weg",
+      "betrag": 50,
+      "text": "50 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Zeit macht Schwankungen kleiner.",
+   "text": "An einem Tag ist alles möglich. Über viele Jahre glich sich bei breiten Märkten bisher vieles aus. Garantiert ist das nicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "linie",
+    "von": "Jahr 1",
+    "bis": "Jahr 15",
+    "linien": [
+     {
+      "name": "Breiter Markt, ausgedacht",
+      "farbe": "gruen",
+      "punkte": [
+       100,
+       92,
+       110,
+       125,
+       98,
+       130,
+       145,
+       120,
+       160,
+       175,
+       150,
+       190
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Frag dich vorher.",
+   "text": "Wie lange kann das Geld liegen? Und wie viel Minus könnte ich sehen, ohne alles zu verkaufen?",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "\"Hohe Rendite, null Risiko, jederzeit verfügbar.\" Was stimmt da nicht?",
+   "antworten": [
+    {
+     "text": "Alle drei zusammen gibt es nicht",
+     "richtig": true,
+     "warum": "Bei so einem Angebot fehlt eine Information oder die Ehrlichkeit."
+    },
+    {
+     "text": "Alles gut, wo unterschreibe ich?",
+     "warum": "Stopp. Alle drei zusammen gibt es nicht."
+    },
+    {
+     "text": "Es fehlt der Gratis-Kugelschreiber",
+     "warum": "Auch. Vor allem gibt es diese drei nicht zusammen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Magisches Dreieck",
+    "satz": "Ertrag, Sicherheit und ___ kann keine Anlage gleichzeitig voll bieten.",
+    "woerter": [
+     "Verfügbarkeit",
+     "Beliebtheit",
+     "Humor"
+    ],
+    "richtig": "Verfügbarkeit",
+    "warum": "Du entscheidest, worauf du am ehesten verzichten kannst."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Minus 20 %: Was ist noch da?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Angelegt",
+     "1.000 €"
+    ],
+    [
+     "Verlust",
+     "20 %"
+    ]
+   ],
+   "ergebnis": 800,
+   "einheit": "€",
+   "formel": "1000*0.8",
+   "tipp": "20 % sind ein Fünftel.",
+   "warum": "Ein Fünftel von 1.000 € sind 200 €. Es bleiben 800 €.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "500 € fallen um 30 %. Was bleibt?",
+    "antworten": [
+     {
+      "text": "350 €",
+      "richtig": true,
+      "warum": "30 % von 500 € sind 150 €."
+     },
+     {
+      "text": "470 €",
+      "warum": "30 sind hier Prozent, nicht Euro. Es bleiben 350 €."
+     },
+     {
+      "text": "150 €",
+      "warum": "Das ist der Verlust. Es bleiben 350 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Dein Depot fällt um 50 %. Wie viel Plus brauchst du, um wieder bei null zu sein?",
+   "antworten": [
+    {
+     "text": "100 %",
+     "richtig": true,
+     "warum": "Aus 50 € müssen wieder 100 € werden. Das ist eine Verdopplung."
+    },
+    {
+     "text": "50 %",
+     "warum": "Dann hättest du aus 50 € nur 75 €. Es braucht 100 %."
+    },
+    {
+     "text": "0 %",
+     "warum": "Schön wär's. Es braucht 100 %."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Die gemeine Mathematik",
+    "satz": "Nach 50 % Minus brauchst du ___ Plus.",
+    "woerter": [
+     "100 %",
+     "50 %",
+     "10 %"
+    ],
+    "richtig": "100 %",
+    "warum": "Darum sind große Verluste so schwer aufzuholen."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was schwankt wie stark?",
+   "paare": [
+    [
+     "Tagesgeld",
+     "Kursschwankung: keine"
+    ],
+    [
+     "Breiter Aktienkorb",
+     "Kursschwankung: deutlich"
+    ],
+    [
+     "Einzelne Aktie",
+     "Kursschwankung: oft sehr stark"
+    ]
+   ],
+   "warum": "Weniger Wackeln heißt meistens auch: weniger erwarteter Ertrag.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Was schwankt meistens am stärksten?",
+    "antworten": [
+     {
+      "text": "Eine einzelne Aktie",
+      "richtig": true,
+      "warum": "Sie hängt an einer einzigen Firma."
+     },
+     {
+      "text": "Ein breiter Korb",
+      "warum": "Auch der schwankt, aber weniger als eine einzelne Aktie."
+     },
+     {
+      "text": "Tagesgeld",
+      "warum": "Da gibt es keinen Kurs, der schwankt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Welches Geld gehört nicht an die Börse?",
+   "antworten": [
+    {
+     "text": "Der Notgroschen",
+     "richtig": true,
+     "warum": "Du brauchst ihn vielleicht genau an dem Tag, an dem alles tief steht."
+    },
+    {
+     "text": "Geld, das 15 Jahre liegen kann",
+     "warum": "Das könnte Schwankungen aushalten. Der Notgroschen kann es nicht."
+    },
+    {
+     "text": "Geld ohne festen Plan",
+     "warum": "Kommt darauf an. Ganz sicher nicht gehört der Notgroschen dorthin."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Sicher bleiben",
+    "satz": "Der ___ bleibt immer sicher und schnell erreichbar.",
+    "woerter": [
+     "Notgroschen",
+     "Aktienkurs",
+     "Lottoschein"
+    ],
+    "richtig": "Notgroschen",
+    "warum": "Dann musst du nie im schlechtesten Moment verkaufen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Ordne von wenig zu viel Schwankung.",
+   "reihenfolge": [
+    "Tagesgeld",
+    "Anleihen solider Staaten",
+    "Breiter Aktienkorb",
+    "Einzelne Aktie"
+   ],
+   "warum": "Die Reihenfolge gilt meistens, nicht immer. Auch Anleihen können deutlich schwanken.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was senkt dein Risiko, ohne dass du alles aufs Sparkonto legst?",
+    "antworten": [
+     {
+      "text": "Streuen und lange Zeit einplanen",
+      "richtig": true,
+      "warum": "Beides macht Schwankungen erträglicher, nimmt sie aber nicht weg."
+     },
+     {
+      "text": "Jeden Tag kaufen und verkaufen",
+      "warum": "Das kostet Gebühren und Nerven. Streuen und Zeit helfen mehr."
+     },
+     {
+      "text": "Nur bei Sonne kaufen",
+      "warum": "Charmant. Streuen und Zeit helfen mehr."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Alle reden von einer Aktie, die schon um 300 % gestiegen ist. Was ist die Falle?",
+   "antworten": [
+    {
+     "text": "Man kauft aus Angst, etwas zu verpassen",
+     "richtig": true,
+     "warum": "Das heißt FOMO. Oft kaufen viele erst, wenn es schon teuer ist."
+    },
+    {
+     "text": "Keine, los geht's",
+     "warum": "Vorsicht. Angst, etwas zu verpassen, ist ein schlechter Ratgeber."
+    },
+    {
+     "text": "300 ist eine Pechzahl",
+     "warum": "Eher ein Zeichen, dass viele aus FOMO kaufen."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "FOMO",
+    "satz": "Die Angst, etwas zu verpassen, führt oft zu ___ Entscheidungen.",
+    "woerter": [
+     "schnellen",
+     "klugen",
+     "langweiligen"
+    ],
+    "richtig": "schnellen",
+    "warum": "Eine Nacht drüber schlafen kostet nichts."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Erst minus 10 %, dann plus 10 %. Was hast du?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Start",
+     "100 €"
+    ],
+    [
+     "Erst",
+     "− 10 %"
+    ],
+    [
+     "Dann",
+     "+ 10 %"
+    ]
+   ],
+   "ergebnis": 99,
+   "einheit": "€",
+   "formel": "100*0.9*1.1",
+   "tipp": "Rechne die 10 % Plus auf den neuen Betrag.",
+   "warum": "Aus 100 € werden 90 €. 10 % davon sind 9 €. Also 99 €.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "200 € fallen um 50 % und steigen dann um 50 %. Was hast du?",
+    "antworten": [
+     {
+      "text": "150 €",
+      "richtig": true,
+      "warum": "Erst 100 €, dann plus 50 €."
+     },
+     {
+      "text": "200 €",
+      "warum": "Das wäre fair, ist aber falsch. 50 % von 100 € sind nur 50 €."
+     },
+     {
+      "text": "100 €",
+      "warum": "Das ist nach dem Minus. Danach sind es 150 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Du legst alles in eine Firma, bei der du auch arbeitest. Was ist das Risiko?",
+   "antworten": [
+    {
+     "text": "Geht es der Firma schlecht, verliere ich Job und Geld zusammen",
+     "richtig": true,
+     "warum": "Beides hängt am selben Ast."
+    },
+    {
+     "text": "Keins, ich kenne sie ja",
+     "warum": "Kennen schützt nicht. Job und Geld hängen dann am selben Ast."
+    },
+    {
+     "text": "Der Chef sieht es",
+     "warum": "Vielleicht. Schlimmer: Job und Geld hängen am selben Ast."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Klumpenrisiko",
+    "satz": "Hängt zu viel an einer einzigen Sache, heißt das ___.",
+    "woerter": [
+     "Klumpenrisiko",
+     "Glücksrisiko",
+     "Restrisiko"
+    ],
+    "richtig": "Klumpenrisiko",
+    "warum": "Streuen ist das Gegenmittel."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Welches Risiko ist das?",
+   "paare": [
+    [
+     "Firma geht pleite",
+     "Einzelrisiko"
+    ],
+    [
+     "Alle Kurse fallen",
+     "Marktrisiko"
+    ],
+    [
+     "Fremde Währung verliert",
+     "Währungsrisiko"
+    ]
+   ],
+   "warum": "Gegen das erste hilft Streuen, gegen das zweite vor allem Zeit.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Welches Risiko verschwindet auch mit 1.000 Firmen nicht?",
+    "antworten": [
+     {
+      "text": "Das Marktrisiko",
+      "richtig": true,
+      "warum": "Fallen alle, hilft Verteilen nur wenig."
+     },
+     {
+      "text": "Das Einzelrisiko",
+      "warum": "Gerade das wird durch Streuen klein. Das Marktrisiko bleibt."
+     },
+     {
+      "text": "Beides verschwindet",
+      "warum": "Leider nicht. Das Marktrisiko bleibt."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Wie viel Plus brauchst du nach 20 % Minus?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Start",
+     "100 €"
+    ],
+    [
+     "Nach dem Minus",
+     "80 €"
+    ],
+    [
+     "Es fehlen",
+     "20 €"
+    ]
+   ],
+   "ergebnis": 25,
+   "einheit": "%",
+   "formel": "20/80*100",
+   "tipp": "Rechne die 20 € auf den neuen Stand.",
+   "warum": "20 geteilt durch 80 sind 0,25. Du brauchst also 25 % Plus.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Nach 60 % Minus sind von 100 € noch 40 € da. Welches Plus bringt dich zurück?",
+    "antworten": [
+     {
+      "text": "150 %",
+      "richtig": true,
+      "warum": "60 € von 40 € sind das Anderthalbfache."
+     },
+     {
+      "text": "60 %",
+      "warum": "Dann hättest du 64 €. Es braucht 150 %."
+     },
+     {
+      "text": "100 %",
+      "warum": "Dann hättest du 80 €. Es braucht 150 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Zwei Anlagen brachten beide 5 % im Schnitt. Eine schwankte wild, eine kaum. Was stimmt?",
+   "antworten": [
+    {
+     "text": "Bei der wilden ist am Ende oft weniger da",
+     "richtig": true,
+     "warum": "Starke Verluste sind schwerer aufzuholen. Der einfache Durchschnitt täuscht."
+    },
+    {
+     "text": "Beide enden immer gleich",
+     "warum": "Nur ohne Schwankung. Wildes Auf und Ab kostet Endvermögen."
+    },
+    {
+     "text": "Die wilde ist immer besser",
+     "warum": "Eher nicht. Starke Verluste sind schwerer aufzuholen."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Der Durchschnitt täuscht",
+    "satz": "Große Schwankungen machen das Endergebnis bei gleichem Durchschnitt meistens ___.",
+    "woerter": [
+     "kleiner",
+     "größer",
+     "bunter"
+    ],
+    "richtig": "kleiner",
+    "warum": "Beispiel: plus 50 %, dann minus 40 % ergibt im Schnitt plus 5 %, tatsächlich aber minus 10 %."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Kursverläufe. Keine Vorhersage und keine Empfehlung.",
+ "mission": "Schreib auf: Wofür spare ich, und wann brauche ich das Geld?"
+}

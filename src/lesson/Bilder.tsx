@@ -42,14 +42,15 @@ function Haelften({ links, rechts }: { links: string; rechts: string }) {
   return <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`${links} und ${rechts} zahlen je die Hälfte`}>{teil(links, F.gelb, true)}{teil(rechts, '#7FA6FF', false)}</View>;
 }
 function Konto({ betrag, von }: { betrag: string; von: string }) {
+  const minus = /^[−-]/.test(betrag);
   const ruhig = useRuhig();
   return (
     <View style={{ backgroundColor: F.feld, borderRadius: 34, padding: 16, paddingTop: 26, gap: 18 }} accessible accessibilityLabel={`Konto: ${betrag} von ${von}`}>
       <View style={{ paddingHorizontal: 8 }}><Text style={T.neben}>Kontostand</Text><Text style={[T.gross, { fontSize: 44, lineHeight: 52 }]}>{betrag.replace(/^\+\s*/, '')}</Text></View>
       <Animated.View entering={ruhig ? undefined : FadeInDown.delay(350).springify().damping(16)} style={{ backgroundColor: F.weiss, borderRadius: 22, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: F.blau }} />
-        <View style={{ flex: 1 }}><Text style={T.fett}>{von}</Text><Text style={T.klein}>Gutschrift</Text></View>
-        <Text style={[T.fett, { color: '#007A3E' }]}>{betrag.startsWith('+') ? betrag : `+${betrag}`}</Text>
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: minus ? F.koralle : F.blau }} />
+        <View style={{ flex: 1 }}><Text style={T.fett}>{von}</Text><Text style={T.klein}>{minus ? 'Mitteilung' : 'Gutschrift'}</Text></View>
+        {!minus && <Text style={[T.fett, { color: '#007A3E' }]}>{betrag.startsWith('+') ? betrag : `+${betrag}`}</Text>}
       </Animated.View>
     </View>
   );

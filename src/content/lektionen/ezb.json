@@ -1,0 +1,533 @@
+{
+ "id": "ezb",
+ "titel": "Die Bank der Banken",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "ezb",
+  "ezbziel",
+  "inflation"
+ ],
+ "gelernt": [
+  "Die EZB soll die Preise im Euroraum stabil halten.",
+  "Höhere Zinsen bremsen, niedrigere schieben an.",
+  "Zinsschritte kommen mit Verzögerung bei dir an."
+ ],
+ "begriffe": [
+  {
+   "name": "EZB",
+   "text": "Die Europäische Zentralbank in Frankfurt. Sie ist für den Euro zuständig."
+  },
+  {
+   "name": "Leitzins",
+   "text": "Der Zins, mit dem die Zentralbank andere Zinsen beeinflusst. Wichtig ist heute der Einlagenzins."
+  },
+  {
+   "name": "Geldpolitik",
+   "text": "Alles, was eine Zentralbank tut, um Preise stabil zu halten."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Eilmeldung auf dem Handy:",
+   "text": "\"EZB dreht an der Zinsschraube.\"",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Und was hat das mit dir zu tun?",
+   "text": "Mehr, als du denkst: Tagesgeld, Autokredit, Miete, Job.",
+   "figur": "frech",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "EZB",
+     "Deine Bank",
+     "Du"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Ihr Auftrag: stabile Preise.",
+   "text": "Die EZB peilt 2 % Inflation an, auf mittlere Sicht und für den ganzen Euroraum.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "2 %",
+    "text": "Inflation ist das Ziel der EZB.",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Ihr Hebel: der Zins.",
+   "text": "Banken parken Geld bei der EZB. Dafür bekommen sie den Einlagenzins, seit dem 23. Dezember 2026 sind das 2,75 %.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "2,75 %",
+    "text": "Einlagenzins, Stand Dezember 2026",
+    "farbe": "gelb"
+   }
+  },
+  {
+   "titel": "Zins hoch heißt bremsen.",
+   "text": "Kredite werden teurer, es wird weniger gekauft, Preise steigen langsamer.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Zins hoch",
+     "Kredite teurer",
+     "Weniger Käufe",
+     "Preise ruhiger"
+    ]
+   }
+  },
+  {
+   "titel": "Zins runter heißt Gas geben.",
+   "text": "Kredite werden günstiger, Firmen investieren, Leute kaufen. Zu viel davon treibt wieder die Preise.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Zins runter",
+     "Kredite günstiger",
+     "Mehr Käufe",
+     "Mehr Jobs"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was ist die wichtigste Aufgabe der EZB?",
+   "antworten": [
+    {
+     "text": "Preise stabil halten",
+     "richtig": true,
+     "warum": "Ihr Ziel sind 2 % Inflation auf mittlere Sicht."
+    },
+    {
+     "text": "Kredite an dich vergeben",
+     "warum": "Bei ihr hast du kein Konto. Sie soll Preise stabil halten."
+    },
+    {
+     "text": "Steuern eintreiben",
+     "warum": "Das macht das Finanzamt. Die EZB soll Preise stabil halten."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Ihr Ziel",
+    "satz": "Die EZB peilt eine Inflation von ___ an.",
+    "woerter": [
+     "2 %",
+     "0 %",
+     "10 %"
+    ],
+    "richtig": "2 %",
+    "warum": "Auf mittlere Sicht. Kurze Ausreißer sind normal."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "sortieren",
+   "frage": "Die EZB erhöht den Zins. Was passiert?",
+   "reihenfolge": [
+    "Zins steigt",
+    "Kredite werden teurer",
+    "Weniger wird gekauft",
+    "Preise steigen langsamer"
+   ],
+   "warum": "Bis alles ankommt, vergehen oft ein bis zwei Jahre.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Die Inflation ist viel zu hoch. Was macht die EZB meistens?",
+    "antworten": [
+     {
+      "text": "Zinsen erhöhen",
+      "richtig": true,
+      "warum": "Das bremst Käufe und damit den Preisdruck."
+     },
+     {
+      "text": "Zinsen senken",
+      "warum": "Das würde Käufe eher anheizen. Sie erhöht."
+     },
+     {
+      "text": "Preise verbieten",
+      "warum": "Das darf sie nicht. Sie erhöht die Zinsen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Wer spürt was, wenn der Zins steigt?",
+   "paare": [
+    [
+     "Du mit Tagesgeld",
+     "Eher mehr Zinsen"
+    ],
+    [
+     "Familie mit neuem Hauskredit",
+     "Höhere Rate"
+    ],
+    [
+     "Firma mit Bauplänen",
+     "Investiert vielleicht weniger"
+    ]
+   ],
+   "warum": "Derselbe Schritt hilft den einen und bremst die anderen.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Die EZB senkt die Zinsen. Wer freut sich wahrscheinlich?",
+    "antworten": [
+     {
+      "text": "Wer bald einen Kredit aufnimmt",
+      "richtig": true,
+      "warum": "Neue Kredite werden meistens günstiger."
+     },
+     {
+      "text": "Wer viel Tagesgeld hat",
+      "warum": "Dort gibt es dann eher weniger. Es freut sich, wer einen Kredit braucht."
+     },
+     {
+      "text": "Niemand",
+      "warum": "Doch: Wer einen Kredit braucht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "2,75 % Einlagenzins: Was bekommt eine Bank für 1 Million Euro im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Geparkt",
+     "1.000.000 €"
+    ],
+    [
+     "Zinssatz",
+     "2,75 %"
+    ]
+   ],
+   "ergebnis": 27500,
+   "einheit": "€",
+   "formel": "1000000*0.0275",
+   "tipp": "1 % sind 10.000 €.",
+   "warum": "2,75 mal 10.000 € sind 27.500 €. Darum verleiht sie nicht gern für weniger.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Der Zins steigt von 2,50 % auf 2,75 %. Um wie viel?",
+    "antworten": [
+     {
+      "text": "0,25 Prozentpunkte",
+      "richtig": true,
+      "warum": "Bei Prozentsätzen spricht man vom Unterschied in Prozentpunkten."
+     },
+     {
+      "text": "25 %",
+      "warum": "Viel zu viel. Es sind 0,25 Prozentpunkte."
+     },
+     {
+      "text": "0,25 Euro",
+      "warum": "Hier geht es um Prozentpunkte, nicht um Euro."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Warum gilt der Zins der EZB auch in Italien und Finnland?",
+   "antworten": [
+    {
+     "text": "Weil alle im Euroraum dieselbe Währung haben",
+     "richtig": true,
+     "warum": "Ein Zins für viele Länder. Das passt nicht immer jedem gleich gut."
+    },
+    {
+     "text": "Weil sie Nachbarn sind",
+     "warum": "Sind sie nicht. Sie teilen sich den Euro."
+    },
+    {
+     "text": "Gilt er gar nicht",
+     "warum": "Doch, im ganzen Euroraum."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Gemeinsame Währung",
+    "satz": "Die EZB ist zuständig für alle Länder mit dem ___.",
+    "woerter": [
+     "Euro",
+     "Dollar",
+     "Franken"
+    ],
+    "richtig": "Euro",
+    "warum": "Polen oder Schweden gehören zur EU, haben aber eigene Währungen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Warum darf keine Regierung der EZB Befehle geben?",
+   "antworten": [
+    {
+     "text": "Damit niemand vor Wahlen die Zinsen drückt",
+     "richtig": true,
+     "warum": "Unabhängigkeit soll das Geld langfristig stabil halten."
+    },
+    {
+     "text": "Weil sie geheim ist",
+     "warum": "Sie veröffentlicht ihre Entscheidungen sogar. Es geht um Unabhängigkeit."
+    },
+    {
+     "text": "Weil sie zu weit weg ist",
+     "warum": "Frankfurt ist gut erreichbar. Es geht um Unabhängigkeit."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Frei entscheiden",
+    "satz": "Die EZB ist politisch ___.",
+    "woerter": [
+     "unabhängig",
+     "gewählt",
+     "neutralgrün"
+    ],
+    "richtig": "unabhängig",
+    "warum": "Regierungen dürfen ihr keine Anweisungen geben."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Du hörst \"Die EZB pausiert\". Was heißt das?",
+   "antworten": [
+    {
+     "text": "Die Zinsen bleiben vorerst gleich",
+     "richtig": true,
+     "warum": "Sie wartet ab, wie frühere Schritte wirken."
+    },
+    {
+     "text": "Alle haben Urlaub",
+     "warum": "Verdient wäre er. Die Zinsen bleiben vorerst gleich."
+    },
+    {
+     "text": "Der Euro hat Pause",
+     "warum": "Der läuft weiter. Nur die Zinsen bleiben gleich."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Abwarten",
+    "satz": "Ändert die EZB nichts, spricht man von einer ___.",
+    "woerter": [
+     "Zinspause",
+     "Kaffeepause",
+     "Funkpause"
+    ],
+    "richtig": "Zinspause",
+    "warum": "Die Wirkung alter Schritte läuft trotzdem weiter."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "zuordnen",
+   "frage": "Welche Bank macht was?",
+   "paare": [
+    [
+     "EZB",
+     "Geldpolitik für den Euro"
+    ],
+    [
+     "Bundesbank",
+     "Teil des Systems in Deutschland"
+    ],
+    [
+     "Deine Hausbank",
+     "Dein Konto und Kredit"
+    ]
+   ],
+   "warum": "Die Bundesbank arbeitet mit der EZB zusammen.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Bei welcher Bank kannst du kein Girokonto eröffnen?",
+    "antworten": [
+     {
+      "text": "Bei der EZB",
+      "richtig": true,
+      "warum": "Sie ist die Bank der Banken."
+     },
+     {
+      "text": "Bei einer Sparkasse",
+      "warum": "Da geht das. Bei der EZB nicht."
+     },
+     {
+      "text": "Bei einer Direktbank",
+      "warum": "Da geht das sogar vom Sofa aus. Bei der EZB nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "rechnung",
+   "frage": "Realzins: Einlagenzins minus Inflation",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Einlagenzins",
+     "2,75 %"
+    ],
+    [
+     "Inflation in Deutschland im November 2026",
+     "− 2,6 %"
+    ]
+   ],
+   "ergebnis": 0.15,
+   "einheit": "%",
+   "formel": "2.75-2.6",
+   "tipp": "Zieh die Inflation ab.",
+   "warum": "2,75 minus 2,6 sind 0,15 %. Real bleibt also fast nichts übrig.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Zins 2 %, Inflation 2 %. Wie hoch ist der Realzins?",
+    "antworten": [
+     {
+      "text": "0 %",
+      "richtig": true,
+      "warum": "Das Geld wächst genau so schnell wie die Preise."
+     },
+     {
+      "text": "4 %",
+      "warum": "Man zieht ab, statt zu addieren: 0 %."
+     },
+     {
+      "text": "2 %",
+      "warum": "Das ist der Zins vor Abzug der Inflation. Real sind es 0 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Warum wirken Zinsschritte nicht sofort?",
+   "antworten": [
+    {
+     "text": "Alte Kredite laufen erst mal weiter",
+     "richtig": true,
+     "warum": "Erst neue Verträge spüren den neuen Zins."
+    },
+    {
+     "text": "Wegen der Zeitverschiebung",
+     "warum": "Frankfurt liegt in deiner Zeitzone. Alte Kredite laufen erst mal weiter."
+    },
+    {
+     "text": "Weil Banken faxen",
+     "warum": "Manchmal wirkt es so. Vor allem laufen alte Kredite weiter."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Verzögerung",
+    "satz": "Bis ein Zinsschritt voll wirkt, dauert es oft mehr als ein ___.",
+    "woerter": [
+     "Jahr",
+     "Wochenende",
+     "Mittagessen"
+    ],
+    "richtig": "Jahr",
+    "warum": "Darum muss die EZB weit nach vorn schauen."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Die Wirtschaft schwächelt, aber die Inflation ist hoch. Was ist das Problem der EZB?",
+   "antworten": [
+    {
+     "text": "Jeder Schritt schadet einer Seite",
+     "richtig": true,
+     "warum": "Zins hoch bremst die Wirtschaft, Zins runter treibt die Preise."
+    },
+    {
+     "text": "Es gibt keins",
+     "warum": "Doch, ein Dilemma: Jeder Schritt schadet einer Seite."
+    },
+    {
+     "text": "Sie hat zu viel Geld",
+     "warum": "Darum geht es nicht. Jeder Schritt schadet einer Seite."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Stagflation",
+    "satz": "Schwache Wirtschaft plus hohe Inflation heißt ___.",
+    "woerter": [
+     "Stagflation",
+     "Superinflation",
+     "Stagnation"
+    ],
+    "richtig": "Stagflation",
+    "warum": "Für Zentralbanken ist das der unangenehmste Fall."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "sortieren",
+   "frage": "Vom Zinsschritt zum Jobangebot",
+   "reihenfolge": [
+    "EZB senkt Zinsen",
+    "Firma bekommt günstigeren Kredit",
+    "Sie baut eine neue Halle",
+    "Sie sucht Leute"
+   ],
+   "warum": "So kommt eine Entscheidung in Frankfurt irgendwann bei dir an.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Wie kann ein höherer Zins deine Jobsuche schwerer machen?",
+    "antworten": [
+     {
+      "text": "Firmen investieren weniger und stellen weniger ein",
+      "richtig": true,
+      "warum": "Teure Kredite machen neue Projekte unattraktiv."
+     },
+     {
+      "text": "Bewerbungen kosten dann Zinsen",
+      "warum": "Nein. Firmen investieren aber weniger."
+     },
+     {
+      "text": "Gar nicht",
+      "warum": "Doch, über Umwege: Firmen investieren weniger."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Schau auf der Website der EZB nach, wann die nächste Zinsentscheidung ist."
+}

@@ -37,6 +37,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts",
+    "test": "node --import ./tests/lader.mjs --test tests/*.test.mjs",
     "inhalte": "node scripts/pruefe-inhalte.mjs"
   },
   "private": true,

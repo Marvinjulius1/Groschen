@@ -1,0 +1,55 @@
+{
+ "lektion": "konjunktur",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist eine Schuldenbremse?",
+   "stichworte": [
+    "schuldenbremse",
+    "staat",
+    "schulden"
+   ],
+   "antwort": "Eine Regel im Grundgesetz, die begrenzt, wie viel neue Schulden der Staat machen darf. Es gibt Ausnahmen, und über sie wird viel gestritten.",
+   "beispiel": "In Notlagen, etwa einer Pandemie, durfte mehr geliehen werden."
+  },
+  {
+   "id": "a2",
+   "frage": "Ist Wachstum immer gut?",
+   "stichworte": [
+    "wachstum",
+    "umwelt",
+    "immer gut"
+   ],
+   "antwort": "Es bringt oft Jobs und Steuern. Es kann aber auch Umwelt und Menschen belasten. Das BIP zeigt nur die eine Seite.",
+   "beispiel": "Ein Unfall erhöht das BIP durch Reparaturen. Besser wird die Welt davon nicht."
+  },
+  {
+   "id": "a3",
+   "frage": "Wie erkenne ich eine Krise früh?",
+   "stichworte": [
+    "krise",
+    "früh",
+    "vorhersagen"
+   ],
+   "antwort": "Sicher kann das niemand. Fachleute schauen auf Aufträge, Stimmung in Firmen und Stellenanzeigen.",
+   "beispiel": "Fragen mehrere Monate lang weniger Leute Maschinen an, wird es oft auch anderswo ruhiger."
+  },
+  {
+   "id": "a4",
+   "frage": "Was bedeutet Export?",
+   "stichworte": [
+    "export",
+    "import",
+    "handel"
+   ],
+   "antwort": "Waren und Leistungen, die ins Ausland verkauft werden. Deutschland lebt stark davon.",
+   "beispiel": "Eine Maschine aus Stuttgart geht nach Brasilien: Export."
+  }
+ ]
+}

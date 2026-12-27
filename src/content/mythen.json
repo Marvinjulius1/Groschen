@@ -1,0 +1,220 @@
+{
+ "mythen": [
+  {
+   "id": "m1",
+   "satz": "Eine Lastschrift kannst du acht Wochen lang zurückgeben.",
+   "wahr": true,
+   "warum": "Bei erlaubten Lastschriften geht das ohne Begründung. Klär es trotzdem auch mit der Firma."
+  },
+  {
+   "id": "m2",
+   "satz": "Mit einer Gehaltserhöhung kannst du am Ende weniger netto haben, nur wegen des höheren Steuersatzes.",
+   "wahr": false,
+   "warum": "Der höhere Satz gilt nur für das, was dazukommt. Vom Plus bleibt bei der Steuer immer etwas übrig."
+  },
+  {
+   "id": "m3",
+   "satz": "Deine Bank darf dich nach deiner PIN fragen.",
+   "wahr": false,
+   "warum": "Das tut keine echte Bank. Fragt jemand danach, leg auf."
+  },
+  {
+   "id": "m4",
+   "satz": "Die Schufa kennt dein Gehalt.",
+   "wahr": false,
+   "warum": "Gehalt und Kontostand stehen dort nicht. Verträge und unbezahlte Rechnungen schon."
+  },
+  {
+   "id": "m5",
+   "satz": "Schaust du dir deine eigenen Schufa-Daten an, sinkt dein Score.",
+   "wahr": false,
+   "warum": "Nachschauen hat keinen Einfluss. Du darfst es, sooft du willst."
+  },
+  {
+   "id": "m6",
+   "satz": "Einen Rundfunkbeitrag zahlt jede Person in der WG einzeln.",
+   "wahr": false,
+   "warum": "Er gilt pro Wohnung. Ihr könnt ihn euch teilen."
+  },
+  {
+   "id": "m7",
+   "satz": "Auch im Minijob gibt es bezahlten Urlaub.",
+   "wahr": true,
+   "warum": "Wie viele Tage, hängt davon ab, wie oft du pro Woche arbeitest."
+  },
+  {
+   "id": "m8",
+   "satz": "Eine Kündigung vom Job per Chat ist gültig.",
+   "wahr": false,
+   "warum": "Es braucht Papier und eine Unterschrift."
+  },
+  {
+   "id": "m9",
+   "satz": "Sinkt die Inflationsrate, werden die Dinge billiger.",
+   "wahr": false,
+   "warum": "Die Preise steigen weiter, nur langsamer. Billiger wird es erst bei einer negativen Rate."
+  },
+  {
+   "id": "m10",
+   "satz": "Nach 50 % Verlust reichen 50 % Gewinn, um wieder bei null zu sein.",
+   "wahr": false,
+   "warum": "Aus 50 € müssen wieder 100 € werden. Das sind 100 % Plus."
+  },
+  {
+   "id": "m11",
+   "satz": "Die Kaution darf höchstens drei Kaltmieten betragen.",
+   "wahr": true,
+   "warum": "Und du darfst sie in drei gleichen Raten zahlen."
+  },
+  {
+   "id": "m12",
+   "satz": "Gekauft ist gekauft: Auch im Laden darfst du alles 14 Tage lang zurückgeben.",
+   "wahr": false,
+   "warum": "Das Widerrufsrecht gilt vor allem online. Im Laden ist Umtausch meistens freiwillig."
+  },
+  {
+   "id": "m13",
+   "satz": "Umsatz und Gewinn sind dasselbe.",
+   "wahr": false,
+   "warum": "Umsatz ist alles, was reinkommt. Gewinn ist, was nach den Kosten bleibt."
+  },
+  {
+   "id": "m14",
+   "satz": "Eine Aktie für 200 € gehört immer zu einer größeren Firma als eine für 20 €.",
+   "wahr": false,
+   "warum": "Es kommt darauf an, wie viele Aktien es gibt."
+  },
+  {
+   "id": "m15",
+   "satz": "Kredite mit kleiner Rate sind am günstigsten.",
+   "wahr": false,
+   "warum": "Kleine Rate heißt lange Laufzeit. Insgesamt zahlst du meistens mehr Zinsen."
+  },
+  {
+   "id": "m16",
+   "satz": "Die Unfallversicherung im Job zahlt dein Betrieb allein.",
+   "wahr": true,
+   "warum": "Darum steht sie nicht als Abzug auf deiner Abrechnung."
+  },
+  {
+   "id": "m17",
+   "satz": "Banken verleihen einen großen Teil des Geldes auf Sparkonten weiter.",
+   "wahr": true,
+   "warum": "Vom Unterschied zwischen den Zinsen leben sie. Abheben kannst du dein Geld trotzdem."
+  },
+  {
+   "id": "m18",
+   "satz": "Geht eine Bank in der EU pleite, ist dein Erspartes immer weg.",
+   "wahr": false,
+   "warum": "Bis 100.000 € pro Person und Bank sind gesetzlich geschützt."
+  },
+  {
+   "id": "m19",
+   "satz": "Ein ETF kann nicht ins Minus rutschen.",
+   "wahr": false,
+   "warum": "Er folgt seinem Index, auch nach unten."
+  },
+  {
+   "id": "m20",
+   "satz": "\"Garantiert 10 % im Monat\" ist ein typisches Zeichen für Betrug.",
+   "wahr": true,
+   "warum": "So hohe Gewinne kann niemand garantieren."
+  },
+  {
+   "id": "m21",
+   "satz": "Mit 0 % Finanzierung hast du keine Schulden.",
+   "wahr": false,
+   "warum": "Du zahlst keine Zinsen, aber die Raten schuldest du trotzdem."
+  },
+  {
+   "id": "m22",
+   "satz": "Freiwillig kannst du eine Steuererklärung noch Jahre später abgeben.",
+   "wahr": true,
+   "warum": "Bis zu vier Jahre hast du dafür Zeit."
+  },
+  {
+   "id": "m23",
+   "satz": "Unter 18 kannst du ein Handy-Abo ganz allein abschließen.",
+   "wahr": false,
+   "warum": "Für Verträge mit laufenden Kosten brauchst du meistens das Okay deiner Eltern."
+  },
+  {
+   "id": "m24",
+   "satz": "Die EZB gehört zur Bundesregierung.",
+   "wahr": false,
+   "warum": "Sie ist unabhängig und für den ganzen Euroraum da."
+  },
+  {
+   "id": "m25",
+   "satz": "Steigen die Zinsen, fallen die Kurse alter Anleihen.",
+   "wahr": true,
+   "warum": "Neue Anleihen zahlen dann mehr. Die alten sind nur mit Rabatt gefragt."
+  },
+  {
+   "id": "m26",
+   "satz": "Kleine Beträge zu sparen lohnt sich nicht.",
+   "wahr": false,
+   "warum": "10 € im Monat sind 120 € im Jahr. Und die Gewohnheit bleibt, wenn du mehr verdienst."
+  },
+  {
+   "id": "m27",
+   "satz": "Bist du länger krank, zahlt dein Betrieb bis zu sechs Wochen weiter.",
+   "wahr": true,
+   "warum": "Danach kann Krankengeld von der Krankenkasse kommen."
+  },
+  {
+   "id": "m28",
+   "satz": "Bargeld verliert bei Inflation an Kaufkraft.",
+   "wahr": true,
+   "warum": "Der Schein sieht gleich aus, du bekommst aber weniger dafür."
+  },
+  {
+   "id": "m29",
+   "satz": "Eine Firma kann Gewinn machen und trotzdem ihre Rechnungen nicht zahlen können.",
+   "wahr": true,
+   "warum": "Zum Beispiel, wenn Kunden noch nicht bezahlt haben. Das heißt fehlende Liquidität."
+  },
+  {
+   "id": "m30",
+   "satz": "Eine private Haftpflicht zahlt, wenn dein eigenes Handy runterfällt.",
+   "wahr": false,
+   "warum": "Sie zahlt nur Schäden, die du anderen zufügst."
+  },
+  {
+   "id": "m31",
+   "satz": "Der Zinseszins arbeitet auch bei Schulden.",
+   "wahr": true,
+   "warum": "Bleiben Zinsen offen, kommen auf sie neue Zinsen. Darum wachsen Schulden so schnell."
+  },
+  {
+   "id": "m32",
+   "satz": "Reparaturen am Haus gehören in die Nebenkostenabrechnung.",
+   "wahr": false,
+   "warum": "Die zahlt die Vermietung. Laufende Kosten wie Müll und Wasser dürfen hinein."
+  },
+  {
+   "id": "m33",
+   "satz": "Du musst in Aktien investieren, um klug mit Geld umzugehen.",
+   "wahr": false,
+   "warum": "Überblick, Notgroschen und keine teuren Schulden bringen den meisten erst mal mehr."
+  },
+  {
+   "id": "m34",
+   "satz": "Der Preis ist oft höher, wenn es nur einen einzigen Anbieter gibt.",
+   "wahr": true,
+   "warum": "Ohne Konkurrenz fehlt der Druck, günstig zu sein."
+  },
+  {
+   "id": "m35",
+   "satz": "Du darfst dein Konto kurz an Fremde verleihen, wenn du 500 € bekommst.",
+   "wahr": false,
+   "warum": "Das ist meistens Geldwäsche, und du machst dich strafbar."
+  },
+  {
+   "id": "m36",
+   "satz": "Bei einer Rezession schrumpft die Wirtschaft.",
+   "wahr": true,
+   "warum": "Oft spricht man davon, wenn das BIP zwei Quartale hintereinander sinkt."
+  }
+ ]
+}

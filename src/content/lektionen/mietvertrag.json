@@ -1,0 +1,552 @@
+{
+ "id": "mietvertrag",
+ "titel": "Unterschreiben? Moment.",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "kaution",
+  "mietfrist"
+ ],
+ "gelernt": [
+  "Die Kaution ist höchstens drei Kaltmieten hoch, zahlbar in drei Raten.",
+  "Du kannst eine normale Wohnung mit drei Monaten Frist kündigen.",
+  "Ein Übergabeprotokoll mit Fotos schützt dein Geld."
+ ],
+ "begriffe": [
+  {
+   "name": "Kaution",
+   "text": "Eine Sicherheit für die Vermietung. Du bekommst sie nach dem Auszug zurück, wenn alles okay ist."
+  },
+  {
+   "name": "Übergabeprotokoll",
+   "text": "Eine Liste, in welchem Zustand die Wohnung beim Ein- und Auszug ist."
+  },
+  {
+   "name": "Nachmieter",
+   "text": "Jemand, der nach dir in die Wohnung zieht."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Zusage! Die Wohnung ist deine.",
+   "text": "Morgen ist Schlüsselübergabe. Vorher noch schnell unterschreiben.",
+   "figur": "froh"
+  },
+  {
+   "titel": "1.260 € Kaution. Sofort.",
+   "text": "So steht es in der Mail. Musst du das wirklich auf einmal zahlen?",
+   "figur": "denkt",
+   "bild": {
+    "art": "zahl",
+    "wert": "1.260 €",
+    "text": "Kaution bei 420 € Kaltmiete",
+    "farbe": "koralle"
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Die Kaution ist gedeckelt.",
+   "text": "Mehr als drei Kaltmieten sind nicht erlaubt. Und du darfst in drei gleichen Raten zahlen.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Rate 1",
+      "betrag": 420,
+      "text": "420 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Rate 2",
+      "betrag": 420,
+      "text": "420 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Rate 3",
+      "betrag": 420,
+      "text": "420 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Sie bleibt dein Geld.",
+   "text": "Die Vermietung muss sie getrennt anlegen. Nach dem Auszug bekommst du sie zurück, wenn nichts offen ist.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du zahlst Kaution",
+     "Wohnung heil lassen",
+     "Geld zurück"
+    ]
+   }
+  },
+  {
+   "titel": "Raus geht es mit drei Monaten.",
+   "text": "Kündigst du bis zum dritten Werktag, zählt der Monat schon mit. Auf Papier und mit Unterschrift.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "3. Werktag im Mai",
+     "Juni",
+     "Ende Juli frei"
+    ]
+   }
+  },
+  {
+   "titel": "Fotografier alles.",
+   "text": "Kratzer im Boden, Fleck an der Wand: Was im Protokoll steht, kann dir später niemand anhängen.",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Wie hoch darf die Kaution höchstens sein?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kaltmiete",
+     "450 €"
+    ],
+    [
+     "Höchstens",
+     "3 Monatsmieten"
+    ]
+   ],
+   "ergebnis": 1350,
+   "einheit": "€",
+   "formel": "450*3",
+   "tipp": "Kaltmiete mal 3.",
+   "warum": "3 mal 450 € sind 1.350 €. Nebenkosten zählen dabei nicht mit.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "Kaltmiete 400 €, Nebenkosten 100 €. Was ist die höchste erlaubte Kaution?",
+    "antworten": [
+     {
+      "text": "1.200 €",
+      "richtig": true,
+      "warum": "3 mal die Kaltmiete. Nebenkosten bleiben außen vor."
+     },
+     {
+      "text": "1.500 €",
+      "warum": "Da sind die Nebenkosten mit drin. Es zählt nur die Kaltmiete: 1.200 €."
+     },
+     {
+      "text": "400 €",
+      "warum": "Das ist eine Kaltmiete. Erlaubt sind bis zu drei: 1.200 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Du kannst die Kaution nicht auf einmal zahlen. Was gilt?",
+   "antworten": [
+    {
+     "text": "Ich darf in drei Monatsraten zahlen",
+     "richtig": true,
+     "warum": "Die erste wird zum Start fällig, die nächsten mit den folgenden Mieten."
+    },
+    {
+     "text": "Dann bekomme ich die Wohnung nicht",
+     "warum": "Das Gesetz erlaubt dir drei gleiche Raten."
+    },
+    {
+     "text": "Ich zahle nie",
+     "warum": "Schön gedacht. Aber drei Raten sind erlaubt."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Dein Recht",
+    "satz": "Eine Kaution darfst du in ___ gleichen Raten zahlen.",
+    "woerter": [
+     "drei",
+     "zwölf",
+     "null"
+    ],
+    "richtig": "drei",
+    "warum": "Sag das freundlich und früh. Viele wissen es nicht."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "sortieren",
+   "frage": "Am Tag der Schlüsselübergabe",
+   "reihenfolge": [
+    "Räume zusammen ansehen",
+    "Mängel aufschreiben",
+    "Zählerstände notieren",
+    "Beide unterschreiben"
+   ],
+   "warum": "Das Protokoll ist dein Schutzschild für den Auszug.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Warum schreibst du den Kratzer im Boden ins Protokoll?",
+    "antworten": [
+     {
+      "text": "Damit ich ihn später nicht bezahlen muss",
+      "richtig": true,
+      "warum": "Er war schon vorher da, und du kannst es beweisen."
+     },
+     {
+      "text": "Damit die Vermietung sich ärgert",
+      "warum": "Darum geht es nicht. Es schützt dich beim Auszug."
+     },
+     {
+      "text": "Weil ich gern schreibe",
+      "warum": "Kann sein. Vor allem schützt es dich beim Auszug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Du kündigst deine Wohnung am 2. Mai. Wann bist du frei?",
+   "antworten": [
+    {
+     "text": "Ende Juli",
+     "richtig": true,
+     "warum": "Bis zum dritten Werktag zählt der Mai mit. Mai, Juni, Juli: drei Monate."
+    },
+    {
+     "text": "Ende Mai",
+     "warum": "Zu früh. Es sind drei Monate, also Ende Juli."
+    },
+    {
+     "text": "In einem Jahr",
+     "warum": "So lange nicht. Es sind drei Monate, also Ende Juli."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Frist beim Auszug",
+    "satz": "Eine normale Wohnung kannst du mit einer Frist von ___ kündigen.",
+    "woerter": [
+     "drei Monaten",
+     "drei Tagen",
+     "drei Jahren"
+    ],
+    "richtig": "drei Monaten",
+    "warum": "Diese Frist gilt für dich, egal wie lange du dort wohnst."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das im Vertrag?",
+   "paare": [
+    [
+     "Kaution",
+     "Sicherheit, kommt zurück"
+    ],
+    [
+     "Staffelmiete",
+     "Miete steigt nach festem Plan"
+    ],
+    [
+     "Befristet",
+     "Vertrag endet an einem festen Tag"
+    ]
+   ],
+   "warum": "Bei Staffelmiete und Befristung lohnt sich genaues Lesen.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Im Vertrag steht \"Staffelmiete\". Was erwartest du?",
+    "antworten": [
+     {
+      "text": "Die Miete steigt nach einem festen Plan",
+      "richtig": true,
+      "warum": "Datum und Betrag stehen schon im Vertrag."
+     },
+     {
+      "text": "Jede Etage zahlt anders",
+      "warum": "Mit der Etage hat es nichts zu tun. Die Miete steigt nach Plan."
+     },
+     {
+      "text": "Eine Miete für Serienfans",
+      "warum": "Netter Versuch. Die Miete steigt nach festem Plan."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Du kündigst per WhatsApp. Reicht das?",
+   "antworten": [
+    {
+     "text": "Nein, es braucht einen Brief mit Unterschrift",
+     "richtig": true,
+     "warum": "Gib ihn persönlich ab oder schick ihn so, dass du den Zugang belegen kannst."
+    },
+    {
+     "text": "Ja, blaue Haken reichen",
+     "warum": "Für eine Wohnung nicht. Es braucht Papier und Unterschrift."
+    },
+    {
+     "text": "Ja, wenn ich dazu eine Sprachnachricht schicke",
+     "warum": "Leider auch nicht. Es braucht Papier und Unterschrift."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Auf Papier",
+    "satz": "Eine Wohnung kündigst du ___.",
+    "woerter": [
+     "schriftlich mit Unterschrift",
+     "per Chat",
+     "am Telefon"
+    ],
+    "richtig": "schriftlich mit Unterschrift",
+    "warum": "Hebe eine Kopie auf."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Wem gehört die Kaution, während du dort wohnst?",
+   "antworten": [
+    {
+     "text": "Weiter mir, sie ist nur eine Sicherheit",
+     "richtig": true,
+     "warum": "Deshalb muss sie getrennt vom Geld der Vermietung angelegt werden."
+    },
+    {
+     "text": "Der Vermietung",
+     "warum": "Sie verwahrt sie nur. Es bleibt dein Geld."
+    },
+    {
+     "text": "Dem Staat",
+     "warum": "Der hat damit nichts zu tun. Es bleibt dein Geld."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Nur geliehen",
+    "satz": "Die Kaution ist kein Preis, sondern eine ___.",
+    "woerter": [
+     "Sicherheit",
+     "Strafe",
+     "Steuer"
+    ],
+    "richtig": "Sicherheit",
+    "warum": "Lässt du die Wohnung in Ordnung, kommt sie zurück."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Was kommt nach dem Auszug zurück?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kaution",
+     "1.200 €"
+    ],
+    [
+     "Reparatur Fensterbank",
+     "− 150 €"
+    ]
+   ],
+   "ergebnis": 1050,
+   "einheit": "€",
+   "formel": "1200-150",
+   "tipp": "Zieh den Schaden ab.",
+   "warum": "1.200 € minus 150 € sind 1.050 €. Lass dir die Rechnung für die Reparatur zeigen.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "900 € Kaution, 60 € offene Nebenkosten. Was kommt zurück?",
+    "antworten": [
+     {
+      "text": "840 €",
+      "richtig": true,
+      "warum": "900 € minus 60 € sind 840 €."
+     },
+     {
+      "text": "960 €",
+      "warum": "Hier wurde addiert. Zurück kommen 840 €."
+     },
+     {
+      "text": "0 €",
+      "warum": "So viel darf niemand einfach behalten. Zurück kommen 840 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Die Heizung geht im Januar nicht. Was machst du zuerst?",
+   "antworten": [
+    {
+     "text": "Der Vermietung sofort schriftlich Bescheid geben",
+     "richtig": true,
+     "warum": "Sie muss sich kümmern. Mit einer Nachricht hast du einen Beleg."
+    },
+    {
+     "text": "Einfach keine Miete mehr zahlen",
+     "warum": "Riskant, das kann Ärger geben. Melde den Mangel zuerst schriftlich."
+    },
+    {
+     "text": "Umziehen",
+     "warum": "Etwas übertrieben. Melde den Mangel zuerst schriftlich."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Mangel melden",
+    "satz": "Ist etwas kaputt, sagst du der Vermietung ___ Bescheid.",
+    "woerter": [
+     "sofort",
+     "beim Auszug",
+     "nie"
+    ],
+    "richtig": "sofort",
+    "warum": "Mit Foto und Datum hast du alles beisammen."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Wer kümmert sich?",
+   "paare": [
+    [
+     "Kaputte Heizung",
+     "Vermietung"
+    ],
+    [
+     "Eigenes Regal",
+     "Du"
+    ],
+    [
+     "Beratung bei Streit",
+     "Mieterverein"
+    ]
+   ],
+   "warum": "Im Mieterverein bekommst du gegen einen Jahresbeitrag Beratung.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Streit mit der Vermietung. Wer kennt sich aus?",
+    "antworten": [
+     {
+      "text": "Der Mieterverein",
+      "richtig": true,
+      "warum": "Der berät Mitglieder. In vielen Städten gibt es auch günstige Erstberatung."
+     },
+     {
+      "text": "Die Nachbarin mit Katze",
+      "warum": "Vielleicht. Sicherer ist der Mieterverein."
+     },
+     {
+      "text": "Der Stromanbieter",
+      "warum": "Der kennt nur deinen Zähler. Frag beim Mieterverein nach."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Im Vertrag: \"Beide Seiten verzichten für 2 Jahre auf Kündigung.\" Was heißt das für dich?",
+   "antworten": [
+    {
+     "text": "Ich komme 2 Jahre lang nicht normal raus",
+     "richtig": true,
+     "warum": "So ein Verzicht kann erlaubt sein, bis zu vier Jahre. Überleg gut, ob das zu deinem Leben passt."
+    },
+    {
+     "text": "Nichts, 3 Monate gelten immer",
+     "warum": "Leider nicht. Ein Kündigungsverzicht kann wirksam sein."
+    },
+    {
+     "text": "Ich darf nie wieder umziehen",
+     "warum": "Nach den 2 Jahren schon. Bis dahin bist du gebunden."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Gebunden",
+    "satz": "Ein Kündigungsverzicht bindet ___ für die vereinbarte Zeit.",
+    "woerter": [
+     "dich auch",
+     "nur andere",
+     "niemanden"
+    ],
+    "richtig": "dich auch",
+    "warum": "Bei Ausbildung und Studium kann das unpraktisch werden."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Start in die Wohnung: Was brauchst du im ersten Monat?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Warmmiete",
+     "530 €"
+    ],
+    [
+     "Erste Rate Kaution",
+     "420 €"
+    ],
+    [
+     "Möbel und Umzug",
+     "350 €"
+    ]
+   ],
+   "ergebnis": 1300,
+   "einheit": "€",
+   "formel": "530+420+350",
+   "tipp": "Alle drei zusammenzählen.",
+   "warum": "530 € plus 420 € plus 350 € sind 1.300 €. So groß sollte dein Startpolster mindestens sein.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Warm 480 €, erste Kautionsrate 380 €, Umzug 200 €. Startkosten?",
+    "antworten": [
+     {
+      "text": "1.060 €",
+      "richtig": true,
+      "warum": "Alles zusammen sind 1.060 €."
+     },
+     {
+      "text": "860 €",
+      "warum": "Da fehlt der Umzug. Es sind 1.060 €."
+     },
+     {
+      "text": "480 €",
+      "warum": "Das ist nur die Miete. Es sind 1.060 €."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Frag jemanden aus der Familie, wie hoch die Kaution war und wo sie liegt."
+}

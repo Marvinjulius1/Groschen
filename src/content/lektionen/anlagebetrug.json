@@ -1,0 +1,542 @@
+{
+ "id": "anlagebetrug",
+ "titel": "Zu schön, um wahr zu sein",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Hohe Gewinne ohne Risiko verspricht nur, wer dich betrügen will.",
+  "Druck, Geheimnis und Vorkasse sind Warnzeichen.",
+  "Die BaFin zeigt online, wer in Deutschland eine Erlaubnis hat."
+ ],
+ "begriffe": [
+  {
+   "name": "BaFin",
+   "text": "Die deutsche Aufsicht über Banken, Versicherungen und Wertpapiere."
+  },
+  {
+   "name": "Schneeballsystem",
+   "text": "Alte Einzahlungen werden mit dem Geld neuer Leute bezahlt, bis alles zusammenbricht."
+  },
+  {
+   "name": "Finfluencer",
+   "text": "Menschen, die in sozialen Medien über Geld reden, manchmal gegen Bezahlung."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "\"Aus 250 € mach ich dir 2.000 €. In 7 Tagen.\"",
+   "text": "Schreibt dir ein Typ mit Sportwagen im Profilbild.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Er zeigt sogar Screenshots.",
+   "text": "Und deine Cousine hat angeblich schon mitgemacht.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Garantie",
+      "100 %"
+     ],
+     [
+      "Risiko",
+      "0 %"
+     ],
+     [
+      "Zeit zum Überlegen",
+      "heute noch"
+     ]
+    ],
+    "hell": [
+     "Zeit zum Überlegen"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Warnzeichen Nummer eins: Garantie.",
+   "text": "Hoher Gewinn ohne Risiko existiert nicht. Wer das verspricht, lügt oder hat es nicht verstanden.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "0",
+    "text": "seriöse Anbieter garantieren schnelle, hohe Gewinne.",
+    "farbe": "koralle"
+   }
+  },
+  {
+   "titel": "Nummer zwei: Zeitdruck.",
+   "text": "\"Nur noch heute\" soll dich vom Denken abhalten. Echte gute Entscheidungen haben morgen auch noch Zeit.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Nummer drei: Am Anfang klappt es.",
+   "text": "Kleine Auszahlungen schaffen Vertrauen. Dann sollst du mehr einzahlen. Und danach ist alles weg.",
+   "figur": "denkt",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Kleine Einzahlung",
+     "Kleine Auszahlung",
+     "Große Einzahlung",
+     "Funkstille"
+    ]
+   }
+  },
+  {
+   "titel": "Prüfen geht in zwei Minuten.",
+   "text": "Die BaFin hat eine Datenbank mit erlaubten Firmen und warnt vor bekannten Betrugsseiten.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Name der Firma kopieren",
+     "Bei der BaFin suchen",
+     "Kein Treffer? Finger weg"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Welcher Satz ist das größte Warnzeichen?",
+   "antworten": [
+    {
+     "text": "\"Garantiert 20 % im Monat\"",
+     "richtig": true,
+     "warum": "So etwas kann niemand garantieren."
+    },
+    {
+     "text": "\"Kurse können fallen\"",
+     "warum": "Das ist ehrlich. Gefährlich ist die Garantie."
+    },
+    {
+     "text": "\"Lesen Sie die Unterlagen in Ruhe\"",
+     "warum": "Das ist ein gutes Zeichen. Gefährlich ist die Garantie."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Warnzeichen",
+    "satz": "Hoher Gewinn plus ___ passt nie zusammen.",
+    "woerter": [
+     "Garantie",
+     "Risiko",
+     "Geduld"
+    ],
+    "richtig": "Garantie",
+    "warum": "Je höher das Versprechen, desto lauter die Alarmglocke."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Was ist das?",
+   "paare": [
+    [
+     "\"Nur noch heute!\"",
+     "Zeitdruck"
+    ],
+    [
+     "\"Sag es keinem weiter\"",
+     "Geheimnis"
+    ],
+    [
+     "\"Erst Gebühr zahlen, dann Gewinn\"",
+     "Vorkasse"
+    ]
+   ],
+   "warum": "Taucht eins davon auf, bist du raus.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "\"Zahl erst 300 € Steuern, dann überweisen wir deinen Gewinn.\" Was ist das?",
+    "antworten": [
+     {
+      "text": "Betrug per Vorkasse",
+      "richtig": true,
+      "warum": "Die nächste Gebühr kommt bestimmt. Der Gewinn nie."
+     },
+     {
+      "text": "Normales Steuerrecht",
+      "warum": "Steuern überweist du nie an so eine App. Das ist Vorkasse-Betrug."
+     },
+     {
+      "text": "Ein guter Deal",
+      "warum": "Nur für die andere Seite. Das ist Vorkasse-Betrug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Dein Gewinn in der App steht bei 1.900 €. Auszahlen geht \"gerade nicht\". Was bedeutet das wahrscheinlich?",
+   "antworten": [
+    {
+     "text": "Die Zahl ist erfunden",
+     "richtig": true,
+     "warum": "Eine App kann jede beliebige Zahl anzeigen. Geld ist es erst auf deinem Konto."
+    },
+    {
+     "text": "Technisches Problem, ich zahle nach",
+     "warum": "Genau das wollen sie. Die Zahl ist wahrscheinlich erfunden."
+    },
+    {
+     "text": "Ich bin reich",
+     "warum": "Leider nur in der App. Die Zahl ist wahrscheinlich erfunden."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Echt oder Pixel?",
+    "satz": "Geld ist erst echt, wenn es auf deinem ___ ist.",
+    "woerter": [
+     "Konto",
+     "Screenshot",
+     "Wunschzettel"
+    ],
+    "richtig": "Konto",
+    "warum": "Alles andere sind Zahlen auf einem Bildschirm."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Du bist unsicher. Was tust du?",
+   "reihenfolge": [
+    "Nichts überweisen",
+    "Firma bei der BaFin suchen",
+    "Mit jemandem darüber reden",
+    "In Ruhe entscheiden"
+   ],
+   "warum": "Betrug lebt davon, dass du allein und schnell entscheidest.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Wo prüfst du, ob eine Firma in Deutschland eine Erlaubnis hat?",
+    "antworten": [
+     {
+      "text": "In der Datenbank der BaFin",
+      "richtig": true,
+      "warum": "Kostenlos und in zwei Minuten."
+     },
+     {
+      "text": "In den Kommentaren",
+      "warum": "Die kann man kaufen. Nimm die Datenbank der BaFin."
+     },
+     {
+      "text": "Im Profilbild",
+      "warum": "Der Sportwagen ist oft gemietet. Nimm die Datenbank der BaFin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Eine bekannte Person wirbt im Video für eine Trading-App. Wie sicher ist das?",
+   "antworten": [
+    {
+     "text": "Gar nicht, das Video kann gefälscht sein",
+     "richtig": true,
+     "warum": "Mit KI lassen sich Gesicht und Stimme nachmachen. Auch echte Werbung ist kein Beweis."
+    },
+    {
+     "text": "Sehr sicher, ist ja berühmt",
+     "warum": "Das Video kann gefälscht sein. Und Werbung ist nie ein Beweis."
+    },
+    {
+     "text": "Sicher ab 100.000 Likes",
+     "warum": "Likes kann man kaufen. Das Video kann gefälscht sein."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Gefälscht",
+    "satz": "Mit KI erstellte falsche Videos heißen ___.",
+    "woerter": [
+     "Deepfakes",
+     "Dividenden",
+     "Depots"
+    ],
+    "richtig": "Deepfakes",
+    "warum": "Prüf immer auf einem zweiten Weg."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "rechnung",
+   "frage": "Schneeball: Jede Person muss 5 neue werben. Wie viele braucht die 4. Runde?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Runde 1",
+     "5 Personen"
+    ],
+    [
+     "Jede wirbt",
+     "5 neue"
+    ],
+    [
+     "Runden",
+     "4"
+    ]
+   ],
+   "ergebnis": 625,
+   "einheit": "Leute",
+   "formel": "5**4",
+   "tipp": "5 mal 5 mal 5 mal 5.",
+   "warum": "Schon 625 Menschen. Nach ein paar weiteren Runden reicht ganz Deutschland nicht mehr. Darum bricht es immer zusammen.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Woran erkennst du ein Schneeballsystem?",
+    "antworten": [
+     {
+      "text": "Verdient wird vor allem mit neuen Leuten",
+      "richtig": true,
+      "warum": "Ein echtes Produkt spielt kaum eine Rolle."
+     },
+     {
+      "text": "Es gibt nur Verkauf im Winter",
+      "warum": "Der Name täuscht. Verdient wird mit neuen Leuten."
+     },
+     {
+      "text": "Es steht auf der Website",
+      "warum": "Das wäre ehrlich. Verdient wird mit neuen Leuten."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Eine Freundin hat 200 € verloren. Was sagst du?",
+   "antworten": [
+    {
+     "text": "\"Das passiert vielen. Komm, wir melden das.\"",
+     "richtig": true,
+     "warum": "Schämen muss sich nur, wer betrügt. Melden schützt andere."
+    },
+    {
+     "text": "\"Selbst schuld\"",
+     "warum": "Das hilft nicht. Betrug ist professionell gemacht. Helft euch und meldet es."
+    },
+    {
+     "text": "\"Zahl noch mal 200 €, vielleicht klappt's\"",
+     "warum": "Bitte nicht. Meldet es bei der Polizei."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Keine Scham",
+    "satz": "Betrug meldest du bei der ___.",
+    "woerter": [
+     "Polizei",
+     "Börse",
+     "Berufsschule"
+    ],
+    "richtig": "Polizei",
+    "warum": "Das geht in vielen Bundesländern auch online."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "sortieren",
+   "frage": "Du hast schon überwiesen. Was jetzt?",
+   "reihenfolge": [
+    "Sofort die Bank anrufen",
+    "Kontakt abbrechen",
+    "Beweise sichern",
+    "Anzeige erstatten"
+   ],
+   "warum": "In den ersten Stunden kann die Bank manchmal noch etwas stoppen.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Du hast gerade an Betrüger überwiesen. Was ist der erste Schritt?",
+    "antworten": [
+     {
+      "text": "Die Bank anrufen",
+      "richtig": true,
+      "warum": "Je schneller, desto größer die Chance."
+     },
+     {
+      "text": "Dem Betrüger schreiben",
+      "warum": "Das bringt nichts. Ruf sofort die Bank an."
+     },
+     {
+      "text": "Bis Montag warten",
+      "warum": "Dann ist es meistens zu spät. Ruf sofort die Bank an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Nach dem Betrug meldet sich eine Firma: \"Wir holen dein Geld zurück, gegen Gebühr.\" Was denkst du?",
+   "antworten": [
+    {
+     "text": "Das ist oft der zweite Betrug",
+     "richtig": true,
+     "warum": "Deine Daten wurden vielleicht weiterverkauft. Nicht zahlen."
+    },
+    {
+     "text": "Rettung!",
+     "warum": "Leider meistens nicht. Das ist oft der zweite Betrug."
+    },
+    {
+     "text": "Ich handle die Gebühr runter",
+     "warum": "Auch weniger wäre weg. Das ist oft der zweite Betrug."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Betrug nach dem Betrug",
+    "satz": "Wer gegen ___ dein verlorenes Geld zurückholen will, betrügt oft noch mal.",
+    "woerter": [
+     "Vorkasse",
+     "Quittung",
+     "Mittag"
+    ],
+    "richtig": "Vorkasse",
+    "warum": "Echte Hilfe gibt es bei Polizei und Verbraucherzentrale."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Seriös oder nicht?",
+   "paare": [
+    [
+     "Erklärt auch Risiken",
+     "Gutes Zeichen"
+    ],
+    [
+     "Meldet sich ungefragt per Chat",
+     "Warnzeichen"
+    ],
+    [
+     "Steht in der BaFin-Datenbank",
+     "Muss trotzdem passen"
+    ]
+   ],
+   "warum": "Eine Erlaubnis heißt nicht automatisch, dass etwas gut für dich ist.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Eine Firma steht in der BaFin-Datenbank. Was heißt das?",
+    "antworten": [
+     {
+      "text": "Sie hat eine Erlaubnis, mehr nicht",
+      "richtig": true,
+      "warum": "Ob das Angebot zu dir passt, sagt die Datenbank nicht."
+     },
+     {
+      "text": "Sie ist die beste Wahl",
+      "warum": "Das sagt die BaFin nie. Es gibt nur eine Erlaubnis."
+     },
+     {
+      "text": "Der Staat haftet für mein Geld",
+      "warum": "Nein. Die Firma hat nur eine Erlaubnis."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Ein Kanal pusht eine winzige Aktie. Kurz nach dem Anstieg stürzt sie ab. Was war das?",
+   "antworten": [
+    {
+     "text": "Pump and Dump",
+     "richtig": true,
+     "warum": "Erst Kurs hochreden, dann teuer verkaufen. Der Rest bleibt auf dem Verlust sitzen."
+    },
+    {
+     "text": "Pech",
+     "warum": "Eher ein Plan. Das heißt Pump and Dump."
+    },
+    {
+     "text": "Ein Börsengang",
+     "warum": "Nein. Das war Pump and Dump und ist verboten."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Hochreden und abladen",
+    "satz": "Erst hochreden, dann heimlich verkaufen heißt ___ and Dump.",
+    "woerter": [
+     "Pump",
+     "Punk",
+     "Pasta"
+    ],
+    "richtig": "Pump",
+    "warum": "Marktmanipulation ist strafbar."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "\"10 % pro Monat\" klingt klein. Was wird aus 1.000 € nach 3 Monaten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Start",
+     "1.000 €"
+    ],
+    [
+     "Plus pro Monat",
+     "10 %"
+    ],
+    [
+     "Monate",
+     "3"
+    ]
+   ],
+   "ergebnis": 1331,
+   "einheit": "€",
+   "formel": "1000*1.1*1.1*1.1",
+   "tipp": "Dreimal mit 1,1 malnehmen.",
+   "warum": "1.331 € nach drei Monaten. In einem Jahr wären es über 3.100 €. Niemand schafft das dauerhaft und garantiert.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Eine seriöse Zahl zum Vergleich: Wie nennt man 10 % im Monat aufs Jahr gerechnet, ungefähr?",
+    "antworten": [
+     {
+      "text": "Über 200 % im Jahr",
+      "richtig": true,
+      "warum": "Mit Zinseszins rund 214 %. Ein klares Alarmzeichen."
+     },
+     {
+      "text": "120 % im Jahr",
+      "warum": "Ohne Zinseszins. Mit ihm sind es über 200 %, und beides ist unseriös."
+     },
+     {
+      "text": "10 % im Jahr",
+      "warum": "Das wäre viel weniger. 10 % im Monat sind über 200 % im Jahr."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Such auf der Website der BaFin nach einer App oder Firma, von der du gehört hast."
+}

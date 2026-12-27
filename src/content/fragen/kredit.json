@@ -1,0 +1,54 @@
+{
+ "lektion": "kredit",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist eine Restschuldversicherung?",
+   "stichworte": [
+    "restschuldversicherung",
+    "versicherung kredit"
+   ],
+   "antwort": "Sie soll zahlen, wenn du nicht mehr kannst. Sie ist oft teuer, hat viele Ausnahmen und ist meistens freiwillig.",
+   "beispiel": "Frag: \"Was kostet der Kredit ohne diese Versicherung?\""
+  },
+  {
+   "id": "a2",
+   "frage": "Kann ich einen Kredit früher zurückzahlen?",
+   "stichworte": [
+    "früher",
+    "vorzeitig",
+    "sondertilgung"
+   ],
+   "antwort": "Bei Ratenkrediten geht das meistens. Die Bank darf dafür eine begrenzte Entschädigung verlangen.",
+   "beispiel": "Du bekommst 500 € Weihnachtsgeld und zahlst sie extra. Dadurch sparst du Zinsen."
+  },
+  {
+   "id": "a3",
+   "frage": "Was passiert bei zu vielen Schulden?",
+   "stichworte": [
+    "schulden",
+    "überschuldet",
+    "spirale"
+   ],
+   "antwort": "Dann hilft eine Schuldnerberatung. Sie ist vertraulich und oft kostenlos, zum Beispiel bei Caritas, Diakonie oder der Stadt.",
+   "beispiel": "Du sortierst mit einer Beraterin alle Briefe und machst einen Plan. Niemand schimpft."
+  },
+  {
+   "id": "a4",
+   "frage": "Ab wann bekomme ich einen Kredit?",
+   "stichworte": [
+    "ab wann",
+    "unter 18",
+    "alter"
+   ],
+   "antwort": "Normalerweise erst ab 18. Die Bank prüft außerdem dein Einkommen und deine Bonität.",
+   "beispiel": "In der Probezeit lehnen viele Banken ab, weil dein Einkommen noch nicht sicher ist."
+  }
+ ]
+}

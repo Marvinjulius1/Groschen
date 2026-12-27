@@ -1,0 +1,56 @@
+{
+ "lektion": "mietvertrag",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wann bekomme ich meine Kaution zurück?",
+   "stichworte": [
+    "kaution zurück",
+    "wann kaution",
+    "auszug"
+   ],
+   "antwort": "Einen festen Tag gibt es nicht. Die Vermietung darf erst prüfen, ob noch etwas offen ist. Oft dauert das ein paar Monate.",
+   "beispiel": "Auszug im Juli, Prüfung bis Herbst, dann kommt das Geld. Frag nach, wenn du nichts hörst."
+  },
+  {
+   "id": "a2",
+   "frage": "Muss ich beim Auszug streichen?",
+   "stichworte": [
+    "streichen",
+    "renovieren",
+    "schönheitsreparatur"
+   ],
+   "antwort": "Das hängt vom Vertrag ab, und viele Klauseln sind unwirksam. Lass es im Zweifel vom Mieterverein prüfen.",
+   "beispiel": "Du bist in eine unrenovierte Wohnung gezogen: Dann musst du oft nicht streichen."
+  },
+  {
+   "id": "a3",
+   "frage": "Darf ich Haustiere halten?",
+   "stichworte": [
+    "haustier",
+    "hund",
+    "katze",
+    "tiere"
+   ],
+   "antwort": "Kleintiere wie Hamster sind normalerweise erlaubt. Bei Hund und Katze kommt es auf den Einzelfall an. Frag vorher.",
+   "beispiel": "\"Darf ich eine Katze halten?\" Eine schriftliche Antwort ist Gold wert."
+  },
+  {
+   "id": "a4",
+   "frage": "Darf die Miete einfach steigen?",
+   "stichworte": [
+    "mieterhöhung",
+    "miete steigt",
+    "erhöhen"
+   ],
+   "antwort": "Nicht einfach so. Es gibt Regeln und Grenzen, und die Vermietung muss es begründen. Du hast Zeit, das zu prüfen.",
+   "beispiel": "Kommt ein Brief zur Mieterhöhung, unterschreib nicht sofort. Lass ihn prüfen."
+  }
+ ]
+}

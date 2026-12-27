@@ -7,7 +7,7 @@ import { F, T } from './theme';
 
 /** Grundknopf: gibt beim Drücken nach und federt zurück. */
 export function Tipp({ onPress, children, style, label, role = 'button', state, disabled, hitSlop }: {
-  onPress?: () => void; children: ReactNode; style?: StyleProp<ViewStyle>; label?: string; role?: 'button' | 'link' | 'switch' | 'radio'; state?: AccessibilityState; disabled?: boolean; hitSlop?: number;
+  onPress?: () => void; children: ReactNode; style?: StyleProp<ViewStyle>; label?: string; role?: 'button' | 'link' | 'switch' | 'radio' | 'checkbox'; state?: AccessibilityState; disabled?: boolean; hitSlop?: number;
 }) {
   const g = useGefuehl(), ruhig = useRuhig();
   const s = useSharedValue(1);
@@ -30,7 +30,8 @@ export function Knopf({ text, onPress, art = 'voll', disabled }: { text: string;
 }
 const PFADE = {
   zu: 'M5 5 L19 19 M19 5 L5 19', haken: 'M5 13 L10 18 L19 7', zurueck: 'M15 5 L8 12 L15 19', senden: 'M12 19 V5 M6 11 L12 5 L18 11',
-  regler: 'M4 8 H11 M17 8 H20 M4 16 H7 M13 16 H20 M14 5.5 V10.5 M10 13.5 V18.5', loeschen: 'M9 6 H20 V18 H9 L3 12 Z M12 10 L16 14 M16 10 L12 14', schloss: 'M6 11 H18 V19 H6 Z M9 11 V8 A3 3 0 0 1 15 8 V11',
+  regler: 'M4 8 H11 M17 8 H20 M4 16 H7 M13 16 H20 M14 5.5 V10.5 M10 13.5 V18.5', loeschen: 'M9 6 H20 V18 H9 L3 12 Z M12 10 L16 14 M16 10 L12 14', weiter: 'M9 5 L16 12 L9 19', suche: 'M10.5 4 a6.5 6.5 0 1 0 0.01 0 M15.5 15.5 L20 20', raster: 'M5 5 H10 V10 H5 Z M14 5 H19 V10 H14 Z M5 14 H10 V19 H5 Z M14 14 H19 V19 H14 Z',
+  schloss: 'M6 11 H18 V19 H6 Z M9 11 V8 A3 3 0 0 1 15 8 V11',
 } as const;
 export function Zeichen({ name, groesse = 24, farbe = F.tinte }: { name: keyof typeof PFADE; groesse?: number; farbe?: string }) {
   return <Svg width={groesse} height={groesse} viewBox="0 0 24 24" aria-hidden><Path d={PFADE[name]} stroke={farbe} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg>;

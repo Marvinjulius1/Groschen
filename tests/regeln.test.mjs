@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { DEKO, GEBAEUDE, LEKTIONEN, LEXIKON, MYTHEN, SPIELBAR } from '@/content';
+import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/ablauf';
+import { mythosHeute } from '@/lesson/mythos';
+import { ERFOLGE } from '@/state/erfolge';
+import { belohnung, einwohner, ergaenzt, kiUebrig, START, weiter } from '@/state/regeln';
+
+const mach = (...a) => a.reduce(weiter, START);
+const fertig = (lektion, modus = 'lektion') => ({ t: 'geschafft', lektion, modus });
+
+test('jedes Gebäude hat genau eine Lektion und umgekehrt', () => {
+  assert.equal(new Set(GEBAEUDE.map((g) => g.lektion)).size, GEBAEUDE.length);
+  assert.deepEqual(LEKTIONEN.map((l) => l.id).sort(), GEBAEUDE.map((g) => g.lektion).sort());
+});
+test('Stufen steigen nur der Reihe nach und fallen nie', () => {
+  let s = mach(fertig('konto', 'profi'));
+  const id = SPIELBAR.find((g) => g.lektion === 'konto').id;
+  assert.equal(s.stufen[id], 0);
+  for (const [m, soll] of [['lektion', 1], ['lektion', 1], ['wiederholung', 2], ['lektion', 2], ['profi', 3], ['wiederholung', 3]]) { s = weiter(s, fertig('konto', m)); assert.equal(s.stufen[id], soll); }
+});
+test('voller Lohn nur einmal je Stufe', () => {
+  const s = mach(fertig('konto'));
+  assert.equal(s.groschen, 40);
+  assert.equal(belohnung(s, 'konto', 'lektion').groschen, 5);
+});
+test('Deko: nur einmal und nur mit genug Groschen', () => {
+  const d = DEKO[0], arm = mach({ t: 'deko', id: d.id });
+  assert.deepEqual(arm.deko, []);
+  const s = [{ t: 'deko', id: d.id }, { t: 'deko', id: d.id }].reduce(weiter, { ...START, groschen: 500 });
+  assert.deepEqual([s.deko, s.groschen], [[d.id], 500 - d.preis]);
+});
+test('Deko-Kennungen sind eindeutig, die ersten sieben bleiben für alte Spielstände gültig', () => {
+  assert.equal(new Set(DEKO.map((d) => d.id)).size, DEKO.length);
+  for (const id of ['kirschbaum', 'ahorn', 'laterne-gehalt', 'laterne-taschengeld', 'platz-blau', 'hund', 'brunnen']) assert.ok(DEKO.some((d) => d.id === id), id);
+});
+test('ein Mythos wird höchstens einmal belohnt', () => {
+  const a = { t: 'mythos', id: MYTHEN[0].id, antwort: true };
+  assert.equal(mach(a, a).groschen, 2);
+  assert.equal(mach({ t: 'mythos', id: 'gibtsnicht', antwort: true }).groschen, 0);
+});
+test('Abzeichen: kommen automatisch, bleiben, werden nicht doppelt gemeldet', () => {
+  let s = mach(fertig('gehaltsabrechnung'));
+  assert.deepEqual(s.erfolgeNeu, ['erster', 'abrechnung']);
+  s = weiter(weiter(s, { t: 'erfolgeGesehen' }), fertig('gehaltsabrechnung'));
+  assert.deepEqual(s.erfolgeNeu, []);
+  assert.ok(s.erfolge.erster);
+});
+test('alle Abzeichen sind erreichbar', () => {
+  let s = START;
+  for (const l of LEKTIONEN) for (const m of ['lektion', 'wiederholung', 'profi']) s = weiter(s, fertig(l.id, m));
+  for (const l of LEKTIONEN.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: l.id });
+  for (const m of MYTHEN) s = weiter(s, { t: 'mythos', id: m.id, antwort: true });
+  for (let i = 0; i < 25; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'konto/x', richtig, rechnung: true });
+  assert.deepEqual(ERFOLGE.filter((e) => !(e.id in s.erfolge)).map((e) => e.id), []);
+  assert.equal(einwohner(s), LEKTIONEN.length * 60);
+});
+test('alter Spielstand wird ergänzt, Abzeichen werden still nachgetragen', () => {
+  const s = weiter(START, { t: 'geladen', stand: ergaenzt({ v: 1, begruesst: true, groschen: 40, stufen: { lohnbuero: 1 }, einstellungen: { ton: false } }) });
+  assert.equal(s.groschen, 40); assert.equal(s.einstellungen.ton, false); assert.equal(s.einstellungen.haptik, true);
+  assert.deepEqual([s.wackler, s.erfolgeNeu], [[], []]); assert.ok(s.erfolge.erster);
+});
+test('Neustart löscht den Fortschritt, behält aber die Einstellungen', () => {
+  const s = mach({ t: 'einstellung', name: 'ton' }, fertig('konto'), { t: 'neustart' });
+  assert.deepEqual(s, { ...START, einstellungen: { ...START.einstellungen, ton: false } });
+});
+test('eine andere Lektion löscht die angefangene nicht', () => {
+  const stelle = { lektion: 'miete', modus: 'lektion', i: 3, schritte: [] };
+  assert.deepEqual(mach({ t: 'angefangen', stelle }, fertig('konto')).angefangen, stelle);
+  assert.equal(mach({ t: 'angefangen', stelle }, fertig('miete')).angefangen, null);
+});
+test('KI-Fragen: fünf am Tag', () => assert.equal(kiUebrig(Array(9).fill({ t: 'ki' }).reduce(weiter, START)), 0));
+
+test('jede Lektion: falsche Fragen kommen anders wieder, Weitermachen findet jede Stelle', () => {
+  for (const l of LEKTIONEN) for (const modus of ['lektion', 'wiederholung', 'profi']) {
+    let plan = startPlan(l, modus);
+    const n = plan.length;
+    for (let i = 0; i < n; i++) plan = nachAntwort(plan, plan[i], false); // alles falsch
+    const fragen = plan.slice(0, n).filter((s) => s.typ === 'frage').length;
+    assert.equal(plan.length, n + fragen);
+    for (const s of plan.slice(n)) assert.ok(s.nochmal && s.frage.id !== s.ganz.id && s.frage.art !== s.ganz.art, `${l.id}/${s.ganz.id}`);
+    plan = nachAntwort(plan, plan[n], false); // auch beim zweiten Mal falsch: wieder die erste Form
+    assert.equal(plan.at(-1).frage.id, plan.at(-1).ganz.id);
+    assert.deepEqual(planAus(l, { lektion: l.id, modus, i: 2, schritte: plan.map((s) => s.schluessel) }), plan, l.id);
+  }
+  assert.equal(planAus(LEKTIONEN[0], { lektion: LEKTIONEN[0].id, modus: 'lektion', i: 1, schritte: ['gibtsnicht'] }), null);
+});
+test('Übungsmix: nur Gelerntes, Wackler zuerst, keine Doppelten', () => {
+  assert.deepEqual(mixPlan(START, 'a'), []);
+  const eine = mach(fertig('konto')), wackler = LEKTIONEN.find((l) => l.id === 'karte').fragen.slice(0, 2).map((f) => `karte/${f.id}`);
+  assert.equal(mixPlan(eine, 'a').length, MIX_LAENGE);
+  const s = { ...weiter(eine, fertig('karte')), wackler: [...wackler, 'weg/weg'] };
+  for (const saat of ['a', 'b', 'c', 'd']) {
+    const p = mixPlan(s, saat), ids = p.map((x) => `${x.lektion}/${x.ganz.id}`);
+    assert.equal(new Set(ids).size, MIX_LAENGE);
+    for (const w of wackler) assert.ok(ids.includes(w));
+    assert.ok(p.every((x) => ['konto', 'karte'].includes(x.lektion)));
+  }
+});
+test('Mythen: jeden Tag einer, nie ein bekannter, am Ende keiner', () => {
+  const alle = Object.fromEntries(MYTHEN.map((m) => [m.id, true])), { [MYTHEN[3].id]: _, ...fast } = alle;
+  assert.equal(mythosHeute(fast, 77).id, MYTHEN[3].id);
+  assert.equal(mythosHeute(alle, 77), undefined);
+});
+test('Lexikon ohne Doppelte', () => { assert.ok(LEXIKON.length > 60); assert.equal(new Set(LEXIKON.map((b) => b.name)).size, LEXIKON.length); });

@@ -1,0 +1,54 @@
+{
+ "lektion": "ezb",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie viele Leitzinsen gibt es?",
+   "stichworte": [
+    "leitzins",
+    "wie viele",
+    "einlagenzins"
+   ],
+   "antwort": "Drei: Einlagenzins, Hauptrefinanzierungssatz und Spitzenrefinanzierungssatz. Am wichtigsten ist heute der Einlagenzins.",
+   "beispiel": "Stand 23. Dezember 2026: 2,75 %, 2,90 % und 3,15 %."
+  },
+  {
+   "id": "a2",
+   "frage": "Kann die EZB einfach Geld drucken?",
+   "stichworte": [
+    "geld drucken",
+    "drucken",
+    "geldmenge"
+   ],
+   "antwort": "Sie kann neues Geld schaffen, zum Beispiel wenn sie Anleihen kauft. Zu viel davon kann die Preise treiben.",
+   "beispiel": "In Krisen kaufte sie viele Anleihen, um Kredite günstig zu halten."
+  },
+  {
+   "id": "a3",
+   "frage": "Wer entscheidet bei der EZB?",
+   "stichworte": [
+    "wer entscheidet",
+    "ezb rat",
+    "präsident"
+   ],
+   "antwort": "Der EZB-Rat: das Direktorium und die Chefs der nationalen Zentralbanken im Euroraum. Sie treffen sich ungefähr alle sechs Wochen dafür.",
+   "beispiel": "Danach gibt es eine Pressekonferenz, und die Eilmeldung landet auf deinem Handy."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist der digitale Euro?",
+   "stichworte": [
+    "digitaler euro",
+    "digital"
+   ],
+   "antwort": "Eine geplante digitale Form von Bargeld, herausgegeben von der EZB. Der aktuelle Stand steht auf der Website der EZB.",
+   "beispiel": "Die Idee: mit dem Handy zahlen, ohne dass eine private Firma dazwischensitzt."
+  }
+ ]
+}

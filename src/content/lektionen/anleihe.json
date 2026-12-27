@@ -1,0 +1,583 @@
+{
+ "id": "anleihe",
+ "titel": "Dem Staat was leihen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "ezb"
+ ],
+ "gelernt": [
+  "Bei einer Anleihe leihst du einem Staat oder einer Firma Geld.",
+  "Steigen die Zinsen, fallen die Kurse alter Anleihen.",
+  "Mehr Zins heißt meistens mehr Risiko, dass nicht gezahlt wird."
+ ],
+ "begriffe": [
+  {
+   "name": "Anleihe",
+   "text": "Ein Kredit in vielen kleinen Stücken. Du leihst, der andere zahlt Zinsen und am Ende alles zurück."
+  },
+  {
+   "name": "Kupon",
+   "text": "Der Zins, den eine Anleihe jedes Jahr zahlt."
+  },
+  {
+   "name": "Rating",
+   "text": "Eine Note dafür, wie sicher jemand seine Schulden zurückzahlt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Deutschland will eine Brücke bauen.",
+   "text": "Das Geld aus den Steuern reicht gerade nicht. Wen fragt ein Staat, wenn er Geld braucht?",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Zum Beispiel dich.",
+   "text": "Kein Witz. Ein Staat leiht sich Geld von sehr vielen Menschen und Banken.",
+   "figur": "frech",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du leihst 1.000 €",
+     "Staat baut",
+     "Du bekommst Zinsen"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Eine Anleihe ist ein Kredit mit vertauschten Rollen.",
+   "text": "Diesmal bist du die Bank. Du bekommst Zinsen und am Ende dein Geld zurück, wenn alles gut geht.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Jahr 1",
+      "+ 30 €"
+     ],
+     [
+      "Jahr 2",
+      "+ 30 €"
+     ],
+     [
+      "Jahr 3",
+      "+ 30 € und 1.000 €"
+     ]
+    ],
+    "hell": [
+     "Jahr 3"
+    ]
+   }
+  },
+  {
+   "titel": "Aktie oder Anleihe?",
+   "text": "Mit einer Aktie gehört dir ein Stück. Mit einer Anleihe schuldet dir jemand Geld.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Aktie",
+      "Anteil, offenes Ende"
+     ],
+     [
+      "Anleihe",
+      "Kredit, festes Ende"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Kurse wippen gegen den Zins.",
+   "text": "Neue Anleihen zahlen plötzlich 4 %. Wer will dann noch deine alte mit 3 %? Nur mit Rabatt.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Zinsen steigen",
+      "alte Kurse fallen"
+     ],
+     [
+      "Zinsen fallen",
+      "alte Kurse steigen"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Wer mehr zahlt, ist meist riskanter.",
+   "text": "Bietet jemand 9 %, traut ihm der Markt weniger. Das Risiko ist im Zins eingepreist.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Sehr sicher",
+      "betrag": 3,
+      "text": "3 %",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Wackelig",
+      "betrag": 9,
+      "text": "9 %",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was machst du, wenn du eine Anleihe kaufst?",
+   "antworten": [
+    {
+     "text": "Ich leihe jemandem Geld",
+     "richtig": true,
+     "warum": "Einem Staat oder einer Firma, für eine feste Zeit."
+    },
+    {
+     "text": "Ich kaufe ein Stück Firma",
+     "warum": "Das wäre eine Aktie. Bei der Anleihe leihst du Geld."
+    },
+    {
+     "text": "Ich schließe eine Versicherung ab",
+     "warum": "Nein. Du leihst jemandem Geld gegen Zinsen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Verliehen",
+    "satz": "Mit einer Anleihe ___ du einem Staat oder einer Firma Geld.",
+    "woerter": [
+     "leihst",
+     "schenkst",
+     "klaust"
+    ],
+    "richtig": "leihst",
+    "warum": "Dafür gibt es Zinsen und am Ende das Geld zurück."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viel Zinsen gibt es insgesamt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Anleihe",
+     "1.000 €"
+    ],
+    [
+     "Kupon",
+     "3 % im Jahr"
+    ],
+    [
+     "Laufzeit",
+     "5 Jahre"
+    ]
+   ],
+   "ergebnis": 150,
+   "einheit": "€",
+   "formel": "1000*0.03*5",
+   "tipp": "Erst ein Jahr, dann mal 5.",
+   "warum": "30 € im Jahr mal 5 sind 150 €. Am Ende kommen die 1.000 € dazu.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "2.000 € Anleihe, 2 % Kupon, 3 Jahre. Zinsen insgesamt?",
+    "antworten": [
+     {
+      "text": "120 €",
+      "richtig": true,
+      "warum": "40 € im Jahr mal 3."
+     },
+     {
+      "text": "40 €",
+      "warum": "Das ist ein Jahr. In drei sind es 120 €."
+     },
+     {
+      "text": "2.120 €",
+      "warum": "Das ist mit Rückzahlung. Die Zinsen sind 120 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Aktie oder Anleihe?",
+   "paare": [
+    [
+     "Du bist Miteigentümer",
+     "Aktie"
+    ],
+    [
+     "Du bekommst feste Zinsen",
+     "Anleihe"
+    ],
+    [
+     "Du leihst einem Staat Geld",
+     "Staatsanleihe"
+    ]
+   ],
+   "warum": "Besitzen oder verleihen: Das ist der ganze Unterschied.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Eine Firma geht pleite. Wer wird meistens zuerst bedient?",
+    "antworten": [
+     {
+      "text": "Wer ihr Geld geliehen hat",
+      "richtig": true,
+      "warum": "Anleihen kommen vor Aktien. Eine Garantie auf volle Rückzahlung ist das nicht."
+     },
+     {
+      "text": "Die Aktionärinnen und Aktionäre",
+      "warum": "Die kommen zuletzt. Zuerst werden Schulden bedient."
+     },
+     {
+      "text": "Wer am lautesten ruft",
+      "warum": "Es gibt eine feste Reihenfolge. Schulden kommen vor Aktien."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Die Zinsen steigen. Was passiert mit dem Kurs deiner alten Anleihe?",
+   "antworten": [
+    {
+     "text": "Er fällt",
+     "richtig": true,
+     "warum": "Neue Anleihen zahlen mehr. Deine ist nur mit Rabatt attraktiv."
+    },
+    {
+     "text": "Er steigt",
+     "warum": "Andersrum. Neue zahlen mehr, also fällt der Kurs der alten."
+    },
+    {
+     "text": "Nichts",
+     "warum": "Doch. Sie wird weniger attraktiv, der Kurs fällt."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Die Wippe",
+    "satz": "Steigen die Zinsen, ___ die Kurse alter Anleihen.",
+    "woerter": [
+     "fallen",
+     "steigen",
+     "schlafen"
+    ],
+    "richtig": "fallen",
+    "warum": "Hältst du bis zum Ende, bekommst du trotzdem den vollen Betrag, wenn der andere zahlen kann."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Anleihe A zahlt 3 %, B zahlt 9 %. Was vermutest du?",
+   "antworten": [
+    {
+     "text": "B ist riskanter",
+     "richtig": true,
+     "warum": "Der Markt verlangt mehr Zins, wenn die Rückzahlung unsicherer ist."
+    },
+    {
+     "text": "B ist einfach netter",
+     "warum": "Geld ist selten nett. B ist wahrscheinlich riskanter."
+    },
+    {
+     "text": "A ist Betrug",
+     "warum": "Eher nicht. B zahlt mehr, weil das Risiko höher ist."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Risiko hat einen Preis",
+    "satz": "Ein hoher Zins ist oft ein Zeichen für hohes ___.",
+    "woerter": [
+     "Risiko",
+     "Vertrauen",
+     "Tempo"
+    ],
+    "richtig": "Risiko",
+    "warum": "Niemand zahlt freiwillig mehr, als er muss."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Das Leben einer Anleihe",
+   "reihenfolge": [
+    "Staat braucht Geld",
+    "Du kaufst die Anleihe",
+    "Jedes Jahr kommen Zinsen",
+    "Am Ende gibt es den Betrag zurück"
+   ],
+   "warum": "Anfang und Ende stehen von Beginn an fest.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was steht bei einer normalen Anleihe schon am Anfang fest?",
+    "antworten": [
+     {
+      "text": "Zins und Rückzahlungstermin",
+      "richtig": true,
+      "warum": "Offen ist nur, ob der andere wirklich zahlen kann."
+     },
+     {
+      "text": "Der Kurs in drei Jahren",
+      "warum": "Der schwankt. Fest stehen Zins und Rückzahlungstermin."
+     },
+     {
+      "text": "Mein Gewinn aus Aktien",
+      "warum": "Der hat damit nichts zu tun. Fest stehen Zins und Termin."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Warum gelten Anleihen starker Staaten als recht sicher?",
+   "antworten": [
+    {
+     "text": "Weil sie bisher zuverlässig zurückgezahlt haben",
+     "richtig": true,
+     "warum": "Sie haben Steuereinnahmen. Ganz ohne Risiko ist aber nichts."
+    },
+    {
+     "text": "Weil Staaten nie pleitegehen",
+     "warum": "Das ist schon passiert. Starke Staaten gelten aber als zuverlässig."
+    },
+    {
+     "text": "Weil Anleihen aus Stahl sind",
+     "warum": "Sie sind heute nur Daten. Es geht um Zuverlässigkeit."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Note für Schuldner",
+    "satz": "Wie sicher jemand zurückzahlt, zeigt ein ___.",
+    "woerter": [
+     "Rating",
+     "Rätsel",
+     "Kassenbon"
+    ],
+    "richtig": "Rating",
+    "warum": "Die beste Note heißt bei großen Agenturen AAA."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Kurs gefallen: Wie viel zahlst du?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Anleihe über",
+     "1.000 €"
+    ],
+    [
+     "Kurs",
+     "95 %"
+    ]
+   ],
+   "ergebnis": 950,
+   "einheit": "€",
+   "formel": "1000*0.95",
+   "tipp": "Anleihekurse stehen in Prozent.",
+   "warum": "95 % von 1.000 € sind 950 €. Am Ende gibt es bei Zahlung trotzdem 1.000 €.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Kurs 102 %, Anleihe über 500 €. Was kostet sie?",
+    "antworten": [
+     {
+      "text": "510 €",
+      "richtig": true,
+      "warum": "102 % von 500 € sind 510 €."
+     },
+     {
+      "text": "602 €",
+      "warum": "Hier wurde addiert. 102 % von 500 € sind 510 €."
+     },
+     {
+      "text": "490 €",
+      "warum": "Das wären 98 %. 102 % sind 510 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Was ist eine Bundesanleihe?",
+   "antworten": [
+    {
+     "text": "Eine Anleihe des deutschen Staates",
+     "richtig": true,
+     "warum": "Damit finanziert der Bund einen Teil seiner Ausgaben."
+    },
+    {
+     "text": "Ein Kredit an die Bundesliga",
+     "warum": "Fast. Gemeint ist der deutsche Staat."
+    },
+    {
+     "text": "Ein Ausweis",
+     "warum": "Nein. Es ist eine Anleihe des deutschen Staates."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Wer leiht sich was?",
+    "satz": "Bei einer Bundesanleihe leiht sich ___ Geld.",
+    "woerter": [
+     "der deutsche Staat",
+     "die Bank",
+     "ein Fußballverein"
+    ],
+    "richtig": "der deutsche Staat",
+    "warum": "Käufer sind vor allem Banken, Fonds und Versicherungen."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Laufzeit und Wirkung",
+   "paare": [
+    [
+     "Kurze Laufzeit",
+     "Kurs schwankt wenig"
+    ],
+    [
+     "Lange Laufzeit",
+     "Kurs schwankt stärker"
+    ],
+    [
+     "Laufzeitende",
+     "Rückzahlung"
+    ]
+   ],
+   "warum": "Je länger die Bindung, desto stärker reagiert der Kurs auf neue Zinsen.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Welche Anleihe schwankt bei Zinsänderungen meistens stärker?",
+    "antworten": [
+     {
+      "text": "Die mit 30 Jahren Laufzeit",
+      "richtig": true,
+      "warum": "Man ist viel länger an den alten Zins gebunden."
+     },
+     {
+      "text": "Die mit 1 Jahr",
+      "warum": "Die ist schnell vorbei und schwankt wenig."
+     },
+     {
+      "text": "Beide gleich",
+      "warum": "Nein. Lange Laufzeiten reagieren stärker."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Du kaufst für 950 €, bekommst 30 € Zinsen und nach einem Jahr 1.000 €. Dein Plus?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Zinsen",
+     "30 €"
+    ],
+    [
+     "Rückzahlung",
+     "1.000 €"
+    ],
+    [
+     "Kaufpreis",
+     "− 950 €"
+    ]
+   ],
+   "ergebnis": 80,
+   "einheit": "€",
+   "formel": "30+1000-950",
+   "tipp": "Alles, was reinkommt, minus Kaufpreis.",
+   "warum": "1.030 € minus 950 € sind 80 €. Das sind rund 8,4 % auf deinen Einsatz.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Gekauft für 980 €, 20 € Zinsen, nach einem Jahr 1.000 € zurück. Dein Plus?",
+    "antworten": [
+     {
+      "text": "40 €",
+      "richtig": true,
+      "warum": "1.020 € minus 980 €."
+     },
+     {
+      "text": "20 €",
+      "warum": "Da fehlt der Kursgewinn von 20 €. Es sind 40 €."
+     },
+     {
+      "text": "1.020 €",
+      "warum": "Das ist alles, was reinkommt. Das Plus sind 40 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Die EZB erhöht überraschend die Zinsen. Was siehst du am selben Tag wahrscheinlich?",
+   "antworten": [
+    {
+     "text": "Fallende Kurse bei lang laufenden Anleihen",
+     "richtig": true,
+     "warum": "Der Markt rechnet die neue Lage in Minuten ein."
+    },
+    {
+     "text": "Steigende Kurse alter Anleihen",
+     "warum": "Andersrum. Sie fallen eher."
+    },
+    {
+     "text": "Nichts, erst nächstes Jahr",
+     "warum": "Märkte reagieren meistens sofort."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "sortieren",
+    "frage": "Kettenreaktion am Anleihemarkt",
+    "reihenfolge": [
+     "EZB hebt Zinsen",
+     "Neue Anleihen bieten mehr",
+     "Alte werden weniger gefragt",
+     "Ihr Kurs fällt"
+    ],
+    "warum": "Beim Senken läuft alles andersherum."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Anleihe mit frei gewählten Zahlen. Keine Empfehlung.",
+ "mission": "Finde heraus, welchen Zins eine zehnjährige Bundesanleihe gerade bringt."
+}

@@ -1,0 +1,588 @@
+{
+ "id": "etf",
+ "titel": "Viele Firmen in einem Korb",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "sparpausch"
+ ],
+ "gelernt": [
+  "Ein ETF bildet einen Index nach und verteilt dein Geld auf viele Firmen.",
+  "Streuen verringert Risiko, nimmt es aber nicht weg.",
+  "Laufende Kosten entscheiden über Jahrzehnte mit."
+ ],
+ "begriffe": [
+  {
+   "name": "ETF",
+   "text": "Ein Fonds, der einen Index nachbildet und an der Börse gehandelt wird."
+  },
+  {
+   "name": "Index",
+   "text": "Eine Liste von Firmen mit festen Regeln, zusammengefasst zu einer Zahl."
+  },
+  {
+   "name": "TER",
+   "text": "Die laufenden Kosten eines Fonds pro Jahr in Prozent."
+  },
+  {
+   "name": "Streuung",
+   "text": "Geld auf viele Anlagen verteilen. Auch Diversifikation genannt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Deine Tante schwört auf eine einzige Firma.",
+   "text": "\"Mit der kann nichts schiefgehen.\" Hat sie 2019 auch gesagt.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Was, wenn du von 1.000 Firmen je ein Krümelchen hättest?",
+   "text": "Dann wäre eine Pleite ärgerlich, aber kein Weltuntergang.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "1 Firma geht pleite, du hast 1",
+      "100 % weg"
+     ],
+     [
+      "1 Firma geht pleite, du hast 1.000",
+      "etwa 0,1 % weg"
+     ]
+    ],
+    "hell": [
+     "1 Firma geht pleite, du hast 1.000"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Ein Index ist eine Bestenliste.",
+   "text": "Er sammelt Firmen nach festen Regeln, zum Beispiel die 40 größten eines Landes.",
+   "figur": "neutral"
+  },
+  {
+   "titel": "Ein ETF kauft die Liste nach.",
+   "text": "Du kaufst einen Anteil am Korb. Drin sind alle Firmen der Liste, je größer, desto mehr davon.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Index gibt die Liste vor",
+     "ETF kauft sie nach",
+     "Du kaufst einen Anteil"
+    ]
+   }
+  },
+  {
+   "titel": "Streuen hilft, aber nicht gegen alles.",
+   "text": "Fällt der ganze Markt, fällt auch der Korb. Minus 30 % oder mehr gab es schon öfter.",
+   "figur": "denkt",
+   "bild": {
+    "art": "linie",
+    "von": "Jahr 0",
+    "bis": "Jahr 12",
+    "linien": [
+     {
+      "name": "Einzelne Aktie",
+      "farbe": "koralle",
+      "punkte": [
+       100,
+       130,
+       90,
+       150,
+       60,
+       70,
+       40,
+       20,
+       25
+      ]
+     },
+     {
+      "name": "Breiter Korb",
+      "farbe": "gruen",
+      "punkte": [
+       100,
+       110,
+       118,
+       95,
+       112,
+       128,
+       90,
+       125,
+       150
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Klein klingende Kosten zählen.",
+   "text": "0,2 % oder 1,5 % im Jahr klingen fast gleich. Über 30 Jahre machen sie oft viele Tausend Euro aus.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "0,2 % von 10.000 €",
+      "20 € im Jahr"
+     ],
+     [
+      "1,5 % von 10.000 €",
+      "150 € im Jahr"
+     ]
+    ],
+    "hell": [
+     "1,5 % von 10.000 €"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was macht ein ETF?",
+   "antworten": [
+    {
+     "text": "Er bildet einen Index nach",
+     "richtig": true,
+     "warum": "Ohne dass jemand einzelne Gewinner aussuchen muss."
+    },
+    {
+     "text": "Er sucht die beste Aktie der Woche",
+     "warum": "Das versuchen andere. Ein ETF folgt einfach einer Liste."
+    },
+    {
+     "text": "Er garantiert Gewinn",
+     "warum": "Das kann kein Fonds. Ein ETF folgt einem Index, nach oben und nach unten."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Der Korb",
+    "satz": "Ein ETF bildet einen ___ nach.",
+    "woerter": [
+     "Index",
+     "Wetterbericht",
+     "Tresor"
+    ],
+    "richtig": "Index",
+    "warum": "Steigt der Index, steigt der ETF. Fällt er, fällt auch der ETF."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Was ist was?",
+   "paare": [
+    [
+     "Index",
+     "Die Liste mit Regeln"
+    ],
+    [
+     "ETF",
+     "Der Korb, der ihr folgt"
+    ],
+    [
+     "TER",
+     "Kosten pro Jahr"
+    ]
+   ],
+   "warum": "Liste, Korb, Preis. Mehr steckt am Anfang nicht dahinter.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Wofür steht die TER?",
+    "antworten": [
+     {
+      "text": "Laufende Kosten pro Jahr",
+      "richtig": true,
+      "warum": "Sie wird direkt im Fonds abgezogen. Du bekommst keine Rechnung."
+     },
+     {
+      "text": "Den Gewinn pro Jahr",
+      "warum": "Den kennt niemand vorher. TER sind die Kosten."
+     },
+     {
+      "text": "Die Anzahl der Firmen",
+      "warum": "Die steht woanders. TER sind die laufenden Kosten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Was kostet der Fonds im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Angelegt",
+     "5.000 €"
+    ],
+    [
+     "Kosten im Jahr",
+     "0,2 %"
+    ]
+   ],
+   "ergebnis": 10,
+   "einheit": "€",
+   "formel": "5000*0.002",
+   "tipp": "1 % sind 50 €. 0,2 % sind ein Fünftel davon.",
+   "warum": "0,2 % von 5.000 € sind 10 €.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "2.000 € in einem Fonds mit 1,5 % Kosten. Was kostet das im Jahr?",
+    "antworten": [
+     {
+      "text": "30 €",
+      "richtig": true,
+      "warum": "1 % sind 20 €, plus die Hälfte."
+     },
+     {
+      "text": "3 €",
+      "warum": "Ein Komma verrutscht. Es sind 30 €."
+     },
+     {
+      "text": "150 €",
+      "warum": "Das wäre bei 10.000 €. Bei 2.000 € sind es 30 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Warum streut man Geld auf viele Firmen?",
+   "antworten": [
+    {
+     "text": "Damit eine Pleite nicht alles mitreißt",
+     "richtig": true,
+     "warum": "Einzelne Ausfälle wiegen dann wenig."
+    },
+    {
+     "text": "Damit nie Verluste entstehen",
+     "warum": "Das geht nicht. Aber eine einzelne Pleite reißt nicht alles mit."
+    },
+    {
+     "text": "Weil es schöner aussieht",
+     "warum": "Kann sein. Vor allem reißt eine Pleite nicht alles mit."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Nicht alles auf eine Karte",
+    "satz": "Geld auf viele Anlagen zu verteilen nennt man ___.",
+    "woerter": [
+     "Streuung",
+     "Zerstreuung",
+     "Streusel"
+    ],
+    "richtig": "Streuung",
+    "warum": "Der Fachbegriff ist Diversifikation."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Der ganze Markt fällt um 25 %. Was macht ein breiter ETF?",
+   "antworten": [
+    {
+     "text": "Er fällt ungefähr mit",
+     "richtig": true,
+     "warum": "Streuung schützt vor einzelnen Pleiten, nicht vor schlechten Zeiten für alle."
+    },
+    {
+     "text": "Er bleibt stehen",
+     "warum": "Er folgt dem Index, auch nach unten."
+    },
+    {
+     "text": "Er steigt",
+     "warum": "Dafür ist er nicht gemacht. Er fällt ungefähr mit."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Grenzen der Streuung",
+    "satz": "Fällt der ganze Markt, fällt auch ein breiter ETF ___.",
+    "woerter": [
+     "mit",
+     "nie",
+     "hoch"
+    ],
+    "richtig": "mit",
+    "warum": "Darum gehört hier nur Geld hin, das lange liegen kann."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Was klärst du, bevor es überhaupt um ETFs geht?",
+   "reihenfolge": [
+    "Teure Schulden weg",
+    "Notgroschen da",
+    "Zeitraum klar",
+    "Erst dann über Anlegen nachdenken"
+   ],
+   "warum": "Wer das Geld in zwei Jahren braucht, kann einen Absturz oft nicht aussitzen.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Du brauchst das Geld in einem Jahr für den Führerschein. Was spricht gegen Aktien und ETFs?",
+    "antworten": [
+     {
+      "text": "Sie können genau dann im Minus sein",
+      "richtig": true,
+      "warum": "Für kurze Ziele zählt Sicherheit mehr als Ertrag."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Doch: Sie können genau dann im Minus sein, wenn du das Geld brauchst."
+     },
+     {
+      "text": "Die Fahrschule nimmt keine Aktien",
+      "warum": "Stimmt auch. Vor allem können sie dann im Minus sein."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Sparplan: Wie viel hast du nach 5 Jahren eingezahlt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Rate",
+     "25 € im Monat"
+    ],
+    [
+     "Zeit",
+     "5 Jahre"
+    ]
+   ],
+   "ergebnis": 1500,
+   "einheit": "€",
+   "formel": "25*12*5",
+   "tipp": "Erst ein Jahr, dann mal 5.",
+   "warum": "25 € mal 12 sind 300 € im Jahr, mal 5 sind 1.500 €. Was daraus wird, weiß vorher niemand.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "50 € im Monat, 2 Jahre lang. Wie viel eingezahlt?",
+    "antworten": [
+     {
+      "text": "1.200 €",
+      "richtig": true,
+      "warum": "24 Monate mal 50 €."
+     },
+     {
+      "text": "600 €",
+      "warum": "Das ist ein Jahr. In zwei sind es 1.200 €."
+     },
+     {
+      "text": "100 €",
+      "warum": "Das sind zwei Monate. In zwei Jahren sind es 1.200 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Was passiert, wenn die Fondsgesellschaft pleitegeht?",
+   "antworten": [
+    {
+     "text": "Meine Anteile sind Sondervermögen und geschützt",
+     "richtig": true,
+     "warum": "Sie gehören nicht zur Pleitemasse. Kursverluste sind davon aber nicht gedeckt."
+    },
+    {
+     "text": "Alles ist weg",
+     "warum": "Zum Glück nicht. Fondsanteile sind getrenntes Sondervermögen."
+    },
+    {
+     "text": "Die Einlagensicherung zahlt",
+     "warum": "Die gilt für Kontoguthaben. Fonds sind als Sondervermögen geschützt."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Getrennt verwahrt",
+    "satz": "Fondsanteile gelten als ___ und sind vom Geld der Gesellschaft getrennt.",
+    "woerter": [
+     "Sondervermögen",
+     "Sonderangebot",
+     "Notgroschen"
+    ],
+    "richtig": "Sondervermögen",
+    "warum": "Vor sinkenden Kursen schützt das nicht."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Aktiver Fonds oder ETF: Was ist der Hauptunterschied?",
+   "antworten": [
+    {
+     "text": "Beim aktiven Fonds suchen Menschen die Anlagen aus",
+     "richtig": true,
+     "warum": "Das kostet meistens mehr. Ob es sich lohnt, ist vorher unklar."
+    },
+    {
+     "text": "ETFs sind verboten",
+     "warum": "Sind sie nicht. Bei aktiven Fonds suchen Menschen aus, ETFs folgen einer Liste."
+    },
+    {
+     "text": "Es gibt keinen",
+     "warum": "Doch: Menschen suchen aus oder eine Liste bestimmt."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Wer entscheidet?",
+    "satz": "Beim ETF entscheidet eine ___, was gekauft wird.",
+    "woerter": [
+     "Liste",
+     "Laune",
+     "Lostrommel"
+    ],
+    "richtig": "Liste",
+    "warum": "Beim aktiven Fonds entscheidet ein Team."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Ausschüttend oder thesaurierend?",
+   "paare": [
+    [
+     "Ausschüttend",
+     "Erträge kommen aufs Konto"
+    ],
+    [
+     "Thesaurierend",
+     "Erträge werden wieder angelegt"
+    ],
+    [
+     "Sparplan",
+     "Regelmäßig ein fester Betrag"
+    ]
+   ],
+   "warum": "Thesaurierend heißt nur: Der Fonds behält die Erträge und legt sie wieder an.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "\"Thesaurierend\" steht am Fonds. Was passiert mit den Dividenden?",
+    "antworten": [
+     {
+      "text": "Sie bleiben im Fonds und werden wieder angelegt",
+      "richtig": true,
+      "warum": "So entsteht der Zinseszins-Effekt von allein."
+     },
+     {
+      "text": "Sie werden an Dinos ausgezahlt",
+      "warum": "Klingt so. Sie bleiben im Fonds."
+     },
+     {
+      "text": "Sie kommen auf mein Girokonto",
+      "warum": "Das ist bei ausschüttenden Fonds so. Hier bleiben sie im Fonds."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Kostenunterschied: Was sparst du im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Angelegt",
+     "20.000 €"
+    ],
+    [
+     "Fonds A",
+     "1,5 %"
+    ],
+    [
+     "Fonds B",
+     "0,2 %"
+    ]
+   ],
+   "ergebnis": 260,
+   "einheit": "€",
+   "formel": "20000*(0.015-0.002)",
+   "tipp": "Rechne mit 1,3 % Unterschied.",
+   "warum": "1,3 % von 20.000 € sind 260 €. Jedes Jahr, egal ob der Kurs steigt oder fällt.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Zwei Fonds, 1,0 % und 0,3 % Kosten. Unterschied bei 10.000 € im Jahr?",
+    "antworten": [
+     {
+      "text": "70 €",
+      "richtig": true,
+      "warum": "0,7 % von 10.000 € sind 70 €."
+     },
+     {
+      "text": "7 €",
+      "warum": "Ein Komma verrutscht. Es sind 70 €."
+     },
+     {
+      "text": "130 €",
+      "warum": "Hier wurde addiert. Der Unterschied sind 70 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Ein \"Welt-ETF\" besteht zu mehr als der Hälfte aus US-Firmen. Warum?",
+   "antworten": [
+    {
+     "text": "Große Firmen zählen mehr, und viele der größten sitzen in den USA",
+     "richtig": true,
+     "warum": "\"Welt\" heißt also nicht gleich verteilt. Schau in die Zusammensetzung."
+    },
+    {
+     "text": "Weil Amerika gewonnen hat",
+     "warum": "Es ist Mathe: Große Firmen zählen im Index mehr."
+    },
+    {
+     "text": "Das ist ein Fehler",
+     "warum": "Ist es nicht. Gewichtet wird meistens nach Größe."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Gewichtung",
+    "satz": "In vielen Indizes zählen ___ Firmen mehr.",
+    "woerter": [
+     "größere",
+     "ältere",
+     "nettere"
+    ],
+    "richtig": "größere",
+    "warum": "Darum können wenige Riesen einen großen Teil ausmachen."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachter Index und Fonds mit frei gewählten Zahlen. Keine Empfehlung.",
+ "mission": "Schlag nach, welche zehn Firmen in einem großen Welt-Index am schwersten wiegen."
+}

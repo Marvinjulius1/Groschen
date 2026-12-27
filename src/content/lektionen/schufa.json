@@ -1,0 +1,520 @@
+{
+ "id": "schufa",
+ "titel": "Was die Schufa über dich weiß",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "schufa"
+ ],
+ "gelernt": [
+  "Die Schufa schätzt, wie zuverlässig du Rechnungen bezahlst.",
+  "Pünktlich zahlen ist das Wichtigste.",
+  "Dein Gehalt und dein Kontostand stehen dort nicht."
+ ],
+ "begriffe": [
+  {
+   "name": "Schufa",
+   "text": "Eine private Firma, die Daten über Verträge und Zahlungen sammelt."
+  },
+  {
+   "name": "Score",
+   "text": "Eine Zahl, die schätzt, wie wahrscheinlich du deine Rechnungen bezahlst."
+  },
+  {
+   "name": "Bonität",
+   "text": "Wie zuverlässig du beim Bezahlen eingeschätzt wirst."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "\"Bitte Schufa-Auskunft mitbringen.\"",
+   "text": "Steht in der Wohnungsanzeige. Klingt nach Geheimdienst.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Kennt die mich überhaupt?",
+   "text": "Hast du ein Konto oder einen Handyvertrag, dann wahrscheinlich ja.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Die Schufa sammelt Zahlungsdaten.",
+   "text": "Banken, Shops und Handyanbieter melden ihr, welche Verträge es gibt und ob gezahlt wird.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du hast einen Vertrag",
+     "Anbieter meldet das",
+     "Schufa speichert"
+    ]
+   }
+  },
+  {
+   "titel": "Daraus wird ein Score.",
+   "text": "Beim neuen Score gibt es 100 bis 999 Punkte. Mehr Punkte heißen: Du giltst als zuverlässig.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "999",
+    "text": "Punkte sind beim neuen Schufa-Score das Beste.",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Was drinsteht und was nicht.",
+   "text": "Viele glauben, die Schufa wüsste alles. Stimmt nicht.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Konten, Kredite, Karten",
+      "ja"
+     ],
+     [
+      "Nicht bezahlte Rechnungen",
+      "ja"
+     ],
+     [
+      "Gehalt",
+      "nein"
+     ],
+     [
+      "Kontostand",
+      "nein"
+     ],
+     [
+      "Beruf",
+      "nein"
+     ]
+    ],
+    "hell": [
+     "Konten, Kredite, Karten",
+     "Nicht bezahlte Rechnungen"
+    ]
+   }
+  },
+  {
+   "titel": "So bleibt er gut.",
+   "text": "Zahl pünktlich. Hast du mal was vergessen, zahl es schnell. Eine einzelne Mahnung ruiniert nichts.",
+   "figur": "froh"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was sagt der Schufa-Score aus?",
+   "antworten": [
+    {
+     "text": "Wie wahrscheinlich ich Rechnungen bezahle",
+     "richtig": true,
+     "warum": "Es ist eine Schätzung aus Daten, kein Urteil über dich als Mensch."
+    },
+    {
+     "text": "Wie reich ich bin",
+     "warum": "Dein Geld kennt die Schufa nicht. Sie schätzt, ob du Rechnungen bezahlst."
+    },
+    {
+     "text": "Wie beliebt ich bin",
+     "warum": "Dafür gibt es andere Apps. Der Score schätzt, ob du Rechnungen bezahlst."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Eine Schätzung",
+    "satz": "Der Score schätzt, wie zuverlässig du ___.",
+    "woerter": [
+     "bezahlst",
+     "aussiehst",
+     "aufstehst"
+    ],
+    "richtig": "bezahlst",
+    "warum": "Er sagt nichts darüber, ob du ein guter Mensch bist."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Steht das in der Schufa?",
+   "paare": [
+    [
+     "Girokonto",
+     "Ja, der Vertrag"
+    ],
+    [
+     "Gehalt",
+     "Nein, unbekannt"
+    ],
+    [
+     "Unbezahlte Rechnung nach Mahnungen",
+     "Ja, und das schadet"
+    ]
+   ],
+   "warum": "Verträge ja, Geldbeträge auf dem Konto nein.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Was weiß die Schufa nicht?",
+    "antworten": [
+     {
+      "text": "Wie viel Geld auf meinem Konto ist",
+      "richtig": true,
+      "warum": "Sie sieht, dass es das Konto gibt, aber nicht den Stand."
+     },
+     {
+      "text": "Dass ich ein Konto habe",
+      "warum": "Das weiß sie meistens. Den Kontostand kennt sie nicht."
+     },
+     {
+      "text": "Dass ich einen Kredit habe",
+      "warum": "Den melden Banken. Den Kontostand kennt sie nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Was schadet deinem Score am meisten?",
+   "antworten": [
+    {
+     "text": "Rechnungen trotz Mahnungen nicht bezahlen",
+     "richtig": true,
+     "warum": "Das ist das stärkste Minuszeichen. Alles andere wiegt viel weniger."
+    },
+    {
+     "text": "Die eigenen Daten ansehen",
+     "warum": "Das schadet nie. Schlecht sind Rechnungen, die trotz Mahnung offen bleiben."
+    },
+    {
+     "text": "Ein Girokonto haben",
+     "warum": "Das ist normal. Schlecht sind Rechnungen, die trotz Mahnung offen bleiben."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Das Wichtigste",
+    "satz": "Am besten bleibt der Score, wenn du Rechnungen ___ bezahlst.",
+    "woerter": [
+     "pünktlich",
+     "zögerlich",
+     "bar"
+    ],
+    "richtig": "pünktlich",
+    "warum": "Lastschrift hilft, nichts zu vergessen."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Du hast eine Rechnung vergessen, die erste Mahnung kommt. Was jetzt?",
+   "antworten": [
+    {
+     "text": "Gleich bezahlen",
+     "richtig": true,
+     "warum": "Dann passiert deinem Score normalerweise nichts. Erst ignorierte Mahnungen werden gefährlich."
+    },
+    {
+     "text": "Jetzt ist eh alles egal",
+     "warum": "Ist es nicht. Zahl schnell, dann passiert normalerweise nichts."
+    },
+    {
+     "text": "Brief wegwerfen",
+     "warum": "Dann wird es teurer und irgendwann gemeldet. Zahl lieber gleich."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Keine Panik",
+    "satz": "Eine ___ Mahnung ruiniert deinen Score nicht, wenn du dann zahlst.",
+    "woerter": [
+     "erste",
+     "zehnte",
+     "ignorierte"
+    ],
+    "richtig": "erste",
+    "warum": "Schlimm wird es erst, wenn du nicht reagierst."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Du willst wissen, was gespeichert ist.",
+   "reihenfolge": [
+    "Kostenlose Datenkopie anfordern",
+    "Einträge durchlesen",
+    "Fehler melden",
+    "Korrektur prüfen"
+   ],
+   "warum": "Falsche Einträge müssen korrigiert werden. Hinschauen lohnt sich.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du findest einen falschen Eintrag. Was machst du?",
+    "antworten": [
+     {
+      "text": "Bei der Schufa melden und Belege schicken",
+      "richtig": true,
+      "warum": "Falsche Daten müssen berichtigt oder gelöscht werden."
+     },
+     {
+      "text": "Damit leben",
+      "warum": "Musst du nicht. Falsche Daten müssen berichtigt werden."
+     },
+     {
+      "text": "Den Namen ändern",
+      "warum": "Das löst es nicht. Melde den Fehler mit Belegen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Du willst nur Kreditangebote vergleichen. Was fragst du bei der Bank an?",
+   "antworten": [
+    {
+     "text": "Eine Konditionsanfrage",
+     "richtig": true,
+     "warum": "Die beeinflusst deinen Score nicht. Eine echte Kreditanfrage kann ihn etwas drücken."
+    },
+    {
+     "text": "Zehn Kreditanfragen",
+     "warum": "Das kann aussehen, als bräuchtest du dringend Geld. Frag nach einer Konditionsanfrage."
+    },
+    {
+     "text": "Gar nichts",
+     "warum": "Vergleichen ist gut. Sag dabei \"Konditionsanfrage\"."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Das richtige Wort",
+    "satz": "Zum Vergleichen stellst du eine ___.",
+    "woerter": [
+     "Konditionsanfrage",
+     "Kreditanfrage",
+     "Heiratsanfrage"
+    ],
+    "richtig": "Konditionsanfrage",
+    "warum": "Die zählt nicht für den Score."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Eine App bietet dir gegen Geld \"Score verbessern\" an. Was hältst du davon?",
+   "antworten": [
+    {
+     "text": "Nichts, das kann niemand kaufen",
+     "richtig": true,
+     "warum": "Den Score verbessert nur Zeit und pünktliches Zahlen."
+    },
+    {
+     "text": "Super, gleich buchen",
+     "warum": "Das Geld kannst du dir sparen. Einen Score kann niemand kaufen."
+    },
+    {
+     "text": "Zwei davon, bitte",
+     "warum": "Doppelt hilft auch nicht. Einen Score kann niemand kaufen."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Nicht käuflich",
+    "satz": "Einen guten Score bekommst du durch pünktliches ___.",
+    "woerter": [
+     "Bezahlen",
+     "Aufstehen",
+     "Kaufen"
+    ],
+    "richtig": "Bezahlen",
+    "warum": "Alles andere ist Marketing."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Die Vermietung will eine Auskunft. Was gibst du ihr am besten?",
+   "antworten": [
+    {
+     "text": "Den Bonitätsnachweis ohne alle Details",
+     "richtig": true,
+     "warum": "Deine komplette Datenkopie geht sie nichts an."
+    },
+    {
+     "text": "Meine komplette Datenkopie",
+     "warum": "Da steht viel zu viel drin. Gib lieber einen kurzen Bonitätsnachweis."
+    },
+    {
+     "text": "Mein Bank-Passwort",
+     "warum": "Niemals. Ein kurzer Bonitätsnachweis reicht."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Weniger ist mehr",
+    "satz": "Vermietungen bekommen nur einen kurzen ___, nicht deine ganze Datenkopie.",
+    "woerter": [
+     "Bonitätsnachweis",
+     "Kontoauszug",
+     "Lebenslauf"
+    ],
+    "richtig": "Bonitätsnachweis",
+    "warum": "Und auch das erst, wenn es ernst wird."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Gut oder schlecht für den Score?",
+   "paare": [
+    [
+     "Pünktlich zahlen",
+     "Gut"
+    ],
+    [
+     "Ignorierte Mahnungen",
+     "Schlecht"
+    ],
+    [
+     "Eigene Daten ansehen",
+     "Kein Einfluss"
+    ]
+   ],
+   "warum": "Nachschauen darfst du, sooft du willst.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Du siehst jeden Monat deine Schufa-Daten an. Was passiert mit dem Score?",
+    "antworten": [
+     {
+      "text": "Nichts",
+      "richtig": true,
+      "warum": "Selbst nachschauen hat keinen Einfluss."
+     },
+     {
+      "text": "Er sinkt",
+      "warum": "Das ist ein Mythos. Selbst nachschauen hat keinen Einfluss."
+     },
+     {
+      "text": "Er steigt",
+      "warum": "Leider auch nicht. Selbst nachschauen hat keinen Einfluss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "luecke",
+   "frage": "Ratenkauf",
+   "satz": "Kaufst du etwas auf Raten, ist das rechtlich oft ein kleiner ___.",
+   "woerter": [
+    "Kredit",
+    "Bonus",
+    "Rabatt"
+   ],
+   "richtig": "Kredit",
+   "warum": "Und Kredite können bei der Schufa gespeichert werden.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Warum kann ein Ratenkauf in der Schufa auftauchen?",
+    "antworten": [
+     {
+      "text": "Weil er oft ein Kredit ist",
+      "richtig": true,
+      "warum": "Auch kleine Kredite können gemeldet werden."
+     },
+     {
+      "text": "Weil Shoppen verboten ist",
+      "warum": "Ist es nicht. Aber ein Ratenkauf ist oft ein Kredit."
+     },
+     {
+      "text": "Weil die Schufa mitliest",
+      "warum": "Sie liest nicht mit. Der Anbieter meldet den Kredit."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Ein Computer lehnt deinen Vertrag nur wegen des Scores ab. Was kannst du verlangen?",
+   "antworten": [
+    {
+     "text": "Dass ein Mensch noch mal draufschaut",
+     "richtig": true,
+     "warum": "Bei rein automatischen Entscheidungen hast du besondere Rechte aus dem Datenschutz."
+    },
+    {
+     "text": "Nichts, Computer hat recht",
+     "warum": "Du kannst oft verlangen, dass ein Mensch es prüft."
+    },
+    {
+     "text": "Schadenersatz in Pizza",
+     "warum": "Leider nein. Aber ein Mensch soll es prüfen können."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Mensch statt Maschine",
+    "satz": "Bei automatischen Ablehnungen kannst du oft eine Prüfung durch einen ___ verlangen.",
+    "woerter": [
+     "Menschen",
+     "Roboter",
+     "Hund"
+    ],
+    "richtig": "Menschen",
+    "warum": "Frag schriftlich nach dem Grund."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "sortieren",
+   "frage": "Von der vergessenen Rechnung zum Eintrag",
+   "reihenfolge": [
+    "Rechnung nicht bezahlt",
+    "Mahnungen ignoriert",
+    "Anbieter meldet es",
+    "Score sinkt"
+   ],
+   "warum": "An jeder Stelle davor kannst du noch stoppen: zahlen oder dich melden.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Wann kannst du einen Eintrag noch verhindern?",
+    "antworten": [
+     {
+      "text": "Solange ich auf Mahnungen reagiere",
+      "richtig": true,
+      "warum": "Zahlen, widersprechen oder eine Rate vereinbaren: Alles ist besser als Schweigen."
+     },
+     {
+      "text": "Nie",
+      "warum": "Doch, lange sogar. Reagiere auf Mahnungen."
+     },
+     {
+      "text": "Nur an Feiertagen",
+      "warum": "Jeden Tag. Wichtig ist, dass du reagierst."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Fordere deine kostenlose Datenkopie an. Achte darauf, dass es die Gratis-Version ist."
+}

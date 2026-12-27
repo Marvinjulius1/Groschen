@@ -1,0 +1,579 @@
+{
+ "id": "nebenkosten",
+ "titel": "Die Abrechnung nach der Abrechnung",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "nkfrist"
+ ],
+ "gelernt": [
+  "Nebenkosten zahlst du im Voraus. Abgerechnet wird einmal im Jahr.",
+  "Reparaturen und Verwaltung gehören nicht hinein.",
+  "Du darfst prüfen und Belege ansehen."
+ ],
+ "begriffe": [
+  {
+   "name": "Abschlag",
+   "text": "Eine Vorauszahlung. Am Ende wird mit dem echten Verbrauch verglichen."
+  },
+  {
+   "name": "Nachzahlung",
+   "text": "Hast du mehr verbraucht als vorausgezahlt, zahlst du den Rest nach."
+  },
+  {
+   "name": "Umlageschlüssel",
+   "text": "Er bestimmt, wie die Kosten im Haus verteilt werden, zum Beispiel nach Quadratmetern."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Post von der Vermietung.",
+   "text": "\"Nebenkostenabrechnung. Nachzahlung: 180 €.\"",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Hä? Du hast doch jeden Monat gezahlt!",
+   "text": "Stimmt. Aber das war nur eine Schätzung.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Vorausgezahlt",
+      "betrag": 1320,
+      "text": "1.320 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Fehlt",
+      "betrag": 180,
+      "text": "180 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Du zahlst erst mal nach Gefühl.",
+   "text": "Niemand weiß vorher, wie viel du heizt. Also zahlst du jeden Monat einen geschätzten Abschlag.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "12 Abschläge",
+     "Echte Kosten",
+     "Vergleich"
+    ]
+   }
+  },
+  {
+   "titel": "Einmal im Jahr wird verglichen.",
+   "text": "Zu viel gezahlt? Geld zurück. Zu wenig? Nachzahlung.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Echte Kosten",
+      "1.500 €"
+     ],
+     [
+      "Gezahlt",
+      "1.320 €"
+     ],
+     [
+      "Nachzahlung",
+      "180 €"
+     ]
+    ],
+    "hell": [
+     "Nachzahlung"
+    ]
+   }
+  },
+  {
+   "titel": "Nicht alles darf hinein.",
+   "text": "Müll, Wasser und Hausmeister ja. Reparaturen und Verwaltung nein.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Müll, Wasser, Heizung",
+      "ja"
+     ],
+     [
+      "Hausmeister, Versicherung",
+      "ja"
+     ],
+     [
+      "Reparaturen",
+      "nein"
+     ],
+     [
+      "Verwaltung",
+      "nein"
+     ]
+    ],
+    "hell": [
+     "Müll, Wasser, Heizung",
+     "Hausmeister, Versicherung"
+    ]
+   }
+  },
+  {
+   "titel": "Es gibt eine Frist.",
+   "text": "Die Abrechnung muss spätestens 12 Monate nach dem Abrechnungsjahr da sein. Danach muss man meistens nichts nachzahlen.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "12 Monate",
+    "text": "hat die Vermietung Zeit für die Abrechnung.",
+    "farbe": "blau"
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Nachzahlung oder Geld zurück? Wie viel fehlt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Echte Kosten",
+     "1.500 €"
+    ],
+    [
+     "Vorausgezahlt",
+     "− 1.320 €"
+    ]
+   ],
+   "ergebnis": 180,
+   "einheit": "€",
+   "formel": "1500-1320",
+   "tipp": "Kosten minus Vorauszahlung.",
+   "warum": "1.500 € minus 1.320 € sind 180 €. So viel zahlst du nach.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "Du hast 1.200 € vorausgezahlt, die Kosten waren 1.080 €. Was passiert?",
+    "antworten": [
+     {
+      "text": "Ich bekomme 120 € zurück",
+      "richtig": true,
+      "warum": "Du hast mehr gezahlt als verbraucht."
+     },
+     {
+      "text": "Ich zahle 120 € nach",
+      "warum": "Andersrum. Du hast zu viel gezahlt und bekommst 120 € zurück."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Doch, 120 € gehen an dich zurück."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Warum gibt es überhaupt eine Nachzahlung?",
+   "antworten": [
+    {
+     "text": "Weil der Abschlag nur geschätzt war",
+     "richtig": true,
+     "warum": "Erst am Jahresende steht fest, was wirklich verbraucht wurde."
+    },
+    {
+     "text": "Als Strafe",
+     "warum": "Niemand bestraft dich. Der Abschlag war nur geschätzt."
+    },
+    {
+     "text": "Weil Wohnen Luxus ist",
+     "warum": "Fühlt sich manchmal so an. Der Abschlag war einfach nur geschätzt."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Geschätzt",
+    "satz": "Ein Abschlag ist eine ___ Vorauszahlung.",
+    "woerter": [
+     "geschätzte",
+     "geheime",
+     "geschenkte"
+    ],
+    "richtig": "geschätzte",
+    "warum": "Verbrauchst du weniger, kommt Geld zurück."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Darf das in die Nebenkosten?",
+   "paare": [
+    [
+     "Müllabfuhr",
+     "Ja"
+    ],
+    [
+     "Neues Dach",
+     "Nein, Reparatur"
+    ],
+    [
+     "Hausverwaltung",
+     "Nein, Verwaltung"
+    ]
+   ],
+   "warum": "Es zählen nur laufende Kosten, und sie müssen im Vertrag vereinbart sein.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Auf deiner Abrechnung steht \"Reparatur Dachrinne, 90 €\". Was denkst du?",
+    "antworten": [
+     {
+      "text": "Das gehört da nicht hin",
+      "richtig": true,
+      "warum": "Reparaturen zahlt die Vermietung. Frag schriftlich nach."
+     },
+     {
+      "text": "Klingt logisch",
+      "warum": "Klingt so, ist aber falsch. Reparaturen zahlt die Vermietung."
+     },
+     {
+      "text": "Ich habe keine Dachrinne",
+      "warum": "Das Haus schon. Trotzdem zahlst du ihre Reparatur nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Die Abrechnung kommt. Was tust du?",
+   "reihenfolge": [
+    "Zeitraum prüfen",
+    "Posten prüfen",
+    "Vorauszahlungen vergleichen",
+    "Zahlen oder nachfragen"
+   ],
+   "warum": "Zehn Minuten Prüfen lohnen sich. Fehler kommen oft vor.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Was darfst du bei der Abrechnung verlangen?",
+    "antworten": [
+     {
+      "text": "Die Belege zu sehen",
+      "richtig": true,
+      "warum": "Du darfst prüfen, ob die Beträge stimmen."
+     },
+     {
+      "text": "Kaffee und Kuchen",
+      "warum": "Fragen kostet nichts. Ein Recht hast du aber auf die Belege."
+     },
+     {
+      "text": "Nichts, nur zahlen",
+      "warum": "Doch. Du darfst die Belege ansehen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Die Abrechnung für 2025 kommt im März 2027. Was gilt meistens?",
+   "antworten": [
+    {
+     "text": "Zu spät, ich muss nichts nachzahlen",
+     "richtig": true,
+     "warum": "Die Frist endete am 31. Dezember 2026. Ein Guthaben steht dir trotzdem zu."
+    },
+    {
+     "text": "Ich muss alles zahlen",
+     "warum": "Die Frist war Ende 2026 vorbei. Meistens musst du nichts nachzahlen."
+    },
+    {
+     "text": "Ich zahle doppelt",
+     "warum": "Zum Glück nicht. Meistens musst du gar nichts nachzahlen."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Frist verpasst",
+    "satz": "Kommt die Abrechnung später als ___ nach dem Abrechnungsjahr, entfällt meistens die Nachzahlung.",
+    "woerter": [
+     "12 Monate",
+     "12 Tage",
+     "12 Jahre"
+    ],
+    "richtig": "12 Monate",
+    "warum": "Es sei denn, die Vermietung kann nichts für die Verspätung."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Was senkt deine Heizkosten am ehesten?",
+   "antworten": [
+    {
+     "text": "Kurz und kräftig lüften statt Kippfenster",
+     "richtig": true,
+     "warum": "So bleibt die Wärme in den Wänden, und die Luft ist trotzdem frisch."
+    },
+    {
+     "text": "Fenster den ganzen Tag gekippt",
+     "warum": "Dann heizt du die Straße. Lüfte lieber kurz und kräftig."
+    },
+    {
+     "text": "Heizung auf 5 und Fenster auf",
+     "warum": "Das ist teure Außenheizung. Lüfte lieber kurz und kräftig."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Richtig lüften",
+    "satz": "Lüfte lieber kurz mit ___ Fenster.",
+    "woerter": [
+     "weit offenem",
+     "gekipptem",
+     "geputztem"
+    ],
+    "richtig": "weit offenem",
+    "warum": "Fünf Minuten reichen im Winter meistens."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Du musstest 180 € nachzahlen. Wie viel mehr Abschlag pro Monat wäre passend gewesen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Nachzahlung",
+     "180 €"
+    ],
+    [
+     "Monate",
+     "12"
+    ]
+   ],
+   "ergebnis": 15,
+   "einheit": "€",
+   "formel": "180/12",
+   "tipp": "Teile durch 12.",
+   "warum": "180 € geteilt durch 12 sind 15 € im Monat. Oft wird der Abschlag genau so angepasst.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "240 € Nachzahlung. Welcher monatliche Aufschlag passt?",
+    "antworten": [
+     {
+      "text": "20 €",
+      "richtig": true,
+      "warum": "240 € geteilt durch 12 sind 20 €."
+     },
+     {
+      "text": "24 €",
+      "warum": "Das wäre durch 10 geteilt. Ein Jahr hat 12 Monate: 20 €."
+     },
+     {
+      "text": "240 €",
+      "warum": "Das wäre jeden Monat der ganze Betrag. Richtig sind 20 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Dein Haus verteilt Müllkosten nach Quadratmetern. Was heißt das für dich?",
+   "antworten": [
+    {
+     "text": "Größere Wohnungen zahlen mehr",
+     "richtig": true,
+     "warum": "Das nennt sich Umlageschlüssel. Er steht im Mietvertrag."
+    },
+    {
+     "text": "Alle zahlen gleich viel",
+     "warum": "Bei Quadratmetern zahlen größere Wohnungen mehr."
+    },
+    {
+     "text": "Wer mehr Müll macht, zahlt mehr",
+     "warum": "Klingt fair, geht aber nur mit einem anderen Schlüssel. Hier zählt die Fläche."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Verteilen",
+    "satz": "Wie Kosten im Haus aufgeteilt werden, bestimmt der ___.",
+    "woerter": [
+     "Umlageschlüssel",
+     "Hausschlüssel",
+     "Notenschlüssel"
+    ],
+    "richtig": "Umlageschlüssel",
+    "warum": "Quadratmeter, Personen oder Verbrauch: alles möglich."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Was ist es?",
+   "paare": [
+    [
+     "Abschlag",
+     "Jeden Monat geschätzt"
+    ],
+    [
+     "Nachzahlung",
+     "Du hast mehr verbraucht"
+    ],
+    [
+     "Guthaben",
+     "Du hast weniger verbraucht"
+    ]
+   ],
+   "warum": "Ein Vergleich, zwei mögliche Ergebnisse.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Du warst drei Monate im Ausland und hast kaum geheizt. Was ist wahrscheinlich?",
+    "antworten": [
+     {
+      "text": "Ein Guthaben",
+      "richtig": true,
+      "warum": "Weniger Verbrauch heißt oft: Geld zurück."
+     },
+     {
+      "text": "Eine Nachzahlung",
+      "warum": "Eher nicht. Du hast ja weniger verbraucht."
+     },
+     {
+      "text": "Eine Strafe",
+      "warum": "Fürs Verreisen gibt es keine. Eher bekommst du Geld zurück."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Du kannst 180 € nicht auf einmal zahlen. Was hilft?",
+   "antworten": [
+    {
+     "text": "Früh nach Ratenzahlung fragen",
+     "richtig": true,
+     "warum": "Viele Vermietungen machen mit, wenn du dich meldest, bevor die Frist abläuft."
+    },
+    {
+     "text": "Schweigen",
+     "warum": "Dann wird es schnell unangenehm. Frag früh nach Raten."
+    },
+    {
+     "text": "Ausziehen",
+     "warum": "Die Nachzahlung zieht mit. Frag früh nach Raten."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Melden hilft",
+    "satz": "Wird es eng, frag früh nach einer ___.",
+    "woerter": [
+     "Ratenzahlung",
+     "Weltreise",
+     "Rechnungskopie"
+    ],
+    "richtig": "Ratenzahlung",
+    "warum": "Schreib gleich dazu, wie viel du im Monat schaffst."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Dein Anteil an den Müllkosten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kosten im Haus",
+     "1.200 €"
+    ],
+    [
+     "Dein Anteil",
+     "40 von 400 m²"
+    ]
+   ],
+   "ergebnis": 120,
+   "einheit": "€",
+   "formel": "1200*40/400",
+   "tipp": "40 von 400 sind ein Zehntel.",
+   "warum": "Ein Zehntel von 1.200 € sind 120 €. So kannst du jeden Posten nachrechnen.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Hauskosten 2.000 €, du hast 50 von 500 m². Dein Anteil?",
+    "antworten": [
+     {
+      "text": "200 €",
+      "richtig": true,
+      "warum": "50 von 500 sind ein Zehntel."
+     },
+     {
+      "text": "400 €",
+      "warum": "Das wäre ein Fünftel. Ein Zehntel sind 200 €."
+     },
+     {
+      "text": "50 €",
+      "warum": "Das ist die Fläche. Dein Anteil sind 200 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Du findest einen Fehler. Wie lange kannst du dich beschweren?",
+   "antworten": [
+    {
+     "text": "12 Monate, nachdem die Abrechnung da ist",
+     "richtig": true,
+     "warum": "Mach es schriftlich und nenne den Posten."
+    },
+    {
+     "text": "Nur am selben Tag",
+     "warum": "So streng ist es nicht. Du hast 12 Monate."
+    },
+    {
+     "text": "Für immer",
+     "warum": "Irgendwann ist Schluss. Du hast 12 Monate."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Einwand",
+    "satz": "Gegen eine Abrechnung kannst du dich ___ lang wehren.",
+    "woerter": [
+     "12 Monate",
+     "12 Stunden",
+     "12 Jahre"
+    ],
+    "richtig": "12 Monate",
+    "warum": "Je früher, desto leichter lässt sich alles klären."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Nebenkostenabrechnung für ein Jahr.",
+ "mission": "Lass dir zu Hause die letzte Nebenkostenabrechnung zeigen und finde den Umlageschlüssel."
+}

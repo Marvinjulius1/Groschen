@@ -1,0 +1,615 @@
+{
+ "id": "bilanz",
+ "titel": "Einer Firma in die Tasche schauen",
+ "minuten": 5,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Links steht, was die Firma hat. Rechts, woher das Geld kommt.",
+  "Beide Seiten sind immer gleich groß.",
+  "Umsatz ist nicht Gewinn."
+ ],
+ "begriffe": [
+  {
+   "name": "Bilanz",
+   "text": "Eine Liste an einem Stichtag: Was besitzt die Firma, und wie ist es bezahlt?"
+  },
+  {
+   "name": "Eigenkapital",
+   "text": "Das Geld, das den Eigentümern gehört."
+  },
+  {
+   "name": "Fremdkapital",
+   "text": "Geliehenes Geld, also Schulden."
+  },
+  {
+   "name": "Umsatz",
+   "text": "Alles, was eine Firma durch Verkäufe einnimmt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Der Skateshop deiner Freundin läuft super.",
+   "text": "\"Wir haben 100.000 € Umsatz gemacht!\"",
+   "figur": "froh"
+  },
+  {
+   "titel": "Ist sie jetzt reich?",
+   "text": "Noch nicht. Boards, Miete und Löhne wollen auch bezahlt werden.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Kosten",
+      "betrag": 92,
+      "text": "92.000 €",
+      "farbe": "koralle"
+     },
+     {
+      "name": "Gewinn",
+      "betrag": 8,
+      "text": "8.000 €",
+      "farbe": "gruen"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Umsatz ist nicht Gewinn.",
+   "text": "Umsatz ist alles, was reinkommt. Gewinn ist, was nach allen Kosten bleibt.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Umsatz",
+      "100.000 €"
+     ],
+     [
+      "Kosten",
+      "− 92.000 €"
+     ],
+     [
+      "Gewinn",
+      "8.000 €"
+     ]
+    ],
+    "hell": [
+     "Gewinn"
+    ]
+   }
+  },
+  {
+   "titel": "Links: Was haben wir?",
+   "text": "Regale, Boards, Kasse, Bankguthaben. Diese Seite heißt Aktiva.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Einrichtung",
+      "20.000 €"
+     ],
+     [
+      "Boards im Lager",
+      "25.000 €"
+     ],
+     [
+      "Bank und Kasse",
+      "5.000 €"
+     ],
+     [
+      "Aktiva",
+      "50.000 €"
+     ]
+    ],
+    "hell": [
+     "Aktiva"
+    ]
+   }
+  },
+  {
+   "titel": "Rechts: Woher kommt das Geld?",
+   "text": "Eigenes Geld oder geliehenes. Diese Seite heißt Passiva.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Eigenkapital",
+      "20.000 €"
+     ],
+     [
+      "Kredit",
+      "30.000 €"
+     ],
+     [
+      "Passiva",
+      "50.000 €"
+     ]
+    ],
+    "hell": [
+     "Passiva"
+    ]
+   }
+  },
+  {
+   "titel": "Beide Seiten sind immer gleich.",
+   "text": "Jeder Euro in der Firma kommt irgendwoher. Darum heißt es Bilanz, vom italienischen Wort für Waage.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Aktiva",
+      "betrag": 50,
+      "text": "50.000 €",
+      "farbe": "blau"
+     },
+     {
+      "name": "Passiva",
+      "betrag": 50,
+      "text": "50.000 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Wie hoch ist der Gewinn?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Umsatz",
+     "100.000 €"
+    ],
+    [
+     "Einkauf",
+     "− 60.000 €"
+    ],
+    [
+     "Miete und Löhne",
+     "− 32.000 €"
+    ]
+   ],
+   "ergebnis": 8000,
+   "einheit": "€",
+   "formel": "100000-60000-32000",
+   "tipp": "Umsatz minus alle Kosten.",
+   "warum": "100.000 € minus 92.000 € sind 8.000 €.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "Umsatz 50.000 €, Kosten 53.000 €. Was ist das?",
+    "antworten": [
+     {
+      "text": "3.000 € Verlust",
+      "richtig": true,
+      "warum": "Trotz guter Verkäufe ging mehr raus als rein."
+     },
+     {
+      "text": "3.000 € Gewinn",
+      "warum": "Die Kosten sind höher. Es ist ein Verlust."
+     },
+     {
+      "text": "50.000 € Gewinn",
+      "warum": "Das ist der Umsatz. Nach Kosten bleiben 3.000 € Verlust."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "\"Wir haben eine Million Umsatz!\" Was fragst du?",
+   "antworten": [
+    {
+     "text": "\"Und wie viel Gewinn?\"",
+     "richtig": true,
+     "warum": "Umsatz sagt nur, wie viel verkauft wurde."
+    },
+    {
+     "text": "\"Kaufst du mir ein Auto?\"",
+     "warum": "Frag erst nach dem Gewinn. Vielleicht gibt es keinen."
+    },
+    {
+     "text": "\"Wie viele Follower?\"",
+     "warum": "Auch spannend. Wichtiger ist der Gewinn."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Nicht dasselbe",
+    "satz": "Umsatz minus Kosten ergibt den ___.",
+    "woerter": [
+     "Gewinn",
+     "Umsatz",
+     "Kredit"
+    ],
+    "richtig": "Gewinn",
+    "warum": "Ist das Ergebnis negativ, heißt es Verlust."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Wo steht das in der Bilanz?",
+   "paare": [
+    [
+     "Boards im Lager",
+     "Links, Aktiva"
+    ],
+    [
+     "Bankkredit",
+     "Rechts, Fremdkapital"
+    ],
+    [
+     "Eigenes Startgeld",
+     "Rechts, Eigenkapital"
+    ]
+   ],
+   "warum": "Links: Was ist da? Rechts: Wer hat es bezahlt?",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Der Shop kauft ein Regal bar. Was passiert links in der Bilanz?",
+    "antworten": [
+     {
+      "text": "Kasse sinkt, Einrichtung steigt",
+      "richtig": true,
+      "warum": "Die Summe bleibt gleich. Es wurde nur getauscht."
+     },
+     {
+      "text": "Alles wird mehr",
+      "warum": "Die Kasse wird leerer. Es wurde nur getauscht."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Doch, zwei Posten ändern sich. Die Summe bleibt gleich."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Wie hoch ist das Eigenkapital?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Vermögen",
+     "50.000 €"
+    ],
+    [
+     "Schulden",
+     "− 30.000 €"
+    ]
+   ],
+   "ergebnis": 20000,
+   "einheit": "€",
+   "formel": "50000-30000",
+   "tipp": "Vermögen minus Schulden.",
+   "warum": "Es bleiben 20.000 €. So viel würde nach Abzug der Schulden den Eigentümern gehören.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Vermögen 80.000 €, Eigenkapital 30.000 €. Wie hoch sind die Schulden?",
+    "antworten": [
+     {
+      "text": "50.000 €",
+      "richtig": true,
+      "warum": "Beide Seiten müssen gleich groß sein."
+     },
+     {
+      "text": "110.000 €",
+      "warum": "Hier wurde addiert. Es sind 50.000 €."
+     },
+     {
+      "text": "30.000 €",
+      "warum": "Das ist das Eigenkapital. Schulden sind 50.000 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Warum sind beide Seiten einer Bilanz gleich groß?",
+   "antworten": [
+    {
+     "text": "Weil jeder Euro irgendwoher kommt",
+     "richtig": true,
+     "warum": "Was da ist, wurde mit eigenem oder geliehenem Geld bezahlt."
+    },
+    {
+     "text": "Weil jemand gut schätzt",
+     "warum": "Geschätzt wird nicht. Jeder Euro kommt irgendwoher."
+    },
+    {
+     "text": "Weil es schöner aussieht",
+     "warum": "Tut es. Aber der Grund ist: Jeder Euro kommt irgendwoher."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Die Waage",
+    "satz": "Aktiva und Passiva sind immer ___.",
+    "woerter": [
+     "gleich groß",
+     "verschieden",
+     "geheim"
+    ],
+    "richtig": "gleich groß",
+    "warum": "Stimmt es nicht, wurde irgendwo falsch gebucht."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "So liest du eine Bilanz.",
+   "reihenfolge": [
+    "Stichtag prüfen",
+    "Links: Vermögen ansehen",
+    "Rechts: Schulden ansehen",
+    "Mit dem Vorjahr vergleichen"
+   ],
+   "warum": "Eine Bilanz ist ein Foto, kein Film. Erst der Vergleich zeigt die Richtung.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was zeigt eine Bilanz?",
+    "antworten": [
+     {
+      "text": "Den Stand an einem bestimmten Tag",
+      "richtig": true,
+      "warum": "Wie ein Foto. Den Verlauf zeigt die Gewinn-und-Verlust-Rechnung."
+     },
+     {
+      "text": "Alle Verkäufe des Jahres",
+      "warum": "Die stehen in der Gewinn-und-Verlust-Rechnung. Die Bilanz zeigt einen Stichtag."
+     },
+     {
+      "text": "Die Zukunft",
+      "warum": "Leider nein. Sie zeigt den Stand an einem Tag."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Eigenkapitalquote: Wie hoch ist sie?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Eigenkapital",
+     "20.000 €"
+    ],
+    [
+     "Vermögen",
+     "50.000 €"
+    ]
+   ],
+   "ergebnis": 40,
+   "einheit": "%",
+   "formel": "20000/50000*100",
+   "tipp": "Eigenkapital geteilt durch Vermögen, mal 100.",
+   "warum": "20 geteilt durch 50 sind 0,4, also 40 %. Mehr eigenes Geld heißt mehr Puffer in schlechten Zeiten.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Firma A: 10 % Eigenkapital. Firma B: 50 %. Wer übersteht einen Verlust leichter?",
+    "antworten": [
+     {
+      "text": "Firma B",
+      "richtig": true,
+      "warum": "Sie hat mehr Puffer, bevor es an die Schulden geht."
+     },
+     {
+      "text": "Firma A",
+      "warum": "Sie hat kaum Puffer. B steht stabiler da."
+     },
+     {
+      "text": "Beide gleich",
+      "warum": "Nein. B hat viel mehr Puffer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Der Shop macht Gewinn, aber das Konto ist leer. Geht das?",
+   "antworten": [
+    {
+     "text": "Ja, wenn Kunden noch nicht bezahlt haben",
+     "richtig": true,
+     "warum": "Gewinn und Geld auf dem Konto sind nicht dasselbe."
+    },
+    {
+     "text": "Nein, unmöglich",
+     "warum": "Doch. Offene Rechnungen zählen als Umsatz, das Geld fehlt noch."
+    },
+    {
+     "text": "Nur mit Zauberei",
+     "warum": "Es reicht, wenn Kunden später zahlen."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Flüssig bleiben",
+    "satz": "Ob eine Firma ihre Rechnungen zahlen kann, nennt man ___.",
+    "woerter": [
+     "Liquidität",
+     "Luftfeuchtigkeit",
+     "Loyalität"
+    ],
+    "richtig": "Liquidität",
+    "warum": "Viele Firmen scheitern daran, nicht am Gewinn."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Fachwort und Klartext",
+   "paare": [
+    [
+     "Aktiva",
+     "Was wir haben"
+    ],
+    [
+     "Passiva",
+     "Woher das Geld kommt"
+    ],
+    [
+     "Fremdkapital",
+     "Schulden"
+    ]
+   ],
+   "warum": "Drei Wörter, und die Bilanz verliert ihren Schrecken.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Was gehört zu den Passiva?",
+    "antworten": [
+     {
+      "text": "Ein Kredit der Bank",
+      "richtig": true,
+      "warum": "Er zeigt, woher ein Teil des Geldes kommt."
+     },
+     {
+      "text": "Das Lager",
+      "warum": "Das hat die Firma. Es steht links bei den Aktiva."
+     },
+     {
+      "text": "Die Kasse",
+      "warum": "Auch die steht links. Rechts steht der Kredit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Dein eigenes Vermögen als Bilanz: Was steht rechts?",
+   "antworten": [
+    {
+     "text": "Meine Schulden und was mir netto gehört",
+     "richtig": true,
+     "warum": "Links stehen Konto, Rad und Laptop."
+    },
+    {
+     "text": "Mein Laptop",
+     "warum": "Der steht links bei dem, was du hast."
+    },
+    {
+     "text": "Mein Gehalt",
+     "warum": "Das gehört in eine Einnahmenliste. Rechts stehen Schulden und Nettovermögen."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Privatbilanz",
+    "satz": "Alles, was du hast, minus Schulden ergibt dein ___.",
+    "woerter": [
+     "Nettovermögen",
+     "Nettogehalt",
+     "Nettogewicht"
+    ],
+    "richtig": "Nettovermögen",
+    "warum": "Einmal im Jahr aufschreiben zeigt dir, wie du vorankommst."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Umsatzrendite: Wie viel Prozent bleiben hängen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gewinn",
+     "8.000 €"
+    ],
+    [
+     "Umsatz",
+     "100.000 €"
+    ]
+   ],
+   "ergebnis": 8,
+   "einheit": "%",
+   "formel": "8000/100000*100",
+   "tipp": "Gewinn geteilt durch Umsatz, mal 100.",
+   "warum": "Von jedem verkauften Euro bleiben 8 Cent.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Shop A: 5.000 € Gewinn bei 50.000 € Umsatz. Shop B: 6.000 € bei 120.000 €. Wer arbeitet profitabler?",
+    "antworten": [
+     {
+      "text": "Shop A",
+      "richtig": true,
+      "warum": "10 % gegen 5 %. B verdient mehr, aber pro Euro weniger."
+     },
+     {
+      "text": "Shop B",
+      "warum": "Der Gewinn ist höher, aber nur 5 % vom Umsatz. A schafft 10 %."
+     },
+     {
+      "text": "Beide gleich",
+      "warum": "A schafft 10 %, B nur 5 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Ein Lieferwagen kostet 20.000 € und wird 5 Jahre genutzt. Wie taucht er in den Kosten auf?",
+   "antworten": [
+    {
+     "text": "Verteilt, zum Beispiel 4.000 € pro Jahr",
+     "richtig": true,
+     "warum": "Das heißt Abschreibung. Der Wagen verliert über die Jahre an Wert."
+    },
+    {
+     "text": "Alles im ersten Jahr",
+     "warum": "Meistens nicht. Er wird auf die Nutzung verteilt."
+    },
+    {
+     "text": "Gar nicht",
+     "warum": "Doch, verteilt über die Jahre als Abschreibung."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Wertverlust",
+    "satz": "Kosten über mehrere Jahre zu verteilen heißt ___.",
+    "woerter": [
+     "Abschreibung",
+     "Abkürzung",
+     "Abschiebung"
+    ],
+    "richtig": "Abschreibung",
+    "warum": "So passt der Aufwand zu den Jahren, in denen der Wagen hilft."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachter Skateshop, vereinfachte Zahlen.",
+ "mission": "Mach deine eigene Bilanz: Was hast du, was schuldest du? Fünf Zeilen reichen."
+}

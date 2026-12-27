@@ -1,0 +1,55 @@
+{
+ "lektion": "aktie",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie viel Geld brauche ich für Aktien?",
+   "stichworte": [
+    "wie viel geld",
+    "mindestens",
+    "startgeld"
+   ],
+   "antwort": "Technisch oft nur wenige Euro. Wichtiger ist: erst Notgroschen, keine teuren Schulden, und nur Geld, das du lange nicht brauchst.",
+   "beispiel": "Wer nächstes Jahr den Führerschein zahlt, hat das Geld besser sicher liegen."
+  },
+  {
+   "id": "a2",
+   "frage": "Ab wann darf ich ein Depot haben?",
+   "stichworte": [
+    "ab wann",
+    "unter 18",
+    "minderjährig",
+    "depot eröffnen"
+   ],
+   "antwort": "Ab 18 allein. Vorher geht es nur mit deinen Eltern, die es für dich eröffnen.",
+   "beispiel": "Mit 16 können deine Eltern ein Depot auf deinen Namen einrichten."
+  },
+  {
+   "id": "a3",
+   "frage": "Muss ich Gewinne versteuern?",
+   "stichworte": [
+    "versteuern",
+    "steuer",
+    "abgeltung"
+   ],
+   "antwort": "Auf Erträge fallen 25 % Steuer plus Solidaritätszuschlag an. Bis 1.000 € im Jahr bleiben mit Freistellungsauftrag frei.",
+   "beispiel": "300 € Gewinn im Jahr und Freistellungsauftrag erteilt: keine Steuer."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist der DAX?",
+   "stichworte": [
+    "dax",
+    "index"
+   ],
+   "antwort": "Der DAX fasst 40 große deutsche Börsenfirmen zu einer Zahl zusammen. Steigt er, sind diese Firmen im Schnitt mehr wert.",
+   "beispiel": "\"DAX plus 1 %\" heißt: Im gewichteten Durchschnitt stiegen die 40 Aktien um 1 %."
+  }
+ ]
+}

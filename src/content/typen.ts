@@ -25,14 +25,15 @@ export type EinzelFrage = AuswahlFrage | ZuordnenFrage | SortierenFrage | Luecke
 export type Frage = EinzelFrage & { nochmal: EinzelFrage };
 
 export interface Lektion {
-  id: string; titel: string; minuten: number; stand: string; werte: string[]; beispiel?: string; gelernt: string[]; begriffe?: { name: string; text: string }[];
+  id: string; titel: string; minuten: number; stand: string; werte: string[]; beispiel?: string; gelernt: string[]; begriffe?: { name: string; text: string }[]; /** Freiwilliger Schritt im echten Leben, dauert wenige Minuten. */ mission?: string;
   beispielrechnung?: { brutto: number; kv: number; pv: number; rv: number; av: number; abzuege: number; netto: number };
   einstieg: Karte[]; erklaerung: Karte[]; fragen: Frage[]; wiederholung: Frage[]; profi: Frage[];
 }
 export interface Wert { id: string; name: string; gesamt: number; arbeitnehmer?: number; einheit: string; gueltig: string; quelle: string; url: string; status: string; notiz: string }
-export interface Gebaeude { id: string; name: string; thema: string; platz: [number, number]; hoehe: number; form: 'haus' | 'laden' | 'rund'; farbe: Farbname; lektion?: string }
-export interface Viertel { id: string; name: string; thema: string; status: 'gestaltet' | 'ausblick'; pro: boolean; gebaeude: Gebaeude[] }
-export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean }
+export interface Gebaeude { id: string; name: string; thema: string; platz: [number, number]; hoehe: number; form: 'haus' | 'laden' | 'rund' | 'giebel' | 'saeulen' | 'stufen'; farbe: Farbname; lektion?: string }
+export interface Viertel { id: string; name: string; thema: string; pro: boolean; gebaeude: Gebaeude[] }
+export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen' | 'bank' | 'beet' | 'ballon' | 'denkmal'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean }
+export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
 export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {
   lektion: string; vorschlaege: string[];

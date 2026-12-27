@@ -1,0 +1,578 @@
+{
+ "id": "zinseszins",
+ "titel": "Wenn Zinsen Zinsen kriegen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "sparpausch"
+ ],
+ "gelernt": [
+  "Zinseszins heißt: Auch deine Zinsen bringen wieder Zinsen.",
+  "Zeit wirkt stärker als ein hoher Betrag.",
+  "Bei Schulden arbeitet derselbe Effekt gegen dich."
+ ],
+ "begriffe": [
+  {
+   "name": "Zinseszins",
+   "text": "Zinsen, die du auf schon gutgeschriebene Zinsen bekommst."
+  },
+  {
+   "name": "72er-Regel",
+   "text": "72 geteilt durch den Zinssatz ergibt ungefähr die Jahre bis zur Verdopplung."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Zwei Freunde, ein Ziel: 65.",
+   "text": "Mia spart 10 Jahre lang, ab 20. Tom spart 30 Jahre lang, ab 35. Beide 100 € im Monat.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Wer hat mehr?",
+   "text": "Rate mal, bevor du weitertippst. Die Antwort nervt Tom.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Zinsen bekommen Kinder.",
+   "text": "Aus 100 € werden bei 5 % nach einem Jahr 105 €. Im zweiten Jahr gibt es 5 % auf 105 €.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Start",
+      "100,00 €"
+     ],
+     [
+      "Nach 1 Jahr",
+      "105,00 €"
+     ],
+     [
+      "Nach 2 Jahren",
+      "110,25 €"
+     ]
+    ],
+    "hell": [
+     "Nach 2 Jahren"
+    ]
+   }
+  },
+  {
+   "titel": "Am Anfang siehst du fast nichts.",
+   "text": "Die 25 Cent extra wirken lächerlich. Aber sie wachsen jedes Jahr mit.",
+   "figur": "neutral",
+   "bild": {
+    "art": "linie",
+    "von": "Heute",
+    "bis": "40 Jahre",
+    "linien": [
+     {
+      "name": "Mit Zinseszins",
+      "farbe": "gruen",
+      "punkte": [
+       100,
+       128,
+       163,
+       208,
+       265,
+       339,
+       432,
+       552,
+       704
+      ]
+     },
+     {
+      "name": "Ohne",
+      "farbe": "gelb",
+      "punkte": [
+       100,
+       125,
+       150,
+       175,
+       200,
+       225,
+       250,
+       275,
+       300
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Zeit schlägt Betrag.",
+   "text": "Mia zahlte 12.000 € ein, Tom 36.000 €. Bei 5 % liegt Mia mit 65 trotzdem knapp vorn.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Mia",
+      "betrag": 85,
+      "text": "85.000 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Tom",
+      "betrag": 82,
+      "text": "82.000 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Bei Schulden läuft es rückwärts.",
+   "text": "Zahlst du Zinsen nicht, kommen auf sie neue Zinsen. Darum wachsen Schulden so schnell.",
+   "figur": "denkt"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "5 % auf 105 €: Wie hoch sind die Zinsen im zweiten Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Guthaben",
+     "105,00 €"
+    ],
+    [
+     "Zinssatz",
+     "5 %"
+    ]
+   ],
+   "ergebnis": 5.25,
+   "einheit": "€",
+   "formel": "105*0.05",
+   "tipp": "5 % sind ein Zwanzigstel.",
+   "warum": "105 € geteilt durch 20 sind 5,25 €. Im ersten Jahr waren es noch 5,00 €.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "200 € zu 10 %. Was hast du nach zwei Jahren?",
+    "antworten": [
+     {
+      "text": "242 €",
+      "richtig": true,
+      "warum": "Nach einem Jahr 220 €, davon noch mal 10 %."
+     },
+     {
+      "text": "240 €",
+      "warum": "Fast. Im zweiten Jahr gibt es 10 % auf 220 €, also 242 €."
+     },
+     {
+      "text": "220 €",
+      "warum": "Das ist nach einem Jahr. Nach zwei sind es 242 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Was ist Zinseszins?",
+   "antworten": [
+    {
+     "text": "Zinsen auf schon bekommene Zinsen",
+     "richtig": true,
+     "warum": "Darum wächst Geld nicht gleichmäßig, sondern immer schneller."
+    },
+    {
+     "text": "Doppelt so hoher Zins",
+     "warum": "Der Satz bleibt gleich. Aber auch die Zinsen bringen Zinsen."
+    },
+    {
+     "text": "Zinsen für zwei Personen",
+     "warum": "Nein. Gemeint sind Zinsen auf Zinsen."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Zinsen auf Zinsen",
+    "satz": "Lässt du Zinsen auf dem Konto, bringen sie selbst wieder ___.",
+    "woerter": [
+     "Zinsen",
+     "Ärger",
+     "Post"
+    ],
+    "richtig": "Zinsen",
+    "warum": "Hebst du sie ab, fehlt dieser Effekt."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Was wirkt beim Zinseszins am stärksten?",
+   "antworten": [
+    {
+     "text": "Zeit",
+     "richtig": true,
+     "warum": "In den letzten Jahren wächst am meisten dazu. Früh anfangen hilft also doppelt."
+    },
+    {
+     "text": "Glück",
+     "warum": "Hilft im Lotto selten und hier gar nicht. Entscheidend ist Zeit."
+    },
+    {
+     "text": "Die Farbe der Bank",
+     "warum": "Leider nein. Entscheidend ist Zeit."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "sortieren",
+    "frage": "Wann wächst dein Geld am meisten dazu?",
+    "reihenfolge": [
+     "Jahr 1",
+     "Jahr 10",
+     "Jahr 20",
+     "Jahr 40"
+    ],
+    "warum": "Jedes Jahr kommt mehr dazu als im Jahr davor. Hier von wenig nach viel sortiert."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Die 72er-Regel: Nach wie vielen Jahren verdoppelt sich Geld bei 6 %?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Regel",
+     "72 geteilt durch Zinssatz"
+    ],
+    [
+     "Zinssatz",
+     "6 %"
+    ]
+   ],
+   "ergebnis": 12,
+   "einheit": "Jahre",
+   "formel": "72/6",
+   "tipp": "72 durch 6.",
+   "warum": "72 geteilt durch 6 sind 12. Nach ungefähr 12 Jahren hat es sich verdoppelt.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Wie lange dauert die Verdopplung bei 3 %?",
+    "antworten": [
+     {
+      "text": "Etwa 24 Jahre",
+      "richtig": true,
+      "warum": "72 geteilt durch 3 sind 24."
+     },
+     {
+      "text": "Etwa 3 Jahre",
+      "warum": "So schnell geht es nicht. 72 geteilt durch 3 sind 24."
+     },
+     {
+      "text": "Etwa 33 Jahre",
+      "warum": "Ohne Zinseszins ja. Mit ihm sind es rund 24 Jahre."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "zuordnen",
+   "frage": "Was passiert da?",
+   "paare": [
+    [
+     "Zinsen bleiben liegen",
+     "Wachstum wird schneller"
+    ],
+    [
+     "Zinsen abgehoben",
+     "Wachstum bleibt gleichmäßig"
+    ],
+    [
+     "Schulden nicht bezahlt",
+     "Schulden wachsen schneller"
+    ]
+   ],
+   "warum": "Der Effekt ist neutral. Er arbeitet für den, der wartet.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du hebst jedes Jahr deine Zinsen ab. Was fehlt dir dann?",
+    "antworten": [
+     {
+      "text": "Der Zinseszins",
+      "richtig": true,
+      "warum": "Dein Geld wächst dann nicht mehr von allein schneller."
+     },
+     {
+      "text": "Das Startgeld",
+      "warum": "Das bleibt da. Aber der Zinseszins fehlt."
+     },
+     {
+      "text": "Nichts",
+      "warum": "Doch, auf lange Sicht viel: der Zinseszins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Warum liegt Mia vorn, obwohl sie weniger eingezahlt hat?",
+   "antworten": [
+    {
+     "text": "Ihr Geld hatte viel mehr Zeit",
+     "richtig": true,
+     "warum": "35 Jahre länger wachsen schlägt hier 24.000 € mehr Einzahlung."
+    },
+    {
+     "text": "Sie hatte bessere Zinsen",
+     "warum": "Beide hatten 5 %. Mias Geld hatte mehr Zeit."
+    },
+    {
+     "text": "Sie hat geschummelt",
+     "warum": "Nö. Ihr Geld hatte nur mehr Zeit."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Früh schlägt viel",
+    "satz": "Wer früh anfängt, braucht oft ___ Geld als jemand, der spät anfängt.",
+    "woerter": [
+     "weniger",
+     "mehr",
+     "kein"
+    ],
+    "richtig": "weniger",
+    "warum": "Und wer später anfängt, startet eben heute. Auch das lohnt sich."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "1.000 € zu 4 %. Was hast du nach zwei Jahren?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Start",
+     "1.000 €"
+    ],
+    [
+     "Zinssatz",
+     "4 %"
+    ],
+    [
+     "Zeit",
+     "2 Jahre"
+    ]
+   ],
+   "ergebnis": 1081.6,
+   "einheit": "€",
+   "formel": "1000*1.04*1.04",
+   "tipp": "Erst 4 % auf 1.000 €, dann 4 % auf das Ergebnis.",
+   "warum": "Nach einem Jahr 1.040 €. 4 % davon sind 41,60 €. Zusammen 1.081,60 €.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "100 € zu 10 % für zwei Jahre. Was hast du?",
+    "antworten": [
+     {
+      "text": "121 €",
+      "richtig": true,
+      "warum": "Erst 110 €, dann noch mal 11 € dazu."
+     },
+     {
+      "text": "120 €",
+      "warum": "Da fehlt der Zinseszins von 1 €. Es sind 121 €."
+     },
+     {
+      "text": "110 €",
+      "warum": "Das ist nach einem Jahr. Nach zwei sind es 121 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Eine Schuld von 1.000 € zu 12 % bleibt einfach liegen. Was gilt nach 6 Jahren ungefähr?",
+   "antworten": [
+    {
+     "text": "Sie hat sich fast verdoppelt",
+     "richtig": true,
+     "warum": "72 geteilt durch 12 sind 6."
+    },
+    {
+     "text": "Sie ist gleich",
+     "warum": "Leider nicht. Bei 12 % verdoppelt sie sich in etwa 6 Jahren."
+    },
+    {
+     "text": "Sie ist weg",
+     "warum": "Schulden verschwinden nicht von allein. Sie hat sich fast verdoppelt."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Gegenrichtung",
+    "satz": "Bei Schulden arbeitet der Zinseszins ___ dich.",
+    "woerter": [
+     "gegen",
+     "für",
+     "ohne"
+    ],
+    "richtig": "gegen",
+    "warum": "Darum zuerst teure Schulden loswerden."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "luecke",
+   "frage": "Steuerfrei",
+   "satz": "Bis 1.000 € Kapitalerträge im Jahr sind steuerfrei, wenn du deiner Bank einen ___ gibst.",
+   "woerter": [
+    "Freistellungsauftrag",
+    "Dauerauftrag",
+    "Kuchen"
+   ],
+   "richtig": "Freistellungsauftrag",
+   "warum": "Das geht in der App in zwei Minuten.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Was sagt der Freistellungsauftrag deiner Bank?",
+    "antworten": [
+     {
+      "text": "Bis zu welchem Betrag sie keine Steuer abziehen soll",
+      "richtig": true,
+      "warum": "Pro Person sind insgesamt bis zu 1.000 € im Jahr möglich."
+     },
+     {
+      "text": "Dass ich freihabe",
+      "warum": "Das klärst du mit dem Betrieb. Hier geht es um Steuern auf Erträge."
+     },
+     {
+      "text": "Dass ich kein Konto will",
+      "warum": "Nein. Er regelt, bis wohin keine Steuer abgezogen wird."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Du bist 17 und legst 20 € im Monat weg. Lohnt sich das?",
+   "antworten": [
+    {
+     "text": "Ja, weil Zeit das Wichtigste ist",
+     "richtig": true,
+     "warum": "Du hast mehr davon als jede Führungskraft im Anzug."
+    },
+    {
+     "text": "Nein, zu wenig",
+     "warum": "Der Betrag darf klein sein. Zeit zählt am meisten."
+    },
+    {
+     "text": "Erst ab 50",
+     "warum": "Dann fehlt dir genau das, was am stärksten wirkt: Zeit."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Dein Vorteil",
+    "satz": "Was junge Leute beim Sparen am meisten haben, ist ___.",
+    "woerter": [
+     "Zeit",
+     "Geld",
+     "Erfahrung"
+    ],
+    "richtig": "Zeit",
+    "warum": "Mach es dir einfach und starte klein."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Wie viel davon ist reiner Zinseszins?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Mit Zinseszins",
+     "1.628,89 €"
+    ],
+    [
+     "Ohne Zinseszins",
+     "− 1.500,00 €"
+    ]
+   ],
+   "ergebnis": 128.89,
+   "einheit": "€",
+   "formel": "1628.89-1500",
+   "tipp": "Zieh das eine vom anderen ab.",
+   "warum": "1.000 € wachsen bei 5 % in 10 Jahren auf 1.628,89 €. Ohne Zinseszins wären es 1.500 €. 128,89 € kommen also nur vom Zinseszins.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Nach 40 Jahren zu 5 %: aus 1.000 € werden etwa 7.040 €. Ohne Zinseszins wären es 3.000 €. Was lernst du?",
+    "antworten": [
+     {
+      "text": "Der Effekt wird erst spät riesig",
+      "richtig": true,
+      "warum": "Nach 10 Jahren waren es nur rund 129 €, nach 40 Jahren über 4.000 €."
+     },
+     {
+      "text": "Der Effekt ist immer gleich",
+      "warum": "Nach 10 Jahren rund 129 €, nach 40 über 4.000 €. Er wächst mit."
+     },
+     {
+      "text": "5 % sind verboten",
+      "warum": "Verboten nicht. Aber garantiert sind sie auch nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Jemand verspricht \"10 % im Monat, garantiert\". Was sagt dir die Mathematik?",
+   "antworten": [
+    {
+     "text": "Unmöglich auf Dauer, sehr wahrscheinlich Betrug",
+     "richtig": true,
+     "warum": "Aus 1.000 € würden in 5 Jahren über 300.000 €. Das kann niemand garantieren."
+    },
+    {
+     "text": "Klingt solide",
+     "warum": "10 % im Monat machen aus 1.000 € in 5 Jahren über 300.000 €. Das kann niemand garantieren."
+    },
+    {
+     "text": "Nur bei Regen möglich",
+     "warum": "Bei keinem Wetter. Das ist sehr wahrscheinlich Betrug."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Zu schön",
+    "satz": "Je höher das Versprechen, desto höher das ___.",
+    "woerter": [
+     "Risiko",
+     "Konto",
+     "Niveau"
+    ],
+    "richtig": "Risiko",
+    "warum": "Garantiert und hoch passt fast nie zusammen."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Angenommene 5 % im Jahr, jedes Jahr gleich. In Wirklichkeit schwankt das, und Kosten und Steuern fehlen hier.",
+ "mission": "Prüfe, ob du bei deiner Bank einen Freistellungsauftrag eingerichtet hast."
+}

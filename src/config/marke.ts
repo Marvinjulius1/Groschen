@@ -6,3 +6,9 @@ export const MARKE = {
   waehrung: 'Groschen',
   pro: 'Groschen Pro',
 } as const;
+
+/**
+ * Solange es keine Zahlung gibt, sind die Pro-Viertel zum Testen offen und als Pro gekennzeichnet.
+ * Auf false stellen, sobald Pro wirklich verkauft wird.
+ */
+export const PRO_OFFEN: boolean = true;

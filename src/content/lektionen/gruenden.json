@@ -1,0 +1,579 @@
+{
+ "id": "gruenden",
+ "titel": "Deine Idee wird eine Firma",
+ "minuten": 5,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Der Preis muss Kosten, deine Zeit und Steuern decken.",
+  "Teste klein, bevor du groß investierst.",
+  "Trenn privates Geld von Firmengeld und leg Steuern gleich zurück."
+ ],
+ "begriffe": [
+  {
+   "name": "Gewerbe",
+   "text": "Eine selbstständige Tätigkeit, die du beim Gewerbeamt anmeldest."
+  },
+  {
+   "name": "Deckungsbeitrag",
+   "text": "Was pro Stück nach den direkten Kosten übrig bleibt."
+  },
+  {
+   "name": "Haftung",
+   "text": "Die Frage, wer zahlt, wenn etwas schiefgeht, und womit."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Alle fragen nach deinem selbst bedruckten Shirt.",
+   "text": "\"Machst du mir auch eins? Ich zahl!\"",
+   "figur": "froh"
+  },
+  {
+   "titel": "Du könntest daraus etwas machen.",
+   "text": "Aber was verlangst du? Und was musst du anmelden?",
+   "figur": "denkt"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Rechne ehrlich.",
+   "text": "Shirt, Druck, Versand: Das kostet jedes Stück. Was danach bleibt, zahlt alles andere.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Preis",
+      "25 €"
+     ],
+     [
+      "Shirt und Druck",
+      "− 11 €"
+     ],
+     [
+      "Versand",
+      "− 4 €"
+     ],
+     [
+      "Bleibt pro Stück",
+      "10 €"
+     ]
+    ],
+    "hell": [
+     "Bleibt pro Stück"
+    ]
+   }
+  },
+  {
+   "titel": "Teste, bevor du 500 bestellst.",
+   "text": "Verkauf zehn Stück. Dann weißt du mehr als nach zehn Wochen Planung.",
+   "figur": "frech",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "10 Stück verkaufen",
+     "Feedback holen",
+     "Besser machen"
+    ]
+   }
+  },
+  {
+   "titel": "Anmelden gehört dazu.",
+   "text": "Wer regelmäßig verkauft, um Gewinn zu machen, meldet meistens ein Gewerbe an. Unter 18 brauchst du zusätzlich eine Genehmigung vom Gericht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Gewerbeamt",
+     "Fragebogen vom Finanzamt",
+     "Loslegen"
+    ]
+   }
+  },
+  {
+   "titel": "Die Rechtsform klärt: Wer haftet?",
+   "text": "Als Einzelunternehmen haftest du auch mit privatem Geld. Bei einer GmbH meistens nur die Firma.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Einzelunternehmen",
+      "schnell, volle Haftung"
+     ],
+     [
+      "UG",
+      "wenig Startkapital, mehr Papierkram"
+     ],
+     [
+      "GmbH",
+      "25.000 € Stammkapital"
+     ]
+    ],
+    "hell": []
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Was bleibt pro Shirt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis",
+     "25 €"
+    ],
+    [
+     "Shirt und Druck",
+     "− 11 €"
+    ],
+    [
+     "Versand",
+     "− 4 €"
+    ]
+   ],
+   "ergebnis": 10,
+   "einheit": "€",
+   "formel": "25-11-4",
+   "tipp": "Preis minus beide Kosten.",
+   "warum": "10 € pro Shirt. Das heißt Deckungsbeitrag.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "Verkauf für 30 €, Material 12 €, Versand 5 €. Was bleibt pro Stück?",
+    "antworten": [
+     {
+      "text": "13 €",
+      "richtig": true,
+      "warum": "30 € minus 17 €."
+     },
+     {
+      "text": "18 €",
+      "warum": "Da fehlt der Versand. Es bleiben 13 €."
+     },
+     {
+      "text": "47 €",
+      "warum": "Hier wurde addiert. Es bleiben 13 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viele Shirts, bis die Druckpresse bezahlt ist?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Druckpresse",
+     "350 €"
+    ],
+    [
+     "Bleibt pro Shirt",
+     "10 €"
+    ]
+   ],
+   "ergebnis": 35,
+   "einheit": "Stück",
+   "formel": "350/10",
+   "tipp": "Presse geteilt durch Beitrag pro Stück.",
+   "warum": "Nach 35 Shirts ist sie bezahlt. Erst danach beginnt der Gewinn.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Startkosten 200 €, 8 € bleiben pro Stück. Ab wann ist es bezahlt?",
+    "antworten": [
+     {
+      "text": "Nach 25 Stück",
+      "richtig": true,
+      "warum": "200 geteilt durch 8."
+     },
+     {
+      "text": "Nach 8 Stück",
+      "warum": "Dann sind erst 64 € da. Es braucht 25."
+     },
+     {
+      "text": "Nach 200 Stück",
+      "warum": "Da hast du schon viel verdient. Es sind 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Du hast eine Idee und 1.000 €. Was machst du zuerst?",
+   "antworten": [
+    {
+     "text": "Klein testen, ob jemand dafür zahlt",
+     "richtig": true,
+     "warum": "Zehn echte Verkäufe sagen mehr als 100 nette Kommentare."
+    },
+    {
+     "text": "1.000 Visitenkarten drucken",
+     "warum": "Schick. Aber teste erst, ob jemand dafür zahlt."
+    },
+    {
+     "text": "Eine GmbH gründen",
+     "warum": "Vielleicht später. Teste erst, ob jemand dafür zahlt."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Erst testen",
+    "satz": "Ob eine Idee trägt, zeigt sich, wenn jemand dafür ___.",
+    "woerter": [
+     "bezahlt",
+     "klatscht",
+     "nickt"
+    ],
+    "richtig": "bezahlt",
+    "warum": "\"Würde ich kaufen\" ist nett. \"Hier sind 25 €\" ist ein Beweis."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Wer ist wofür zuständig?",
+   "paare": [
+    [
+     "Gewerbeamt",
+     "Anmeldung"
+    ],
+    [
+     "Finanzamt",
+     "Steuern"
+    ],
+    [
+     "Berufsgenossenschaft",
+     "Unfälle bei der Arbeit"
+    ]
+   ],
+   "warum": "Das Finanzamt meldet sich nach der Gewerbeanmeldung oder du dich dort.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Du verkaufst jede Woche Shirts mit Gewinn. Was gehört dazu?",
+    "antworten": [
+     {
+      "text": "Ein Gewerbe anmelden",
+      "richtig": true,
+      "warum": "Das kostet je nach Stadt meist einen kleinen Betrag und geht oft online."
+     },
+     {
+      "text": "Nichts, ist ja Hobby",
+      "warum": "Regelmäßig und mit Gewinn ist meistens kein reines Hobby mehr. Melde ein Gewerbe an."
+     },
+     {
+      "text": "Ein Werbevertrag",
+      "warum": "Der kommt vielleicht später. Erst das Gewerbe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du hast 1.000 € eingenommen. Was machst du mit dem Geld?",
+   "antworten": [
+    {
+     "text": "Einen Teil sofort für Steuern zurücklegen",
+     "richtig": true,
+     "warum": "Dann erschrickst du nicht, wenn das Finanzamt schreibt."
+    },
+    {
+     "text": "Alles ausgeben",
+     "warum": "Dann wird die Steuer zur bösen Überraschung. Leg einen Teil zurück."
+    },
+    {
+     "text": "Unters Kissen",
+     "warum": "Wenn schon, dann auf ein eigenes Konto. Und einen Teil für Steuern."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Zwei Töpfe",
+    "satz": "Firmengeld und privates Geld gehören auf ___ Konten.",
+    "woerter": [
+     "getrennte",
+     "geheime",
+     "gemeinsame"
+    ],
+    "richtig": "getrennte",
+    "warum": "Das spart dir am Jahresende viele Stunden."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Vom Einfall zur Firma",
+   "reihenfolge": [
+    "Idee klein testen",
+    "Preis ausrechnen",
+    "Gewerbe anmelden",
+    "Wachsen"
+   ],
+   "warum": "Viele machen es andersherum und sitzen dann auf 500 Shirts.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was klärst du, bevor du viel Geld ausgibst?",
+    "antworten": [
+     {
+      "text": "Ob genug Leute den Preis zahlen, den ich brauche",
+      "richtig": true,
+      "warum": "Sonst wird jedes verkaufte Stück zum Verlust."
+     },
+     {
+      "text": "Die Farbe vom Firmenwagen",
+      "warum": "Kommt später. Kläre erst, ob genug Leute deinen Preis zahlen."
+     },
+     {
+      "text": "Was die Konkurrenz frühstückt",
+      "warum": "Kläre lieber, ob genug Leute deinen Preis zahlen."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Dein echter Stundenlohn?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Bleibt pro Shirt",
+     "10 €"
+    ],
+    [
+     "Shirts",
+     "6"
+    ],
+    [
+     "Arbeitszeit",
+     "5 Stunden"
+    ]
+   ],
+   "ergebnis": 12,
+   "einheit": "€",
+   "formel": "10*6/5",
+   "tipp": "Alles, was bleibt, geteilt durch Stunden.",
+   "warum": "60 € geteilt durch 5 Stunden sind 12 €. Rechne deine Zeit immer mit.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "200 € übrig nach 16 Stunden Arbeit. Stundenlohn?",
+    "antworten": [
+     {
+      "text": "12,50 €",
+      "richtig": true,
+      "warum": "200 geteilt durch 16."
+     },
+     {
+      "text": "20 €",
+      "warum": "Das wären 10 Stunden. Es sind 12,50 €."
+     },
+     {
+      "text": "184 €",
+      "warum": "Hier wurde abgezogen. Es sind 12,50 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Was bedeutet volle Haftung beim Einzelunternehmen?",
+   "antworten": [
+    {
+     "text": "Auch mein privates Geld kann betroffen sein",
+     "richtig": true,
+     "warum": "Darum sind gute Verträge und eine Versicherung wichtig."
+    },
+    {
+     "text": "Ich hafte für das Wetter",
+     "warum": "Zum Glück nicht. Aber dein privates Geld kann betroffen sein."
+    },
+    {
+     "text": "Der Staat zahlt",
+     "warum": "Leider nein. Dein privates Geld kann betroffen sein."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Beschränkte Haftung",
+    "satz": "Bei einer GmbH haftet meistens nur die ___.",
+    "woerter": [
+     "Firma",
+     "Familie",
+     "Bank"
+    ],
+    "richtig": "Firma",
+    "warum": "GmbH heißt: Gesellschaft mit beschränkter Haftung."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Fix oder pro Stück?",
+   "paare": [
+    [
+     "Druckpresse",
+     "Einmalig"
+    ],
+    [
+     "Versand",
+     "Pro Stück"
+    ],
+    [
+     "Website",
+     "Jeden Monat"
+    ]
+   ],
+   "warum": "Wer seine Kostenarten kennt, findet leichter den richtigen Preis.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Welche Kosten steigen mit jedem verkauften Shirt?",
+    "antworten": [
+     {
+      "text": "Material und Versand",
+      "richtig": true,
+      "warum": "Sie heißen variable Kosten."
+     },
+     {
+      "text": "Die Website",
+      "warum": "Die kostet jeden Monat gleich viel. Es sind Material und Versand."
+     },
+     {
+      "text": "Die Gewerbeanmeldung",
+      "warum": "Die zahlst du einmal. Es sind Material und Versand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Jemand will 50 Shirts, aber für 14 € statt 25 €. Deine Kosten: 15 € pro Stück. Was tust du?",
+   "antworten": [
+    {
+     "text": "Ablehnen oder neu rechnen",
+     "richtig": true,
+     "warum": "Bei 14 € machst du mit jedem Shirt 1 € Verlust."
+    },
+    {
+     "text": "Annehmen, Masse bringt's",
+     "warum": "50 mal 1 € Verlust sind 50 € Verlust."
+    },
+    {
+     "text": "Annehmen und schlechter drucken",
+     "warum": "Das kostet deinen Ruf. Rechne lieber neu."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Masse hilft nicht immer",
+    "satz": "Verkaufst du unter deinen Kosten, wird der Verlust mit jeder Bestellung ___.",
+    "woerter": [
+     "größer",
+     "kleiner",
+     "egal"
+    ],
+    "richtig": "größer",
+    "warum": "Ein freundliches Nein ist manchmal das beste Geschäft."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Preis runter: Wie viele Shirts brauchst du jetzt für 300 €?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Neuer Preis",
+     "21 €"
+    ],
+    [
+     "Kosten pro Shirt",
+     "15 €"
+    ],
+    [
+     "Ziel",
+     "300 €"
+    ]
+   ],
+   "ergebnis": 50,
+   "einheit": "Stück",
+   "formel": "300/(21-15)",
+   "tipp": "Erst ausrechnen, was pro Shirt bleibt.",
+   "warum": "Es bleiben 6 € pro Shirt. 300 geteilt durch 6 sind 50. Beim alten Preis von 25 € waren es nur 30.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Preis 25 €, Kosten 15 €. Du senkst den Preis um 20 %. Was passiert mit dem Rest pro Stück?",
+    "antworten": [
+     {
+      "text": "Er halbiert sich von 10 € auf 5 €",
+      "richtig": true,
+      "warum": "20 % weniger Preis kosten hier 50 % vom Ertrag."
+     },
+     {
+      "text": "Er sinkt um 20 %",
+      "warum": "Der Preis sinkt um 20 %, dein Rest aber um die Hälfte."
+     },
+     {
+      "text": "Er bleibt gleich",
+      "warum": "Die Kosten bleiben gleich. Dein Rest sinkt auf 5 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Was bringt die Kleinunternehmerregelung?",
+   "antworten": [
+    {
+     "text": "Keine Umsatzsteuer auf meinen Rechnungen",
+     "richtig": true,
+     "warum": "Dafür bekommst du gezahlte Umsatzsteuer nicht zurück. Es gilt eine Umsatzgrenze. Frag beim Finanzamt nach."
+    },
+    {
+     "text": "Gar keine Steuern mehr",
+     "warum": "Es geht nur um die Umsatzsteuer. Einkommensteuer kann trotzdem anfallen."
+    },
+    {
+     "text": "Kleinere Pakete",
+     "warum": "Nein. Es geht um die Umsatzsteuer."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Einfacher starten",
+    "satz": "Mit der Kleinunternehmerregelung weist du keine ___ auf Rechnungen aus.",
+    "woerter": [
+     "Umsatzsteuer",
+     "Adresse",
+     "Preise"
+    ],
+    "richtig": "Umsatzsteuer",
+    "warum": "Ob sie sich lohnt, hängt von deinen Ausgaben und Kunden ab."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte T-Shirt-Firma, vereinfachte Zahlen, ohne Steuern gerechnet.",
+ "mission": "Biete eine Sache, die du kannst, einer Person gegen Geld an. Nur als Test."
+}

@@ -1,0 +1,599 @@
+{
+ "id": "miete",
+ "titel": "Warm, kalt, was?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "rundfunk"
+ ],
+ "gelernt": [
+  "Kaltmiete plus Nebenkosten ergibt die Warmmiete.",
+  "Strom, Internet und Rundfunkbeitrag kommen meist noch dazu.",
+  "Rechne vor der Besichtigung aus, was wirklich passt."
+ ],
+ "begriffe": [
+  {
+   "name": "Kaltmiete",
+   "text": "Die Miete nur für die Räume, ohne Heizung und Nebenkosten."
+  },
+  {
+   "name": "Warmmiete",
+   "text": "Kaltmiete plus Nebenkosten und meistens Heizung."
+  },
+  {
+   "name": "Rundfunkbeitrag",
+   "text": "Ein Beitrag pro Wohnung für ARD, ZDF und Deutschlandradio. Eine WG zahlt ihn nur einmal."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "420 € für 32 Quadratmeter.",
+   "text": "Du rechnest kurz und denkst: Das geht sich aus!",
+   "figur": "froh"
+  },
+  {
+   "titel": "Dann liest du das Wort \"kalt\".",
+   "text": "Und fragst dich, was da noch kommt.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Miete",
+      "420 € kalt"
+     ],
+     [
+      "Nebenkosten",
+      "?"
+     ],
+     [
+      "Strom",
+      "?"
+     ]
+    ],
+    "hell": []
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Kalt ist nur der Anfang.",
+   "text": "Die Kaltmiete bezahlt die Räume. Für Wasser, Müll und Heizung zahlst du Nebenkosten obendrauf.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Kalt",
+      "betrag": 420,
+      "text": "420 €",
+      "farbe": "blau"
+     },
+     {
+      "name": "Neben",
+      "betrag": 110,
+      "text": "110 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Zusammen heißt das warm.",
+   "text": "Die Warmmiete geht jeden Monat an die Vermietung. Mit dieser Zahl rechnest du.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "530 €",
+    "text": "Warmmiete in diesem Beispiel",
+    "farbe": "gelb"
+   }
+  },
+  {
+   "titel": "Und dann kommt der Rest.",
+   "text": "Strom und Internet schließt du meist selbst ab. Dazu kommt der Rundfunkbeitrag.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Warmmiete",
+      "530 €"
+     ],
+     [
+      "Strom",
+      "40 €"
+     ],
+     [
+      "Internet",
+      "30 €"
+     ],
+     [
+      "Rundfunk",
+      "18,36 €"
+     ]
+    ],
+    "hell": [
+     "Strom",
+     "Internet",
+     "Rundfunk"
+    ]
+   }
+  },
+  {
+   "titel": "Wie viel ist okay?",
+   "text": "Eine Faustregel sagt: höchstens ein Drittel vom Netto für die Miete. In teuren Städten klappt das oft nicht. Eine WG hilft.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Miete",
+      "betrag": 1,
+      "text": "1/3",
+      "farbe": "blau"
+     },
+     {
+      "name": "Alles andere",
+      "betrag": 2,
+      "text": "2/3",
+      "farbe": "gruen"
+     }
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was steckt in der Warmmiete?",
+   "antworten": [
+    {
+     "text": "Kaltmiete plus Nebenkosten",
+     "richtig": true,
+     "warum": "Meistens ist auch die Heizung drin. Strom ist fast nie dabei."
+    },
+    {
+     "text": "Nur die Räume",
+     "warum": "Das ist die Kaltmiete. Warm heißt: plus Nebenkosten."
+    },
+    {
+     "text": "Miete plus Netflix",
+     "warum": "Das zahlst du selbst. Warm heißt: Kaltmiete plus Nebenkosten."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Kalt plus was?",
+    "satz": "Warmmiete ist Kaltmiete plus ___.",
+    "woerter": [
+     "Nebenkosten",
+     "Kaution",
+     "Makler"
+    ],
+    "richtig": "Nebenkosten",
+    "warum": "Deshalb vergleichst du Wohnungen besser warm als kalt."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Was kostet die Wohnung warm?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kaltmiete",
+     "420 €"
+    ],
+    [
+     "Nebenkosten",
+     "110 €"
+    ]
+   ],
+   "ergebnis": 530,
+   "einheit": "€",
+   "formel": "420+110",
+   "tipp": "Beides zusammenzählen.",
+   "warum": "420 € plus 110 € sind 530 € warm.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "380 € kalt und 95 € Nebenkosten. Warmmiete?",
+    "antworten": [
+     {
+      "text": "475 €",
+      "richtig": true,
+      "warum": "380 € plus 95 € sind 475 €."
+     },
+     {
+      "text": "285 €",
+      "warum": "Hier wurde abgezogen. Nebenkosten kommen obendrauf: 475 €."
+     },
+     {
+      "text": "380 €",
+      "warum": "Das ist nur kalt. Warm sind es 475 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Wer bekommt das Geld?",
+   "paare": [
+    [
+     "Warmmiete",
+     "Vermietung"
+    ],
+    [
+     "Strom",
+     "Energieanbieter"
+    ],
+    [
+     "Rundfunkbeitrag",
+     "Beitragsservice"
+    ]
+   ],
+   "warum": "Drei Rechnungen, drei Empfänger. Alle gehören zu deinen Wohnkosten.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Was ist in der Warmmiete fast nie drin?",
+    "antworten": [
+     {
+      "text": "Strom für deine Steckdosen",
+      "richtig": true,
+      "warum": "Den Vertrag schließt du meist selbst ab."
+     },
+     {
+      "text": "Müllabfuhr",
+      "warum": "Die steckt normalerweise in den Nebenkosten. Strom für deine Steckdosen fast nie."
+     },
+     {
+      "text": "Wasser",
+      "warum": "Das ist meistens in den Nebenkosten. Strom für deine Steckdosen fast nie."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Ihr seid zu dritt in der WG. Wie oft zahlt ihr den Rundfunkbeitrag?",
+   "antworten": [
+    {
+     "text": "Einmal für die ganze Wohnung",
+     "richtig": true,
+     "warum": "Pro Wohnung, nicht pro Person. Ihr könnt ihn euch teilen."
+    },
+    {
+     "text": "Dreimal",
+     "warum": "Zum Glück nicht. Er gilt pro Wohnung."
+    },
+    {
+     "text": "Gar nicht, wir schauen kein Fernsehen",
+     "warum": "Er fällt trotzdem an, einmal pro Wohnung."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Pro was?",
+    "satz": "Der Rundfunkbeitrag gilt pro ___.",
+    "woerter": [
+     "Wohnung",
+     "Person",
+     "Fernseher"
+    ],
+    "richtig": "Wohnung",
+    "warum": "In einer Dreier-WG sind das rund 6 € pro Kopf."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "rechnung",
+   "frage": "Was kostet Wohnen im Monat wirklich?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Warmmiete",
+     "530 €"
+    ],
+    [
+     "Strom",
+     "40 €"
+    ],
+    [
+     "Internet",
+     "30 €"
+    ]
+   ],
+   "ergebnis": 600,
+   "einheit": "€",
+   "formel": "530+40+30",
+   "tipp": "Zähl alles zusammen.",
+   "warum": "530 € plus 40 € plus 30 € sind 600 €. Dazu kommt noch der Rundfunkbeitrag.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "450 € warm, 35 € Strom, 25 € Internet. Summe?",
+    "antworten": [
+     {
+      "text": "510 €",
+      "richtig": true,
+      "warum": "Alles zusammen sind 510 €."
+     },
+     {
+      "text": "450 €",
+      "warum": "Das ist nur die Miete. Mit Strom und Internet sind es 510 €."
+     },
+     {
+      "text": "390 €",
+      "warum": "Hier wurde abgezogen. Zusammen sind es 510 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Wohnung finden: Was kommt wann?",
+   "reihenfolge": [
+    "Budget ausrechnen",
+    "Wohnung besichtigen",
+    "Vertrag lesen",
+    "Unterschreiben"
+   ],
+   "warum": "Mit fertigem Budget verliebst du dich nicht in die falsche Wohnung.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Was machst du vor der ersten Besichtigung?",
+    "antworten": [
+     {
+      "text": "Ausrechnen, was ich warm zahlen kann",
+      "richtig": true,
+      "warum": "Dann weißt du sofort, ob eine Wohnung passt."
+     },
+     {
+      "text": "Möbel kaufen",
+      "warum": "Erst die Wohnung, dann das Sofa. Rechne zuerst dein Budget aus."
+     },
+     {
+      "text": "Sofort überweisen",
+      "warum": "Niemals vor einer Besichtigung. Rechne zuerst dein Budget aus."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Ein Drittel vom Netto: Wie viel Miete passt nach der Faustregel?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Netto",
+     "1.500 €"
+    ],
+    [
+     "Anteil",
+     "ein Drittel"
+    ]
+   ],
+   "ergebnis": 500,
+   "einheit": "€",
+   "formel": "1500/3",
+   "tipp": "Teile durch 3.",
+   "warum": "1.500 € geteilt durch 3 sind 500 €. Das ist eine Orientierung, kein Gesetz.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Netto 1.200 €. Was sagt die Drittel-Regel?",
+    "antworten": [
+     {
+      "text": "Etwa 400 €",
+      "richtig": true,
+      "warum": "1.200 € geteilt durch 3 sind 400 €."
+     },
+     {
+      "text": "Etwa 600 €",
+      "warum": "Das wäre die Hälfte. Ein Drittel sind 400 €."
+     },
+     {
+      "text": "Etwa 120 €",
+      "warum": "Das wäre ein Zehntel. Ein Drittel sind 400 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "\"Traumwohnung! Erst Kaution überweisen, dann Schlüssel per Post.\" Was tust du?",
+   "antworten": [
+    {
+     "text": "Nicht zahlen",
+     "richtig": true,
+     "warum": "Das ist eine typische Betrugsmasche. Zahl nie, bevor du die Wohnung gesehen und einen Vertrag hast."
+    },
+    {
+     "text": "Schnell überweisen",
+     "warum": "Dann ist das Geld meistens weg. So läuft eine bekannte Betrugsmasche."
+    },
+    {
+     "text": "Nur die Hälfte überweisen",
+     "warum": "Auch die Hälfte wäre weg. Zahl nie vor Besichtigung und Vertrag."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Betrug erkennen",
+    "satz": "Zahle nie Geld, bevor du die Wohnung ___ hast.",
+    "woerter": [
+     "besichtigt",
+     "geträumt",
+     "gepostet"
+    ],
+    "richtig": "besichtigt",
+    "warum": "Echte Vermietungen verlangen kein Geld per Vorkasse für einen Schlüssel."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das in der Anzeige?",
+   "paare": [
+    [
+     "KM",
+     "Kaltmiete"
+    ],
+    [
+     "NK",
+     "Nebenkosten"
+    ],
+    [
+     "2 ZKB",
+     "Zwei Zimmer, Küche, Bad"
+    ]
+   ],
+   "warum": "Mit diesen Kürzeln liest du fast jede Anzeige.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "In der Anzeige steht \"KM 390 €\". Was heißt das?",
+    "antworten": [
+     {
+      "text": "390 € Kaltmiete",
+      "richtig": true,
+      "warum": "Nebenkosten kommen noch dazu."
+     },
+     {
+      "text": "390 Kilometer entfernt",
+      "warum": "Hoffentlich nicht. KM heißt hier Kaltmiete."
+     },
+     {
+      "text": "390 € mit allem",
+      "warum": "Leider nein. KM heißt Kaltmiete, Nebenkosten kommen dazu."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Zwei Wohnungen: A 400 € kalt plus 160 €. B 440 € kalt plus 90 €. Welche ist im Monat günstiger?",
+   "antworten": [
+    {
+     "text": "B",
+     "richtig": true,
+     "warum": "A kostet 560 € warm, B nur 530 €."
+    },
+    {
+     "text": "A",
+     "warum": "Kalt ja. Warm kostet A 560 €, B nur 530 €."
+    },
+    {
+     "text": "Beide gleich",
+     "warum": "A 560 €, B 530 €. B ist 30 € günstiger."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Vergleichen",
+    "satz": "Zwei Wohnungen vergleichst du am besten nach der ___.",
+    "woerter": [
+     "Warmmiete",
+     "Kaltmiete",
+     "Hausnummer"
+    ],
+    "richtig": "Warmmiete",
+    "warum": "Die Kaltmiete allein kann täuschen."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Preis pro Quadratmeter, kalt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Kaltmiete",
+     "420 €"
+    ],
+    [
+     "Größe",
+     "35 m²"
+    ]
+   ],
+   "ergebnis": 12,
+   "einheit": "€",
+   "formel": "420/35",
+   "tipp": "Miete geteilt durch Fläche.",
+   "warum": "420 geteilt durch 35 sind 12 € pro Quadratmeter. So vergleichst du verschieden große Wohnungen.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "480 € kalt für 40 m². Preis pro Quadratmeter?",
+    "antworten": [
+     {
+      "text": "12 €",
+      "richtig": true,
+      "warum": "480 geteilt durch 40 sind 12 €."
+     },
+     {
+      "text": "40 €",
+      "warum": "Das ist die Fläche. 480 geteilt durch 40 sind 12 €."
+     },
+     {
+      "text": "8 €",
+      "warum": "Knapp verrechnet. Es sind 12 € pro Quadratmeter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Im Vertrag steht \"Indexmiete\". Was heißt das?",
+   "antworten": [
+    {
+     "text": "Die Miete kann mit den Preisen steigen",
+     "richtig": true,
+     "warum": "Sie hängt am Preisindex. Steigen die Preise, darf die Miete mitsteigen."
+    },
+    {
+     "text": "Die Miete bleibt immer gleich",
+     "warum": "Gerade nicht. Sie kann mit den Preisen steigen."
+    },
+    {
+     "text": "Ich zahle per Zeigefinger",
+     "warum": "Schön wär's. Die Miete ist an die Preisentwicklung gekoppelt."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Gekoppelt",
+    "satz": "Eine Indexmiete steigt mit der ___.",
+    "woerter": [
+     "Inflation",
+     "Etage",
+     "Laune"
+    ],
+    "richtig": "Inflation",
+    "warum": "Schreib dir das vor dem Unterschreiben auf und frag nach."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Wohnung, Beträge frei gewählt. Der Rundfunkbeitrag hat den Stand Dezember 2026.",
+ "mission": "Such online eine Wohnung in deiner Stadt und rechne aus, was sie mit Strom und Internet kostet."
+}

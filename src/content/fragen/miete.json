@@ -1,0 +1,57 @@
+{
+ "lektion": "miete",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist eine WG?",
+   "stichworte": [
+    "wg",
+    "wohngemeinschaft",
+    "mitbewohner"
+   ],
+   "antwort": "Mehrere Menschen teilen sich eine Wohnung und die Kosten. Wichtig ist, wer im Mietvertrag steht.",
+   "beispiel": "Drei Zimmer, 900 € warm: Jede Person zahlt 300 €."
+  },
+  {
+   "id": "a2",
+   "frage": "Brauche ich eine Bürgschaft?",
+   "stichworte": [
+    "bürgschaft",
+    "bürge",
+    "eltern"
+   ],
+   "antwort": "Viele Vermietungen wollen das, wenn du wenig verdienst. Deine Eltern versprechen dann, einzuspringen, falls du nicht zahlst.",
+   "beispiel": "Mit Azubi-Gehalt fragen viele nach einer Elternbürgschaft."
+  },
+  {
+   "id": "a3",
+   "frage": "Gibt es Geld vom Staat fürs Wohnen?",
+   "stichworte": [
+    "zuschuss",
+    "wohngeld",
+    "bab",
+    "unterstützung",
+    "bafög"
+   ],
+   "antwort": "Je nach Lage ja: zum Beispiel Berufsausbildungsbeihilfe, BAföG oder Wohngeld. Ob du es bekommst, prüft das Amt.",
+   "beispiel": "Azubi mit eigener Wohnung, weit weg von den Eltern: Frag bei der Agentur für Arbeit nach Berufsausbildungsbeihilfe."
+  },
+  {
+   "id": "a4",
+   "frage": "Was mache ich beim Einzug?",
+   "stichworte": [
+    "einzug",
+    "umzug",
+    "anmelden"
+   ],
+   "antwort": "Zählerstände fotografieren, Übergabeprotokoll schreiben und dich beim Amt ummelden. Fürs Ummelden hast du meistens nur zwei Wochen.",
+   "beispiel": "Ein Foto vom Stromzähler am ersten Tag spart dir später Streit."
+  }
+ ]
+}

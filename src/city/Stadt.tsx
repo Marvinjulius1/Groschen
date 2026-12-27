@@ -9,7 +9,8 @@ import { useRuhig } from '@/lib/gefuehl';
 import type { Stand } from '@/state/stand';
 import { BewegteFigur } from '@/ui/Figur';
 import { F, FARBE, schrift } from '@/ui/theme';
-import { mitte, ortVon, vonHintenNachVorn, WELT, zeichneAusblick, zeichneBoden, zeichneDeko, zeichneGebaeude, welt, type Flaeche } from './zeichnen';
+import { Leute } from './Leute';
+import { mitte, ortVon, vonHintenNachVorn, WELT, zeichneBoden, zeichneDeko, zeichneGebaeude, welt, type Flaeche } from './zeichnen';
 
 const Bild = memo(function Bild({ flaechen }: { flaechen: Flaeche[] }) {
   return (
@@ -33,7 +34,6 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut }: {
     let n = 0;
     for (let k = VIERTEL.length - 1; k >= 0; k--) {
       const v = VIERTEL[k];
-      if (v.status === 'ausblick') e[n].push(...zeichneAusblick(k, v.id));
       for (const g of vonHintenNachVorn(v.gebaeude)) {
         if (g.id === neu?.id) { e[0].push(...(neu.alt === 0 ? [] : zeichneGebaeude(k, g, neu.alt))); e[1].push(...zeichneGebaeude(k, g, stufen[g.id] ?? 0)); n = 2; }
         else e[n].push(...zeichneGebaeude(k, g, stufen[g.id] ?? 0));
@@ -43,8 +43,9 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut }: {
     return e;
   }, [stufen, deko, neu]);
 
-  const naechstes = SPIELBAR.find((g) => !(stufen[g.id] > 0)) ?? SPIELBAR[0];
+  const naechstes = SPIELBAR.find((g) => (stand.angefangen ? g.lektion === stand.angefangen.lektion : !(stufen[g.id] > 0))) ?? SPIELBAR[0];
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
+  const ruhig = useRuhig();
   const [fx, fy] = welt(mitte(kf), 1.75, 3.15);
 
   return (
@@ -53,6 +54,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut }: {
       <Bild flaechen={hinten} />
       {neu && <Neubau key={`${neu.id}${stufen[neu.id]}`} id={neu.id} alt={neu.alt} stufe={stufen[neu.id] ?? 0} m={m} flaechen={ziel} onGebaut={onGebaut} />}
       {vorn.length > 0 && <Bild flaechen={vorn} />}
+      {!ruhig && <Leute stufen={stufen} m={m} />}
       <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} /></View>
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}

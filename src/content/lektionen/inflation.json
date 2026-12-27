@@ -1,0 +1,587 @@
+{
+ "id": "inflation",
+ "titel": "Warum der Döner teurer wird",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "inflation",
+  "ezbziel"
+ ],
+ "gelernt": [
+  "Inflation heißt: Preise steigen, dein Geld kauft weniger.",
+  "Gemessen wird mit einem Warenkorb.",
+  "Zieh die Inflation von deinen Zinsen ab, dann siehst du den echten Gewinn."
+ ],
+ "begriffe": [
+  {
+   "name": "Inflation",
+   "text": "Die Preise steigen im Durchschnitt. Für dasselbe Geld bekommst du weniger."
+  },
+  {
+   "name": "Warenkorb",
+   "text": "Eine Liste typischer Einkäufe, mit der die Preisentwicklung gemessen wird."
+  },
+  {
+   "name": "Kaufkraft",
+   "text": "Wie viel du dir für dein Geld kaufen kannst."
+  },
+  {
+   "name": "Realzins",
+   "text": "Zinsen minus Inflation. Er zeigt, ob dein Geld wirklich mehr wert wird."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "\"Früher hat der Döner 3,50 € gekostet!\"",
+   "text": "Sagt jeder über 25. Und sie haben recht.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Ist der Döner jetzt besser?",
+   "text": "Meistens nicht. Dein Geld ist nur weniger wert.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Früher",
+      "3,50 €"
+     ],
+     [
+      "Heute",
+      "7,50 €"
+     ]
+    ],
+    "hell": [
+     "Heute"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Preise steigen, Geld schrumpft.",
+   "text": "Inflation heißt: Im Durchschnitt wird alles teurer. Auf deinem Konto steht dieselbe Zahl, sie kauft aber weniger.",
+   "figur": "neutral",
+   "bild": {
+    "art": "linie",
+    "von": "Heute",
+    "bis": "20 Jahre",
+    "linien": [
+     {
+      "name": "Kaufkraft von 100 € bei 2 %",
+      "farbe": "koralle",
+      "punkte": [
+       100,
+       91,
+       82,
+       74,
+       67
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Gemessen wird mit einem Warenkorb.",
+   "text": "Miete, Brot, Benzin, Kino: Das Statistische Bundesamt schaut jeden Monat, was typische Einkäufe kosten.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Warenkorb füllen",
+     "Preise vergleichen",
+     "Inflationsrate"
+    ]
+   }
+  },
+  {
+   "titel": "Ein bisschen ist gewollt.",
+   "text": "Die EZB peilt 2 % an. Dann bleiben Preise berechenbar, und niemand wartet ewig mit dem Kaufen.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "2 %",
+    "text": "Ziel der Europäischen Zentralbank",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Gut für dich ist, was übrig bleibt.",
+   "text": "2 % Zinsen bei 3 % Inflation heißt: Du hast mehr Euro, aber weniger Döner.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Zinsen",
+      "+ 2 %"
+     ],
+     [
+      "Inflation",
+      "− 3 %"
+     ],
+     [
+      "Real",
+      "− 1 %"
+     ]
+    ],
+    "hell": [
+     "Real"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was bedeutet Inflation?",
+   "antworten": [
+    {
+     "text": "Preise steigen im Durchschnitt",
+     "richtig": true,
+     "warum": "Für dasselbe Geld bekommst du weniger."
+    },
+    {
+     "text": "Ein einzelnes Produkt wird teurer",
+     "warum": "Das allein reicht nicht. Es geht um den Durchschnitt vieler Preise."
+    },
+    {
+     "text": "Mein Konto wird leerer",
+     "warum": "Die Zahl bleibt gleich. Aber die Preise steigen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Weniger fürs Geld",
+    "satz": "Bei Inflation sinkt die ___ deines Geldes.",
+    "woerter": [
+     "Kaufkraft",
+     "Farbe",
+     "Anzahl"
+    ],
+    "richtig": "Kaufkraft",
+    "warum": "Die Zahl auf dem Konto bleibt gleich, der Einkauf wird kleiner."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Was kostet der Einkauf in einem Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Einkauf heute",
+     "50 €"
+    ],
+    [
+     "Inflation",
+     "4 %"
+    ]
+   ],
+   "ergebnis": 52,
+   "einheit": "€",
+   "formel": "50*1.04",
+   "tipp": "4 % von 50 € dazurechnen.",
+   "warum": "4 % von 50 € sind 2 €. Also 52 €.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Eine Kinokarte kostet 12 €. Die Preise steigen um 5 %. Neuer Preis?",
+    "antworten": [
+     {
+      "text": "12,60 €",
+      "richtig": true,
+      "warum": "5 % von 12 € sind 60 Cent."
+     },
+     {
+      "text": "17 €",
+      "warum": "Hier wurden 5 € addiert. 5 % sind nur 60 Cent."
+     },
+     {
+      "text": "12,05 €",
+      "warum": "Das sind 5 Cent. 5 % sind 60 Cent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Wie misst man die Inflation?",
+   "antworten": [
+    {
+     "text": "Mit einem Warenkorb typischer Einkäufe",
+     "richtig": true,
+     "warum": "Darin steckt fast alles: Miete, Essen, Handy, Friseur."
+    },
+    {
+     "text": "Mit dem Dönerpreis",
+     "warum": "Spannend, aber zu wenig. Es zählt ein ganzer Warenkorb."
+    },
+    {
+     "text": "Mit dem Wetterbericht",
+     "warum": "Der Warenkorb ist zuverlässiger."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "sortieren",
+    "frage": "So entsteht die Inflationsrate.",
+    "reihenfolge": [
+     "Typische Einkäufe festlegen",
+     "Preise jeden Monat erfassen",
+     "Mit dem Vorjahr vergleichen",
+     "Rate veröffentlichen"
+    ],
+    "warum": "Das macht in Deutschland das Statistische Bundesamt."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Echter Gewinn: Wie hoch ist der Realzins?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Zinsen",
+     "3 %"
+    ],
+    [
+     "Inflation",
+     "2 %"
+    ]
+   ],
+   "ergebnis": 1,
+   "einheit": "%",
+   "formel": "3-2",
+   "tipp": "Zinsen minus Inflation.",
+   "warum": "3 % minus 2 % sind 1 %. So viel mehr kannst du dir wirklich kaufen.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Zinsen 1,5 %, Inflation 2,5 %. Was heißt das?",
+    "antworten": [
+     {
+      "text": "Real minus 1 %",
+      "richtig": true,
+      "warum": "Du hast mehr Euro, kannst aber etwas weniger kaufen."
+     },
+     {
+      "text": "Real plus 4 %",
+      "warum": "Inflation wird abgezogen, nicht addiert: minus 1 %."
+     },
+     {
+      "text": "Real plus 1 %",
+      "warum": "Vorzeichen vertauscht. 1,5 minus 2,5 sind minus 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "zuordnen",
+   "frage": "Wen trifft Inflation wie?",
+   "paare": [
+    [
+     "Bargeld unter der Matratze",
+     "Verliert Kaufkraft"
+    ],
+    [
+     "Gehalt ohne Erhöhung",
+     "Kauft weniger"
+    ],
+    [
+     "Alte Schulden mit festem Zins",
+     "Wiegen etwas leichter"
+    ]
+   ],
+   "warum": "Inflation verschiebt Werte. Wer Schulden hat, kann sogar profitieren.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du bekommst 2 % mehr Gehalt, die Preise steigen um 3 %. Was stimmt?",
+    "antworten": [
+     {
+      "text": "Ich kann mir etwas weniger leisten",
+      "richtig": true,
+      "warum": "Trotz mehr Gehalt. Das nennt man Reallohnverlust."
+     },
+     {
+      "text": "Ich bin reicher",
+      "warum": "In Euro ja. Leisten kannst du dir trotzdem etwas weniger."
+     },
+     {
+      "text": "Es gleicht sich genau aus",
+      "warum": "Nicht ganz. Es fehlt 1 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Die Inflation sinkt von 5 % auf 2 %. Was passiert mit den Preisen?",
+   "antworten": [
+    {
+     "text": "Sie steigen weiter, nur langsamer",
+     "richtig": true,
+     "warum": "Billiger wird es im Durchschnitt erst bei einer negativen Rate."
+    },
+    {
+     "text": "Sie fallen um 3 %",
+     "warum": "Das ist der häufigste Irrtum. Sie steigen weiter, nur langsamer."
+    },
+    {
+     "text": "Alles kostet wie früher",
+     "warum": "Leider nicht. Die Preise steigen nur langsamer."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Weniger Tempo",
+    "satz": "Sinkt die Inflationsrate, steigen Preise ___.",
+    "woerter": [
+     "langsamer",
+     "schneller",
+     "rückwärts"
+    ],
+    "richtig": "langsamer",
+    "warum": "Fallende Preise im Durchschnitt nennt man Deflation."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "100 € im Schrank, 3 % Inflation. Was sind sie nach einem Jahr ungefähr noch wert?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Bargeld",
+     "100 €"
+    ],
+    [
+     "Verlust",
+     "− 3 €"
+    ]
+   ],
+   "ergebnis": 97,
+   "einheit": "€",
+   "formel": "100-3",
+   "tipp": "Zieh 3 % ab.",
+   "warum": "Rund 97 €, gemessen an dem, was du dafür bekommst. Der Schein sieht aus wie vorher.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "200 € bar, 5 % Inflation. Kaufkraft nach einem Jahr ungefähr?",
+    "antworten": [
+     {
+      "text": "190 €",
+      "richtig": true,
+      "warum": "5 % von 200 € sind 10 €."
+     },
+     {
+      "text": "210 €",
+      "warum": "Bargeld wächst nicht. Die Kaufkraft sinkt auf etwa 190 €."
+     },
+     {
+      "text": "195 €",
+      "warum": "5 ist hier Prozent, nicht Euro. Es sind etwa 190 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Warum fühlt sich Inflation oft höher an als die Statistik?",
+   "antworten": [
+    {
+     "text": "Weil mir häufige Käufe stärker auffallen",
+     "richtig": true,
+     "warum": "Brot und Döner siehst du täglich, die günstigere Waschmaschine kaum."
+    },
+    {
+     "text": "Weil die Zahlen erfunden sind",
+     "warum": "Sie sind gemessen. Aber häufige Käufe fallen dir stärker auf."
+    },
+    {
+     "text": "Weil ich schlecht schlafe",
+     "warum": "Vielleicht auch. Vor allem fallen dir häufige Käufe stärker auf."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Gefühlte Inflation",
+    "satz": "Teurer werdende Dinge fallen dir stärker auf, wenn du sie ___ kaufst.",
+    "woerter": [
+     "oft",
+     "nie",
+     "heimlich"
+    ],
+    "richtig": "oft",
+    "warum": "Dein persönlicher Warenkorb kann auch wirklich anders aussehen."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Warum will die EZB 2 % und nicht 0 %?",
+   "antworten": [
+    {
+     "text": "Damit Abstand zu fallenden Preisen bleibt",
+     "richtig": true,
+     "warum": "Fallen Preise ständig, warten alle mit dem Kaufen. Das bremst die Wirtschaft."
+    },
+    {
+     "text": "Weil 2 eine schöne Zahl ist",
+     "warum": "Es gibt einen besseren Grund: Abstand zu dauerhaft fallenden Preisen."
+    },
+    {
+     "text": "Damit sie mehr verdient",
+     "warum": "Darum geht es nicht. Sie will stabile, berechenbare Preise."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Deflation",
+    "satz": "Fallen Preise auf breiter Front, heißt das ___.",
+    "woerter": [
+     "Deflation",
+     "Rabattwoche",
+     "Inflation"
+    ],
+    "richtig": "Deflation",
+    "warum": "Klingt toll, kann aber Jobs kosten."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Was treibt Preise?",
+   "paare": [
+    [
+     "Energie wird teurer",
+     "Transport und Heizen kosten mehr"
+    ],
+    [
+     "Alle wollen dasselbe kaufen",
+     "Nachfrage steigt"
+    ],
+    [
+     "Schlechte Ernte",
+     "Angebot sinkt"
+    ]
+   ],
+   "warum": "Oft wirkt mehreres gleichzeitig.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Öl wird teurer. Warum steigt dann auch der Preis für Brot?",
+    "antworten": [
+     {
+      "text": "Weil Transport und Backen Energie brauchen",
+      "richtig": true,
+      "warum": "Energie steckt in fast allem."
+     },
+     {
+      "text": "Weil Brot aus Öl ist",
+      "warum": "Zum Glück nicht. Aber Transport und Backen brauchen Energie."
+     },
+     {
+      "text": "Das ist Zufall",
+      "warum": "Meistens nicht. Energie steckt in fast allem."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Zinseszins rückwärts: 1.000 € bei 2 % Inflation. Was kostet derselbe Einkauf nach 2 Jahren?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Einkauf heute",
+     "1.000 €"
+    ],
+    [
+     "Inflation",
+     "2 %"
+    ],
+    [
+     "Zeit",
+     "2 Jahre"
+    ]
+   ],
+   "ergebnis": 1040.4,
+   "einheit": "€",
+   "formel": "1000*1.02*1.02",
+   "tipp": "Zweimal 2 % aufschlagen.",
+   "warum": "Nach einem Jahr 1.020 €, nach zwei Jahren 1.040,40 €. Auch Inflation hat Zinseszins.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Die Preise steigen jedes Jahr um 3 %. Nach wie vielen Jahren verdoppeln sie sich etwa?",
+    "antworten": [
+     {
+      "text": "24 Jahre",
+      "richtig": true,
+      "warum": "72 geteilt durch 3. Die 72er-Regel gilt auch hier."
+     },
+     {
+      "text": "97 Jahre",
+      "warum": "So lange dauert es nicht. 72 geteilt durch 3 sind 24."
+     },
+     {
+      "text": "6 Jahre",
+      "warum": "Dafür bräuchte es 12 %. Bei 3 % sind es etwa 24 Jahre."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Die Inflation ist hoch. Was macht die EZB meistens?",
+   "antworten": [
+    {
+     "text": "Sie erhöht die Zinsen",
+     "richtig": true,
+     "warum": "Kredite werden teurer, es wird weniger gekauft, der Preisdruck lässt nach."
+    },
+    {
+     "text": "Sie druckt Rabattcoupons",
+     "warum": "Schön wär's. Sie erhöht meistens die Zinsen."
+    },
+    {
+     "text": "Sie senkt die Zinsen",
+     "warum": "Das würde das Kaufen eher anheizen. Sie erhöht sie meistens."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "sortieren",
+    "frage": "Wie bremsen höhere Zinsen die Preise?",
+    "reihenfolge": [
+     "EZB erhöht Zinsen",
+     "Kredite werden teurer",
+     "Es wird weniger gekauft",
+     "Preise steigen langsamer"
+    ],
+    "warum": "Das dauert. Oft vergeht mehr als ein Jahr, bis es ganz wirkt."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Rechnungen mit runden Zahlen. Die aktuelle Inflationsrate steht unter Quellen.",
+ "mission": "Schau dir einen alten Kassenzettel oder ein altes Foto einer Speisekarte an. Wie viel teurer ist es heute?"
+}

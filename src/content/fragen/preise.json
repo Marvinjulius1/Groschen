@@ -1,0 +1,54 @@
+{
+ "lektion": "preise",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Warum ist manches im Sale so billig?",
+   "stichworte": [
+    "sale",
+    "rabatt",
+    "schlussverkauf"
+   ],
+   "antwort": "Weil Platz gebraucht wird oder die Nachfrage vorbei ist. Manchmal war der alte Preis auch nur Show.",
+   "beispiel": "Winterjacken im März: Fast niemand will sie, also sinkt der Preis."
+  },
+  {
+   "id": "a2",
+   "frage": "Warum sind Marken teurer?",
+   "stichworte": [
+    "marke",
+    "marken",
+    "teurer"
+   ],
+   "antwort": "Du zahlst auch für Ruf, Design und Werbung. Ob dir das etwas wert ist, entscheidest du.",
+   "beispiel": "Zwei Shirts aus ähnlichem Stoff: 12 € ohne Logo, 45 € mit."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist der Break-even?",
+   "stichworte": [
+    "break-even",
+    "gewinnschwelle"
+   ],
+   "antwort": "Der Punkt, an dem Einnahmen und Kosten gleich sind. Danach beginnt der Gewinn.",
+   "beispiel": "60 € Kosten, 1,50 € pro Becher: nach 40 Bechern."
+  },
+  {
+   "id": "a4",
+   "frage": "Kann der Staat Preise bestimmen?",
+   "stichworte": [
+    "staat",
+    "preise bestimmen",
+    "preisbremse"
+   ],
+   "antwort": "In einigen Bereichen ja, zum Beispiel bei Büchern mit fester Preisbindung oder bei Mieten mit Grenzen. Meistens bestimmt der Markt.",
+   "beispiel": "Ein neues Buch kostet in Deutschland überall gleich viel."
+  }
+ ]
+}

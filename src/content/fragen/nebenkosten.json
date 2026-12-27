@@ -1,0 +1,55 @@
+{
+ "lektion": "nebenkosten",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Sind Strom und Internet Nebenkosten?",
+   "stichworte": [
+    "strom",
+    "internet",
+    "nebenkosten"
+   ],
+   "antwort": "Meistens nicht. Diese Verträge schließt du selbst ab. Der Strom fürs Treppenhaus gehört aber dazu.",
+   "beispiel": "Licht im Flur: Nebenkosten. Deine Konsole: dein Stromvertrag."
+  },
+  {
+   "id": "a2",
+   "frage": "Warum steigen Nebenkosten?",
+   "stichworte": [
+    "steigen",
+    "teurer",
+    "erhöht"
+   ],
+   "antwort": "Weil Energie, Müll oder Versicherungen teurer werden oder du mehr verbrauchst.",
+   "beispiel": "Ein kalter Winter reicht oft schon für eine Nachzahlung."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist eine Pauschale?",
+   "stichworte": [
+    "pauschale",
+    "inklusive",
+    "warm"
+   ],
+   "antwort": "Bei einer Pauschale zahlst du immer denselben Betrag. Es gibt keine Abrechnung und keine Nachzahlung, aber auch kein Geld zurück.",
+   "beispiel": "WG-Zimmer \"400 € pauschal\": Da ist alles drin, egal wie viel du heizt."
+  },
+  {
+   "id": "a4",
+   "frage": "Wer hilft beim Prüfen?",
+   "stichworte": [
+    "prüfen",
+    "hilfe",
+    "mieterverein"
+   ],
+   "antwort": "Der Mieterverein prüft Abrechnungen für Mitglieder. Auch Verbraucherzentralen beraten.",
+   "beispiel": "Nimm Mietvertrag, Abrechnung und die vom Vorjahr mit."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "lektion": "risiko",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist das magische Dreieck?",
+   "stichworte": [
+    "magisches dreieck",
+    "dreieck"
+   ],
+   "antwort": "Drei Ziele: Ertrag, Sicherheit, Verfügbarkeit. Mehr von einem heißt weniger von einem anderen.",
+   "beispiel": "Tagesgeld ist sicher und verfügbar, bringt aber wenig Ertrag."
+  },
+  {
+   "id": "a2",
+   "frage": "Was mache ich, wenn alles fällt?",
+   "stichworte": [
+    "crash",
+    "fällt",
+    "minus",
+    "panik"
+   ],
+   "antwort": "Das kann ich dir nicht vorgeben. Hilfreich ist, vorher aufzuschreiben, wie lange das Geld liegen soll und welches Minus du aushältst.",
+   "beispiel": "\"Dieses Geld brauche ich frühestens in 15 Jahren.\" So ein Satz hilft gegen Panik."
+  },
+  {
+   "id": "a3",
+   "frage": "Ist Krypto riskant?",
+   "stichworte": [
+    "krypto",
+    "bitcoin",
+    "coins"
+   ],
+   "antwort": "Ja, sehr. Kurse schwanken extrem, und ein Totalverlust ist möglich. Einen Gewinn oder Zins wie bei einer Firma gibt es dahinter meistens nicht.",
+   "beispiel": "Halbierungen innerhalb weniger Monate gab es schon mehrmals."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist ein Hebel?",
+   "stichworte": [
+    "hebel",
+    "cfd",
+    "knock-out"
+   ],
+   "antwort": "Damit bewegst du mit wenig Einsatz viel. Gewinne und Verluste werden vervielfacht. Viele verlieren dabei ihr ganzes Geld.",
+   "beispiel": "Hebel 10: Fällt der Kurs um 10 %, ist dein Einsatz weg."
+  }
+ ]
+}

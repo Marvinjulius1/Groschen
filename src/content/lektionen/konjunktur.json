@@ -1,0 +1,563 @@
+{
+ "id": "konjunktur",
+ "titel": "Mal läuft's, mal nicht",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Wirtschaft verläuft in Wellen: Aufschwung, Hoch, Abschwung, Tief.",
+  "Das BIP misst, was ein Land in einem Jahr herstellt und leistet.",
+  "In schlechten Zeiten kann der Staat gegensteuern."
+ ],
+ "begriffe": [
+  {
+   "name": "Konjunktur",
+   "text": "Das Auf und Ab der Wirtschaft."
+  },
+  {
+   "name": "BIP",
+   "text": "Bruttoinlandsprodukt: der Wert von allem, was in einem Land in einem Jahr hergestellt und geleistet wird."
+  },
+  {
+   "name": "Rezession",
+   "text": "Die Wirtschaft schrumpft über längere Zeit."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Vor zwei Jahren suchte jede Firma Azubis.",
+   "text": "Jetzt heißt es: \"Wir stellen gerade niemanden ein.\"",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Hast du etwas falsch gemacht?",
+   "text": "Nein. Die Wirtschaft hat Wellen, und du stehst gerade im Wellental.",
+   "figur": "froh",
+   "bild": {
+    "art": "linie",
+    "von": "Jahr 1",
+    "bis": "Jahr 10",
+    "linien": [
+     {
+      "name": "Wirtschaftsleistung",
+      "farbe": "blau",
+      "punkte": [
+       100,
+       103,
+       107,
+       109,
+       107,
+       104,
+       103,
+       106,
+       110,
+       113
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Vier Phasen wechseln sich ab.",
+   "text": "Aufschwung, Hoch, Abschwung, Tief. Wie lange jede dauert, weiß vorher niemand.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Aufschwung",
+     "Hoch",
+     "Abschwung",
+     "Tief"
+    ]
+   }
+  },
+  {
+   "titel": "Gemessen wird mit dem BIP.",
+   "text": "Haare schneiden, Autos bauen, Programmieren: Das BIP zählt den Wert von allem zusammen.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Friseurtermin",
+      "zählt"
+     ],
+     [
+      "Neues Auto",
+      "zählt"
+     ],
+     [
+      "Oma passt aufs Kind auf",
+      "zählt nicht"
+     ]
+    ],
+    "hell": [
+     "Friseurtermin",
+     "Neues Auto"
+    ]
+   }
+  },
+  {
+   "titel": "So schaukelt es sich runter.",
+   "text": "Leute sparen aus Sorge. Firmen verkaufen weniger und stellen niemanden ein. Dann sparen noch mehr.",
+   "figur": "denkt",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Sorge",
+     "Weniger Käufe",
+     "Weniger Jobs",
+     "Mehr Sorge"
+    ]
+   }
+  },
+  {
+   "titel": "Man kann gegensteuern.",
+   "text": "Der Staat kann mehr ausgeben oder Steuern senken. Die EZB kann Zinsen senken.",
+   "figur": "froh"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was beschreibt die Konjunktur?",
+   "antworten": [
+    {
+     "text": "Das Auf und Ab der Wirtschaft",
+     "richtig": true,
+     "warum": "Wie Wellen, nur ohne Fahrplan."
+    },
+    {
+     "text": "Den Aktienkurs einer Firma",
+     "warum": "Der ist nur ein kleiner Teil. Konjunktur meint die ganze Wirtschaft."
+    },
+    {
+     "text": "Eine Grippe",
+     "warum": "Klingt ansteckend, ist aber das Auf und Ab der Wirtschaft."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Wellen",
+    "satz": "Das Auf und Ab der Wirtschaft heißt ___.",
+    "woerter": [
+     "Konjunktur",
+     "Konfitüre",
+     "Kontur"
+    ],
+    "richtig": "Konjunktur",
+    "warum": "Vorhersagen dazu liegen oft daneben."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "sortieren",
+   "frage": "Die vier Phasen, beginnend unten",
+   "reihenfolge": [
+    "Tief",
+    "Aufschwung",
+    "Hoch",
+    "Abschwung"
+   ],
+   "warum": "Danach beginnt es von vorn. Nur nie gleich lang.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Firmen stellen ein, Löhne steigen, alle kaufen. Welche Phase?",
+    "antworten": [
+     {
+      "text": "Aufschwung",
+      "richtig": true,
+      "warum": "Es geht spürbar bergauf."
+     },
+     {
+      "text": "Tief",
+      "warum": "Da wäre es andersrum. Hier geht es bergauf."
+     },
+     {
+      "text": "Abschwung",
+      "warum": "Dann würden Firmen vorsichtiger. Hier geht es bergauf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Zählt das ins BIP?",
+   "paare": [
+    [
+     "Bezahlter Haarschnitt",
+     "Ja, eine Leistung"
+    ],
+    [
+     "Neues Fahrrad aus Deutschland",
+     "Ja, eine Ware"
+    ],
+    [
+     "Unbezahlte Pflege zu Hause",
+     "Nein, obwohl sie wertvoll ist"
+    ]
+   ],
+   "warum": "Das BIP misst Geldwerte. Nicht alles Wertvolle steckt drin.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Was misst das BIP nicht?",
+    "antworten": [
+     {
+      "text": "Wie glücklich die Menschen sind",
+      "richtig": true,
+      "warum": "Es zählt nur Waren und Leistungen in Geld."
+     },
+     {
+      "text": "Den Wert hergestellter Autos",
+      "warum": "Der zählt mit. Glück misst es nicht."
+     },
+     {
+      "text": "Bezahlte Arztbesuche",
+      "warum": "Die zählen mit. Glück misst das BIP nicht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Das BIP wächst. Um wie viel Prozent?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Letztes Jahr",
+     "4.000 Mrd. €"
+    ],
+    [
+     "Dieses Jahr",
+     "4.060 Mrd. €"
+    ]
+   ],
+   "ergebnis": 1.5,
+   "einheit": "%",
+   "formel": "60/4000*100",
+   "tipp": "Unterschied geteilt durch den alten Wert, mal 100.",
+   "warum": "60 geteilt durch 4.000 sind 0,015, also 1,5 %. Die Zahlen sind ein Beispiel.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Von 200 auf 196 Milliarden. Wie nennt man das?",
+    "antworten": [
+     {
+      "text": "2 % Rückgang",
+      "richtig": true,
+      "warum": "4 von 200 sind 2 %."
+     },
+     {
+      "text": "4 % Rückgang",
+      "warum": "4 sind hier Milliarden, nicht Prozent. Es sind 2 %."
+     },
+     {
+      "text": "2 % Wachstum",
+      "warum": "Die Zahl ist kleiner geworden. Es sind 2 % Rückgang."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Was kann der Staat im Abschwung tun?",
+   "antworten": [
+    {
+     "text": "Mehr investieren oder Steuern senken",
+     "richtig": true,
+     "warum": "So kommt Geld in Umlauf, und Firmen bekommen Aufträge."
+    },
+    {
+     "text": "Alle Läden schließen",
+     "warum": "Das würde es schlimmer machen. Er kann investieren oder Steuern senken."
+    },
+    {
+     "text": "Das BIP verbieten",
+     "warum": "Dann misst nur keiner mehr. Er kann investieren oder Steuern senken."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Gegensteuern",
+    "satz": "In schlechten Zeiten kann der Staat mehr Geld ___.",
+    "woerter": [
+     "ausgeben",
+     "verstecken",
+     "bügeln"
+    ],
+    "richtig": "ausgeben",
+    "warum": "Das kostet Schulden, die später bezahlt werden müssen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Warum gibt es Kurzarbeit?",
+   "antworten": [
+    {
+     "text": "Damit Firmen in der Flaute niemanden entlassen müssen",
+     "richtig": true,
+     "warum": "Die Leute arbeiten weniger. Einen Teil des fehlenden Lohns zahlt die Agentur für Arbeit."
+    },
+    {
+     "text": "Damit alle mehr Freizeit haben",
+     "warum": "Nebeneffekt. Sie soll Entlassungen verhindern."
+    },
+    {
+     "text": "Für kleine Menschen",
+     "warum": "Nein. Sie soll Entlassungen verhindern."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Job behalten",
+    "satz": "Kurzarbeit soll in schlechten Zeiten ___ verhindern.",
+    "woerter": [
+     "Entlassungen",
+     "Pausen",
+     "Urlaub"
+    ],
+    "richtig": "Entlassungen",
+    "warum": "Bezahlt wird sie aus der Arbeitslosenversicherung."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Was ist eine Rezession?",
+   "antworten": [
+    {
+     "text": "Die Wirtschaft schrumpft über längere Zeit",
+     "richtig": true,
+     "warum": "Oft spricht man davon, wenn das BIP zwei Quartale hintereinander sinkt."
+    },
+    {
+     "text": "Preise fallen",
+     "warum": "Das wäre Deflation. In einer Rezession schrumpft die Wirtschaft."
+    },
+    {
+     "text": "Eine Buchkritik",
+     "warum": "Das ist eine Rezension. In einer Rezession schrumpft die Wirtschaft."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Zwei Quartale",
+    "satz": "Sinkt das BIP zwei Quartale in Folge, spricht man oft von einer ___.",
+    "woerter": [
+     "Rezession",
+     "Rezension",
+     "Prozession"
+    ],
+    "richtig": "Rezession",
+    "warum": "Quartal heißt: drei Monate."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "zuordnen",
+   "frage": "Welche Phase passt?",
+   "paare": [
+    [
+     "Volle Läden, viele Jobs",
+     "Hoch"
+    ],
+    [
+     "Firmen sparen und warten ab",
+     "Abschwung"
+    ],
+    [
+     "Erste neue Aufträge nach der Krise",
+     "Aufschwung"
+    ]
+   ],
+   "warum": "Du erkennst Phasen oft an Stellenanzeigen.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Woran merkst du einen Abschwung oft zuerst?",
+    "antworten": [
+     {
+      "text": "Weniger Stellenanzeigen",
+      "richtig": true,
+      "warum": "Firmen werden vorsichtig, bevor sie entlassen."
+     },
+     {
+      "text": "Mehr Regen",
+      "warum": "Das ist Wetter. Achte auf Stellenanzeigen."
+     },
+     {
+      "text": "Kürzere Tage",
+      "warum": "Das ist Herbst. Achte auf Stellenanzeigen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "rechnung",
+   "frage": "Arbeitslosenquote: Wie hoch ist sie?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Arbeitslos",
+     "3 von 50 Personen"
+    ],
+    [
+     "Gesucht",
+     "Anteil in Prozent"
+    ]
+   ],
+   "ergebnis": 6,
+   "einheit": "%",
+   "formel": "3/50*100",
+   "tipp": "3 geteilt durch 50, mal 100.",
+   "warum": "3 geteilt durch 50 sind 0,06, also 6 %.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "In einer Stadt sind 5.000 von 100.000 Erwerbspersonen arbeitslos. Quote?",
+    "antworten": [
+     {
+      "text": "5 %",
+      "richtig": true,
+      "warum": "5.000 von 100.000 sind 5 %."
+     },
+     {
+      "text": "50 %",
+      "warum": "Das wäre die Hälfte. Es sind 5 %."
+     },
+     {
+      "text": "0,5 %",
+      "warum": "Das wären 500 Personen. Es sind 5 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Du machst im Abschwung deinen Abschluss. Was hilft?",
+   "antworten": [
+    {
+     "text": "Breit bewerben und weiterlernen",
+     "richtig": true,
+     "warum": "Die Welle dreht wieder. Wer dann etwas kann, ist vorn."
+    },
+    {
+     "text": "Zehn Jahre warten",
+     "warum": "So lange dauert es selten. Bewirb dich breit und lern weiter."
+    },
+    {
+     "text": "Die EZB anrufen",
+     "warum": "Die Leitung ist meistens belegt. Bewirb dich breit und lern weiter."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Die Welle dreht",
+    "satz": "Auf einen Abschwung folgte bisher immer wieder ein ___.",
+    "woerter": [
+     "Aufschwung",
+     "Umschwung",
+     "Handstand"
+    ],
+    "richtig": "Aufschwung",
+    "warum": "Nur der Zeitpunkt ist nie sicher."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Das BIP steigt um 3 %, die Preise auch um 3 %. Was ist wirklich gewachsen?",
+   "antworten": [
+    {
+     "text": "Fast nichts",
+     "richtig": true,
+     "warum": "Real, also ohne Preissteigerung, sind es rund 0 %."
+    },
+    {
+     "text": "6 %",
+     "warum": "Man zieht die Preise ab, statt sie zu addieren: rund 0 %."
+    },
+    {
+     "text": "3 %",
+     "warum": "Das ist nominal. Ohne Preissteigerung bleiben rund 0 %."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Echt gewachsen",
+    "satz": "Rechnet man die Inflation heraus, spricht man vom ___ BIP.",
+    "woerter": [
+     "realen",
+     "idealen",
+     "royalen"
+    ],
+    "richtig": "realen",
+    "warum": "Mit Inflation heißt es nominal."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "BIP pro Kopf: Wie viel ist das?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "BIP",
+     "4.200 Mrd. €"
+    ],
+    [
+     "Menschen",
+     "84 Mio."
+    ]
+   ],
+   "ergebnis": 50000,
+   "einheit": "€",
+   "formel": "4200000/84",
+   "tipp": "Rechne beides in Millionen: 4.200.000 geteilt durch 84.",
+   "warum": "50.000 € pro Kopf. Das ist ein Durchschnitt und sagt nichts darüber, wie es verteilt ist.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Land A hat ein doppelt so hohes BIP wie Land B, aber viermal so viele Menschen. Wo ist es pro Kopf höher?",
+    "antworten": [
+     {
+      "text": "In Land B",
+      "richtig": true,
+      "warum": "A hat pro Kopf nur halb so viel."
+     },
+     {
+      "text": "In Land A",
+      "warum": "Insgesamt ja. Pro Kopf liegt B vorn."
+     },
+     {
+      "text": "Gleich",
+      "warum": "2 geteilt durch 4 ist nur die Hälfte. B liegt vorn."
+     }
+    ]
+   }
+  }
+ ],
+ "beispiel": "Beispiel: vereinfachte Kurven und Zahlen, keine echten Daten.",
+ "mission": "Frag jemanden in deinem Betrieb: Läuft es gerade besser oder schlechter als letztes Jahr?"
+}

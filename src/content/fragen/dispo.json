@@ -1,0 +1,56 @@
+{
+ "lektion": "dispo",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was kostet mein Dispo?",
+   "stichworte": [
+    "kostet",
+    "dispozins",
+    "wie viel dispo"
+   ],
+   "antwort": "Das ist je nach Bank verschieden. Der Satz steht im Preisverzeichnis und meistens in der App.",
+   "beispiel": "200 € im Minus zu 11 %: Das sind rund 1,80 € im Monat."
+  },
+  {
+   "id": "a2",
+   "frage": "Sind Ratenkäufe schlecht?",
+   "stichworte": [
+    "ratenkauf",
+    "klarna",
+    "später bezahlen",
+    "raten"
+   ],
+   "antwort": "Nicht unbedingt. Wichtig sind drei Dinge: kein Aufpreis, Rate passt ins Budget, du behältst den Überblick.",
+   "beispiel": "Ein Kauf auf Raten: überschaubar. Sechs gleichzeitig: schnell nicht mehr."
+  },
+  {
+   "id": "a3",
+   "frage": "Wo bekomme ich Hilfe bei Schulden?",
+   "stichworte": [
+    "hilfe",
+    "schuldnerberatung",
+    "beratung"
+   ],
+   "antwort": "Bei anerkannten Schuldnerberatungen, zum Beispiel von Caritas, Diakonie, AWO oder der Stadt. Sie sind oft kostenlos und immer vertraulich.",
+   "beispiel": "Ruf an und sag: \"Ich verliere den Überblick und möchte einen Termin.\""
+  },
+  {
+   "id": "a4",
+   "frage": "Darf die Bank meinen Dispo kündigen?",
+   "stichworte": [
+    "kündigen dispo",
+    "streichen",
+    "dispo weg"
+   ],
+   "antwort": "Ja, das kann sie, normalerweise mit etwas Vorlauf. Auch deshalb ist er kein sicheres Polster.",
+   "beispiel": "Du wechselst in Teilzeit, die Bank senkt die Grenze. Ein Notgroschen bleibt dagegen da."
+  }
+ ]
+}

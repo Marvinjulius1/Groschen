@@ -1,0 +1,575 @@
+{
+ "id": "aktie",
+ "titel": "Ein Stück Firma",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "sparpausch",
+  "abgeltung"
+ ],
+ "gelernt": [
+  "Mit einer Aktie gehört dir ein kleiner Teil einer Firma.",
+  "Der Kurs entsteht aus Angebot und Nachfrage.",
+  "Gewinne sind möglich, Verluste auch, bis zum ganzen Einsatz."
+ ],
+ "begriffe": [
+  {
+   "name": "Aktie",
+   "text": "Ein kleiner Anteil an einer Firma."
+  },
+  {
+   "name": "Dividende",
+   "text": "Ein Teil des Gewinns, den eine Firma an ihre Aktionärinnen und Aktionäre auszahlen kann."
+  },
+  {
+   "name": "Kurs",
+   "text": "Der Preis, zu dem eine Aktie gerade gehandelt wird."
+  },
+  {
+   "name": "Depot",
+   "text": "Der Ort, an dem deine Aktien und Fonds verwahrt werden. Wie ein Konto für Wertpapiere."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Eine Limo-Firma braucht 1 Million Euro.",
+   "text": "Für eine neue Abfüllanlage. Die Bank zögert.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "\"Dann werden wir eben viele.\"",
+   "text": "Die Firma teilt sich in 100.000 Stücke und verkauft einige davon.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Behält die Gründerin",
+      "betrag": 60,
+      "text": "60 %",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Verkauft",
+      "betrag": 40,
+      "text": "40 %",
+      "farbe": "blau"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Eine Aktie ist ein Stück Firma.",
+   "text": "Kaufst du eine, gehört dir ein winziger Teil. Läuft es gut, kann dein Stück mehr wert werden.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "1 von 100.000",
+    "text": "Stücken gehört dir mit einer Aktie.",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Geld gibt es auf zwei Wegen.",
+   "text": "Der Kurs kann steigen. Und manche Firmen zahlen einen Teil vom Gewinn aus, die Dividende. Beides ist nicht sicher.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Kurs steigt",
+      "vielleicht"
+     ],
+     [
+      "Dividende",
+      "vielleicht"
+     ],
+     [
+      "Garantie",
+      "keine"
+     ]
+    ],
+    "hell": [
+     "Garantie"
+    ]
+   }
+  },
+  {
+   "titel": "Der Kurs ist eine Meinung in Zahlen.",
+   "text": "Glauben viele an die Firma, wollen sie kaufen. Dann steigt der Preis. Kippt die Stimmung, fällt er.",
+   "figur": "frech",
+   "bild": {
+    "art": "linie",
+    "von": "Januar",
+    "bis": "Dezember",
+    "linien": [
+     {
+      "name": "Kurs der Limo-Aktie",
+      "farbe": "blau",
+      "punkte": [
+       10,
+       11,
+       10.5,
+       12,
+       13,
+       9,
+       8,
+       9.5,
+       11,
+       10,
+       12
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Es kann auch schiefgehen.",
+   "text": "Geht die Firma pleite, kann deine Aktie wertlos werden. Mehr als deinen Einsatz verlierst du bei einer normal gekauften Aktie aber nicht.",
+   "figur": "denkt"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was gehört dir mit einer Aktie?",
+   "antworten": [
+    {
+     "text": "Ein kleiner Teil der Firma",
+     "richtig": true,
+     "warum": "Du bist Miteigentümer oder Miteigentümerin, wenn auch in winzig."
+    },
+    {
+     "text": "Ein Kredit an die Firma",
+     "warum": "Das wäre eine Anleihe. Mit einer Aktie gehört dir ein Teil der Firma."
+    },
+    {
+     "text": "Eine Eintrittskarte",
+     "warum": "Zur Hauptversammlung sogar ein bisschen. Vor allem gehört dir ein Teil der Firma."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Miteigentum",
+    "satz": "Mit einer Aktie gehört dir ein ___ der Firma.",
+    "woerter": [
+     "Teil",
+     "Kredit",
+     "Parkplatz"
+    ],
+    "richtig": "Teil",
+    "warum": "Bei großen Firmen ist dieser Teil winzig."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Warum steigt der Kurs einer Aktie?",
+   "antworten": [
+    {
+     "text": "Weil mehr Leute kaufen als verkaufen wollen",
+     "richtig": true,
+     "warum": "Sie erwarten zum Beispiel gute Geschäfte. Das kann stimmen oder nicht."
+    },
+    {
+     "text": "Weil die Firma den Preis festlegt",
+     "warum": "Den Kurs macht der Markt: Angebot und Nachfrage."
+    },
+    {
+     "text": "Weil Vollmond ist",
+     "warum": "Manche glauben das. Entscheidend sind Angebot und Nachfrage."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Der Preis",
+    "satz": "Der Kurs entsteht durch Angebot und ___.",
+    "woerter": [
+     "Nachfrage",
+     "Zufall",
+     "Gesetz"
+    ],
+    "richtig": "Nachfrage",
+    "warum": "Wollen viele verkaufen und wenige kaufen, fällt er."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Kurs gestiegen: Wie viel Plus ist das?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gekauft für",
+     "50 €"
+    ],
+    [
+     "Jetzt wert",
+     "56 €"
+    ]
+   ],
+   "ergebnis": 12,
+   "einheit": "%",
+   "formel": "(56-50)/50*100",
+   "tipp": "Plus geteilt durch Kaufpreis, mal 100.",
+   "warum": "6 € von 50 € sind 12 %. Echt ist der Gewinn erst, wenn du verkaufst.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Gekauft für 80 €, jetzt 72 €. Was ist das?",
+    "antworten": [
+     {
+      "text": "10 % Minus",
+      "richtig": true,
+      "warum": "8 € von 80 € sind 10 %."
+     },
+     {
+      "text": "8 % Minus",
+      "warum": "8 ist der Betrag in Euro. In Prozent sind es 10 %."
+     },
+     {
+      "text": "10 % Plus",
+      "warum": "Der Kurs ist gefallen. Es sind 10 % Minus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das?",
+   "paare": [
+    [
+     "Dividende",
+     "Teil vom Gewinn wird ausgezahlt"
+    ],
+    [
+     "Kurs",
+     "Aktueller Preis"
+    ],
+    [
+     "Depot",
+     "Hier liegen deine Wertpapiere"
+    ]
+   ],
+   "warum": "Diese drei Wörter siehst du in jeder Börsen-App.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Eine Firma macht Gewinn, zahlt aber keine Dividende. Ist das erlaubt?",
+    "antworten": [
+     {
+      "text": "Ja, sie kann das Geld auch behalten",
+      "richtig": true,
+      "warum": "Zum Beispiel für neue Produkte. Eine Dividende ist nie garantiert."
+     },
+     {
+      "text": "Nein, das ist Betrug",
+      "warum": "Ist es nicht. Firmen dürfen den Gewinn auch behalten."
+     },
+     {
+      "text": "Nur in Schaltjahren",
+      "warum": "Jedes Jahr. Eine Dividende ist nie garantiert."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Die Limo-Firma geht pleite. Was passiert mit deiner Aktie für 50 €?",
+   "antworten": [
+    {
+     "text": "Sie kann wertlos werden",
+     "richtig": true,
+     "warum": "Im schlimmsten Fall sind die 50 € weg, aber nicht mehr."
+    },
+    {
+     "text": "Ich bekomme 50 € zurück",
+     "warum": "Eine Garantie gibt es nicht. Sie kann wertlos werden."
+    },
+    {
+     "text": "Ich muss die Schulden zahlen",
+     "warum": "Nein. Mehr als deinen Einsatz verlierst du hier nicht."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Schlimmster Fall",
+    "satz": "Bei einer normal gekauften Aktie kannst du höchstens deinen ___ verlieren.",
+    "woerter": [
+     "Einsatz",
+     "Job",
+     "Schlüssel"
+    ],
+    "richtig": "Einsatz",
+    "warum": "Das ist trotzdem viel, wenn es dein ganzes Geld war."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Wie kommt eine Firma an die Börse?",
+   "reihenfolge": [
+    "Firma braucht Geld",
+    "Sie teilt sich in Aktien",
+    "Aktien werden zum ersten Mal verkauft",
+    "Danach handeln Leute untereinander"
+   ],
+   "warum": "Der erste Verkauf heißt Börsengang. Danach fließt das Geld meist zwischen den Anlegenden.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Du kaufst eine gebrauchte Aktie an der Börse. Wer bekommt das Geld?",
+    "antworten": [
+     {
+      "text": "Die Person, die sie verkauft",
+      "richtig": true,
+      "warum": "Die Firma bekam ihr Geld schon beim ersten Verkauf."
+     },
+     {
+      "text": "Die Firma",
+      "warum": "Nur beim ersten Verkauf. Danach bekommt es die verkaufende Person."
+     },
+     {
+      "text": "Die Börse",
+      "warum": "Die nimmt höchstens Gebühren. Den Kaufpreis bekommt die verkaufende Person."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Deine Dividende: Wie viel kommt vor Steuern an?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Aktien",
+     "20 Stück"
+    ],
+    [
+     "Dividende pro Aktie",
+     "1,50 €"
+    ]
+   ],
+   "ergebnis": 30,
+   "einheit": "€",
+   "formel": "20*1.5",
+   "tipp": "Stück mal Betrag.",
+   "warum": "20 mal 1,50 € sind 30 €. Nächstes Jahr kann es mehr, weniger oder nichts sein.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "10 Aktien, 0,80 € Dividende pro Stück. Summe?",
+    "antworten": [
+     {
+      "text": "8 €",
+      "richtig": true,
+      "warum": "10 mal 0,80 € sind 8 €."
+     },
+     {
+      "text": "80 €",
+      "warum": "Ein Komma verrutscht. Es sind 8 €."
+     },
+     {
+      "text": "10,80 €",
+      "warum": "Hier wurde addiert. Es sind 8 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Dein Kurs steht im Plus, du verkaufst aber nicht. Hast du Gewinn gemacht?",
+   "antworten": [
+    {
+     "text": "Nur auf dem Papier",
+     "richtig": true,
+     "warum": "Er kann morgen wieder weg sein. Echt wird er beim Verkauf."
+    },
+    {
+     "text": "Ja, sicher",
+     "warum": "Sicher ist er erst nach dem Verkauf."
+    },
+    {
+     "text": "Nein, nie",
+     "warum": "Doch, auf dem Papier. Echt wird er beim Verkauf."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Buchgewinn",
+    "satz": "Ein Gewinn ist erst nach dem ___ sicher.",
+    "woerter": [
+     "Verkauf",
+     "Frühstück",
+     "Kauf"
+    ],
+    "richtig": "Verkauf",
+    "warum": "Dasselbe gilt für Verluste."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Jemand verspricht im Chat: \"Diese Aktie verdoppelt sich garantiert.\" Was denkst du?",
+   "antworten": [
+    {
+     "text": "Garantien gibt es bei Aktien nicht",
+     "richtig": true,
+     "warum": "Oft wollen solche Leute, dass du kaufst, damit sie teuer verkaufen können."
+    },
+    {
+     "text": "Schnell sein!",
+     "warum": "Genau das sollst du denken. Garantien gibt es bei Aktien nicht."
+    },
+    {
+     "text": "Klingt seriös, war mit Emoji",
+     "warum": "Auch mit Emoji gibt es keine Garantien."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Achtung",
+    "satz": "Wer bei Aktien eine ___ verspricht, ist nicht seriös.",
+    "woerter": [
+     "Garantie",
+     "Erklärung",
+     "Hauptversammlung"
+    ],
+    "richtig": "Garantie",
+    "warum": "Niemand kennt die Zukunft, auch nicht mit Diagramm."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Wer macht was?",
+   "paare": [
+    [
+     "Firma",
+     "Verkauft beim Börsengang Anteile"
+    ],
+    [
+     "Anlegende",
+     "Kaufen und verkaufen"
+    ],
+    [
+     "Börse",
+     "Bringt beide zusammen"
+    ]
+   ],
+   "warum": "Die Börse ist ein Marktplatz, nur ohne Obst.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Was ist die Börse?",
+    "antworten": [
+     {
+      "text": "Ein Marktplatz für Wertpapiere",
+      "richtig": true,
+      "warum": "Dort treffen Kauf- und Verkaufswünsche aufeinander."
+     },
+     {
+      "text": "Eine Bank",
+      "warum": "Dort hast du kein Konto. Sie ist ein Marktplatz."
+     },
+     {
+      "text": "Ein Spielcasino",
+      "warum": "Fühlt sich manchmal so an. Sie ist ein Marktplatz, an dem es um echte Firmen geht."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Was ist die ganze Firma an der Börse wert?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Aktien",
+     "100.000 Stück"
+    ],
+    [
+     "Kurs",
+     "12 €"
+    ]
+   ],
+   "ergebnis": 1200000,
+   "einheit": "€",
+   "formel": "100000*12",
+   "tipp": "Anzahl mal Kurs.",
+   "warum": "1,2 Millionen Euro. Das nennt sich Marktkapitalisierung.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "Firma A: 1 Million Aktien zu 5 €. Firma B: 10.000 Aktien zu 100 €. Welche ist mehr wert?",
+    "antworten": [
+     {
+      "text": "Firma A",
+      "richtig": true,
+      "warum": "5 Millionen Euro gegen 1 Million. Ein hoher Kurs heißt nicht große Firma."
+     },
+     {
+      "text": "Firma B",
+      "warum": "Ihr Kurs ist höher, aber es gibt wenige Aktien. A ist 5 Millionen wert, B nur 1 Million."
+     },
+     {
+      "text": "Beide gleich",
+      "warum": "A: 5 Millionen. B: 1 Million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Gute Zahlen, und trotzdem fällt der Kurs. Wie kann das sein?",
+   "antworten": [
+    {
+     "text": "Alle hatten noch bessere Zahlen erwartet",
+     "richtig": true,
+     "warum": "An der Börse zählen Erwartungen, nicht nur Ergebnisse."
+    },
+    {
+     "text": "Das ist unmöglich",
+     "warum": "Es passiert oft. Es zählen auch die Erwartungen."
+    },
+    {
+     "text": "Die Börse ist kaputt",
+     "warum": "Sie funktioniert. Es zählen eben auch die Erwartungen."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Erwartungen",
+    "satz": "Kurse hängen davon ab, was viele für die ___ erwarten.",
+    "woerter": [
+     "Zukunft",
+     "Vergangenheit",
+     "Kantine"
+    ],
+    "richtig": "Zukunft",
+    "warum": "Darum kann eine gute Nachricht auch enttäuschen."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Firma \"Limo AG\" mit frei gewählten Zahlen. Keine Empfehlung.",
+ "mission": "Such dir eine Firma, die du magst, und finde heraus, ob sie an der Börse ist und was sie verdient."
+}

@@ -1,0 +1,55 @@
+{
+ "lektion": "schufa",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie bekomme ich meine Schufa-Daten kostenlos?",
+   "stichworte": [
+    "kostenlos",
+    "datenkopie",
+    "auskunft"
+   ],
+   "antwort": "Du hast nach dem Datenschutzrecht Anspruch auf eine kostenlose Kopie deiner Daten. Auf der Website heißt sie \"Datenkopie\".",
+   "beispiel": "Achte darauf, dass du nicht aus Versehen ein kostenpflichtiges Paket bestellst."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist, wenn ich noch gar keine Einträge habe?",
+   "stichworte": [
+    "keine einträge",
+    "neu",
+    "jung"
+   ],
+   "antwort": "Das ist normal, wenn du jung bist. Kein Eintrag heißt nicht schlecht, nur dass wenig bekannt ist.",
+   "beispiel": "Dein erstes Girokonto und ein pünktlich bezahlter Handyvertrag sind ein guter Anfang."
+  },
+  {
+   "id": "a3",
+   "frage": "Ist die Schufa eine Behörde?",
+   "stichworte": [
+    "behörde",
+    "staat",
+    "firma"
+   ],
+   "antwort": "Nein. Sie ist eine private Firma. Es gibt auch andere Auskunfteien, die Ähnliches tun.",
+   "beispiel": "Auch bei anderen Auskunfteien kannst du deine Daten kostenlos anfragen."
+  },
+  {
+   "id": "a4",
+   "frage": "Wie lange bleiben Einträge gespeichert?",
+   "stichworte": [
+    "wie lange",
+    "löschen",
+    "gespeichert"
+   ],
+   "antwort": "Das hängt von der Art ab. Viele negative Einträge werden nach einigen Jahren gelöscht, schnell bezahlte manchmal früher.",
+   "beispiel": "Fordere deine Datenkopie an. Dort siehst du, was gespeichert ist."
+  }
+ ]
+}

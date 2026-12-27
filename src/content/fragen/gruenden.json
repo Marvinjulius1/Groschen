@@ -1,0 +1,55 @@
+{
+ "lektion": "gruenden",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Darf ich neben der Ausbildung gründen?",
+   "stichworte": [
+    "neben",
+    "ausbildung",
+    "nebenberuflich"
+   ],
+   "antwort": "Meistens ja, wenn die Ausbildung nicht leidet und du deinem Betrieb keine Konkurrenz machst. Sprich vorher mit ihm.",
+   "beispiel": "Bankkaufmann in Ausbildung und Shirts am Wochenende: oft kein Problem, aber Bescheid geben."
+  },
+  {
+   "id": "a2",
+   "frage": "Brauche ich einen Businessplan?",
+   "stichworte": [
+    "businessplan",
+    "plan"
+   ],
+   "antwort": "Für einen kleinen Test reicht eine Seite. Willst du Geld von Bank oder Förderstelle, brauchst du einen richtigen.",
+   "beispiel": "Eine Seite: Wer kauft? Warum? Was kostet es? Was bleibt?"
+  },
+  {
+   "id": "a3",
+   "frage": "Welche Rechtsform ist die richtige?",
+   "stichworte": [
+    "rechtsform",
+    "gmbh",
+    "ug",
+    "einzelunternehmen"
+   ],
+   "antwort": "Das hängt von Risiko, Geld und Plänen ab. Eine Empfehlung kann ich nicht geben. Kammern bieten dazu Beratung an, oft kostenlos.",
+   "beispiel": "Kleiner Shirt-Test: Viele starten als Einzelunternehmen. Großes Risiko: Viele prüfen UG oder GmbH."
+  },
+  {
+   "id": "a4",
+   "frage": "Wie finde ich einen guten Preis?",
+   "stichworte": [
+    "preis finden",
+    "preis",
+    "was verlangen"
+   ],
+   "antwort": "Rechne von unten: Kosten plus Zeit plus Steuern. Schau von oben: Was zahlen Leute für Ähnliches? Dein Preis liegt dazwischen.",
+   "beispiel": "Kosten 15 €, Zeit 5 €, Vergleichspreise 22 bis 30 €: 25 € passen."
+  }
+ ]
+}

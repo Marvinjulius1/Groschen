@@ -1,0 +1,55 @@
+{
+ "lektion": "etf",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Welche Arten von ETFs gibt es?",
+   "stichworte": [
+    "arten",
+    "verschiedene",
+    "welche arten"
+   ],
+   "antwort": "Sie unterscheiden sich vor allem im Index: ganze Welt, ein Land, eine Branche oder Anleihen. Je enger das Thema, desto weniger Streuung.",
+   "beispiel": "Ein Index mit 1.500 Firmen streut breiter als einer mit 30 Batterie-Firmen."
+  },
+  {
+   "id": "a2",
+   "frage": "Kann ich mit einem ETF alles verlieren?",
+   "stichworte": [
+    "alles verlieren",
+    "totalverlust",
+    "risiko"
+   ],
+   "antwort": "Dass viele Hundert Firmen gleichzeitig wertlos werden, ist sehr unwahrscheinlich. Große Verluste auf Zeit sind aber normal.",
+   "beispiel": "In der Finanzkrise ab 2008 verloren breite Aktienmärkte zeitweise rund die Hälfte."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist ein Sparplan?",
+   "stichworte": [
+    "sparplan",
+    "monatlich",
+    "regelmäßig"
+   ],
+   "antwort": "Du kaufst regelmäßig für einen festen Betrag. Bei hohen Kursen bekommst du weniger Anteile, bei niedrigen mehr.",
+   "beispiel": "25 € im Monat: Bei Kurs 50 € ein halber Anteil, bei Kurs 25 € ein ganzer."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist der Unterschied zwischen ETF und Aktie?",
+   "stichworte": [
+    "unterschied",
+    "aktie",
+    "etf oder"
+   ],
+   "antwort": "Eine Aktie ist ein Stück einer Firma. Ein ETF ist ein Korb mit vielen.",
+   "beispiel": "Limo-Aktie: hängt an einer Firma. Korb mit 500 Firmen: hängt am ganzen Markt."
+  }
+ ]
+}

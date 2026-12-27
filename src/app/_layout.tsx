@@ -23,7 +23,7 @@ function Seiten() {
       <Stack.Screen name="willkommen" options={{ animation: 'fade' }} />
       <Stack.Screen name="stadt" options={{ animation: 'fade' }} />
       <Stack.Screen name="lektion/[id]" options={{ gestureEnabled: false }} />
-      {['frag', 'pro', 'deko', 'einstellungen', 'quellen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
+      {['mehr', 'mythos', 'erfolge', 'missionen', 'rechner', 'lexikon', 'frag', 'pro', 'deko', 'einstellungen', 'quellen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
     </Stack>
   );
 }

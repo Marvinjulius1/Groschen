@@ -1,24 +1,46 @@
 {
   "viertel": [
-    { "id": "taschengeld", "name": "Taschengeld", "thema": "Konto, Karte, Sparen", "status": "gestaltet", "pro": false,
-      "gebaeude": [
-        { "id": "filiale", "name": "Bankfiliale", "thema": "Dein erstes Konto", "platz": [0, 0], "hoehe": 2.6, "form": "haus", "farbe": "blau", "lektion": "konto" },
-        { "id": "kiosk", "name": "Kartenkiosk", "thema": "Girocard und Kreditkarte", "platz": [0, 1], "hoehe": 1, "form": "laden", "farbe": "koralle", "lektion": "karte" },
-        { "id": "sparturm", "name": "Sparturm", "thema": "Sparen mit Ziel", "platz": [1, 0], "hoehe": 1.7, "form": "rund", "farbe": "gruen", "lektion": "sparen" },
-        { "id": "handyladen", "name": "Handyladen", "thema": "Abos und kleine Verträge", "platz": [2, 0], "hoehe": 1.2, "form": "haus", "farbe": "gelb", "lektion": "abo" },
-        { "id": "markthalle", "name": "Markthalle", "thema": "Mit Geld auskommen", "platz": [0, 2], "hoehe": 0.9, "form": "laden", "farbe": "gruen", "lektion": "budget" }
-      ] },
-    { "id": "gehalt", "name": "Erstes Gehalt", "thema": "Brutto, netto, Abzüge", "status": "gestaltet", "pro": false,
-      "gebaeude": [
-        { "id": "lohnbuero", "name": "Lohnbüro", "thema": "Deine Gehaltsabrechnung", "platz": [1, 1], "hoehe": 2, "form": "haus", "farbe": "gelb", "lektion": "gehaltsabrechnung" },
-        { "id": "klinik", "name": "Klinik", "thema": "Wofür Sozialversicherung da ist", "platz": [0, 0], "hoehe": 2.7, "form": "haus", "farbe": "koralle", "lektion": "sozialversicherung" },
-        { "id": "finanzamt", "name": "Finanzamt", "thema": "Lohnsteuer und Steuerklassen", "platz": [2, 0], "hoehe": 1.7, "form": "haus", "farbe": "blau", "lektion": "lohnsteuer" },
-        { "id": "vertragshaus", "name": "Vertragshaus", "thema": "Dein Arbeitsvertrag", "platz": [0, 2], "hoehe": 1.4, "form": "haus", "farbe": "blau", "lektion": "vertrag" },
-        { "id": "minijob", "name": "Café Nebenjob", "thema": "Minijob neben Schule und Ausbildung", "platz": [1, 0], "hoehe": 1, "form": "laden", "farbe": "gruen", "lektion": "minijob" }
-      ] },
-    { "id": "wohnung", "name": "Eigene Wohnung", "thema": "Miete, Verträge, Schufa", "status": "ausblick", "pro": false, "gebaeude": [] },
-    { "id": "bank", "name": "Bank von innen", "thema": "Zinsen, Kredite, Inflation", "status": "ausblick", "pro": false, "gebaeude": [] },
-    { "id": "boerse", "name": "Börse", "thema": "Aktien, ETFs, Risiko", "status": "ausblick", "pro": true, "gebaeude": [] },
-    { "id": "wirtschaft", "name": "Wirtschaft", "thema": "EZB, Konjunktur, Bilanzen", "status": "ausblick", "pro": true, "gebaeude": [] }
+    {"id": "taschengeld", "name": "Taschengeld", "thema": "Konto, Karte, Sparen", "pro": false, "gebaeude": [
+      {"id": "filiale", "name": "Bankfiliale", "thema": "Dein erstes Konto", "platz": [0, 0], "hoehe": 1.8, "form": "saeulen", "farbe": "blau", "lektion": "konto"},
+      {"id": "kiosk", "name": "Kartenkiosk", "thema": "Girocard und Kreditkarte", "platz": [0, 1], "hoehe": 1, "form": "laden", "farbe": "koralle", "lektion": "karte"},
+      {"id": "sparturm", "name": "Sparturm", "thema": "Sparen mit Ziel", "platz": [1, 0], "hoehe": 1.7, "form": "rund", "farbe": "gruen", "lektion": "sparen"},
+      {"id": "handyladen", "name": "Handyladen", "thema": "Abos und kleine Verträge", "platz": [2, 0], "hoehe": 1.0, "form": "giebel", "farbe": "gelb", "lektion": "abo"},
+      {"id": "markthalle", "name": "Markthalle", "thema": "Mit Geld auskommen", "platz": [0, 2], "hoehe": 0.9, "form": "laden", "farbe": "gruen", "lektion": "budget"}
+    ]},
+    {"id": "gehalt", "name": "Erstes Gehalt", "thema": "Brutto, netto, Abzüge", "pro": false, "gebaeude": [
+      {"id": "lohnbuero", "name": "Lohnbüro", "thema": "Deine Gehaltsabrechnung", "platz": [1, 1], "hoehe": 2, "form": "haus", "farbe": "gelb", "lektion": "gehaltsabrechnung"},
+      {"id": "klinik", "name": "Klinik", "thema": "Wofür Sozialversicherung da ist", "platz": [0, 0], "hoehe": 2.7, "form": "stufen", "farbe": "koralle", "lektion": "sozialversicherung"},
+      {"id": "finanzamt", "name": "Finanzamt", "thema": "Lohnsteuer und Steuerklassen", "platz": [2, 0], "hoehe": 1.7, "form": "haus", "farbe": "blau", "lektion": "lohnsteuer"},
+      {"id": "vertragshaus", "name": "Vertragshaus", "thema": "Dein Arbeitsvertrag", "platz": [0, 2], "hoehe": 1.1, "form": "giebel", "farbe": "blau", "lektion": "vertrag"},
+      {"id": "minijob", "name": "Café Nebenjob", "thema": "Minijob neben Schule und Ausbildung", "platz": [1, 0], "hoehe": 1, "form": "laden", "farbe": "gruen", "lektion": "minijob"}
+    ]},
+    {"id": "wohnung", "name": "Eigene Wohnung", "thema": "Miete, Verträge, Schufa", "pro": false, "gebaeude": [
+      {"id": "wohnhaus", "name": "Wohnhaus", "thema": "Warmmiete und Kaltmiete", "platz": [1, 0], "hoehe": 1.5, "form": "giebel", "farbe": "koralle", "lektion": "miete"},
+      {"id": "schluesseldienst", "name": "Schlüsselhaus", "thema": "Mietvertrag und Kaution", "platz": [2, 0], "hoehe": 1.1, "form": "giebel", "farbe": "gelb", "lektion": "mietvertrag"},
+      {"id": "auskunftei", "name": "Auskunftei", "thema": "Schufa und Score", "platz": [0, 0], "hoehe": 2.6, "form": "stufen", "farbe": "blau", "lektion": "schufa"},
+      {"id": "heizwerk", "name": "Heizwerk", "thema": "Nebenkosten verstehen", "platz": [0, 1], "hoehe": 1.5, "form": "rund", "farbe": "gruen", "lektion": "nebenkosten"},
+      {"id": "feuerwache", "name": "Feuerwache", "thema": "Welche Versicherung du brauchst", "platz": [0, 2], "hoehe": 1.0, "form": "laden", "farbe": "koralle", "lektion": "versicherung"}
+    ]},
+    {"id": "bank", "name": "Bank von innen", "thema": "Zinsen, Kredite, Inflation", "pro": false, "gebaeude": [
+      {"id": "zentrale", "name": "Bankhaus", "thema": "Wie Zinsen funktionieren", "platz": [0, 0], "hoehe": 1.9, "form": "saeulen", "farbe": "blau", "lektion": "zinsen"},
+      {"id": "zinsturm", "name": "Zinsturm", "thema": "Zinseszins", "platz": [1, 0], "hoehe": 3.0, "form": "stufen", "farbe": "gruen", "lektion": "zinseszins"},
+      {"id": "kreditbuero", "name": "Kreditbüro", "thema": "Kredite und Raten", "platz": [0, 1], "hoehe": 2.0, "form": "haus", "farbe": "gelb", "lektion": "kredit"},
+      {"id": "supermarkt", "name": "Supermarkt", "thema": "Inflation", "platz": [2, 0], "hoehe": 0.9, "form": "laden", "farbe": "koralle", "lektion": "inflation"},
+      {"id": "kaufhaus", "name": "Kaufhaus Später", "thema": "Dispo und Ratenkauf", "platz": [0, 2], "hoehe": 1.4, "form": "haus", "farbe": "rosa", "lektion": "dispo"}
+    ]},
+    {"id": "boerse", "name": "Börse", "thema": "Aktien, ETFs, Risiko", "pro": true, "gebaeude": [
+      {"id": "boersensaal", "name": "Börsensaal", "thema": "Was eine Aktie ist", "platz": [0, 0], "hoehe": 2.0, "form": "saeulen", "farbe": "gruen", "lektion": "aktie"},
+      {"id": "korbhalle", "name": "Korbhalle", "thema": "ETFs", "platz": [2, 0], "hoehe": 1.2, "form": "rund", "farbe": "gelb", "lektion": "etf"},
+      {"id": "wetterwarte", "name": "Wetterwarte", "thema": "Risiko und Schwankung", "platz": [1, 0], "hoehe": 2.9, "form": "stufen", "farbe": "blau", "lektion": "risiko"},
+      {"id": "anleihehaus", "name": "Anleihehaus", "thema": "Staatsanleihen", "platz": [0, 1], "hoehe": 2.3, "form": "haus", "farbe": "koralle", "lektion": "anleihe"},
+      {"id": "leuchtturm", "name": "Leuchtturm", "thema": "Anlagebetrug erkennen", "platz": [0, 2], "hoehe": 2.4, "form": "rund", "farbe": "rosa", "lektion": "anlagebetrug"}
+    ]},
+    {"id": "wirtschaft", "name": "Wirtschaft", "thema": "EZB, Konjunktur, Bilanzen", "pro": true, "gebaeude": [
+      {"id": "grossmarkt", "name": "Großmarkt", "thema": "Wie Preise entstehen", "platz": [2, 0], "hoehe": 1.0, "form": "laden", "farbe": "gruen", "lektion": "preise"},
+      {"id": "messehalle", "name": "Werft", "thema": "Konjunktur und BIP", "platz": [0, 2], "hoehe": 1.3, "form": "giebel", "farbe": "blau", "lektion": "konjunktur"},
+      {"id": "zentralbank", "name": "Zentralbank", "thema": "Die EZB", "platz": [0, 0], "hoehe": 3.6, "form": "stufen", "farbe": "blau", "lektion": "ezb"},
+      {"id": "kontorhaus", "name": "Kontorhaus", "thema": "Bilanzen lesen", "platz": [0, 1], "hoehe": 2.2, "form": "haus", "farbe": "koralle", "lektion": "bilanz"},
+      {"id": "gruenderhaus", "name": "Gründerhaus", "thema": "Eine Firma starten", "platz": [1, 0], "hoehe": 1.7, "form": "giebel", "farbe": "gelb", "lektion": "gruenden"}
+    ]}
   ]
 }

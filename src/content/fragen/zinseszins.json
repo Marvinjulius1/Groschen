@@ -1,0 +1,55 @@
+{
+ "lektion": "zinseszins",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie rechne ich Zinseszins aus?",
+   "stichworte": [
+    "ausrechnen",
+    "formel",
+    "berechnen"
+   ],
+   "antwort": "Startgeld mal (1 plus Zinssatz), und das für jedes Jahr noch einmal.",
+   "beispiel": "1.000 € zu 5 % über 3 Jahre: 1.000 mal 1,05 mal 1,05 mal 1,05 sind 1.157,63 €."
+  },
+  {
+   "id": "a2",
+   "frage": "Bekomme ich wirklich 5 %?",
+   "stichworte": [
+    "5 prozent",
+    "wirklich",
+    "realistisch"
+   ],
+   "antwort": "Garantiert nicht. Die 5 % sind nur ein Rechenbeispiel. Höhere Erträge gibt es nur mit höherem Risiko.",
+   "beispiel": "Tagesgeld bringt meist weniger, ist dafür sicher und schwankt nicht im Wert."
+  },
+  {
+   "id": "a3",
+   "frage": "Bin ich mit 25 schon zu spät dran?",
+   "stichworte": [
+    "zu spät",
+    "alter",
+    "spät"
+   ],
+   "antwort": "Nein. Bis zur Rente sind es noch gut 40 Jahre. Der beste Moment war gestern, der zweitbeste ist heute.",
+   "beispiel": "50 € im Monat ab 25 sind bis 67 schon 25.200 € Einzahlung, ganz ohne Zinsen."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist die 72er-Regel?",
+   "stichworte": [
+    "72",
+    "verdoppeln",
+    "regel"
+   ],
+   "antwort": "Teile 72 durch den Zinssatz. Das Ergebnis sind ungefähr die Jahre, bis sich Geld verdoppelt.",
+   "beispiel": "Bei 4 %: 72 geteilt durch 4 sind 18 Jahre."
+  }
+ ]
+}

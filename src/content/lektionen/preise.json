@@ -1,0 +1,558 @@
+{
+ "id": "preise",
+ "titel": "Wer macht eigentlich die Preise?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Preise entstehen, wo Angebot und Nachfrage sich treffen.",
+  "Knappes, das viele wollen, wird teurer.",
+  "Gibt es nur einen Anbieter, fehlt der Druck, günstig zu sein."
+ ],
+ "begriffe": [
+  {
+   "name": "Angebot",
+   "text": "Wie viel von etwas verkauft werden soll."
+  },
+  {
+   "name": "Nachfrage",
+   "text": "Wie viel von etwas gekauft werden soll."
+  },
+  {
+   "name": "Monopol",
+   "text": "Es gibt nur einen Anbieter. Der hat viel Macht über den Preis."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Konzertticket: 60 €.",
+   "text": "Zwei Stunden später im Netz: 240 €. Gleiche Bühne, gleicher Platz.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Und bei der Band, die keiner kennt?",
+   "text": "5 € am Eingang, inklusive Getränk.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Unbekannt",
+      "betrag": 5,
+      "text": "5 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Star",
+      "betrag": 240,
+      "text": "240 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Angebot trifft Nachfrage.",
+   "text": "Viele wollen etwas, wenig ist da: Der Preis steigt. Viel ist da, wenige wollen es: Der Preis fällt.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Viele wollen es",
+      "Preis steigt"
+     ],
+     [
+      "Wenige wollen es",
+      "Preis fällt"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Der Preis ist ein Signal.",
+   "text": "Hohe Preise locken neue Anbieter an. Dann gibt es mehr, und der Preis kann wieder sinken.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Preis steigt",
+     "Neue Anbieter kommen",
+     "Mehr Angebot",
+     "Preis sinkt"
+    ]
+   }
+  },
+  {
+   "titel": "Manches kaufen wir immer.",
+   "text": "Steigt der Preis für Heizung, heizt du trotzdem. Steigt er für Kinopopcorn, lässt du es vielleicht.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Heizung",
+      "kaum weniger"
+     ],
+     [
+      "Popcorn",
+      "deutlich weniger"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Wettbewerb schützt dich.",
+   "text": "Drei Eisdielen in einer Straße müssen sich anstrengen. Eine allein nicht.",
+   "figur": "froh"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Alle wollen denselben Sneaker, es gibt nur 500 Paar. Was passiert mit dem Preis?",
+   "antworten": [
+    {
+     "text": "Er steigt",
+     "richtig": true,
+     "warum": "Viele wollen etwas Knappes. Wer mehr zahlt, bekommt es."
+    },
+    {
+     "text": "Er fällt",
+     "warum": "Bei großer Nachfrage und wenig Angebot steigt er."
+    },
+    {
+     "text": "Er wird ausgewürfelt",
+     "warum": "Wäre fairer als manches. Er steigt."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Knapp und begehrt",
+    "satz": "Hohe Nachfrage bei wenig Angebot lässt den Preis ___.",
+    "woerter": [
+     "steigen",
+     "fallen",
+     "frieren"
+    ],
+    "richtig": "steigen",
+    "warum": "Genau deshalb machen manche Marken absichtlich wenig."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Was passiert mit dem Preis?",
+   "paare": [
+    [
+     "Gute Apfelernte",
+     "Äpfel werden günstiger"
+    ],
+    [
+     "Frost zerstört Blüten",
+     "Äpfel werden teurer"
+    ],
+    [
+     "Alle wollen plötzlich Apfelsaft",
+     "Nachfrage treibt den Preis"
+    ]
+   ],
+   "warum": "Erst fragen: Hat sich das Angebot geändert oder die Nachfrage?",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Eine riesige Erdbeerernte. Was siehst du im Supermarkt?",
+    "antworten": [
+     {
+      "text": "Günstigere Erdbeeren",
+      "richtig": true,
+      "warum": "Mehr Angebot drückt den Preis."
+     },
+     {
+      "text": "Teurere Erdbeeren",
+      "warum": "Mehr Angebot macht sie eher günstiger."
+     },
+     {
+      "text": "Keine Erdbeeren",
+      "warum": "Eher Berge davon. Der Preis sinkt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Warum kostet Wasser am Flughafen 4 €?",
+   "antworten": [
+    {
+     "text": "Weil es dort kaum Alternativen gibt",
+     "richtig": true,
+     "warum": "Wenig Wettbewerb, viel Durst."
+    },
+    {
+     "text": "Weil es weiter gereist ist",
+     "warum": "Selten. Es gibt dort nur kaum Alternativen."
+    },
+    {
+     "text": "Weil Fliegen teuer ist",
+     "warum": "Das hat damit wenig zu tun. Es fehlen die Alternativen."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Ohne Konkurrenz",
+    "satz": "Gibt es nur einen einzigen Anbieter, heißt das ___.",
+    "woerter": [
+     "Monopol",
+     "Monolog",
+     "Monokini"
+    ],
+    "richtig": "Monopol",
+    "warum": "In Deutschland achtet das Bundeskartellamt auf fairen Wettbewerb."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Wie reagiert der Markt auf einen Trend?",
+   "reihenfolge": [
+    "Alle wollen Bubble Tea",
+    "Preise steigen",
+    "Neue Läden eröffnen",
+    "Preise beruhigen sich"
+   ],
+   "warum": "Und wenn der Trend vorbei ist, schließen einige wieder.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Die Preise für E-Bikes sind hoch, viele Firmen verdienen gut. Was passiert als Nächstes?",
+    "antworten": [
+     {
+      "text": "Neue Anbieter steigen ein",
+      "richtig": true,
+      "warum": "Hohe Preise sind eine Einladung."
+     },
+     {
+      "text": "Alle hören auf",
+      "warum": "Bei guten Gewinnen eher nicht. Neue steigen ein."
+     },
+     {
+      "text": "Der Staat schenkt allen ein Rad",
+      "warum": "Darauf würde ich nicht warten. Neue Anbieter steigen ein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "rechnung",
+   "frage": "Pizza wird 10 % teurer. Was verdient der Laden jetzt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Früher",
+     "100 Pizzen zu 10 €"
+    ],
+    [
+     "Jetzt",
+     "80 Pizzen zu 11 €"
+    ]
+   ],
+   "ergebnis": 880,
+   "einheit": "€",
+   "formel": "80*11",
+   "tipp": "Neue Menge mal neuer Preis.",
+   "warum": "80 mal 11 € sind 880 €. Vorher waren es 1.000 €. Teurer heißt nicht immer mehr Einnahmen.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Vorher 50 Eis zu 2 €, jetzt 45 Eis zu 2,40 €. Was nimmt der Laden ein?",
+    "antworten": [
+     {
+      "text": "108 € statt 100 €",
+      "richtig": true,
+      "warum": "Hier hat sich die Erhöhung gelohnt."
+     },
+     {
+      "text": "90 € statt 100 €",
+      "warum": "Das wäre ohne neuen Preis. Es sind 108 €."
+     },
+     {
+      "text": "120 € statt 100 €",
+      "warum": "Das wären noch 50 Eis. Es sind 108 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Bei welchem Produkt kaufst du trotz Preisplus fast genauso viel?",
+   "antworten": [
+    {
+     "text": "Heizung im Winter",
+     "richtig": true,
+     "warum": "Darauf kannst du schwer verzichten."
+    },
+    {
+     "text": "Kinopopcorn",
+     "warum": "Das lässt du eher weg. Heizung brauchst du."
+    },
+    {
+     "text": "Handyhüllen",
+     "warum": "Die können warten. Heizung brauchst du."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Unverzichtbar",
+    "satz": "Bei Dingen, die du dringend brauchst, reagiert die Nachfrage auf Preise nur ___.",
+    "woerter": [
+     "schwach",
+     "stark",
+     "beleidigt"
+    ],
+    "richtig": "schwach",
+    "warum": "Darum treffen teure Energie und Mieten so hart."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Der Staat verbietet Mieten über 5 € pro m². Was könnte passieren?",
+   "antworten": [
+    {
+     "text": "Mieten sinken, aber weniger Wohnungen werden angeboten",
+     "richtig": true,
+     "warum": "Preisgrenzen helfen manchen und haben oft Nebenwirkungen. Darüber wird viel gestritten."
+    },
+    {
+     "text": "Es gibt sofort mehr Wohnungen",
+     "warum": "Eher nicht. Bauen lohnt sich dann weniger."
+    },
+    {
+     "text": "Gar nichts",
+     "warum": "Doch: Mieten sinken, und das Angebot kann schrumpfen."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Nebenwirkung",
+    "satz": "Zu niedrige Höchstpreise können dazu führen, dass das ___ sinkt.",
+    "woerter": [
+     "Angebot",
+     "Wetter",
+     "Interesse"
+    ],
+    "richtig": "Angebot",
+    "warum": "Wie stark, darüber streiten Fachleute."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "zuordnen",
+   "frage": "Wer verschiebt was?",
+   "paare": [
+    [
+     "Neue Fabrik",
+     "Mehr Angebot"
+    ],
+    [
+     "Viraler Trend",
+     "Mehr Nachfrage"
+    ],
+    [
+     "Streik im Hafen",
+     "Weniger Angebot"
+    ]
+   ],
+   "warum": "Überleg immer, welche Seite sich bewegt.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Ein Video macht eine Schokolade weltberühmt. Was ändert sich?",
+    "antworten": [
+     {
+      "text": "Die Nachfrage",
+      "richtig": true,
+      "warum": "Alle wollen sie. Bis mehr produziert wird, steigt der Preis."
+     },
+     {
+      "text": "Das Angebot",
+      "warum": "Das kommt später. Zuerst steigt die Nachfrage."
+     },
+     {
+      "text": "Der Geschmack",
+      "warum": "Der bleibt gleich. Es ändert sich die Nachfrage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "rechnung",
+   "frage": "Gewinn pro Stück: Was bleibt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Verkaufspreis",
+     "25 €"
+    ],
+    [
+     "Kosten",
+     "− 17 €"
+    ]
+   ],
+   "ergebnis": 8,
+   "einheit": "€",
+   "formel": "25-17",
+   "tipp": "Preis minus Kosten.",
+   "warum": "8 € pro Stück. Davon müssen noch Miete und Werbung bezahlt werden.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Ein T-Shirt kostet in der Herstellung 6 € und wird für 20 € verkauft. Was bleibt pro Stück?",
+    "antworten": [
+     {
+      "text": "14 €",
+      "richtig": true,
+      "warum": "Davon gehen noch Laden, Personal und Steuern ab."
+     },
+     {
+      "text": "26 €",
+      "warum": "Hier wurde addiert. Es bleiben 14 €."
+     },
+     {
+      "text": "20 €",
+      "warum": "Das ist der Preis. Nach den Kosten bleiben 14 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Warum gibt es das Bundeskartellamt?",
+   "antworten": [
+    {
+     "text": "Damit Firmen keine Preise absprechen",
+     "richtig": true,
+     "warum": "Absprachen schaden allen, die einkaufen."
+    },
+    {
+     "text": "Damit Karten gleich groß sind",
+     "warum": "Der Name täuscht. Es verhindert Preisabsprachen."
+    },
+    {
+     "text": "Damit alles gleich viel kostet",
+     "warum": "Gerade nicht. Es soll echten Wettbewerb geben."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Verbotene Absprache",
+    "satz": "Sprechen Firmen heimlich Preise ab, bilden sie ein ___.",
+    "woerter": [
+     "Kartell",
+     "Quartett",
+     "Komitee"
+    ],
+    "richtig": "Kartell",
+    "warum": "Das kann sehr hohe Bußgelder kosten."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Ein Ticketshop ändert Preise alle paar Minuten. Wie heißt das?",
+   "antworten": [
+    {
+     "text": "Dynamische Preise",
+     "richtig": true,
+     "warum": "Der Preis folgt der Nachfrage in Echtzeit, wie bei Flügen."
+    },
+    {
+     "text": "Betrug",
+     "warum": "Erlaubt ist es meistens. Es heißt dynamische Preise."
+    },
+    {
+     "text": "Inflation",
+     "warum": "Die betrifft den Durchschnitt aller Preise. Hier sind es dynamische Preise."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "In Echtzeit",
+    "satz": "Passt sich der Preis ständig der Nachfrage an, heißt er ___.",
+    "woerter": [
+     "dynamisch",
+     "akrobatisch",
+     "statisch"
+    ],
+    "richtig": "dynamisch",
+    "warum": "Vergleichen und ein anderer Zeitpunkt können sich lohnen."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Ab wie vielen Bechern deckt dein Limo-Stand die Kosten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Fixe Kosten",
+     "60 €"
+    ],
+    [
+     "Preis pro Becher",
+     "2 €"
+    ],
+    [
+     "Zutaten pro Becher",
+     "0,50 €"
+    ]
+   ],
+   "ergebnis": 40,
+   "einheit": "Stück",
+   "formel": "60/(2-0.5)",
+   "tipp": "Fixe Kosten geteilt durch das, was pro Becher bleibt.",
+   "warum": "Pro Becher bleiben 1,50 €. 60 geteilt durch 1,50 sind 40 Becher. Ab dem 41. machst du Gewinn.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Fixe Kosten 100 €, pro Stück bleiben 5 €. Wann bist du bei null?",
+    "antworten": [
+     {
+      "text": "Nach 20 Stück",
+      "richtig": true,
+      "warum": "100 geteilt durch 5."
+     },
+     {
+      "text": "Nach 5 Stück",
+      "warum": "Dann sind erst 25 € gedeckt. Es braucht 20 Stück."
+     },
+     {
+      "text": "Nach 100 Stück",
+      "warum": "Da hast du schon 400 € Gewinn. Bei null bist du nach 20."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Vergleich ein Produkt in drei Läden. Woran könnte der Unterschied liegen?"
+}

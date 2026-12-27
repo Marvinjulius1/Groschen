@@ -1,0 +1,54 @@
+{
+ "lektion": "bilanz",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist der Unterschied zwischen Bilanz und GuV?",
+   "stichworte": [
+    "guv",
+    "unterschied",
+    "gewinn und verlust"
+   ],
+   "antwort": "Die Bilanz ist ein Foto vom Stichtag. Die GuV, also Gewinn-und-Verlust-Rechnung, ist der Film vom ganzen Jahr.",
+   "beispiel": "Bilanz: 5.000 € auf der Bank am 31.12. GuV: 8.000 € Gewinn im Jahr."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist ein Cashflow?",
+   "stichworte": [
+    "cashflow",
+    "geldfluss"
+   ],
+   "antwort": "Der Strom von echtem Geld rein und raus. Er zeigt, ob eine Firma ihre Rechnungen zahlen kann.",
+   "beispiel": "Gewinn 8.000 €, aber 10.000 € noch nicht bezahlt: Der Cashflow ist trotzdem mies."
+  },
+  {
+   "id": "a3",
+   "frage": "Wo finde ich echte Bilanzen?",
+   "stichworte": [
+    "wo",
+    "echte bilanz",
+    "unternehmensregister"
+   ],
+   "antwort": "Im Unternehmensregister sind viele Jahresabschlüsse kostenlos zu sehen. Große Firmen stellen sie auch auf ihre Website.",
+   "beispiel": "Such mal deinen Ausbildungsbetrieb, falls er eine GmbH ist."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist Insolvenz?",
+   "stichworte": [
+    "insolvenz",
+    "pleite",
+    "konkurs"
+   ],
+   "antwort": "Eine Firma kann ihre Rechnungen nicht mehr bezahlen oder hat zu viele Schulden. Dann übernimmt ein geregeltes Verfahren.",
+   "beispiel": "Manchmal wird die Firma gerettet, manchmal wird verkauft, was da ist."
+  }
+ ]
+}

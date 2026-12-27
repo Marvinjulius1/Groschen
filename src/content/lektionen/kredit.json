@@ -1,0 +1,568 @@
+{
+ "id": "kredit",
+ "titel": "Geld leihen, ohne reinzufallen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Die Gesamtsumme zeigt, was ein Kredit wirklich kostet.",
+  "Kleine Rate heißt lange Laufzeit und meistens mehr Zinsen.",
+  "Vergleiche immer den effektiven Jahreszins."
+ ],
+ "begriffe": [
+  {
+   "name": "Kredit",
+   "text": "Geliehenes Geld, das du mit Zinsen zurückzahlst."
+  },
+  {
+   "name": "Tilgung",
+   "text": "Der Teil deiner Rate, der die Schuld wirklich kleiner macht."
+  },
+  {
+   "name": "Effektiver Jahreszins",
+   "text": "Der Zinssatz mit den meisten Pflichtkosten. Gut zum Vergleichen."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Dein altes Auto gibt auf.",
+   "text": "Ohne kommst du nicht zur Frühschicht. Ein gebrauchtes kostet 4.000 €.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "\"Nur 79 € im Monat!\"",
+   "text": "Klingt machbar. Aber wie lange eigentlich?",
+   "figur": "frech",
+   "bild": {
+    "art": "zahl",
+    "wert": "79 €",
+    "text": "im Monat. Und was steht im Kleingedruckten?",
+    "farbe": "koralle"
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Eine Rate hat zwei Teile.",
+   "text": "Ein Teil sind Zinsen für die Bank. Der andere heißt Tilgung und macht deine Schuld kleiner.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Tilgung",
+      "betrag": 56,
+      "text": "56 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Zins",
+      "betrag": 23,
+      "text": "23 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Kleine Rate, lange Leitung.",
+   "text": "Je kleiner die Rate, desto länger zahlst du. Und desto mehr Zinsen kommen zusammen.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "24 Monate zu 178 €",
+      "4.272 €"
+     ],
+     [
+      "60 Monate zu 79 €",
+      "4.740 €"
+     ]
+    ],
+    "hell": [
+     "60 Monate zu 79 €"
+    ]
+   }
+  },
+  {
+   "titel": "Vergleiche den Effektivzins.",
+   "text": "Darin stecken die Zinsen und die meisten Pflichtkosten. Zwei Angebote, eine Zahl.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Angebot A",
+      "6,9 % effektiv"
+     ],
+     [
+      "Angebot B",
+      "5,4 % effektiv"
+     ]
+    ],
+    "hell": [
+     "Angebot B"
+    ]
+   }
+  },
+  {
+   "titel": "Frag dich vorher drei Dinge.",
+   "text": "Brauche ich das wirklich? Passt die Rate auch in einem schlechten Monat? Hält die Sache länger als der Kredit?",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Was kostet der Kredit insgesamt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Rate",
+     "79 € im Monat"
+    ],
+    [
+     "Laufzeit",
+     "60 Monate"
+    ]
+   ],
+   "ergebnis": 4740,
+   "einheit": "€",
+   "formel": "79*60",
+   "tipp": "Rate mal Monate.",
+   "warum": "79 € mal 60 sind 4.740 €. Für ein Auto, das 4.000 € kostet.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "100 € Rate, 36 Monate. Was zahlst du insgesamt?",
+    "antworten": [
+     {
+      "text": "3.600 €",
+      "richtig": true,
+      "warum": "100 € mal 36 sind 3.600 €."
+     },
+     {
+      "text": "136 €",
+      "warum": "Hier wurde addiert. Richtig sind 3.600 €."
+     },
+     {
+      "text": "1.200 €",
+      "warum": "Das ist ein Jahr. In 36 Monaten sind es 3.600 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Und wie viel davon sind Zinsen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Gesamt gezahlt",
+     "4.740 €"
+    ],
+    [
+     "Geliehen",
+     "− 4.000 €"
+    ]
+   ],
+   "ergebnis": 740,
+   "einheit": "€",
+   "formel": "4740-4000",
+   "tipp": "Gezahlt minus geliehen.",
+   "warum": "740 € kostet es dich, das Geld früher zu haben.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Du leihst 2.000 € und zahlst insgesamt 2.180 €. Wie hoch sind die Zinskosten?",
+    "antworten": [
+     {
+      "text": "180 €",
+      "richtig": true,
+      "warum": "Gezahlt minus geliehen."
+     },
+     {
+      "text": "2.180 €",
+      "warum": "Das ist alles zusammen. Die Zinsen sind 180 €."
+     },
+     {
+      "text": "90 €",
+      "warum": "Das ist die Hälfte. Es sind 180 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Was passiert, wenn du die Rate kleiner machst?",
+   "antworten": [
+    {
+     "text": "Der Kredit läuft länger und kostet mehr Zinsen",
+     "richtig": true,
+     "warum": "Entspannter im Monat, teurer insgesamt."
+    },
+    {
+     "text": "Der Kredit wird billiger",
+     "warum": "Pro Monat ja, insgesamt nicht. Du zahlst länger Zinsen."
+    },
+    {
+     "text": "Die Bank schenkt mir Zeit",
+     "warum": "Zeit kostet hier Zinsen. Insgesamt wird es teurer."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Kleine Rate",
+    "satz": "Eine kleinere Rate bedeutet eine ___ Laufzeit.",
+    "woerter": [
+     "längere",
+     "kürzere",
+     "lustigere"
+    ],
+    "richtig": "längere",
+    "warum": "Und damit meistens mehr Zinsen."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Mit welcher Zahl vergleichst du zwei Kredite?",
+   "antworten": [
+    {
+     "text": "Effektiver Jahreszins",
+     "richtig": true,
+     "warum": "Er enthält auch die meisten Pflichtkosten."
+    },
+    {
+     "text": "Die Rate",
+     "warum": "Die sieht klein aus, wenn der Kredit lange läuft. Nimm den Effektivzins."
+    },
+    {
+     "text": "Die Größe der Werbung",
+     "warum": "Eher ein Warnzeichen. Nimm den effektiven Jahreszins."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Fair vergleichen",
+    "satz": "Kredite vergleichst du mit dem ___ Jahreszins.",
+    "woerter": [
+     "effektiven",
+     "defekten",
+     "festlichen"
+    ],
+    "richtig": "effektiven",
+    "warum": "Bei gleicher Laufzeit gewinnt der niedrigere."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "zuordnen",
+   "frage": "Was ist was?",
+   "paare": [
+    [
+     "Tilgung",
+     "Macht die Schuld kleiner"
+    ],
+    [
+     "Zins",
+     "Preis fürs Leihen"
+    ],
+    [
+     "Laufzeit",
+     "So lange zahlst du"
+    ]
+   ],
+   "warum": "Tilgung ist der Teil, der dich dem Ende näher bringt.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Welcher Teil der Rate macht deine Schuld kleiner?",
+    "antworten": [
+     {
+      "text": "Die Tilgung",
+      "richtig": true,
+      "warum": "Die Zinsen gehen an die Bank."
+     },
+     {
+      "text": "Die Zinsen",
+      "warum": "Die sind der Preis. Kleiner wird die Schuld durch die Tilgung."
+     },
+     {
+      "text": "Beide gleich",
+      "warum": "Nur die Tilgung. Die Zinsen gehen an die Bank."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Bevor du unterschreibst",
+   "reihenfolge": [
+    "Prüfen, ob ich es brauche",
+    "Rate ins Budget einrechnen",
+    "Angebote vergleichen",
+    "Vertrag lesen"
+   ],
+   "warum": "Wer beim ersten Schritt ehrlich ist, spart sich oft den Rest.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Wofür passt ein Kredit am ehesten?",
+    "antworten": [
+     {
+      "text": "Für ein Auto, das ich für den Job brauche",
+      "richtig": true,
+      "warum": "Es hilft dir beim Geldverdienen und hält hoffentlich länger als der Kredit."
+     },
+     {
+      "text": "Für einen Partyurlaub",
+      "warum": "Der ist nach einer Woche vorbei, die Raten nicht."
+     },
+     {
+      "text": "Für alte Schulden ohne Plan",
+      "warum": "Mit Plan kann Umschulden helfen. Ohne Plan wird es oft schlimmer."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Passt die Rate? Was bleibt frei?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Netto",
+     "1.400 €"
+    ],
+    [
+     "Fixkosten",
+     "− 900 €"
+    ],
+    [
+     "Neue Rate",
+     "− 180 €"
+    ]
+   ],
+   "ergebnis": 320,
+   "einheit": "€",
+   "formel": "1400-900-180",
+   "tipp": "Zieh beides ab.",
+   "warum": "Es bleiben 320 € für Essen, Freizeit und Sparen. Das ist knapp. Rechne auch mit einem schlechten Monat.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Frei sind 400 € im Monat, davon gehen 250 € Kreditrate ab. Was bleibt?",
+    "antworten": [
+     {
+      "text": "150 €",
+      "richtig": true,
+      "warum": "400 € minus 250 € sind 150 €. Für einen Monat sehr knapp."
+     },
+     {
+      "text": "650 €",
+      "warum": "Hier wurde addiert. Es bleiben 150 €."
+     },
+     {
+      "text": "250 €",
+      "warum": "Das ist die Rate. Es bleiben 150 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "\"0 % Finanzierung!\" Worauf achtest du?",
+   "antworten": [
+    {
+     "text": "Preis, Laufzeit und Zusatzkosten",
+     "richtig": true,
+     "warum": "Manchmal ist der Preis höher oder eine Versicherung steckt drin. Und die Raten bleiben Schulden."
+    },
+    {
+     "text": "Auf gar nichts, ist ja gratis",
+     "warum": "Schau auf Preis und Zusatzkosten. Und die Raten bleiben Schulden."
+    },
+    {
+     "text": "Auf die Schriftgröße der 0",
+     "warum": "Die ist riesig. Schau lieber auf Preis und Zusatzkosten."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Null Prozent",
+    "satz": "Auch bei 0 % hast du nach dem Kauf ___.",
+    "woerter": [
+     "Schulden",
+     "Rabatt",
+     "Zinsen"
+    ],
+    "richtig": "Schulden",
+    "warum": "Die Raten müssen trotzdem jeden Monat ins Budget passen."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Du kannst eine Rate nicht zahlen. Was machst du?",
+   "antworten": [
+    {
+     "text": "Sofort mit der Bank sprechen",
+     "richtig": true,
+     "warum": "Vor dem Termin geht oft mehr als danach, zum Beispiel eine Ratenpause."
+    },
+    {
+     "text": "Abwarten",
+     "warum": "Dann kommen Mahnungen und Kosten. Sprich früh mit der Bank."
+    },
+    {
+     "text": "Einen neuen Kredit aufnehmen",
+     "warum": "So beginnt oft eine Schuldenspirale. Sprich erst mit der Bank."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Früh reden",
+    "satz": "Wird eine Rate eng, sprichst du ___ mit der Bank.",
+    "woerter": [
+     "vor dem Termin",
+     "nach der dritten Mahnung",
+     "nie"
+    ],
+    "richtig": "vor dem Termin",
+    "warum": "Kostenlose Hilfe gibt es auch bei Schuldnerberatungen."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Welcher Kredit wofür?",
+   "paare": [
+    [
+     "Dispo",
+     "Kurz und klein"
+    ],
+    [
+     "Ratenkredit",
+     "Auto oder Möbel"
+    ],
+    [
+     "Baufinanzierung",
+     "Haus oder Wohnung"
+    ]
+   ],
+   "warum": "Je größer und länger, desto genauer wird geprüft.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Was dient bei einer Baufinanzierung meist als Sicherheit?",
+    "antworten": [
+     {
+      "text": "Das Haus oder die Wohnung",
+      "richtig": true,
+      "warum": "Zahlt jemand dauerhaft nicht, kann die Bank die Immobilie verkaufen lassen."
+     },
+     {
+      "text": "Ein Versprechen",
+      "warum": "Schön, aber der Bank reicht das nicht. Sicherheit ist die Immobilie."
+     },
+     {
+      "text": "Das Auto der Nachbarn",
+      "warum": "Die wären dagegen. Sicherheit ist die Immobilie."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Der erste Monat: Wie viel von der Rate sind Zinsen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Offene Schuld",
+     "6.000 €"
+    ],
+    [
+     "Zinssatz",
+     "6 % im Jahr"
+    ]
+   ],
+   "ergebnis": 30,
+   "einheit": "€",
+   "formel": "6000*0.06/12",
+   "tipp": "Erst fürs Jahr, dann durch 12.",
+   "warum": "6 % von 6.000 € sind 360 € im Jahr, also 30 € im ersten Monat. Mit jeder Tilgung wird es weniger.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "3.000 € Schuld zu 8 % im Jahr. Zinsen im ersten Monat?",
+    "antworten": [
+     {
+      "text": "20 €",
+      "richtig": true,
+      "warum": "240 € im Jahr geteilt durch 12."
+     },
+     {
+      "text": "240 €",
+      "warum": "Das ist das ganze Jahr. Im Monat sind es 20 €."
+     },
+     {
+      "text": "24 €",
+      "warum": "Das wäre durch 10 geteilt. Ein Jahr hat 12 Monate: 20 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Warum sinkt der Zinsanteil bei gleicher Rate mit der Zeit?",
+   "antworten": [
+    {
+     "text": "Weil die Restschuld kleiner wird",
+     "richtig": true,
+     "warum": "Zinsen gibt es nur auf das, was noch offen ist. Der Rest der Rate tilgt."
+    },
+    {
+     "text": "Weil die Bank müde wird",
+     "warum": "Banken schlafen selten. Die Restschuld wird einfach kleiner."
+    },
+    {
+     "text": "Weil die Rate sinkt",
+     "warum": "Die bleibt gleich. Aber die Restschuld wird kleiner."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Immer weniger Zins",
+    "satz": "Zinsen zahlst du nur auf die ___.",
+    "woerter": [
+     "Restschuld",
+     "Vergangenheit",
+     "Kaufpreis-Quittung"
+    ],
+    "richtig": "Restschuld",
+    "warum": "Deshalb tilgst du am Ende viel schneller als am Anfang."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Kreditangebote, vereinfacht gerechnet.",
+ "mission": "Such ein Ratenangebot im Netz und rechne aus, was es insgesamt kostet."
+}

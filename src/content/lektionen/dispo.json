@@ -1,0 +1,581 @@
+{
+ "id": "dispo",
+ "titel": "Jetzt kaufen, später seufzen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [],
+ "gelernt": [
+  "Der Dispo ist bequem, schnell und meistens teuer.",
+  "\"Später bezahlen\" bleibt eine Schuld, auch ohne Zinsen.",
+  "Aus dem Minus kommst du mit Plan, nicht mit Schuldgefühl."
+ ],
+ "begriffe": [
+  {
+   "name": "Dispo",
+   "text": "Du darfst dein Konto bis zu einer Grenze ins Minus ziehen. Dafür zahlst du Zinsen."
+  },
+  {
+   "name": "Ratenkauf",
+   "text": "Du zahlst einen Einkauf in Teilen. Oft ist das ein Kredit."
+  },
+  {
+   "name": "Umschulden",
+   "text": "Einen teuren Kredit durch einen günstigeren ersetzen."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Kontostand: − 240 €.",
+   "text": "Und bis zum Gehalt sind es noch zehn Tage.",
+   "figur": "denkt",
+   "bild": {
+    "art": "konto",
+    "betrag": "− 240 €",
+    "von": "Hinweis der Bank"
+   }
+  },
+  {
+   "titel": "Die Karte geht trotzdem noch.",
+   "text": "Praktisch? Ja. Kostenlos? Nein.",
+   "figur": "frech"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Dispo heißt: Minus mit Erlaubnis.",
+   "text": "Deine Bank lässt dich bis zu einer Grenze ins Minus. Dafür nimmt sie Zinsen, jeden Tag.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Dein Geld",
+      "betrag": 1,
+      "text": "0 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Dispo",
+      "betrag": 2,
+      "text": "bis − 500 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Er gehört zu den teuren Krediten.",
+   "text": "Oft liegt der Zinssatz im zweistelligen Bereich. Für ein paar Tage okay, für Monate nicht.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "11 %",
+    "text": "angenommener Dispozins im Jahr",
+    "farbe": "koralle"
+   }
+  },
+  {
+   "titel": "\"Bezahl in 30 Tagen\" ist auch Minus.",
+   "text": "Es steht nur nicht auf dem Konto. Drei solche Käufe, und du verlierst leicht den Überblick.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Hose",
+      "49 € in 12 Tagen"
+     ],
+     [
+      "Kopfhörer",
+      "89 € in 20 Tagen"
+     ],
+     [
+      "Geschenk",
+      "35 € in 25 Tagen"
+     ],
+     [
+      "Offen",
+      "173 €"
+     ]
+    ],
+    "hell": [
+     "Offen"
+    ]
+   }
+  },
+  {
+   "titel": "So kommst du raus.",
+   "text": "Schreib auf, was offen ist. Zahl das Teuerste zuerst ab. Danach baust du einen kleinen Puffer auf.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Liste machen",
+     "Teuerstes zuerst",
+     "Puffer aufbauen"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "rechnung",
+   "frage": "Was kostet der Dispo in einem Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Im Minus",
+     "500 €"
+    ],
+    [
+     "Zinssatz",
+     "11 %"
+    ]
+   ],
+   "ergebnis": 55,
+   "einheit": "€",
+   "formel": "500*0.11",
+   "tipp": "10 % sind 50 €.",
+   "warum": "11 % von 500 € sind 55 €. Nur dafür, dass es im Minus ist.",
+   "nochmal": {
+    "id": "f1b",
+    "art": "auswahl",
+    "frage": "Ein ganzes Jahr mit 1.000 € im Dispo zu 12 %. Kosten?",
+    "antworten": [
+     {
+      "text": "120 €",
+      "richtig": true,
+      "warum": "12 % von 1.000 € sind 120 €."
+     },
+     {
+      "text": "12 €",
+      "warum": "Das wäre 1,2 %. Richtig sind 120 €."
+     },
+     {
+      "text": "1.120 €",
+      "warum": "Das ist die Schuld mit Zinsen. Die Kosten sind 120 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Wofür ist der Dispo gedacht?",
+   "antworten": [
+    {
+     "text": "Für ein paar Tage Engpass",
+     "richtig": true,
+     "warum": "Zum Beispiel, wenn das Gehalt zwei Tage später kommt."
+    },
+    {
+     "text": "Für den Urlaub",
+     "warum": "Der wird dadurch deutlich teurer. Der Dispo ist für ein paar Tage gedacht."
+    },
+    {
+     "text": "Als zweites Gehalt",
+     "warum": "Er ist geliehenes Geld mit hohen Zinsen, kein Einkommen."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Kurz halten",
+    "satz": "Den Dispo nutzt du am besten nur ___.",
+    "woerter": [
+     "kurz",
+     "dauerhaft",
+     "heimlich"
+    ],
+    "richtig": "kurz",
+    "warum": "Je länger das Minus, desto teurer."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "\"In 30 Tagen bezahlen\". Was hast du nach dem Klick?",
+   "antworten": [
+    {
+     "text": "Schulden, bis ich gezahlt habe",
+     "richtig": true,
+     "warum": "Auch ohne Zinsen. Trag den Termin gleich in den Kalender ein."
+    },
+    {
+     "text": "Ein Geschenk",
+     "warum": "In 30 Tagen kommt die Rechnung. Bis dahin sind es Schulden."
+    },
+    {
+     "text": "Einen Rabatt",
+     "warum": "Der Preis bleibt gleich. Du zahlst nur später."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Später heißt nicht nie",
+    "satz": "Kaufst du auf Rechnung, sind das bis zum Bezahlen ___.",
+    "woerter": [
+     "Schulden",
+     "Punkte",
+     "Erinnerungen"
+    ],
+    "richtig": "Schulden",
+    "warum": "Im Budget ziehst du den Betrag am besten sofort ab."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "rechnung",
+   "frage": "Wie viel ist gerade offen?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Hose",
+     "49 €"
+    ],
+    [
+     "Kopfhörer",
+     "89 €"
+    ],
+    [
+     "Geschenk",
+     "35 €"
+    ]
+   ],
+   "ergebnis": 173,
+   "einheit": "€",
+   "formel": "49+89+35",
+   "tipp": "Alle offenen Käufe zusammenzählen.",
+   "warum": "Zusammen sind es 173 €, obwohl der Kontostand noch entspannt aussieht.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Kontostand 210 €, offene Käufe 60 € und 75 €. Was ist wirklich frei?",
+    "antworten": [
+     {
+      "text": "75 €",
+      "richtig": true,
+      "warum": "210 € minus 135 € sind 75 €."
+     },
+     {
+      "text": "210 €",
+      "warum": "Die offenen Käufe kommen noch. Frei sind 75 €."
+     },
+     {
+      "text": "135 €",
+      "warum": "Das ist die Summe der Käufe. Frei sind 75 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Raus aus dem Minus",
+   "reihenfolge": [
+    "Alles Offene aufschreiben",
+    "Neue Käufe stoppen",
+    "Teuerstes zuerst zahlen",
+    "Kleinen Puffer aufbauen"
+   ],
+   "warum": "Kein Drama, nur ein Plan. Viele waren schon an diesem Punkt.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du hast drei Schulden: Dispo zu 11 %, Ratenkauf zu 0 %, Kredit zu 5 %. Was zahlst du mit extra Geld zuerst ab?",
+    "antworten": [
+     {
+      "text": "Den Dispo",
+      "richtig": true,
+      "warum": "Er kostet am meisten Zinsen. Die anderen Raten zahlst du normal weiter."
+     },
+     {
+      "text": "Den Ratenkauf",
+      "warum": "Der kostet keine Zinsen. Zuerst kommt der teure Dispo."
+     },
+     {
+      "text": "Den Kredit",
+      "warum": "5 % sind weniger als 11 %. Zuerst kommt der Dispo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "zuordnen",
+   "frage": "Was passt zusammen?",
+   "paare": [
+    [
+     "Dispo",
+     "Konto im Minus"
+    ],
+    [
+     "Umschulden",
+     "Teuer gegen günstiger tauschen"
+    ],
+    [
+     "Schuldnerberatung",
+     "Hilfe, wenn nichts mehr geht"
+    ]
+   ],
+   "warum": "Hilfe holen ist klug, nicht peinlich.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Du bist seit Monaten im Dispo. Was kann günstiger sein?",
+    "antworten": [
+     {
+      "text": "Ein normaler Ratenkredit",
+      "richtig": true,
+      "warum": "Der hat oft einen niedrigeren Zinssatz und ein festes Ende. Vergleiche vorher."
+     },
+     {
+      "text": "Ein zweites Konto mit Dispo",
+      "warum": "Dann hast du zwei teure Löcher. Ein Ratenkredit ist oft günstiger."
+     },
+     {
+      "text": "Einfach weiter so",
+      "warum": "Das kostet jeden Tag. Ein Ratenkredit ist oft günstiger."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "300 € im Minus für einen Monat. Was kostet das bei 12 % im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Im Minus",
+     "300 €"
+    ],
+    [
+     "Zinssatz",
+     "12 % im Jahr"
+    ],
+    [
+     "Zeit",
+     "1 Monat"
+    ]
+   ],
+   "ergebnis": 3,
+   "einheit": "€",
+   "formel": "300*0.12/12",
+   "tipp": "12 % im Jahr sind 1 % im Monat.",
+   "warum": "1 % von 300 € sind 3 €. Ein Monat ist also nicht schlimm. Ein Dauerzustand schon.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "600 € Dispo zu 12 % im Jahr, zwei Monate lang. Kosten?",
+    "antworten": [
+     {
+      "text": "12 €",
+      "richtig": true,
+      "warum": "1 % pro Monat sind 6 €, mal zwei."
+     },
+     {
+      "text": "72 €",
+      "warum": "Das wäre ein ganzes Jahr. Zwei Monate kosten 12 €."
+     },
+     {
+      "text": "6 €",
+      "warum": "Das ist ein Monat. Zwei kosten 12 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Deine Bank bietet dir einen höheren Dispo an. Was machst du?",
+   "antworten": [
+    {
+     "text": "Nur annehmen, wenn ich ihn wirklich brauche",
+     "richtig": true,
+     "warum": "Eine kleinere Grenze schützt dich. Du kannst sie sogar senken lassen."
+    },
+    {
+     "text": "Sofort ja, mehr ist mehr",
+     "warum": "Mehr Dispo heißt nur: mehr mögliche Schulden."
+    },
+    {
+     "text": "Beleidigt sein",
+     "warum": "Musst du nicht. Nimm ihn nur, wenn du ihn wirklich brauchst."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Grenze wählen",
+    "satz": "Eine ___ Dispogrenze schützt vor großen Minusbeträgen.",
+    "woerter": [
+     "niedrigere",
+     "höhere",
+     "bunte"
+    ],
+    "richtig": "niedrigere",
+    "warum": "In vielen Banking-Apps kannst du sie selbst ändern."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Fünf Käufe mit \"später bezahlen\" in fünf Apps. Was ist das Problem?",
+   "antworten": [
+    {
+     "text": "Man verliert leicht den Überblick",
+     "richtig": true,
+     "warum": "Jeder Betrag ist klein, zusammen wird es viel."
+    },
+    {
+     "text": "Die Apps streiten sich",
+     "warum": "Untereinander nicht. Aber du verlierst leicht den Überblick."
+    },
+    {
+     "text": "Es gibt keins",
+     "warum": "Doch: Zusammen kann es mehr sein, als du hast."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Überblick",
+    "satz": "Offene Beträge schreibst du am besten an ___ Ort auf.",
+    "woerter": [
+     "einem",
+     "keinem",
+     "geheimem"
+    ],
+    "richtig": "einem",
+    "warum": "Dann siehst du auf einen Blick, was wirklich noch frei ist."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Teuer oder günstig?",
+   "paare": [
+    [
+     "Dispo für Monate",
+     "Meist sehr teuer"
+    ],
+    [
+     "Notgroschen",
+     "Kostet nichts"
+    ],
+    [
+     "Ratenkredit",
+     "Meist dazwischen"
+    ]
+   ],
+   "warum": "Der Notgroschen ist der günstigste Kredit der Welt: von dir an dich.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Das Handy ist kaputt, 150 € Reparatur. Was ist am günstigsten?",
+    "antworten": [
+     {
+      "text": "Notgroschen",
+      "richtig": true,
+      "warum": "Kostet keine Zinsen. Danach füllst du ihn wieder auf."
+     },
+     {
+      "text": "Dispo",
+      "warum": "Kostet Zinsen. Der Notgroschen kostet nichts."
+     },
+     {
+      "text": "Ratenkauf mit Gebühr",
+      "warum": "Gebühren sind auch Kosten. Der Notgroschen kostet nichts."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Umschulden: Wie viel sparst du im Jahr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Schuld",
+     "2.000 €"
+    ],
+    [
+     "Dispo",
+     "11 %"
+    ],
+    [
+     "Ratenkredit",
+     "6 %"
+    ]
+   ],
+   "ergebnis": 100,
+   "einheit": "€",
+   "formel": "2000*(0.11-0.06)",
+   "tipp": "Rechne mit dem Unterschied von 5 %.",
+   "warum": "11 % sind 220 €, 6 % sind 120 €. Du sparst im ersten Jahr rund 100 €, vereinfacht gerechnet.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "1.000 € Schuld, 12 % gegen 7 % getauscht. Ersparnis im Jahr, vereinfacht?",
+    "antworten": [
+     {
+      "text": "50 €",
+      "richtig": true,
+      "warum": "5 % von 1.000 € sind 50 €."
+     },
+     {
+      "text": "120 €",
+      "warum": "Das ist der alte Zins. Gespart werden 50 €."
+     },
+     {
+      "text": "5 €",
+      "warum": "5 ist hier Prozent. In Euro sind es 50 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Ein Pfändungsschutzkonto, kurz P-Konto: Wozu ist das da?",
+   "antworten": [
+    {
+     "text": "Es schützt einen Grundbetrag vor Pfändung",
+     "richtig": true,
+     "warum": "So bleibt Geld zum Leben, auch wenn Schulden eingetrieben werden."
+    },
+    {
+     "text": "Es ist ein Konto für Pfandflaschen",
+     "warum": "Schöne Idee. Es schützt einen Grundbetrag vor Pfändung."
+    },
+    {
+     "text": "Es löscht Schulden",
+     "warum": "Leider nicht. Es schützt nur Geld zum Leben."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Geschützt",
+    "satz": "Ein P-Konto schützt Geld zum Leben vor ___.",
+    "woerter": [
+     "Pfändung",
+     "Inflation",
+     "Neugier"
+    ],
+    "richtig": "Pfändung",
+    "warum": "Dein Girokonto lässt sich dafür umwandeln."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: Zinssätze sind angenommen. Deinen eigenen findest du im Preisverzeichnis deiner Bank.",
+ "mission": "Sieh in der App nach, wie hoch dein Dispo ist und was er kostet. Stell ihn kleiner, wenn du ihn nicht brauchst."
+}

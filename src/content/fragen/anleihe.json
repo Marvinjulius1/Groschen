@@ -1,0 +1,55 @@
+{
+ "lektion": "anleihe",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Können Staaten pleitegehen?",
+   "stichworte": [
+    "staat",
+    "pleite",
+    "zahlungsausfall"
+   ],
+   "antwort": "Ja. Einige Staaten konnten ihre Schulden schon nicht wie versprochen zurückzahlen. Anlegende verloren dann einen Teil.",
+   "beispiel": "Bei einem Schuldenschnitt bekommt man zum Beispiel nur 60 von 100 € zurück."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist ein Rating?",
+   "stichworte": [
+    "rating",
+    "note",
+    "agentur"
+   ],
+   "antwort": "Eine Note von Ratingagenturen. AAA ist sehr gut, weiter hinten im Alphabet wird es riskanter. Auch Agenturen lagen schon daneben.",
+   "beispiel": "AAA: sehr sicher eingeschätzt. CCC: Zahlungsausfall gut möglich."
+  },
+  {
+   "id": "a3",
+   "frage": "Sind Anleihen sicherer als Aktien?",
+   "stichworte": [
+    "sicherer",
+    "vergleich",
+    "aktien"
+   ],
+   "antwort": "Meistens schwanken sie weniger und werden bei einer Pleite vorher bedient. Risikofrei sind sie nicht.",
+   "beispiel": "2022 verloren viele Anleihen deutlich an Wert, weil die Zinsen schnell stiegen."
+  },
+  {
+   "id": "a4",
+   "frage": "Warum leiht sich ein Staat Geld?",
+   "stichworte": [
+    "warum",
+    "staatsschulden",
+    "staat leiht"
+   ],
+   "antwort": "Weil er mehr ausgibt, als er einnimmt, zum Beispiel für Straßen oder in Krisen. Die Zinsen dafür zahlt er aus dem Haushalt.",
+   "beispiel": "Eine Brücke für 80 Jahre wird über viele Jahre bezahlt."
+  }
+ ]
+}

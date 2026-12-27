@@ -1,0 +1,55 @@
+{
+ "lektion": "inflation",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Wie hoch ist die Inflation gerade?",
+   "stichworte": [
+    "aktuell",
+    "gerade",
+    "wie hoch"
+   ],
+   "antwort": "Im November 2026 waren es in Deutschland 2,6 %. Die neueste Zahl findest du beim Statistischen Bundesamt.",
+   "beispiel": "Ein Einkauf für 100 € kostete im Schnitt 2,60 € mehr als ein Jahr zuvor."
+  },
+  {
+   "id": "a2",
+   "frage": "Wer profitiert von Inflation?",
+   "stichworte": [
+    "profitiert",
+    "vorteil",
+    "gewinner"
+   ],
+   "antwort": "Zum Beispiel Menschen mit alten Krediten zu festen Zinsen. Ihre Rate bleibt gleich, während Löhne oft steigen.",
+   "beispiel": "Eine feste Rate von 500 € fühlt sich nach zehn Jahren leichter an."
+  },
+  {
+   "id": "a3",
+   "frage": "Was ist eine Lohn-Preis-Spirale?",
+   "stichworte": [
+    "spirale",
+    "lohn preis",
+    "löhne"
+   ],
+   "antwort": "Preise steigen, also steigen Löhne. Firmen haben höhere Kosten und heben wieder Preise an. So kann es sich hochschaukeln.",
+   "beispiel": "Bäckerei zahlt 5 % mehr Lohn und verlangt 10 Cent mehr fürs Brot."
+  },
+  {
+   "id": "a4",
+   "frage": "Wie schütze ich mein Geld vor Inflation?",
+   "stichworte": [
+    "schützen",
+    "schutz",
+    "dagegen tun"
+   ],
+   "antwort": "Einen perfekten Schutz gibt es nicht. Zinsen können einen Teil ausgleichen. Mehr Ertrag gibt es nur mit mehr Risiko.",
+   "beispiel": "Notgroschen aufs Tagesgeld: Er schwankt nicht, und die Zinsen bremsen den Verlust."
+  }
+ ]
+}

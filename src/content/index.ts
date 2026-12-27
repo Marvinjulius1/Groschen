@@ -1,8 +1,9 @@
 import beratungDatei from './beratung.json';
 import dekoDatei from './deko.json';
+import mythenDatei from './mythen.json';
 import stadtDatei from './stadt.json';
 import werteDatei from './werte.json';
-import type { BeratungsDatei, Deko, FragenDatei, Gebaeude, Lektion, Viertel, Wert } from './typen';
+import type { BeratungsDatei, Deko, FragenDatei, Gebaeude, Lektion, Mythos, Viertel, Wert } from './typen';
 
 /** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
 const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
@@ -19,8 +20,13 @@ export const LEKTIONEN = laden<Lektion>(lektionsOrdner);
 const FRAGEN = laden<FragenDatei>(fragenOrdner);
 export const VIERTEL = stadtDatei.viertel as unknown as Viertel[];
 export const DEKO = dekoDatei.deko as unknown as Deko[];
+export const MYTHEN = mythenDatei.mythen as Mythos[];
 export const WERTE = werteDatei.werte as Wert[];
 export const WERTE_ABGERUFEN = werteDatei.abgerufen;
+
+/** Alle Begriffe aus den Lektionen, alphabetisch und ohne Doppelte. */
+export const LEXIKON = LEKTIONEN.flatMap((l) => (l.begriffe ?? []).map((b) => ({ ...b, lektion: l.id })))
+  .filter((b, i, alle) => alle.findIndex((x) => x.name === b.name) === i).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 
 export const lektion = (id?: string) => LEKTIONEN.find((l) => l.id === id);
 export const fragenZu = (id?: string) => FRAGEN.find((f) => f.lektion === id) ?? FRAGEN[0];
