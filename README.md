@@ -38,6 +38,10 @@ npm run typecheck && npm run lint && npm run inhalte && npm test
 | `src/tools/rechnen.ts` | Formeln der Rechner |
 | `tests/` | Automatische Tests |
 
+## Wie es weitergeht
+
+Konten, Freunde und sichtbare Erfolge sind geplant, aber noch nicht gebaut: [docs/KONTEN-PLAN.md](docs/KONTEN-PLAN.md)
+
 ## Echte KI anbinden
 
 In `src/ask/dienst.ts` die letzte Zeile auf `new ServerDienst('https://dein-server')` ändern. Der Server nimmt `POST /frage` an und spricht mit der KI. **Der API-Schlüssel liegt nur auf dem Server, nie in der App.** Die Regeln gegen Anlage-, Steuer- und Rechtsberatung müssen auch auf dem Server gelten, ebenso das Tageslimit.
