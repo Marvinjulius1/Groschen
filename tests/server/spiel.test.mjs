@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { describe } from 'node:test';
 import { DEKO, EREIGNISSE, LEKTIONEN, MYTHEN, VIERTEL } from '@/content';
+import { SZENEN } from '@/lesson/nachbarn';
 import { START, weiter } from '@/state/regeln';
 import { AVATAR, anmelden, befreunden, ereignis, lerne, person, ruf, sql } from './hilfe.mjs';
 
@@ -66,6 +67,25 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const { stand } = await ruf(p, 'abgleichen', { ereignisse: [ereignis('schritte', { n: 150 }), ereignis('schritte', { n: 1 }), e(), e(), ereignis('ereignis', { ref: 'quatsch' })] });
     assert.deepEqual([stand.groschen, stand.schritte, stand.ereignisse], [40 + 15 + 5, 1, [EREIGNISSE[0].id]]);
   });
+  test('Kapitel der Nachbarn brauchen ihr Gebäude und bringen einmal 10 Groschen', async () => {
+    const p = await person(), k = (id) => ereignis('ereignis', { ref: id }); await lerne(p, 'konto');
+    const { stand } = await ruf(p, 'abgleichen', { ereignisse: [k('mia-1'), k('mia-1'), k('mia-2')] });
+    assert.deepEqual([stand.groschen, stand.ereignisse], [50, ['mia-1']]);
+  });
+  test('Outfits sind an kein Viertel gebunden, kosten aber', async () => {
+    const p = await person(), kauf = () => ereignis('deko', { ref: 'outfit-partyhut' }), mit = async (...x) => (await ruf(p, 'abgleichen', { ereignisse: x })).stand;
+    await lerne(p, 'konto'); assert.deepEqual((await mit(kauf())).deko, [], '40 reichen nicht');
+    await lerne(p, 'karte'); const s = await mit(kauf(), kauf()); assert.deepEqual([s.deko, s.groschen], [['outfit-partyhut'], 20]);
+  });
+  test('Flamme: der neueste Lerntag gilt, Unsinn zählt nicht, und andere sehen sie nie', async () => {
+    const [p, q] = await Promise.all([person({ oeffentlich: true }), person()]), tag = (n) => { const d = new Date(Date.now() - n * 864e5); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`; };
+    const mit = async (flamme) => (await ruf(p, 'abgleichen', { ereignisse: [ereignis('mix', { flamme })] })).stand.flamme;
+    assert.equal(await mit({ reihe: 3, letzter: 'gestern' }), null); assert.equal(await mit({ reihe: 3, letzter: '2026-13-45' }), null); assert.equal(await mit({ reihe: 3, letzter: tag(-9) }), null);
+    assert.deepEqual(await mit({ reihe: 4, rekord: 6, tage: 11, letzter: tag(1) }), { reihe: 4, rekord: 6, tage: 11, letzter: tag(1) });
+    assert.deepEqual(await mit({ reihe: 9, rekord: 9, tage: 9, letzter: tag(5) }), { reihe: 4, rekord: 9, tage: 11, letzter: tag(1) }, 'älteres Gerät dreht die Reihe nicht zurück');
+    assert.doesNotMatch(JSON.stringify(await ruf(q, 'profil', { name: p.name })), /flamme|rekord/);
+    assert.equal((await ruf(q, 'uebernehmen', { geraet: { stufen: { filiale: 1 }, flamme: { reihe: 2, rekord: 2, tage: 2, letzter: tag(0) } } })).flamme.reihe, 2);
+  });
   test('App und Server rechnen gleich', async () => {
     const p = await person(), zufall = (() => { let x = 7; return (n) => (x = (x * 48271) % 2147483647) % n; })();
     let s = START; const ereignisse = [];
@@ -78,6 +98,7 @@ describe('Abgleich', { concurrency: 6 }, () => {
     for (const m of MYTHEN.slice(0, 16)) { s = weiter(s, { t: 'mythos', id: m.id, antwort: true }); ereignisse.push(ereignis('mythos', { ref: m.id })); }
     for (const g of VIERTEL[0].gebaeude.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: g.lektion });
     for (const x of EREIGNISSE.slice(0, 3)) { s = weiter(s, { t: 'ereignis', id: x.id }); ereignisse.push(ereignis('ereignis', { ref: x.id })); }
+    for (const x of SZENEN.slice(0, 14)) { if (!(s.stufen[x.kapitel.haus] > 0)) continue; s = weiter(s, { t: 'ereignis', id: x.id }); ereignisse.push(ereignis('ereignis', { ref: x.id })); }
     ereignisse.push(ereignis('schritte', { n: 5 }));
     for (const d of DEKO.slice(0, 6)) { s = weiter(s, { t: 'deko', id: d.id }); ereignisse.push(ereignis('deko', { ref: d.id })); }
     const { stand } = await ruf(p, 'abgleichen', { ereignisse });

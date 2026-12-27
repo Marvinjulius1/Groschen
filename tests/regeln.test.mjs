@@ -3,6 +3,7 @@ import test from 'node:test';
 import { DEKO, EREIGNISSE, GEBAEUDE, LEKTIONEN, LEXIKON, MYTHEN, SPIELBAR } from '@/content';
 import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/ablauf';
 import { ereignisHeute } from '@/lesson/ereignis';
+import { SZENEN } from '@/lesson/nachbarn';
 import { mythosHeute } from '@/lesson/mythos';
 import { ERFOLGE } from '@/state/erfolge';
 import { belohnung, dekoOffen, einwohner, ergaenzt, kiUebrig, START, viertelFertig, weiter } from '@/state/regeln';
@@ -76,6 +77,7 @@ test('alle Abzeichen sind erreichbar', () => {
   for (const l of LEKTIONEN.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: l.id });
   for (const m of MYTHEN) s = weiter(s, { t: 'mythos', id: m.id, antwort: true });
   for (let i = 0; i < 25; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'konto/x', richtig, rechnung: true });
+  for (const x of SZENEN.slice(0, 10)) s = weiter(s, { t: 'ereignis', id: x.id });
   assert.deepEqual(ERFOLGE.filter((e) => !(e.id in s.erfolge)).map((e) => e.id), []);
   assert.equal(einwohner(s), LEKTIONEN.length * 60);
 });

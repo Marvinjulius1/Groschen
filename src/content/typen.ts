@@ -34,6 +34,13 @@ export interface Gebaeude { id: string; name: string; thema: string; platz: [num
 export interface Viertel { id: string; name: string; thema: string; pro: boolean; gebaeude: Gebaeude[] }
 export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hund' | 'platz' | 'brunnen' | 'bank' | 'beet' | 'ballon' | 'denkmal'
   | 'katze' | 'fahrraeder' | 'wagen' | 'markt' | 'cafe' | 'spielplatz' | 'sportplatz' | 'teich' | 'windrad' | 'riesenrad' | 'buehne' | 'fahne' | 'dachgarten' | 'solar'; farbe: Farbname; preis: number; viertel: string; ort: [number, number]; pro: boolean; /** Nur für fahne, dachgarten, solar: Kennung des Gebäudes. */ haus?: string }
+/** Jemand aus der Stadt mit einer Geschichte in drei Kapiteln. haut und haar sind Farben. */
+export interface Bewohner { id: string; name: string; text: string; haut: string; haar: string; frisur: 'kurz' | 'lang' | 'locken' | 'dutt' | 'zopf' | 'bob' | 'bart' | 'glatze'; kleid: Farbname; kapitel: Kapitel[] }
+export interface Kapitel { haus: string; titel: string; text: string; frage: string; antworten: { text: string; richtig?: boolean; warum: string }[]; ende: string }
+/** Etwas zum Anziehen für Groschen. */
+export interface Outfit { id: string; name: string; preis: number }
+/** Etwas Seltenes für den Himmel über der ganzen Stadt. */
+export interface Selten { id: string; name: string; text: string; preis: number }
 export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
 export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {

@@ -7,6 +7,7 @@ import { MARKE } from '@/config/marke';
 import { GEBAEUDE } from '@/content';
 import { useKonto } from '@/konto/Konto';
 import { tausend } from '@/lib/zahl';
+import { offeneSzenen, werSteht } from '@/lesson/nachbarn';
 import { einwohner, useStand } from '@/state/stand';
 import { MiniMuenze, RundKnopf, Tipp, Zeichen, type Zeichenname } from '@/ui/Bausteine';
 import { useOben, zurueck } from '@/ui/Seite';
@@ -43,7 +44,7 @@ export default function Mehr() {
           <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: passend(gross, platz, 50, 24), lineHeight: 60, letterSpacing: -1.4 }]}>{gross}</Text>
           <Text numberOfLines={1} style={[T.fett, { color: haus ? (stufe ? F.gruenText : F.grau) : kann ? F.gruenText : F.grau }]}>{haus ? STUFENWORT[stufe] : kann ? `${steht} von ${GEBAEUDE.length} Gebäuden ${steht === 1 ? 'steht' : 'stehen'}` : 'Bau dein erstes Haus.'}</Text>
         </View>
-        <View style={{ marginHorizontal: -(width - platz) / 2 }}><Skyline stufen={stand.stufen} deko={stand.deko} wahl={wahl} onWahl={setWahl} onOeffnen={zuHaus} /></View>
+        <View style={{ marginHorizontal: -(width - platz) / 2 }}><Skyline leute={werSteht(stand)} stufen={stand.stufen} deko={stand.deko} wahl={wahl} onWahl={setWahl} onOeffnen={zuHaus} /></View>
         <View style={st.unter}>
           {haus ? <Tipp onPress={() => zuHaus(wahl!)} label={`${haus.name} in der Stadt ansehen`} style={st.pille}>
             <Text numberOfLines={1} style={[T.fett, { fontSize: 16, color: F.weiss, flexShrink: 1 }]}>{haus.thema}</Text><Zeichen name="weiter" groesse={18} farbe={F.weiss} />
@@ -60,6 +61,9 @@ export default function Mehr() {
         <View style={st.liste}>
           {KONTEN_AN && !stand.konto && <Reihe zeichen="person" titel="Konto anlegen oder anmelden" ziel="/konto" />}
           {KONTEN_AN && stand.konto && <><Reihe zeichen="zug" titel="Freunde" marke={ich?.anfragen} ziel="/bahnhof" /><Reihe zeichen="person" titel="Dein Profil" ziel="/profil" /></>}
+          <Reihe zeichen="leute" titel="Nachbarn" marke={offeneSzenen(stand).length} was="offene Fragen" ziel="/nachbarn" />
+          <Reihe zeichen="flamme" titel="Deine Flamme" ziel="/flamme" />
+          <Reihe zeichen="kleid" titel="Outfits" ziel="/outfits" />
           <Reihe zeichen="stern" titel="Abzeichen" ziel="/erfolge" />
           <Reihe zeichen="liste" titel="Im echten Leben" ziel="/missionen" />
           <Reihe zeichen="zeitung" titel="Stadtereignisse" ziel="/ereignisse" />
@@ -70,10 +74,10 @@ export default function Mehr() {
   );
 }
 /** Eine ruhige Zeile: Zeichen, Name, fertig. */
-function Reihe({ zeichen, titel, ziel, marke }: { zeichen: Zeichenname; titel: string; ziel: Href; marke?: number }) {
+function Reihe({ zeichen, titel, ziel, marke, was = 'neue Anfragen' }: { was?: string; zeichen: Zeichenname; titel: string; ziel: Href; marke?: number }) {
   useThema();
   return (
-    <Tipp onPress={() => router.push(ziel)} label={marke ? `${titel}, ${marke} neue Anfragen` : titel} style={st.reihe}>
+    <Tipp onPress={() => router.push(ziel)} label={marke ? `${titel}, ${marke} ${was}` : titel} style={st.reihe}>
       <Zeichen name={zeichen} groesse={25} /><Text style={[T.fett, { flex: 1 }]}>{titel}</Text>
       {!!marke && <View style={st.zahl}><Text maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 15, color: F.schwarz }]}>{marke}</Text></View>}
       <Zeichen name="weiter" groesse={18} farbe={F.grau} />

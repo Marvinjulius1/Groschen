@@ -4,12 +4,14 @@ import { useMemo } from 'react';
 import { Zeichnung } from '@/city/Bild';
 import { DREHT, misch, welt, mitte, ortVon, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, type Flaeche } from '@/city/zeichnen';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
-import { DEKO, gebaeude, VIERTEL } from '@/content';
-import type { Deko } from '@/content/typen';
+import { SeltenBild } from '@/city/Selten';
+import { DEKO, gebaeude, OUTFITS, SELTENES, VIERTEL } from '@/content';
+import type { Deko, Selten } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
+import { tausend } from '@/lib/zahl';
 import { dekoOffen, viertelBegonnen } from '@/state/regeln';
 import { useStand } from '@/state/stand';
-import { Knopf, MiniMuenze, Tipp } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, Tipp, Zeichen } from '@/ui/Bausteine';
 import { Figur } from '@/ui/Figur';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
@@ -23,8 +25,11 @@ export default function DekoSeite() {
   const naechstes = VIERTEL.find((v) => !viertelBegonnen(stand.stufen, v.id));
   return (
     <Seite titel="Deko für deine Stadt">
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}><MiniMuenze groesse={24} /><Text style={T.titel}>{stand.groschen}</Text></View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}><MiniMuenze groesse={24} /><Text style={T.titel}>{tausend(stand.groschen)}</Text></View>
       <Text style={[T.neben, { marginBottom: 16 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
+      <Tipp onPress={() => router.push('/outfits')} label={`Outfits für ${MARKE.figur}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.feld, borderRadius: 28, padding: 16, marginBottom: 12 }}>
+        <View style={{ height: 66, justifyContent: 'flex-end' }}><Figur groesse={50} outfit={stand.outfit ?? OUTFITS[6].id} mimik="froh" schatten={false} /></View><View style={{ flex: 1 }}><Text style={T.fett}>Outfits für {MARKE.figur}</Text><Text style={T.klein}>Von Partyhut bis Raumhelm</Text></View><Zeichen name="weiter" groesse={20} />
+      </Tipp>
       {naechstes && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.gelbHell, borderRadius: 28, padding: 18 }}>
         <Figur groesse={58} mimik="frech" schatten={false} />
         <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Steht dort dein erstes Gebäude, gibt es Deko für ${naechstes.name}.`}</Text></View>
@@ -36,7 +41,26 @@ export default function DekoSeite() {
           {liste.map((d) => <Zeile key={d.id} d={d} />)}
         </View>
       ))}
+      {!!zeigt.length && <View style={{ marginTop: 26 }}>
+        <Text accessibilityRole="header" style={T.titel}>Selten</Text>
+        <Text style={[T.neben, { marginBottom: 8 }]}>Für den Himmel über deiner Stadt. Darauf spart man eine Weile.</Text>
+        {SELTENES.map((x) => <SeltenZeile key={x.id} x={x} />)}
+      </View>}
     </Seite>
+  );
+}
+function SeltenZeile({ x }: { x: Selten }) {
+  useThema();
+  const { stand, tu } = useStand(), g = useGefuehl(), da = stand.deko.includes(x.id), geht = stand.groschen >= x.preis;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
+      <SeltenBild id={x.id} />
+      <View style={{ flex: 1 }}><Text style={T.fett}>{x.name}</Text><Text style={T.klein}>{x.text}</Text>
+        {!da && !geht && <View accessible accessibilityLabel={`${stand.groschen} von ${x.preis} ${MARKE.waehrung} gespart`} style={{ height: 6, borderRadius: 3, backgroundColor: F.linie, marginTop: 8, overflow: 'hidden' }}><View style={{ height: 6, borderRadius: 3, width: `${Math.min(100, (stand.groschen / x.preis) * 100)}%`, backgroundColor: F.gruen }} /></View>}
+      </View>
+      {da ? <Tipp onPress={() => router.dismissTo('/stadt')} label={`${x.name} am Himmel ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
+        : <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: x.id }); g.groschen(); }} label={`${x.name} für ${x.preis} ${MARKE.waehrung} kaufen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{tausend(x.preis)}</Text></Tipp>}
+    </View>
   );
 }
 function Zeile({ d }: { d: Deko }) {

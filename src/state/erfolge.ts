@@ -1,9 +1,9 @@
 /** Abzeichen belohnen Können, nie Dauer oder tägliches Erscheinen. Später prüft und vergibt sie der Server nach denselben Regeln. */
-import { GEBAEUDE, SPIELBAR, VIERTEL } from '@/content';
+import { BEWOHNER, GEBAEUDE, SPIELBAR, VIERTEL } from '@/content';
 import type { Farbname } from '@/content/typen';
 import type { Stand } from './regeln';
 
-export type Zeichnung = 'muenze' | 'zettel' | 'karte' | 'koffer' | 'schluessel' | 'prozent' | 'kurve' | 'globus' | 'dach' | 'daecher' | 'waage' | 'lupe' | 'zahlen' | 'haken' | 'bruecke' | 'stadt' | 'schild';
+export type Zeichnung = 'muenze' | 'zettel' | 'karte' | 'koffer' | 'schluessel' | 'prozent' | 'kurve' | 'globus' | 'dach' | 'daecher' | 'waage' | 'lupe' | 'zahlen' | 'haken' | 'bruecke' | 'stadt' | 'schild' | 'leute';
 export interface Erfolg { id: string; name: string; text: string; farbe: Farbname; form: 'rund' | 'eckig' | 'bluete' | 'sechseck'; zeichnung: Zeichnung; stand: (s: Stand) => [number, number] }
 
 const ab = (s: Stand, ids: string[], stufe: number) => ids.filter((id) => (s.stufen[id] ?? 0) >= stufe).length;
@@ -24,6 +24,7 @@ export const ERFOLGE: Erfolg[] = [
   { id: 'betrug', name: 'Mich legst du nicht rein', text: 'Du erkennst Anlagebetrug, auch beim zweiten Mal.', farbe: 'koralle', form: 'eckig', zeichnung: 'schild', stand: (s) => [ab(s, bau('anlagebetrug'), 2), 1] },
   { id: 'mythen', name: 'Mythenjagd', text: '15 Geldmythen überprüft.', farbe: 'rosa', form: 'rund', zeichnung: 'lupe', stand: (s) => [Object.keys(s.mythen).length, 15] },
   { id: 'macher', name: 'Einfach gemacht', text: 'Fünf Schritte im echten Leben erledigt.', farbe: 'blau', form: 'rund', zeichnung: 'haken', stand: (s) => [Math.max(s.missionen.length, s.schritte), 5] },
+  { id: 'nachbar', name: 'Gute Nachbarschaft', text: 'Zehn Mal hast du jemandem in deiner Stadt geholfen.', farbe: 'koralle', form: 'bluete', zeichnung: 'leute', stand: (s) => [BEWOHNER.reduce((n, b) => n + b.kapitel.filter((_, i) => `${b.id}-${i + 1}` in s.ereignisse).length, 0), 10] },
   { id: 'halb', name: 'Halbe Stadt', text: 'Die Hälfte aller Gebäude steht.', farbe: 'gruen', form: 'sechseck', zeichnung: 'bruecke', stand: (s) => [ab(s, alle, 1), Math.ceil(alle.length / 2)] },
   { id: 'ganz', name: 'Ganze Stadt', text: 'Alle Gebäude stehen. Alles deins.', farbe: 'gelb', form: 'sechseck', zeichnung: 'stadt', stand: (s) => [ab(s, alle, 1), alle.length] },
 ];

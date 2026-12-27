@@ -1,12 +1,22 @@
 import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
-import { GRUND, misch, type Punkt } from './stift';
+import { GRUND, misch, RASTER, Stift, type Punkt } from './stift';
 import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneStrasse, GROSS, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
 export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[]): Flaeche[] {
   const dach = stufe > 0 ? DEKO.filter((d) => d.haus === g.id && deko.includes(d.id)) : [];
   return [...zeichneGebaeude(k, g, stufe), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
+}
+/** Gerüst um einen Bauplatz: Stangen und Bretter an den beiden Seiten, die man sieht. */
+export function zeichneGeruest(k: number, g: Gebaeude): Flaeche[] {
+  const s = new Stift(mitte(k)), w = g.form === 'rund' ? 1.5 : 1.75, x = -3.05 + g.platz[0] * RASTER - 0.14, y = -3.05 + g.platz[1] * RASTER - 0.14, b = w + 0.28, h = Math.min(g.hoehe, 2.6) + 0.35;
+  const stange = (p: [number, number, number], q: [number, number, number], sw = 1.7, c = '#7d8b98') => s.aus.push({ d: `M${s.p(...p)}L${s.p(...q)}`, s: c, sw });
+  const eben = Array.from({ length: Math.max(1, Math.floor(h / 0.75)) }, (_, i) => ((i + 1) * h) / Math.max(1, Math.floor(h / 0.75)) - 0.25);
+  for (const z of eben) { stange([x, y + b, z], [x + b, y + b, z], 3.6, '#e3a54a'); stange([x + b, y, z], [x + b, y + b, z], 3.6, '#c98a35'); }
+  stange([x, y + b, 0], [x + b, y + b, h * 0.8], 1.2); stange([x + b, y + b, 0], [x + b, y, h * 0.8], 1.2);
+  for (const q of [0, 0.5, 1]) { stange([x + b * q, y + b, 0], [x + b * q, y + b, h]); if (q < 1) stange([x + b, y + b * q, 0], [x + b, y + b * q, h]); }
+  return s.aus;
 }
 type Klein = 'busch' | 'hecke' | 'blumen' | 'hydrant' | 'briefkasten' | 'tauben' | 'schild';
 /** Kleinkram am Straßenrand, um den Punkt [a, b] gezeichnet. */

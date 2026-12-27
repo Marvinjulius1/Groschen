@@ -8,7 +8,9 @@ import { ortVon } from '@/city/zeichnen';
 import { GEBAEUDE, VIERTEL } from '@/content';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { Tipp } from './Bausteine';
+import type { Bewohner } from '@/content/typen';
 import { Figur } from './Figur';
+import { PersonKlein } from './Person';
 import { useThema } from './Thema';
 import { F, stil } from './theme';
 
@@ -24,7 +26,7 @@ const viertelVon = (i: number) => VIERTEL.indexOf(GEBAEUDE[i].viertel);
  * Die eigenen Gebäude als Straße zum Durchscrollen, dieselben Zeichnungen wie in der Stadt.
  * In der Mitte steht Groschen und hüpft beim Scrollen von Dach zu Dach. wahl: Nummer des Gebäudes in der Mitte, undefined solange noch niemand gescrollt hat.
  */
-export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
+export function Skyline({ leute, stufen, deko, wahl, onWahl, onOeffnen }: { /** Wer gerade vor welchem Haus steht. */ leute: Record<string, Bewohner>; stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
   const dunkel = useThema(), { width } = useWindowDimensions(), g = useGefuehl(), ruhig = useRuhig();
   const m = Math.min(1.5, width / 250), zelle = Math.round(76 * m), rand = (width - zelle) / 2, haus = HOECHSTES * m, hoch = Math.round(haus + WIESE + MUENZE);
   const stufe = (i: number) => stufen[GEBAEUDE[i].id] ?? 0;
@@ -62,7 +64,7 @@ export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Rec
         <Animated.ScrollView ref={rolle} horizontal showsHorizontalScrollIndicator={false} onScroll={beimScrollen} scrollEventThrottle={16} snapToInterval={zelle} decelerationRate="fast"
           contentOffset={{ x: start * zelle, y: 0 }} contentContainerStyle={{ paddingHorizontal: rand }} style={{ width, height: hoch }}>
           {GEBAEUDE.map((h, i) => (
-            <Haus key={h.id} i={i} stufe={stufe(i)} deko={deko} da={Math.abs(i - start) <= weite} x={x} zelle={zelle} m={m} hoch={hoch} dunkel={dunkel}
+            <Haus key={h.id} wer={leute[h.id]} i={i} stufe={stufe(i)} deko={deko} da={Math.abs(i - start) <= weite} x={x} zelle={zelle} m={m} hoch={hoch} dunkel={dunkel}
               onPress={() => { if (i === mitte) { if (wahl === undefined) onWahl(i); else onOeffnen(i); } else hin(i); }} />
           ))}
         </Animated.ScrollView>
@@ -82,7 +84,7 @@ export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Rec
   );
 }
 /** Je näher an der Mitte, desto größer. Im dunklen Aussehen brennt in gebauten Häusern Licht. */
-const Haus = memo(function Haus({ i, stufe, deko, da, x, zelle, m, hoch, dunkel, onPress }: { i: number; stufe: number; deko: string[]; da: boolean; x: SharedValue<number>; zelle: number; m: number; hoch: number; dunkel: boolean; onPress: () => void }) {
+const Haus = memo(function Haus({ wer, i, stufe, deko, da, x, zelle, m, hoch, dunkel, onPress }: { wer?: Bewohner; i: number; stufe: number; deko: string[]; da: boolean; x: SharedValue<number>; zelle: number; m: number; hoch: number; dunkel: boolean; onPress: () => void }) {
   const h = GEBAEUDE[i], k = viertelVon(i), o = ortVon(k, h, stufe);
   const flaechen = useMemo(() => { if (!da) return []; const r = zeichneRand(k, h, i); return [...r.hinten, ...zeichneMitDach(k, h, stufe, deko), ...r.vorn]; }, [da, k, h, i, stufe, deko]);
   const hoehe = HOECHSTES + OBEN + UNTEN, box = useMemo(() => [o.x - HALB, o.fuss + UNTEN - hoehe, 2 * HALB, hoehe] as const, [o.x, o.fuss, hoehe]);
@@ -92,6 +94,7 @@ const Haus = memo(function Haus({ i, stufe, deko, da, x, zelle, m, hoch, dunkel,
       <View style={{ position: 'absolute', left: zelle * 0.3, bottom: 9, width: zelle * 0.4, height: 3, borderRadius: 2, backgroundColor: ASPHALT[Number(dunkel)][2] }} />
       <Animated.View style={[{ position: 'absolute', left: zelle / 2 - HALB * m, bottom: WIESE - UNTEN * m, width: 2 * HALB * m, height: hoehe * m, transformOrigin: 'bottom' }, nah]}>
         {da && <Zeichnung flaechen={flaechen} nacht={dunkel} box={box} />}
+        {da && wer && <View pointerEvents="none" style={{ position: 'absolute', bottom: 5 * m, left: (HALB + (i % 2 ? 6 : -21)) * m }}><PersonKlein b={wer} hoehe={29 * m} nacht={dunkel} froh /></View>}
       </Animated.View>
     </Tipp>
   );

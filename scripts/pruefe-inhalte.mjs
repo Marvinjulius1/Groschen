@@ -46,6 +46,20 @@ for (const e of ereignisse) {
   for (const s of e.stationen) pruefe(haeuser.includes(s.haus) && s.titel && s.text.length <= 170 && [undefined, 'hoch', 'runter'].includes(s.pfeil), `Ereignis ${e.id}/${s.haus}: Gebäude, Text (höchstens 170 Zeichen) oder Pfeil falsch`);
   frage(e.frage, `Ereignis ${e.id}`);
 }
+// Nachbarn: jedes Gebäude hat genau ein Kapitel, und eine Geschichte läuft nie rückwärts durch die Stadt.
+const { leute } = lies('bewohner.json'), kapitel = leute.flatMap((b) => b.kapitel.map((k) => k.haus));
+pruefe(kapitel.length === haeuser.length && haeuser.every((h) => kapitel.includes(h)), 'bewohner.json: Jedes Gebäude braucht genau ein Kapitel');
+for (const b of leute) {
+  const wo = b.kapitel.map((k) => haeuser.indexOf(k.haus));
+  pruefe(/^[a-z]+$/.test(b.id) && b.name && b.text && FARBEN.includes(b.kleid) && [b.haut, b.haar].every((c) => /^#[0-9a-f]{6}$/.test(c)), `Nachbar ${b.id}: unvollständig`);
+  pruefe(wo.every((n, i) => !i || n > wo[i - 1]), `Nachbar ${b.id}: Kapitel stehen nicht in Baureihenfolge`);
+  for (const k of b.kapitel) {
+    pruefe(k.titel && k.ende && k.text.length <= 190 && k.ende.length <= 120, `Nachbar ${b.id}/${k.haus}: Text (höchstens 190 Zeichen) oder Ende (höchstens 120) fehlt oder ist zu lang`);
+    pruefe(k.antworten.length === 3 && k.antworten.filter((a) => a.richtig).length === 1 && k.antworten.every((a) => a.text && a.warum), `Nachbar ${b.id}/${k.haus}: braucht 3 Antworten mit Erklärung, genau eine richtig`);
+  }
+}
+const { outfits, selten } = lies('besonderes.json');
+for (const [art, liste] of [['outfit', outfits], ['selten', selten]]) for (const x of liste) pruefe(x.id.startsWith(`${art}-`) && x.name && x.preis > 0, `besonderes.json: ${x.id} unvollständig`);
 for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
   const l = lies(`lektionen/${datei}`);
   ids.add(l.id);
@@ -78,7 +92,7 @@ const viertel = lies('stadt.json').viertel;
 pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.id))).length, `stadt.json: doppelte Kennung ${doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.id)))}`);
 pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.lektion))).length, 'stadt.json: eine Lektion gehört zu zwei Gebäuden');
 for (const v of viertel) pruefe(!doppelt(v.gebaeude.map((g) => String(g.platz))).length, `stadt.json: doppelter Platz in ${v.id}`);
-for (const [datei, feld] of [['deko.json', 'deko'], ['mythen.json', 'mythen'], ['werte.json', 'werte'], ['ereignisse.json', 'ereignisse']]) pruefe(!doppelt(lies(datei)[feld].map((x) => x.id)).length, `${datei}: doppelte Kennung`);
+for (const [datei, feld] of [['deko.json', 'deko'], ['mythen.json', 'mythen'], ['werte.json', 'werte'], ['ereignisse.json', 'ereignisse'], ['bewohner.json', 'leute'], ['besonderes.json', 'outfits'], ['besonderes.json', 'selten']]) pruefe(!doppelt(lies(datei)[feld].map((x) => x.id)).length, `${datei}: doppelte Kennung`);
 // Dach-Deko braucht ein Gebäude mit flachem Dach im selben Viertel, alles andere einen Ort.
 for (const d of lies('deko.json').deko) {
   const v = viertel.find((x) => x.id === d.viertel), aufDach = ['fahne', 'dachgarten', 'solar'].includes(d.art);

@@ -4,14 +4,16 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 import Svg, { Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Farbname, Mimik } from '@/content/typen';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
+import { useStand } from '@/state/stand';
 import { useThema } from '@/ui/Thema';
+import { Outfit } from './Outfit';
 import { F } from './theme';
 
 /** Die Figur "Pur": eine glatte Münze. Ihre Mimik steckt nur in den Augen. Sie blinzelt und schaut sich um. */
-export function Figur({ groesse = 100, mimik = 'neutral', schatten = true }: { groesse?: number; mimik?: Gesicht; schatten?: boolean }) {
+export function Figur({ groesse = 100, mimik = 'neutral', schatten = true, outfit }: { /** Zum Anprobieren. null: ohne. Sonst trägt die Figur, was gerade gewählt ist. */ outfit?: string | null; groesse?: number; mimik?: Gesicht; schatten?: boolean }) {
   useThema();
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const ruhig = useRuhig();
+  const ruhig = useRuhig(), gewaehlt = useStand().stand.outfit, an = outfit === undefined ? gewaehlt : outfit;
   const lid = useSharedValue(1), bx = useSharedValue(0), by = useSharedValue(0);
   useEffect(() => {
     if (ruhig) return;
@@ -42,6 +44,7 @@ export function Figur({ groesse = 100, mimik = 'neutral', schatten = true }: { g
       <Animated.View style={[{ position: 'absolute', left: 0, top: 0, transformOrigin: '50% 45%' }, blick]}>
         <Svg width={groesse} height={groesse} viewBox="0 0 120 120"><G transform="rotate(-7 60 60)"><Augen mimik={mimik} /></G></Svg>
       </Animated.View>
+      {an && <Outfit id={an} g={groesse} />}
     </View>
   );
 }
@@ -91,7 +94,7 @@ const rein = Easing.in(Easing.quad), raus = Easing.out(Easing.quad), welle = Eas
  * Die Figur in Bewegung. "faellt" = verstanden (drei Arten zu landen), "kante" = bleibt kurz auf der Kante stehen und kippt dann um.
  * Danach atmet sie, macht ab und zu eine kleine Geste und kichert beim Antippen. Mit "Bewegung reduzieren" steht sie still.
  */
-export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'neutral', schatten = true, funken, warte = 0, kopf }: { /** Etwas auf dem Kopf, das alle Bewegungen mitmacht. */ kopf?: ReactNode; auftritt: Auftritt; hoehe?: number; groesse?: number; mimik?: Mimik; schatten?: boolean; funken?: boolean; warte?: number }) {
+export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'neutral', schatten = true, funken, warte = 0, kopf, outfit }: { outfit?: string | null; /** Etwas auf dem Kopf, das alle Bewegungen mitmacht. */ kopf?: ReactNode; auftritt: Auftritt; hoehe?: number; groesse?: number; mimik?: Mimik; schatten?: boolean; funken?: boolean; warte?: number }) {
   useThema();
   const ruhig = useRuhig(), g = useGefuehl();
   // Schon das erste Bild zeigt den Anfang der Bewegung, sonst blitzt die Figur kurz am Ziel auf.
@@ -164,7 +167,7 @@ export function BewegteFigur({ auftritt, hoehe = 260, groesse = 100, mimik = 'ne
     <Pressable onPress={kitzeln} accessible={false} focusable={false} aria-hidden style={{ width: groesse, height: groesse }}>
       {schatten && <Animated.View style={[{ position: 'absolute', left: groesse * 0.233, top: groesse * 0.9, width: groesse * 0.567, height: groesse * 0.083 }, boden]}><Svg width="100%" height="100%" viewBox="0 0 68 10"><Ellipse cx={34} cy={5} rx={34} ry={5} fill={F.schwarz} /></Svg></Animated.View>}
       {funken && !ruhig && FUNKEN.map(([w, f], i) => <Funke key={i} winkel={w} farbe={f} groesse={groesse} warte={warte} />)}
-      <Animated.View style={[{ transformOrigin: salto ? '50% 50%' : '50% 94%' }, stil]}><Figur groesse={groesse} mimik={kurz ?? mimik} schatten={false} />{kopf}</Animated.View>
+      <Animated.View style={[{ transformOrigin: salto ? '50% 50%' : '50% 94%' }, stil]}><Figur groesse={groesse} mimik={kurz ?? mimik} schatten={false} outfit={outfit} />{kopf}</Animated.View>
     </Pressable>
   );
 }

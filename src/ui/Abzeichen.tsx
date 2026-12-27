@@ -36,6 +36,7 @@ const MOTIV: Record<Zeichnung, { d: string; f?: 'w' | 't' | 'h'; s?: 'w' | 't'; 
   haken: [{ d: 'M26 50 L42 66 L72 32', s: 'w', sw: 11 }],
   bruecke: [{ d: 'M22 58 H74', s: 'w', sw: 7 }, { d: 'M28 58 Q48 26 68 58 M38 58 V46 M48 58 V42 M58 58 V46', s: 'w', sw: 5 }],
   stadt: [{ d: 'M22 72 V48 H36 V72 Z', f: 'h' }, { d: 'M60 72 V42 H74 V72 Z', f: 'h' }, { d: 'M36 72 V28 H60 V72 Z', f: 'w' }, { d: 'M43 38 V38.1 M53 38 V38.1 M43 49 V49.1 M53 49 V49.1 M43 60 V60.1 M53 60 V60.1', s: 't', sw: 5 }],
+  leute: [{ d: 'M66 36 A7 7 0 1 1 65.9 36 Z M56 70 Q57 53 66 53 Q77 53 77 70 Z', f: 'h' }, { d: 'M40 26 A10 10 0 1 1 39.9 26 Z M21 71 Q22 50 40 50 Q58 50 59 71 Z', f: 'w' }],
   schild: [{ d: 'M48 22 L70 30 V48 Q70 66 48 76 Q26 66 26 48 V30 Z', f: 'w' }, { d: 'M40 42 L56 58 M56 42 L40 58', s: 't', sw: 5.5 }],
 };
 /** offen: noch nicht verdient. Das Motiv ist zu sehen, aber ohne Farbe. */

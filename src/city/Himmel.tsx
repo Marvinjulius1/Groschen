@@ -3,12 +3,13 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, FadeIn, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { useRuhig } from '@/lib/gefuehl';
+import { Seltenes } from './Selten';
 import { schauAndersrum } from './useNacht';
 import { HIMMEL } from './zeichnen';
 
 const STERNE = Array.from({ length: 34 }, (_, i) => [((i * 61.8) % 100), ((i * 37) % 71), 0.7 + (i % 4) * 0.35, i % 5]).filter(([a, b]) => a > 60 || b < 8 || b > 52); // hinter dem Titel bleibt es ruhig
 /** Der Himmel über der Stadt: Sonne und Wolken oder Mond und Sterne. oben: Abstand zum Displayrand. */
-export function Himmel({ hoehe, oben, nacht }: { hoehe: number; oben: number; nacht: boolean }) {
+export function Himmel({ hoehe, oben, nacht, deko }: { deko: string[]; hoehe: number; oben: number; nacht: boolean }) {
   const { width } = useWindowDimensions(), ruhig = useRuhig(), h = HIMMEL[nacht ? 'nacht' : 'tag'];
   // Sonne und Mond stehen zwischen Titel und Knöpfen.
   const gross = 58, x = Math.min(width * 0.64, width - 130), y = oben + 62;
@@ -18,6 +19,7 @@ export function Himmel({ hoehe, oben, nacht }: { hoehe: number; oben: number; na
         <Svg width="100%" height="100%"><Defs><LinearGradient id={nacht ? 'nachthimmel' : 'taghimmel'} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={h.oben} /><Stop offset="0.72" stopColor={h.oben} /><Stop offset="1" stopColor={h.oben} stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill={`url(#${nacht ? 'nachthimmel' : 'taghimmel'})`} />
           {nacht && STERNE.map(([a, b, r, art], i) => <Circle key={i} cx={`${a}%`} cy={`${b}%`} r={r} fill={art ? '#ffffff' : '#FFE08A'} opacity={0.45 + (i % 3) * 0.2} />)}
         </Svg>
+        <Seltenes deko={deko} nacht={nacht} breite={width} oben={oben} ruhig={ruhig} />
         {!ruhig && (nacht ? <Sternschnuppe /> : [[oben + 2, 74, 62000, 0.62], [oben + 74, 56, 47000, 0.1]].map(([t, b, d, ab]) => <Wolke key={t} oben={t} b={b} dauer={d} ab={ab} breite={width} />))}
       </Animated.View>
       <View pointerEvents="box-none" style={{ position: 'absolute', left: x, top: y }}><Gestirn key={nacht ? 'mond' : 'sonne'} nacht={nacht} g={gross} ruhig={ruhig} /></View>

@@ -6,7 +6,7 @@ import { F, T } from '@/ui/theme';
 
 const TEILE: [string, string[]][] = [
   ['So gehen wir miteinander um', ['Konten gibt es ab 16.', 'Namen beleidigen niemanden und täuschen niemanden.', 'Du gibst dich nicht als andere Person, Bank oder als Groschen-Team aus.', 'Wer stört, wird gemeldet. Wir schauen es an und können Namen zurücksetzen oder Konten für andere ausblenden.']],
-  ['Das speichern wir', ['Deine E-Mail-Adresse, damit du dich anmelden kannst.', 'Nutzername, Anzeigename und Avatar.', 'Was du gelernt und gebaut hast, deine Groschen und Abzeichen.', 'Wem du folgst, wer dir folgt, wen du blockierst und was du meldest.', 'Dass du bestätigt hast, mindestens 16 zu sein. Dein Geburtsdatum fragen wir nicht.']],
+  ['Das speichern wir', ['Deine E-Mail-Adresse, damit du dich anmelden kannst.', 'Nutzername, Anzeigename und Avatar.', 'Was du gelernt und gebaut hast, deine Groschen und Abzeichen.', 'Wie lang deine Flamme ist und wann du zuletzt gelernt hast. Das siehst nur du.', 'Wem du folgst, wer dir folgt, wen du blockierst und was du meldest.', 'Dass du bestätigt hast, mindestens 16 zu sein. Dein Geburtsdatum fragen wir nicht.']],
   ['Das speichern wir nicht', ['Echte Finanzdaten, Standort, Fotos oder dein Adressbuch.', 'Welche Fragen du falsch hattest und was du Groschen fragst. Das bleibt auf deinem Gerät.', 'Es gibt keine Werbung und kein Tracking durch Dritte.']],
   ['Das kannst du jederzeit', ['Alle Daten exportieren.', 'Dein Konto in der App vollständig löschen.', 'Einstellen, wer was sieht.']],
 ];

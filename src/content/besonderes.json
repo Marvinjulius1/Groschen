@@ -1,0 +1,91 @@
+{
+ "_hinweis": "Was viel Groschen kostet. Die Zeichnung zu jeder Kennung steht in src/ui/Outfit.tsx und src/city/Selten.tsx. Nach Änderungen: npm run katalog",
+ "outfits": [
+  {
+   "id": "outfit-partyhut",
+   "name": "Partyhut",
+   "preis": 60
+  },
+  {
+   "id": "outfit-muetze",
+   "name": "Strickmütze",
+   "preis": 90
+  },
+  {
+   "id": "outfit-kappe",
+   "name": "Kappe",
+   "preis": 120
+  },
+  {
+   "id": "outfit-brille",
+   "name": "Schlaue Brille",
+   "preis": 150
+  },
+  {
+   "id": "outfit-kochmuetze",
+   "name": "Kochmütze",
+   "preis": 180
+  },
+  {
+   "id": "outfit-bauhelm",
+   "name": "Bauhelm",
+   "preis": 220
+  },
+  {
+   "id": "outfit-sonnenbrille",
+   "name": "Sonnenbrille",
+   "preis": 260
+  },
+  {
+   "id": "outfit-kopfhoerer",
+   "name": "Kopfhörer",
+   "preis": 300
+  },
+  {
+   "id": "outfit-blumenkranz",
+   "name": "Blumenkranz",
+   "preis": 350
+  },
+  {
+   "id": "outfit-maske",
+   "name": "Heldenmaske",
+   "preis": 420
+  },
+  {
+   "id": "outfit-doktorhut",
+   "name": "Doktorhut",
+   "preis": 600
+  },
+  {
+   "id": "outfit-astronaut",
+   "name": "Raumhelm",
+   "preis": 900
+  }
+ ],
+ "selten": [
+  {
+   "id": "selten-regenbogen",
+   "name": "Regenbogen",
+   "text": "Spannt sich am Tag über deine Stadt.",
+   "preis": 400
+  },
+  {
+   "id": "selten-nordlicht",
+   "name": "Nordlicht",
+   "text": "Tanzt nachts am Himmel.",
+   "preis": 500
+  },
+  {
+   "id": "selten-zeppelin",
+   "name": "Zeppelin",
+   "text": "Dreht Tag und Nacht seine Runden.",
+   "preis": 700
+  },
+  {
+   "id": "selten-ufo",
+   "name": "Ufo",
+   "text": "Schaut vorbei. Ganz friedlich.",
+   "preis": 1000
+  }
+ ]
+}

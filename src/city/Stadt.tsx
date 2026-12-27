@@ -3,15 +3,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { DEKO, SPIELBAR, VIERTEL } from '@/content';
 import type { Gebaeude } from '@/content/typen';
+import { bauplatz, istOffen, naechsterBau, szeneIn, werSteht } from '@/lesson/nachbarn';
 import { useRuhig } from '@/lib/gefuehl';
 import type { Stand } from '@/state/stand';
 import { Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
+import { hatOutfit } from '@/ui/Outfit';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
-import { zeichneMitDach } from './haus';
+import { zeichneGeruest, zeichneMitDach } from './haus';
 import { Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
+import { Nachbar } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt } from './Verkehr';
 import { BAHNHOF, DREHT, GROSS, mitte, ortVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneStrasse, type Flaeche } from './zeichnen';
@@ -26,7 +29,8 @@ const HOCH = 165, TIEF = 100;
 
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
-export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch, zeiger }: {
+export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch, zeiger, onNachbar }: {
+  /** Jemand mit einer Geschichte wurde angetippt. */ onNachbar?: (szene: string) => void;
   /** Stadtereignis: Groschen steht auf diesem Gebäude und zeigt, ob dort etwas steigt oder sinkt. */ zeiger?: { haus: string; pfeil?: 'hoch' | 'runter' };
   stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut?: () => void;
   /** Nur mit Konten: Ein Bahnhof am Stadtrand führt zu den Freunden. */
@@ -34,6 +38,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
 }) {
   const m = breite / WELT.b, nacht = useNacht(), ruhig = useRuhig(), schild = SCHILD[nacht ? 'nacht' : 'tag'];
   const { stufen, deko } = stand;
+  const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stufen), steht = werSteht(stand), muetze = nacht && !hatOutfit(stand.outfit);
   const boden = useMemo(() => {
     const da = DEKO.filter((d) => deko.includes(d.id));
     return zeichneBoden(Object.fromEntries(da.filter((d) => d.art === 'platz').map((d) => [d.viertel, FARBE[d.farbe]])), da.filter((d) => GROSS.includes(d.art)).map((d) => d.viertel));
@@ -45,12 +50,12 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
     for (const g of vonHintenNachVorn(v.gebaeude)) {
       const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => zeichneMitDach(k, g, s, deko);
       if (g.id === neu?.id) { if (neu.alt > 0) e.hinten.push(...zeichne(neu.alt)); e.ziel.push(...zeichne(stufe)); ebene = e.vorn; }
-      else ebene.push(...zeichne(stufe));
+      else ebene.push(...zeichne(stufe), ...(g.id === geruest ? zeichneGeruest(k, g) : []));
     }
     for (const d of da.filter((x) => !x.haus).sort((a, b) => a.ort[0] + a.ort[1] - b.ort[0] - b.ort[1])) ebene.push(...zeichneDeko(k, d));
     ebene.push(...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0)));
     return e;
-  }), [stufen, deko, neu]);
+  }), [stufen, deko, neu, geruest]);
   const gebaut = VIERTEL.map((v) => v.gebaeude.filter((g) => stufen[g.id] > 0).length), alle = gebaut.reduce((a, b) => a + b, 0);
   const autos = ruhig ? [] : fahrten(alle);
   const takte = [useFahrt(autos[0]), useFahrt(autos[1]), useFahrt(autos[2]), useFahrt(autos[3]), useFahrt(autos[4]), useFahrt(autos[5]), useFahrt(autos[6])];
@@ -59,7 +64,9 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
 
   const naechstes = SPIELBAR.find((g) => (stand.angefangen ? g.lektion === stand.angefangen.lektion : !(stufen[g.id] > 0))) ?? SPIELBAR[0];
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
-  const [fx, fy] = welt(mitte(kf), 1.75, 3.15);
+  // Heute schon gelernt: Groschen wartet neugierig über dem nächsten Bauplatz.
+  const kb = platz && !platz.da && !neu ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === platz.haus)) : -1, morgen = kb >= 0 ? ortVon(kb, VIERTEL[kb].gebaeude.find((g) => g.id === platz!.haus)!) : undefined;
+  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), 1.75, 3.15);
   const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
 
   return (
@@ -76,15 +83,22 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             {DEKO.filter((d) => d.viertel === VIERTEL[k].id && DREHT[d.art] && deko.includes(d.id)).map((d) => <Rad key={d.id} k={k} d={d} m={m} nacht={nacht} ruhig={ruhig} />)}
             {!ruhig && k === heizwerk && (() => { const g = VIERTEL[k].gebaeude.find((x) => x.id === 'heizwerk')!, o = ortVon(k, g, stufen.heizwerk); return <Rauch x={o.x} y={o.y - o.hoehe - 4} m={m} nacht={nacht} />; })()}
             {!ruhig && <Leute k={k} gebaut={gebaut[k]} m={m} nacht={nacht} />}
+            {VIERTEL[k].gebaeude.map((g) => {
+              const offen = VIERTEL[k].gebaeude.map((h) => szeneIn(h.id)).find((y) => y && istOffen(stand, y)); // Je Viertel winkt nur eine Person.
+              const b = steht[g.id], x = szeneIn(g.id);
+              if (g.id === geruest && platz?.da && x) return <Nachbar key={g.id} b={x.wer} k={k} g={g} m={m} nacht={nacht} kartons onPress={() => onWahl({ viertel: VIERTEL[k].id, gebaeude: g.id })} />;
+              if (!b || !x || g.id === neu?.id || (platz?.da && b === szeneIn(platz.haus)?.wer)) return null; // Wer am Bauplatz wartet, steht nicht noch woanders.
+              return <Nachbar key={g.id} b={b} k={k} g={g} m={m} nacht={nacht} frage={!!onNachbar && x === offen} onPress={onNachbar && (() => onNachbar(x.id))} />;
+            })}
             {verkehr(k)}
           </Fragment>
         );
       })}
       {!ruhig && (nacht ? <Gluehwuermchen m={m} /> : <><Wolkenschatten m={m} /><Voegel m={m} /></>)}
       {!ruhig && <Saison zeit={jahreszeit(new Date())} m={m} />}
-      {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={nacht && <Muetze g={42 * m} />} /></View>}
+      {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={muetze && <Muetze g={42 * m} />} /></View>}
       {zo && zeiger && <Animated.View key={zeiger.haus} entering={ruhig ? undefined : FadeInUp.duration(320)} pointerEvents="none" style={{ position: 'absolute', left: (zo.x - 22) * m, top: (zo.y - zo.hoehe - 46) * m }}>
-        <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={nacht && <Muetze g={44 * m} />} />
+        <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={muetze && <Muetze g={44 * m} />} />
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
       </Animated.View>}
       {onBahnhof && <>
@@ -98,6 +112,9 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} c={schild} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
       {VIERTEL.map((v, k) => vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />))}
+      {morgen && !zo && <View pointerEvents="none" style={{ position: 'absolute', top: (fy - 40) * m - 56, left: Math.max(8, Math.min(breite - 146, fx * m - 69)), width: 138, alignItems: 'center' }}>
+        <View style={{ borderRadius: 17, paddingHorizontal: 13, paddingVertical: 7, backgroundColor: schild.grund }}><Text numberOfLines={2} maxFontSizeMultiplier={1.1} style={[schrift(600), { fontSize: 14.5, lineHeight: 19, textAlign: 'center', color: schild.schrift }]}>Morgen zieht hier jemand ein.</Text></View>
+      </View>}
     </View>
   );
 }

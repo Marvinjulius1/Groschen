@@ -12,13 +12,18 @@ import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { EREIGNISSE, gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
 import { useKonto } from '@/konto/Konto';
 import { ladeEin } from '@/konto/pflicht';
+import { bauplatz, istOffen, offeneSzenen, szeneIn, SZENEN, type Szene } from '@/lesson/nachbarn';
 import { ereignisHeute } from '@/lesson/ereignis';
 import { mythosHeute } from '@/lesson/mythos';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
-import { viertelFertig } from '@/state/regeln';
+import { flammeAm } from '@/state/flamme';
+import { heute, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
 import { EreignisBlatt } from '@/ui/EreignisBlatt';
+import { Flamme } from '@/ui/Flamme';
 import { Mission } from '@/ui/Mission';
+import { NachbarBlatt } from '@/ui/NachbarBlatt';
+import { Portrait } from '@/ui/Person';
 import { Knopf, MiniMuenze, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, T, stil } from '@/ui/theme';
@@ -29,7 +34,7 @@ export default function StadtSeite() {
   useThema();
   const { stand } = useStand(), { ich, muss } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string; ereignis?: string }>();
+  const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string; ereignis?: string; nachbar?: string }>();
   const neu = useMemo(() => (p.neu ? { id: p.neu, alt: Number(p.alt ?? 0) } : undefined), [p.neu, p.alt]);
   const [gewaehlt, setWahl] = useState<Auswahl | undefined>(p.viertel ? { viertel: p.viertel, gebaeude: p.haus } : undefined);
   // Andere Seiten können ein Viertel oder Gebäude öffnen.
@@ -37,9 +42,12 @@ export default function StadtSeite() {
   if (vonAussen !== `${p.viertel}/${p.haus}`) { setVonAussen(`${p.viertel}/${p.haus}`); if (p.viertel) setWahl({ viertel: p.viertel, gebaeude: p.haus }); }
   // Stadtereignis: Groschen läuft von Gebäude zu Gebäude. Die Karte fährt mit, als hätte man das Gebäude angetippt.
   const [schritt, setSchritt] = useState(-1), lauf = muss || neu ? undefined : EREIGNISSE.find((e) => e.id === p.ereignis), station = lauf?.stationen[schritt];
+  // Jemand aus der Stadt erzählt. Das Kapitel bleibt offen, bis man es schließt.
+  const szene = muss || neu || lauf ? undefined : SZENEN.find((x) => x.id === p.nachbar && (istOffen(stand, x) || x.id in stand.ereignisse));
+  const besuche = (id?: string) => { setWahl(undefined); setFrisch(undefined); router.setParams({ nachbar: id, viertel: undefined, haus: undefined }); };
   const starte = (id?: string) => { setSchritt(-1); setWahl(undefined); setFrisch(undefined); router.setParams({ ereignis: id, viertel: undefined, haus: undefined }); };
-  const nachricht = muss || neu || lauf || gewaehlt ? undefined : ereignisHeute(stand);
-  const wahl: Auswahl | undefined = neu ? undefined : lauf ? (station && { viertel: gebaeude(station.haus)!.viertel.id, gebaeude: station.haus }) : gewaehlt;
+  const nachricht = muss || neu || lauf || szene || gewaehlt ? undefined : ereignisHeute(stand);
+  const wahl: Auswahl | undefined = neu ? undefined : lauf ? (station && { viertel: gebaeude(station.haus)!.viertel.id, gebaeude: station.haus }) : szene ? { viertel: gebaeude(szene.kapitel.haus)!.viertel.id, gebaeude: szene.kapitel.haus } : gewaehlt;
   const [frisch, setFrisch] = useState<string>();
   const [blatt, setBlatt] = useState(200);
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -75,23 +83,25 @@ export default function StadtSeite() {
     router.setParams({ neu: undefined, alt: undefined });
   }, [neu, setFrisch, setWahl]);
 
+  const flamme = flammeAm(stand.flamme, heute());
   const aktuell = VIERTEL.find((v) => v.id === (wahl?.viertel ?? naechstes(stand).viertel.id))!;
   const steht = aktuell.gebaeude.filter((x) => (stand.stufen[x.id] ?? 0) > 0).length;
-  const unter = steht === aktuell.gebaeude.length ? 'Alle Gebäude stehen' : `${steht} von ${aktuell.gebaeude.length} gebaut`;
+  const unter = steht === aktuell.gebaeude.length ? 'Alle gebaut' : `${steht} von ${aktuell.gebaeude.length}${width < 360 ? '' : ' gebaut'}`;
 
   return (
     <View style={{ flex: 1, backgroundColor: himmel.wiese }}>
       <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
-          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); setWahl(a); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
+          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); if (szene) router.setParams({ nachbar: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
         </View>
       </ScrollView>
 
-      <Himmel hoehe={kopf + 52} oben={r.top} nacht={nacht} />
+      <Himmel deko={stand.deko} hoehe={kopf + 52} oben={r.top} nacht={nacht} />
       <View style={{ position: 'absolute', top: r.top + 14, left: 0, right: 0, alignItems: 'center' }} pointerEvents="box-none">
         <View style={st.kopf} pointerEvents="box-none">
-          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : aktuell.name.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{aktuell.name}</Text><Text maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>{unter}</Text></View>
+          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : aktuell.name.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{aktuell.name}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
+            {flamme.reihe > 0 && <Tipp onPress={() => router.push('/flamme')} hitSlop={10} label={`Deine Flamme: ${flamme.reihe} ${flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 30 }}><Flamme reihe={flamme.reihe} groesse={26} gesicht={false} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { color: himmel.schrift }]}>{flamme.reihe}</Text></Tipp>}</View></View>
           <Tipp onPress={() => router.push('/deko')} label={`${stand.groschen} ${MARKE.waehrung}. Deko ansehen`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{stand.groschen}</Text></Tipp>
           <RundKnopf name="raster" label="Üben, Abzeichen und mehr" onPress={() => router.push('/mehr')} />
         </View>
@@ -105,8 +115,8 @@ export default function StadtSeite() {
 
       <View style={st.unten} pointerEvents="box-none">
         <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={[st.blatt, { paddingBottom: Math.max(r.bottom, 16) + 6 }]}>
-          <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
-            {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : <Blatt wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
+          <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
+            {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : <Blatt onNachbar={besuche} wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
           </Animated.View>
         </View>
       </View>
@@ -121,7 +131,7 @@ const NACH: Record<number, { knopf: string; modus: Modus }> = {
 };
 const FRISCH: Record<number, string> = { 1: 'Das ist jetzt deins. Es bleibt stehen.', 2: 'Ein Stockwerk mehr. Es sitzt.', 3: 'Der Groschen liegt auf dem Dach. Mehr geht nicht.' };
 
-function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: () => void }) {
+function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => void; wahl?: Auswahl; frisch?: string; onZu: () => void }) {
   useThema();
   const { stand } = useStand(), { stufen } = stand, { muss, netz } = useKonto(), [spaeter, setSpaeter] = useState(false);
   if (KONTEN_AN && (muss || (frisch && !spaeter && ladeEin(stand, frisch)))) return (
@@ -160,9 +170,11 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {!wahl && <Nebenbei />}
     </Rahmen>
   );
+  const platz = bauplatz(stand), wartet = platz?.haus === x.id && platz.da ? platz.szene?.wer : undefined, erzaehlt = szeneIn(x.id), fragt = stufe > 0 && erzaehlt && istOffen(stand, erzaehlt) ? erzaehlt : undefined;
   if (stufe === 0) return (
     <Rahmen titel={l.titel} onZu={wahl ? onZu : undefined}>
-      <Text style={[T.neben, { marginTop: -4 }]}>{x.name}, {l.minuten} Minuten{x.viertel.pro ? `, ${MARKE.pro}, zum Testen offen` : ''}</Text>
+      {wartet && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Portrait b={wartet} groesse={50} froh /><View style={{ flex: 1 }}><Text style={T.fett}>{wartet.name} ist schon da.</Text><Text style={T.neben}>{x.name}, {l.minuten} Minuten{x.viertel.pro ? `, ${MARKE.pro}` : ''}</Text></View></View>}
+      {!wartet && <Text style={[T.neben, { marginTop: -4 }]}>{x.name}, {l.minuten} Minuten{x.viertel.pro ? `, ${MARKE.pro}, zum Testen offen` : ''}</Text>}
       <Knopf text="Starten" onPress={() => lerne(l.id, 'lektion')} />
       {!wahl && <Nebenbei />}
     </Rahmen>
@@ -175,8 +187,18 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zur Deko" onPress={() => router.push('/deko')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
-      <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
+      {fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
+      {!(neuesDeko && fragt) && <Knopf art={fragt ? 'leise' : 'voll'} text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
     </Rahmen>
+  );
+}
+/** Jemand aus der Stadt möchte etwas wissen. */
+function Fragt({ x, onPress }: { x: Szene; onPress: () => void }) {
+  useThema();
+  return (
+    <Tipp onPress={onPress} label={`${x.wer.name} hat eine Frage: ${x.kapitel.titel}`} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: F.gelbHell, borderRadius: 32, paddingLeft: 8, paddingRight: 18, paddingVertical: 8 }}>
+      <Portrait b={x.wer} groesse={48} /><View style={{ flex: 1 }}><Text style={T.klein}>{x.wer.name} hat eine Frage</Text><Text numberOfLines={1} style={[T.fett, { fontSize: 17 }]}>{x.kapitel.titel}</Text></View><Zeichen name="weiter" groesse={20} />
+    </Tipp>
   );
 }
 function ProHinweis() {
@@ -188,7 +210,8 @@ function ProHinweis() {
 function Nebenbei() {
   useThema();
   const { stand } = useStand(), m = mythosHeute(stand.mythen);
-  const wackelt = stand.wackler.length;
+  const wackelt = stand.wackler.length, fragt = offeneSzenen(stand)[0];
+  if (fragt) return <Fragt x={fragt} onPress={() => router.setParams({ nachbar: fragt.id, viertel: undefined, haus: undefined })} />;
   if (wackelt < 3 && !m) return null;
   return (
     <Tipp onPress={() => router.push(wackelt >= 3 ? '/lektion/mix' : '/mythos')} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.gelbHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 10 }}>

@@ -19,7 +19,10 @@ import { belohnung, LOHN_FEST, useStand, type Modus } from '@/state/stand';
 import { Knopf, MiniMuenze, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
+import { Flamme, WACHSTUM } from '@/ui/Flamme';
 import { useThema } from '@/ui/Thema';
+import { flammeAm } from '@/state/flamme';
+import { heute } from '@/state/regeln';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
 export default function LektionSeite() {
@@ -133,6 +136,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   // Die Belohnung wird einmal berechnet und sofort gespeichert. So geht sie auch mit der Zurück-Taste nicht verloren.
   const [b] = useState(() => (l ? belohnung(stand, l.id, modus) : { gebaeude: undefined, alt: 0, neu: 0, groschen: LOHN_FEST.mix }));
   const [titel] = useState(() => fertigSpruch(l ? modus : 'mix'));
+  const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
   const waechst = b.neu > b.alt;
   useEffect(() => {
@@ -156,6 +160,11 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 36, lineHeight: 44, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>
+          {ersteHeute && stand.flamme.reihe > 0 && (
+            <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>
+              <Flamme reihe={stand.flamme.reihe} groesse={78} /><View style={{ flex: 1 }}><Text style={T.klein}>{stand.flamme.reihe === 1 ? (stand.flamme.tage === 1 ? 'Neu' : 'Neue Flamme') : 'Deine Flamme'}</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 28 }]}>{stand.flamme.reihe === 1 ? 'Deine Flamme brennt.' : `${stand.flamme.reihe} Lerntage`}</Text><Text style={[T.neben, { marginTop: 2 }]}>{WACHSTUM.includes(stand.flamme.reihe) ? 'Sie ist gerade gewachsen.' : 'Ein Tag Pause ist immer drin.'}</Text></View>
+            </View>
+          )}
           {abzeichen.map((e) => (
             <View key={e.id} style={st.neu} accessible accessibilityLabel={`Neues Abzeichen: ${e.name}. ${e.text}`}>
               <Abzeichen e={e} groesse={84} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 26 }]}>{e.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>{e.text}</Text></View>

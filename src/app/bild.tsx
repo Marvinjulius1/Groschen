@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { Zeichnung } from '@/city/Bild';
 import { zeichneStadt } from '@/city/haus';
+import { Seltenes } from '@/city/Selten';
 import { useNacht } from '@/city/useNacht';
 import { DREHT, HIMMEL, mitte, welt, WELT, zeichneRad } from '@/city/zeichnen';
 import { MARKE } from '@/config/marke';
@@ -75,7 +76,8 @@ function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>
         const rad = DREHT[d.art]!, [x, y] = welt(mitte(VIERTEL.findIndex((v) => v.id === d.viertel)), ...d.ort);
         return <View key={d.id} style={{ position: 'absolute', left: (x - rad.r) * M, top: (y - rad.hoch - rad.r - oben) * M, width: 2 * rad.r * M, height: 2 * rad.r * M }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} nacht={nacht} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>;
       })}
-      <View style={[st.titel, { backgroundColor: himmel.oben }]}>
+      <View style={[st.titel, { backgroundColor: himmel.oben, overflow: 'hidden' }]}>
+        <Seltenes deko={deko} nacht={nacht} breite={B} oben={-26} ruhig />
         <Text {...fest} style={[schrift(700), { fontSize: 31, lineHeight: 36, letterSpacing: -0.8, color: himmel.schrift }]}>Meine Stadt</Text>
         <Text {...fest} style={[schrift(600), { fontSize: 15, lineHeight: 20, color: himmel.neben }]}>{steht.length === GEBAEUDE.length ? 'Komplett gebaut' : `${steht.length} von ${GEBAEUDE.length} Gebäuden`}, {tausend(leute)} Leute</Text>
       </View>

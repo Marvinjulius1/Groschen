@@ -1,0 +1,929 @@
+{
+ "_hinweis": "Erfundene Leute mit je drei Kapiteln. Jedes Kapitel gehört zu einem Gebäude und wird frei, sobald es steht. Die richtige Antwort steht zuerst, die App mischt.",
+ "leute": [
+  {
+   "id": "mia",
+   "name": "Mia",
+   "text": "Startet gerade in die Ausbildung",
+   "haut": "#f0c3a0",
+   "haar": "#7a3f1d",
+   "frisur": "zopf",
+   "kleid": "koralle",
+   "kapitel": [
+    {
+     "haus": "filiale",
+     "titel": "Wohin mit dem ersten Lohn?",
+     "text": "Mein Betrieb will mir Geld überweisen. Die Chefin braucht dafür etwas von mir. Aber was genau?",
+     "frage": "Was gibt Mia weiter?",
+     "antworten": [
+      {
+       "text": "Ihre IBAN",
+       "richtig": true,
+       "warum": "Die IBAN ist die Adresse vom Konto. Mehr braucht der Betrieb zum Überweisen nicht."
+      },
+      {
+       "text": "Ihre PIN",
+       "warum": "Die PIN gehört nur Mia. Wer sie kennt, kann an ihr Geld."
+      },
+      {
+       "text": "Ein Foto ihrer Karte",
+       "warum": "Darauf stehen Daten, die niemanden etwas angehen. Für ein Gehalt reicht die IBAN."
+      }
+     ],
+     "ende": "IBAN geschickt, PIN behalten. Am Monatsende kommt mein allererster Lohn!"
+    },
+    {
+     "haus": "lohnbuero",
+     "titel": "Da fehlt doch was!",
+     "text": "Mein erstes Gehalt ist da! Aber in meinem Vertrag steht viel mehr. Hat sich da jemand verrechnet?",
+     "frage": "Was sagst du Mia?",
+     "antworten": [
+      {
+       "text": "Im Vertrag steht brutto, aufs Konto kommt netto",
+       "richtig": true,
+       "warum": "Dazwischen gehen Sozialbeiträge ab, je nach Gehalt auch Lohnsteuer."
+      },
+      {
+       "text": "Der Betrieb behält einen Teil als Pfand",
+       "warum": "So etwas gibt es nicht. Die Abzüge gehen an Versicherungen und Staat."
+      },
+      {
+       "text": "Die Bank zieht eine Gebühr vom Gehalt ab",
+       "warum": "Kontogebühren stehen extra auf dem Kontoauszug. Der große Unterschied kommt von den Abzügen."
+      }
+     ],
+     "ende": "Ach so! Ich hab die Abrechnung noch mal gelesen. Jede Zeile ergibt jetzt Sinn."
+    },
+    {
+     "haus": "wohnhaus",
+     "titel": "Die erste eigene Wohnung",
+     "text": "Ich hab eine Anzeige gefunden: 420 € kalt. Ich kann 550 € im Monat ausgeben. Passt doch locker, oder?",
+     "frage": "Was muss Mia zuerst wissen?",
+     "antworten": [
+      {
+       "text": "Was mit Nebenkosten, Strom und Internet zusammenkommt",
+       "richtig": true,
+       "warum": "Kalt ist nur der Anfang. Erst die Summe zeigt, ob 550 € reichen."
+      },
+      {
+       "text": "Ob die Kaltmiete noch steigen darf",
+       "warum": "Gut zu wissen, aber zuerst zählt, was sie jeden Monat wirklich zahlt."
+      },
+      {
+       "text": "Nichts, 420 € ist weniger als 550 €",
+       "warum": "Zur Kaltmiete kommen Nebenkosten, Strom und Internet dazu."
+      }
+     ],
+     "ende": "Alles zusammengerechnet: 545 €. Knapp, aber es passt. Ich zieh hier ein!"
+    }
+   ]
+  },
+  {
+   "id": "ben",
+   "name": "Ben",
+   "text": "Klickt schneller, als er liest",
+   "haut": "#e8b48c",
+   "haar": "#2b1d14",
+   "frisur": "locken",
+   "kleid": "blau",
+   "kapitel": [
+    {
+     "haus": "handyladen",
+     "titel": "Null Euro! Oder?",
+     "text": "Ich hab gestern online einen Vertrag geklickt. Erster Monat 0 €, danach 35 €, zwei Jahre lang. Ich will den gar nicht mehr.",
+     "frage": "Was kann Ben tun?",
+     "antworten": [
+      {
+       "text": "Den Vertrag widerrufen",
+       "richtig": true,
+       "warum": "Online geschlossene Verträge kann man meistens 14 Tage lang widerrufen, ohne Grund."
+      },
+      {
+       "text": "Einfach nicht bezahlen",
+       "warum": "Dann kommen Mahnungen und Kosten. Der Vertrag läuft trotzdem weiter."
+      },
+      {
+       "text": "Zwei Jahre durchhalten",
+       "warum": "Das muss er nicht. Gestern ist noch lange innerhalb von 14 Tagen."
+      }
+     ],
+     "ende": "Widerruf ist raus, Bestätigung ist da. Nächstes Mal lese ich erst das Kleine."
+    },
+    {
+     "haus": "auskunftei",
+     "titel": "Zwei Rechnungen vergessen",
+     "text": "Ich hab zwei Mahnungen im Briefkasten. Jetzt hab ich Angst um meine Schufa. Was mach ich zuerst?",
+     "frage": "Was hilft Ben am meisten?",
+     "antworten": [
+      {
+       "text": "Die Rechnungen sofort bezahlen",
+       "richtig": true,
+       "warum": "Offene Mahnungen sind das Problem. Wer schnell zahlt, verhindert meistens Schlimmeres."
+      },
+      {
+       "text": "Der Schufa sein Gehalt schicken",
+       "warum": "Das Gehalt wird dort gar nicht gespeichert. Es ändert also nichts."
+      },
+      {
+       "text": "Abwarten, das verjährt bald",
+       "warum": "Abwarten macht es teurer. Aus Mahnungen kann ein Eintrag werden."
+      }
+     ],
+     "ende": "Beides bezahlt und zwei Daueraufträge eingerichtet. Ich schlafe wieder."
+    },
+    {
+     "haus": "kaufhaus",
+     "titel": "400 Euro im Minus",
+     "text": "Mein Konto ist 400 € im Minus. Dafür gibt es die neuen Schuhe jetzt mit „später bezahlen“. Praktisch, oder?",
+     "frage": "Was sagst du Ben?",
+     "antworten": [
+      {
+       "text": "Später bezahlen ist auch eine Schuld",
+       "richtig": true,
+       "warum": "Dann hat er zwei Schulden statt einer. Erst das Minus kleiner machen, dann Schuhe."
+      },
+      {
+       "text": "Solange keine Zinsen draufstehen, ist es egal",
+       "warum": "Bezahlen muss er trotzdem. Und wer zu spät zahlt, zahlt oft Gebühren."
+      },
+      {
+       "text": "Der Dispo ist doch genau dafür da",
+       "warum": "Der Dispo ist für kurze Engpässe gedacht und meistens teuer."
+      }
+     ],
+     "ende": "Schuhe bleiben im Laden. In vier Monaten bin ich raus aus dem Minus. Danke dir!"
+    }
+   ]
+  },
+  {
+   "id": "aylin",
+   "name": "Aylin",
+   "text": "Träumt vom eigenen Café",
+   "haut": "#c98d63",
+   "haar": "#1d1512",
+   "frisur": "lang",
+   "kleid": "gelb",
+   "kapitel": [
+    {
+     "haus": "markthalle",
+     "titel": "Wo ist mein Geld hin?",
+     "text": "Ich bekomme 1.500 €. Miete, Handy und Versicherung kosten 1.050 €. 200 € will ich fürs Café sparen. Was bleibt mir?",
+     "frage": "Wie viel ist frei?",
+     "antworten": [
+      {
+       "text": "250 €",
+       "richtig": true,
+       "warum": "1.500 € minus 1.050 € minus 200 € ergibt 250 €. Das ist ihr Geld für den Monat."
+      },
+      {
+       "text": "450 €",
+       "warum": "Da fehlt noch das Sparen. Die 200 € gehen auch noch weg."
+      },
+      {
+       "text": "300 €",
+       "warum": "Knapp daneben. Rechne 1.500 minus 1.050 minus 200."
+      }
+     ],
+     "ende": "250 € frei und trotzdem jeden Monat Geld fürs Café. Der Plan hängt jetzt am Kühlschrank."
+    },
+    {
+     "haus": "kreditbuero",
+     "titel": "Eine Maschine auf Pump",
+     "text": "Für das Café brauch ich eine Kaffeemaschine. Zwei Kredite liegen vor mir. Bei einem ist die Rate viel kleiner. Den nehm ich!",
+     "frage": "Worauf soll Aylin schauen?",
+     "antworten": [
+      {
+       "text": "Auf die Gesamtsumme und den effektiven Jahreszins",
+       "richtig": true,
+       "warum": "Beides zeigt, was der Kredit wirklich kostet. Die Rate allein verrät das nicht."
+      },
+      {
+       "text": "Auf die kleinste Rate",
+       "warum": "Kleine Rate heißt oft lange Laufzeit. Dann zahlt sie am Ende mehr."
+      },
+      {
+       "text": "Auf das schnellste Angebot",
+       "warum": "Schnell ist nicht günstig. Ein Tag Vergleichen kann viel Geld sparen."
+      }
+     ],
+     "ende": "Die kleine Rate wäre 600 € teurer gewesen. Gut, dass ich gefragt hab."
+    },
+    {
+     "haus": "gruenderhaus",
+     "titel": "Was kostet ein Kaffee?",
+     "text": "Morgen mache ich auf! Bohnen, Milch und Becher kosten mich 80 Cent pro Tasse. Dann nehm ich 1 €, oder?",
+     "frage": "Was muss noch in den Preis?",
+     "antworten": [
+      {
+       "text": "Miete, Strom, ihre Arbeitszeit und Steuern",
+       "richtig": true,
+       "warum": "Der Preis muss alles tragen, nicht nur die Zutaten."
+      },
+      {
+       "text": "Nichts, 20 Cent Gewinn sind super",
+       "warum": "Davon müsste sie noch Miete, Strom und sich selbst bezahlen. Das reicht nicht."
+      },
+      {
+       "text": "Nur ein bisschen Trinkgeld",
+       "warum": "Trinkgeld ist nett, aber darauf kann sie nicht bauen."
+      }
+     ],
+     "ende": "Neuer Preis, neue Tafel. Die ersten zehn Gäste waren schon da!"
+    }
+   ]
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "text": "Spart auf etwas Großes",
+   "haut": "#f4d3b8",
+   "haar": "#c9862b",
+   "frisur": "kurz",
+   "kleid": "gruen",
+   "kapitel": [
+    {
+     "haus": "sparturm",
+     "titel": "2.400 Euro in einem Jahr",
+     "text": "In zwölf Monaten will ich den Führerschein machen. Ich rechne mit 2.400 €. Wie viel muss ich im Monat zurücklegen?",
+     "frage": "Was rechnest du aus?",
+     "antworten": [
+      {
+       "text": "200 €",
+       "richtig": true,
+       "warum": "2.400 € geteilt durch 12 Monate ergibt 200 € im Monat."
+      },
+      {
+       "text": "240 €",
+       "warum": "Das wären zehn Monate. Er hat aber zwölf."
+      },
+      {
+       "text": "100 €",
+       "warum": "Dann hätte er nach einem Jahr erst die Hälfte."
+      }
+     ],
+     "ende": "Dauerauftrag steht. Immer am Tag nach dem Gehalt, dann vermiss ich es nicht."
+    },
+    {
+     "haus": "zinsturm",
+     "titel": "Komische Zinsen",
+     "text": "Ich hab 1.000 € zu 3 % angelegt. Im ersten Jahr gab es 30 €. Im zweiten 30,90 €. Hat die Bank sich vertan?",
+     "frage": "Woher kommen die 90 Cent?",
+     "antworten": [
+      {
+       "text": "Die Zinsen vom ersten Jahr bringen auch Zinsen",
+       "richtig": true,
+       "warum": "3 % von 30 € sind 90 Cent. Das ist der Zinseszins."
+      },
+      {
+       "text": "Der Zinssatz ist gestiegen",
+       "warum": "Der blieb bei 3 %. Gewachsen ist der Betrag, auf den es Zinsen gibt."
+      },
+      {
+       "text": "Das ist ein Bonus der Bank",
+       "warum": "Kein Geschenk, nur Rechnen: 3 % von 1.030 € sind 30,90 €."
+      }
+     ],
+     "ende": "90 Cent sind wenig. Aber in 30 Jahren sieht das ganz anders aus. Ich lass es liegen."
+    },
+    {
+     "haus": "korbhalle",
+     "titel": "Viele Firmen, kein Risiko?",
+     "text": "Ein Freund sagt: Ein ETF hat so viele Firmen, der kann gar nicht fallen. Stimmt das?",
+     "frage": "Was antwortest du Jonas?",
+     "antworten": [
+      {
+       "text": "Nein, auch ein ETF kann fallen",
+       "richtig": true,
+       "warum": "Streuen hilft, wenn eine Firma Pech hat. Fallen alle Kurse, fällt der ETF mit."
+      },
+      {
+       "text": "Ja, bei vielen Firmen gleicht sich alles aus",
+       "warum": "Nicht, wenn der ganze Markt fällt. Dann geht es für fast alle nach unten."
+      },
+      {
+       "text": "Nur, wenn eine Firma pleitegeht",
+       "warum": "Eine Pleite fällt in einem großen Korb kaum auf. Ein schlechter Markt schon."
+      }
+     ],
+     "ende": "Okay, streuen ja, zaubern nein. Das erklär ich ihm morgen."
+    }
+   ]
+  },
+  {
+   "id": "krueger",
+   "name": "Herr Krüger",
+   "text": "72 Jahre und neugierig",
+   "haut": "#f0c3a0",
+   "haar": "#d9dde2",
+   "frisur": "glatze",
+   "kleid": "blau",
+   "kapitel": [
+    {
+     "haus": "kiosk",
+     "titel": "Die Karte ist weg",
+     "text": "Meine Bankkarte ist weg! Vielleicht im Bus. Vielleicht gestohlen. Soll ich erst mal zu Hause suchen?",
+     "frage": "Was tut Herr Krüger sofort?",
+     "antworten": [
+      {
+       "text": "Die Karte sperren lassen, zum Beispiel über 116 116",
+       "richtig": true,
+       "warum": "Jede Minute zählt. Suchen kann er danach noch in Ruhe."
+      },
+      {
+       "text": "Eine Woche warten, ob sie auftaucht",
+       "warum": "In der Zeit kann jemand damit bezahlen."
+      },
+      {
+       "text": "Eine neue PIN ausdenken",
+       "warum": "Damit ist die alte Karte nicht gesperrt."
+      }
+     ],
+     "ende": "Gesperrt in drei Minuten. Die Nummer steht jetzt in meinem Telefon."
+    },
+    {
+     "haus": "rentenhaus",
+     "titel": "Wer zahlt meine Rente?",
+     "text": "Ich hab 45 Jahre eingezahlt. Liegt mein Geld jetzt irgendwo in einem Tresor mit meinem Namen drauf?",
+     "frage": "Wie ist es wirklich?",
+     "antworten": [
+      {
+       "text": "Seine Rente zahlen vor allem die, die heute arbeiten",
+       "richtig": true,
+       "warum": "Das heißt Umlage: Beiträge von heute werden zu Renten von heute."
+      },
+      {
+       "text": "Ja, jeder hat dort sein eigenes Sparkonto",
+       "warum": "Seine Beiträge gingen damals an die Rentner von damals."
+      },
+      {
+       "text": "Sein alter Betrieb überweist sie",
+       "warum": "Betriebsrenten gibt es auch. Die gesetzliche Rente kommt aber von der Rentenversicherung."
+      }
+     ],
+     "ende": "Dann danke ich euch jungen Leuten! Der nächste Kaffee geht auf mich."
+    },
+    {
+     "haus": "leuchtturm",
+     "titel": "Ein toller Anruf",
+     "text": "Ein netter Herr rief an. 12 % Gewinn im Monat, garantiert! Aber nur, wenn ich heute noch überweise.",
+     "frage": "Was rätst du Herrn Krüger?",
+     "antworten": [
+      {
+       "text": "Nichts überweisen und auflegen",
+       "richtig": true,
+       "warum": "Garantierter Gewinn und Zeitdruck sind klare Zeichen für Betrug."
+      },
+      {
+       "text": "Erst mal wenig überweisen",
+       "warum": "Auch das ist weg. Danach rufen sie erst recht wieder an."
+      },
+      {
+       "text": "Nach einem Vertrag fragen",
+       "warum": "Ein Stück Papier macht aus Betrug kein gutes Angebot. Die BaFin zeigt, wer eine Erlaubnis hat."
+      }
+     ],
+     "ende": "Aufgelegt! Und meine Nachbarin hab ich auch gleich gewarnt."
+    }
+   ]
+  },
+  {
+   "id": "lena",
+   "name": "Lena",
+   "text": "Will es immer genau wissen",
+   "haut": "#f4d3b8",
+   "haar": "#e2b04a",
+   "frisur": "dutt",
+   "kleid": "rosa",
+   "kapitel": [
+    {
+     "haus": "paketstation",
+     "titel": "80 Prozent billiger",
+     "text": "Die Schuhe kosten überall 120 €. In diesem Shop nur 24 €! Bezahlen geht aber nur per Vorkasse.",
+     "frage": "Was sagst du Lena?",
+     "antworten": [
+      {
+       "text": "Finger weg, das sind zwei Warnzeichen",
+       "richtig": true,
+       "warum": "Viel zu billig und nur Vorkasse: So sehen viele falsche Shops aus."
+      },
+      {
+       "text": "Schnell zugreifen, bevor sie weg sind",
+       "warum": "Genau das sollen Käufer denken. Bei Vorkasse ist das Geld meistens verloren."
+      },
+      {
+       "text": "Erst zwei Paar bestellen, dann lohnt es sich",
+       "warum": "Dann wäre doppelt so viel Geld weg."
+      }
+     ],
+     "ende": "Kein Impressum, keine Adresse. Der Shop war falsch. Danke, das war knapp."
+    },
+    {
+     "haus": "beleghaus",
+     "titel": "Nur ein halbes Jahr gearbeitet",
+     "text": "Ich hab letztes Jahr erst im Juli angefangen. Lohnsteuer wurde mir trotzdem abgezogen. Kann ich da was machen?",
+     "frage": "Was lohnt sich für Lena?",
+     "antworten": [
+      {
+       "text": "Eine Steuererklärung abgeben",
+       "richtig": true,
+       "warum": "Die Lohnsteuer wird oft so berechnet, als hätte sie das ganze Jahr verdient. Da kommt häufig etwas zurück."
+      },
+      {
+       "text": "Nichts, abgezogen ist abgezogen",
+       "warum": "Lohnsteuer ist nur eine Vorauszahlung. Abgerechnet wird übers ganze Jahr."
+      },
+      {
+       "text": "Den Betrieb um Geld bitten",
+       "warum": "Die Lohnsteuer hat das Finanzamt. Nur dort bekommt sie etwas zurück."
+      }
+     ],
+     "ende": "Abgeschickt! Freiwillig hätte ich sogar vier Jahre Zeit gehabt."
+    },
+    {
+     "haus": "kontorhaus",
+     "titel": "Sind wir reich?",
+     "text": "Unsere Firma hat dieses Jahr 90.000 € eingenommen! Die Ausgaben waren 80.000 €. Mein Kollege will schon feiern: 90.000 € Gewinn!",
+     "frage": "Wie hoch ist der Gewinn?",
+     "antworten": [
+      {
+       "text": "10.000 €",
+       "richtig": true,
+       "warum": "Einnahmen minus Ausgaben. Davon gehen später noch Steuern ab."
+      },
+      {
+       "text": "90.000 €",
+       "warum": "Das ist der Umsatz. Gewinn ist erst, was nach den Ausgaben bleibt."
+      },
+      {
+       "text": "170.000 €",
+       "warum": "Einnahmen und Ausgaben zählt man nicht zusammen, man zieht ab."
+      }
+     ],
+     "ende": "Wir feiern trotzdem. Aber mit Pizza statt Yacht."
+    }
+   ]
+  },
+  {
+   "id": "emre",
+   "name": "Emre",
+   "text": "Baut Schiffe und bald ein Zuhause",
+   "haut": "#c98d63",
+   "haar": "#1d1512",
+   "frisur": "bart",
+   "kleid": "gruen",
+   "kapitel": [
+    {
+     "haus": "vertragshaus",
+     "titel": "18 Tage Urlaub",
+     "text": "Mein neuer Vertrag ist da! Ich bin 22 und arbeite fünf Tage die Woche. Drin stehen 18 Tage Urlaub im Jahr. Ist das okay?",
+     "frage": "Was sagst du Emre?",
+     "antworten": [
+      {
+       "text": "Nein, bei fünf Tagen sind es mindestens 20",
+       "richtig": true,
+       "warum": "Vier Wochen Urlaub sind das gesetzliche Minimum. Das sind hier 20 Arbeitstage."
+      },
+      {
+       "text": "Ja, was im Vertrag steht, gilt",
+       "warum": "Weniger als das Gesetz erlaubt darf der Vertrag nicht geben."
+      },
+      {
+       "text": "Ja, im ersten Jahr ist das normal",
+       "warum": "Das Minimum gilt auch für Neue. Nur der volle Anspruch entsteht erst nach sechs Monaten."
+      }
+     ],
+     "ende": "Hab nachgefragt. War ein alter Vordruck. Jetzt stehen 28 Tage drin!"
+    },
+    {
+     "haus": "schluesseldienst",
+     "titel": "Vier Mieten Kaution",
+     "text": "Fast hab ich die Wohnung! 500 € kalt. Der Vermieter will 2.000 € Kaution, alles auf einmal. Darf der das?",
+     "frage": "Wie viel ist erlaubt?",
+     "antworten": [
+      {
+       "text": "Höchstens 1.500 €, und in drei Raten",
+       "richtig": true,
+       "warum": "Mehr als drei Kaltmieten sind nicht erlaubt. Die Raten sind sein gutes Recht."
+      },
+      {
+       "text": "2.000 €, der Vermieter entscheidet",
+       "warum": "Hier entscheidet das Gesetz: höchstens drei Kaltmieten."
+      },
+      {
+       "text": "Gar nichts, Kaution ist verboten",
+       "warum": "Eine Kaution ist erlaubt. Sie hat nur eine Grenze."
+      }
+     ],
+     "ende": "1.500 € in drei Raten. Und beim Einzug mach ich Fotos von allem."
+    },
+    {
+     "haus": "messehalle",
+     "titel": "Weniger zu tun",
+     "text": "Auf der Werft fehlen Aufträge. Die Chefin spricht von Kurzarbeit. Bin ich jetzt meinen Job los?",
+     "frage": "Was heißt Kurzarbeit?",
+     "antworten": [
+      {
+       "text": "Er arbeitet weniger und bekommt für einen Teil des Ausfalls Geld",
+       "richtig": true,
+       "warum": "Das Kurzarbeitergeld kommt von der Arbeitsagentur. So bleiben Jobs in schlechten Zeiten eher erhalten."
+      },
+      {
+       "text": "Er ist ab morgen gekündigt",
+       "warum": "Kurzarbeit soll Kündigungen gerade vermeiden."
+      },
+      {
+       "text": "Er arbeitet kürzer für vollen Lohn",
+       "warum": "Der Lohn sinkt mit. Das Kurzarbeitergeld ersetzt nur einen Teil."
+      }
+     ],
+     "ende": "Drei Monate war es ruhig. Jetzt liegt wieder ein Schiff im Dock!"
+    }
+   ]
+  },
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "text": "Studiert und jobbt nebenbei",
+   "haut": "#e8b48c",
+   "haar": "#5a2d1a",
+   "frisur": "locken",
+   "kleid": "koralle",
+   "kapitel": [
+    {
+     "haus": "minijob",
+     "titel": "Krank im Nebenjob",
+     "text": "Ich kellnere seit drei Monaten im Café, als Minijob. Jetzt hab ich Grippe. Mein Chef sagt: Wer nicht arbeitet, kriegt nichts.",
+     "frage": "Hat der Chef recht?",
+     "antworten": [
+      {
+       "text": "Nein, auch im Minijob gibt es Lohn bei Krankheit",
+       "richtig": true,
+       "warum": "Nach vier Wochen im Job gilt das auch für Minijobs, bis zu sechs Wochen lang."
+      },
+      {
+       "text": "Ja, Minijobs haben keine Rechte",
+       "warum": "Doch. Urlaub und Lohn bei Krankheit gehören dazu."
+      },
+      {
+       "text": "Nur mit einem Vertrag auf Papier",
+       "warum": "Der Anspruch steht im Gesetz. Er hängt nicht am Papier."
+      }
+     ],
+     "ende": "Er hat nachgelesen und sich entschuldigt. Und ich liege mit Tee im Bett."
+    },
+    {
+     "haus": "wg-haus",
+     "titel": "Tim ist weg",
+     "text": "Wir haben zu dritt den Mietvertrag unterschrieben. Jetzt ist Tim ausgezogen und zahlt nicht mehr. Sein Problem, oder?",
+     "frage": "Wer muss die ganze Miete zahlen?",
+     "antworten": [
+      {
+       "text": "Der Vermieter kann sie von Sofia und den anderen verlangen",
+       "richtig": true,
+       "warum": "Wer zusammen unterschreibt, haftet meistens für alles. Das Geld von Tim müssen sie sich dann selbst holen."
+      },
+      {
+       "text": "Nur Tim für seinen Teil",
+       "warum": "Dem Vermieter ist egal, wer welchen Teil zahlt. Alle drei stehen im Vertrag."
+      },
+      {
+       "text": "Niemand, bis jemand Neues einzieht",
+       "warum": "Die Miete läuft weiter, auch mit leerem Zimmer."
+      }
+     ],
+     "ende": "Wir haben mit allen geredet. Ab März zieht Nele ein, mit neuem Vertrag."
+    },
+    {
+     "haus": "boersensaal",
+     "titel": "Die Miete an der Börse",
+     "text": "Ich hab die Miete für nächsten Monat schon da. Bis dahin könnte ich davon doch Aktien kaufen und Gewinn machen!",
+     "frage": "Was ist das Problem?",
+     "antworten": [
+      {
+       "text": "Der Kurs kann genau dann unten sein, wenn sie das Geld braucht",
+       "richtig": true,
+       "warum": "Kurse schwanken. In vier Wochen kann viel fehlen, und die Miete wartet nicht."
+      },
+      {
+       "text": "Aktien darf man erst nach einem Jahr verkaufen",
+       "warum": "Verkaufen geht meistens jederzeit. Nur der Preis ist unsicher."
+      },
+      {
+       "text": "Keins, in einem Monat steigen Kurse fast immer",
+       "warum": "Über kurze Zeit weiß das niemand. Es kann rauf und runter gehen."
+      }
+     ],
+     "ende": "Die Miete bleibt auf dem Konto. Spannend finde ich Aktien trotzdem."
+    }
+   ]
+  },
+  {
+   "id": "karim",
+   "name": "Karim",
+   "text": "Hilft gern und fällt manchmal hin",
+   "haut": "#8d5a3b",
+   "haar": "#17100c",
+   "frisur": "kurz",
+   "kleid": "gelb",
+   "kapitel": [
+    {
+     "haus": "klinik",
+     "titel": "Bein gebrochen",
+     "text": "Beim Fußball hab ich mir das Bein gebrochen. Acht Wochen Pause! Ich bin seit zwei Jahren im Betrieb. Wer zahlt mich jetzt?",
+     "frage": "Wie läuft das?",
+     "antworten": [
+      {
+       "text": "Erst bis zu sechs Wochen der Betrieb, dann die Krankenkasse",
+       "richtig": true,
+       "warum": "Danach gibt es Krankengeld. Das ist etwas weniger als der normale Lohn."
+      },
+      {
+       "text": "Niemand, es war in der Freizeit",
+       "warum": "Das spielt hier keine Rolle. Krank ist krank."
+      },
+      {
+       "text": "Acht Wochen lang der Betrieb",
+       "warum": "Der Betrieb muss meistens nur bis zu sechs Wochen zahlen."
+      }
+     ],
+     "ende": "Sechs Wochen Lohn, dann Krankengeld. Ich kann mich aufs Gesundwerden konzentrieren."
+    },
+    {
+     "haus": "feuerwache",
+     "titel": "Der Laptop vom Nachbarn",
+     "text": "Ups. Ich hab aus Versehen Saft über den Laptop vom Nachbarn gekippt. 900 € Schaden! Welche Versicherung hilft?",
+     "frage": "Welche ist zuständig?",
+     "antworten": [
+      {
+       "text": "Die private Haftpflicht",
+       "richtig": true,
+       "warum": "Sie zahlt, wenn du anderen aus Versehen einen Schaden machst."
+      },
+      {
+       "text": "Die Krankenversicherung",
+       "warum": "Die hilft Menschen, nicht Laptops."
+      },
+      {
+       "text": "Seine eigene Hausratversicherung",
+       "warum": "Die schützt Karims eigene Sachen, nicht die vom Nachbarn."
+      }
+     ],
+     "ende": "Die Haftpflicht hat bezahlt. Der Nachbar lädt mich wieder ein. Ohne Saft."
+    },
+    {
+     "haus": "rathaus",
+     "titel": "Wohin mit den Steuern?",
+     "text": "Ich zahle jeden Monat Steuern. Wofür gibt der Bund eigentlich am meisten aus?",
+     "frage": "Was ist der größte Posten?",
+     "antworten": [
+      {
+       "text": "Arbeit und Soziales",
+       "richtig": true,
+       "warum": "Darin steckt vor allem Geld für die Rente."
+      },
+      {
+       "text": "Schulen",
+       "warum": "Schulen sind vor allem Sache der Länder. Die haben ihre eigene Kasse."
+      },
+      {
+       "text": "Straßen und Züge",
+       "warum": "Das kostet viel, ist aber nicht der größte Posten."
+      }
+     ],
+     "ende": "Dann zahl ich ja auch ein bisschen für Herrn Krüger. Gefällt mir."
+    }
+   ]
+  },
+  {
+   "id": "nele",
+   "name": "Nele",
+   "text": "Rechnet lieber zweimal nach",
+   "haut": "#f0c3a0",
+   "haar": "#c4472b",
+   "frisur": "lang",
+   "kleid": "blau",
+   "kapitel": [
+    {
+     "haus": "finanzamt",
+     "titel": "Lieber keine Gehaltserhöhung?",
+     "text": "Ich könnte 100 € mehr verdienen. Aber dann rutsche ich in einen höheren Steuersatz. Hab ich am Ende weniger?",
+     "frage": "Was erklärst du Nele?",
+     "antworten": [
+      {
+       "text": "Nein, der höhere Satz gilt nur für den Teil darüber",
+       "richtig": true,
+       "warum": "Alles darunter wird besteuert wie vorher. Durch die Steuer allein bleibt immer etwas übrig."
+      },
+      {
+       "text": "Ja, dann lieber ablehnen",
+       "warum": "Das glauben viele. Der höhere Satz trifft aber nur die zusätzlichen Euro."
+      },
+      {
+       "text": "Steuern gibt es erst ab 5.000 €",
+       "warum": "Steuern beginnen schon über dem Grundfreibetrag."
+      }
+     ],
+     "ende": "Erhöhung angenommen! Von den 100 € bleibt mir ein gutes Stück."
+    },
+    {
+     "haus": "heizwerk",
+     "titel": "Die Dachrinne zahl ich?",
+     "text": "Meine Nebenkostenabrechnung ist da. Heizung, Müll, Wasser. Und 140 € für die Reparatur der Dachrinne. Muss ich das zahlen?",
+     "frage": "Was sagst du Nele?",
+     "antworten": [
+      {
+       "text": "Nein, Reparaturen gehören nicht hinein",
+       "richtig": true,
+       "warum": "Die Reparatur zahlt der Vermieter. Nele kann der Abrechnung widersprechen."
+      },
+      {
+       "text": "Ja, sie wohnt ja unter dem Dach",
+       "warum": "Wohnen heißt nicht, das Haus zu reparieren."
+      },
+      {
+       "text": "Nur die Hälfte",
+       "warum": "Die Reparatur gehört ganz raus, nicht nur halb."
+      }
+     ],
+     "ende": "Kurzer Brief, neue Abrechnung. 140 € gespart mit einer Frage."
+    },
+    {
+     "haus": "wetterwarte",
+     "titel": "Halb weg, halb zurück",
+     "text": "Meine Aktie ist von 100 € auf 50 € gefallen. Das sind 50 % Minus. Wenn sie jetzt 50 % steigt, bin ich wieder bei 100 €, oder?",
+     "frage": "Wo landet Nele?",
+     "antworten": [
+      {
+       "text": "Bei 75 €",
+       "richtig": true,
+       "warum": "50 % von 50 € sind nur 25 €. Für 100 € müsste sich der Kurs verdoppeln."
+      },
+      {
+       "text": "Bei 100 €",
+       "warum": "Die 50 % rechnen sich jetzt von 50 €, nicht mehr von 100 €."
+      },
+      {
+       "text": "Bei 150 €",
+       "warum": "Dafür müsste sich der Kurs verdreifachen."
+      }
+     ],
+     "ende": "Runter geht schneller als rauf. Das schreib ich mir auf."
+    }
+   ]
+  },
+  {
+   "id": "thu",
+   "name": "Thu",
+   "text": "Arbeitet im Bankhaus",
+   "haut": "#eec39a",
+   "haar": "#15110f",
+   "frisur": "bob",
+   "kleid": "rosa",
+   "kapitel": [
+    {
+     "haus": "zentrale",
+     "titel": "Mein erster Kunde",
+     "text": "Ein Kunde legt 500 € zu 2 % im Jahr an. Er fragt, wie viel Zinsen er nach einem Jahr bekommt. Ich bin so aufgeregt!",
+     "frage": "Was antwortet Thu?",
+     "antworten": [
+      {
+       "text": "10 €",
+       "richtig": true,
+       "warum": "2 % von 500 € sind 10 €."
+      },
+      {
+       "text": "20 €",
+       "warum": "Das wären 4 %. Rechne 500 geteilt durch 100, mal 2."
+      },
+      {
+       "text": "2 €",
+       "warum": "2 % heißt 2 € pro 100 €. Hier sind es fünfmal 100 €."
+      }
+     ],
+     "ende": "Richtig gerechnet! Er kommt wieder, hat er gesagt."
+    },
+    {
+     "haus": "anleihehaus",
+     "titel": "Die alte Anleihe",
+     "text": "Eine Kundin hat eine Anleihe mit 2 % Zinsen. Neue bringen jetzt 4 %. Sie will ihre alte verkaufen. Zum vollen Preis?",
+     "frage": "Was passiert mit dem Preis der alten?",
+     "antworten": [
+      {
+       "text": "Er fällt",
+       "richtig": true,
+       "warum": "Für 2 % zahlt niemand den vollen Preis, wenn es woanders 4 % gibt."
+      },
+      {
+       "text": "Er steigt",
+       "warum": "Umgekehrt. Alte Anleihen mit wenig Zins sind jetzt weniger gefragt."
+      },
+      {
+       "text": "Er bleibt immer gleich",
+       "warum": "Der Zins ist fest, der Kurs nicht. Erst am Ende der Laufzeit wird der volle Betrag zurückgezahlt."
+      }
+     ],
+     "ende": "Sie behält die Anleihe bis zum Ende. Dann bekommt sie ihr Geld zurück, wenn der Staat zahlt."
+    },
+    {
+     "haus": "zentralbank",
+     "titel": "Alle rufen an",
+     "text": "Die EZB hat heute die Zinsen erhöht. Seitdem klingelt mein Telefon. Alle fragen, was das für sie heißt.",
+     "frage": "Was sagt Thu am Telefon?",
+     "antworten": [
+      {
+       "text": "Neue Kredite werden eher teurer",
+       "richtig": true,
+       "warum": "Leiht sich die Bank teurer Geld, gibt sie das weiter. Laufende Kredite mit festem Zins ändern sich nicht."
+      },
+      {
+       "text": "Morgen sind alle Preise niedriger",
+       "warum": "Das dauert. Zinsschritte wirken erst nach vielen Monaten."
+      },
+      {
+       "text": "Alle Ersparnisse sind sofort sicherer",
+       "warum": "Mit Sicherheit hat das nichts zu tun. Sparzinsen können aber steigen."
+      }
+     ],
+     "ende": "Fünfzig Anrufe, fünfzig ruhige Leute. Ich glaub, ich kann das."
+    }
+   ]
+  },
+  {
+   "id": "paul",
+   "name": "Paul",
+   "text": "Fragt bei allem: Warum?",
+   "haut": "#5d3a26",
+   "haar": "#120c09",
+   "frisur": "kurz",
+   "kleid": "koralle",
+   "kapitel": [
+    {
+     "haus": "supermarkt",
+     "titel": "Mehr Geld, weniger Brötchen",
+     "text": "Ich hab 1 % Zinsen bekommen. Trotzdem kann ich mir weniger kaufen als letztes Jahr. Die Preise sind um 3 % gestiegen.",
+     "frage": "Was ist passiert?",
+     "antworten": [
+      {
+       "text": "Die Preise sind schneller gewachsen als das Geld",
+       "richtig": true,
+       "warum": "1 % Zinsen minus 3 % Inflation: Seine Kaufkraft ist um etwa 2 % gesunken."
+      },
+      {
+       "text": "Die Bank hat ihm Geld weggenommen",
+       "warum": "Auf dem Konto ist sogar mehr. Es kauft nur weniger."
+      },
+      {
+       "text": "Er hat sich verrechnet",
+       "warum": "Nein, das fühlt sich nur komisch an. Mehr Geld kann weniger wert sein."
+      }
+     ],
+     "ende": "Aha! Nicht die Zahl zählt, sondern was ich dafür bekomme."
+    },
+    {
+     "haus": "rechenzentrum",
+     "titel": "Der nette Support",
+     "text": "Ich hab ein bisschen Krypto. Jetzt schreibt mir der „Support“. Ich soll meine zwölf geheimen Wörter schicken, damit mein Konto sicher bleibt.",
+     "frage": "Was macht Paul?",
+     "antworten": [
+      {
+       "text": "Nichts schicken und die Nachricht löschen",
+       "richtig": true,
+       "warum": "Wer die Wörter kennt, hat das Geld. Echter Support fragt nie danach."
+      },
+      {
+       "text": "Nur die ersten sechs Wörter schicken",
+       "warum": "Auch das ist gefährlich. Danach fragen sie nach dem Rest."
+      },
+      {
+       "text": "Schnell antworten, sonst wird gesperrt",
+       "warum": "Druck gehört zum Trick. Sperren kann ihn so niemand."
+      }
+     ],
+     "ende": "Gelöscht. Die Wörter liegen jetzt auf Papier, gut versteckt."
+    },
+    {
+     "haus": "grossmarkt",
+     "titel": "Erdbeeren im Winter",
+     "text": "Im Juni kosten Erdbeeren 2 €. Im Dezember 6 €! Es sind doch dieselben Erdbeeren. Warum?",
+     "frage": "Was erklärst du Paul?",
+     "antworten": [
+      {
+       "text": "Es gibt weniger, und der Weg ist weiter",
+       "richtig": true,
+       "warum": "Wenig Angebot und hohe Kosten machen den Preis. So funktioniert ein Markt."
+      },
+      {
+       "text": "Der Staat legt im Winter höhere Preise fest",
+       "warum": "Den Preis für Obst legt hier kein Amt fest. Er entsteht auf dem Markt."
+      },
+      {
+       "text": "Im Winter sind sie gesünder",
+       "warum": "Damit hat der Preis nichts zu tun."
+      }
+     ],
+     "ende": "Dann ess ich im Winter eben Äpfel. Und freu mich auf Juni."
+    }
+   ]
+  }
+ ]
+}
