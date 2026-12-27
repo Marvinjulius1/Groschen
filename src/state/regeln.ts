@@ -14,6 +14,13 @@ export const KI_FRAGEN_FREI = 5;
 /** Eine angefangene Lektion, damit man später genau dort weitermachen kann. */
 export interface Angefangen { lektion: string; modus: Modus; i: number; schritte: string[] }
 
+/** Was der Server noch erfahren muss. Jedes Ereignis hat eine eigene Kennung und zählt dort höchstens einmal. */
+export type Ereignis = { id: string } & (
+  | { t: 'geschafft'; lektion: string; modus: Modus; rechnungen: number; gerettet: number } | { t: 'mix'; rechnungen: number; gerettet: number }
+  | { t: 'mythos'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number });
+/** Der Teil des Stands, den der Server verwaltet. */
+export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; zaehler: { rechnungen: number; gerettet: number } }
+
 export interface Stand {
   v: 1; begruesst: boolean; groschen: number; stufen: Record<string, number>; deko: string[];
   /** Fragen, die beim letzten ersten Versuch noch nicht saßen: "lektion/frage". Der Übungsmix nimmt sie zuerst. */
@@ -22,15 +29,19 @@ export interface Stand {
   /** Abzeichen mit Datum. Einmal verdient, bleiben sie für immer. */
   erfolge: Record<string, string>; erfolgeNeu: string[];
   mythen: Record<string, boolean>; missionen: string[]; angefangen: Angefangen | null;
+  /** Kennung des Kontos, zu dem dieser Stand gehört. hatteKonto: Hier war schon einmal jemand angemeldet. */
+  konto: string | null; hatteKonto: boolean; warteliste: Ereignis[]; offen: { rechnungen: number; gerettet: number };
   ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], angefangen: null, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false } };
 
-export type Aktion =
+/** eid: Kennung für den Abgleich, vergibt der StandProvider. */
+export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus }
   | { t: 'mix' } | { t: 'antwort'; frage: string; richtig: boolean; rechnung: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'erfolgeGesehen' }
-  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: keyof Stand['einstellungen'] } | { t: 'neustart' };
+  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: keyof Stand['einstellungen'] } | { t: 'neustart' }
+  | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
 export const heute = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 
@@ -44,12 +55,38 @@ export function belohnung(s: Stand, lektion: string, modus: Modus) {
 
 /** Reine Funktion: alter Stand plus Aktion ergibt neuen Stand. Verdiente Abzeichen kommen automatisch dazu. */
 export function weiter(s: Stand, a: Aktion): Stand {
-  const n = schritt(s, a);
+  const n = melden(s, schritt(s, a), a);
   if (n === s || a.t === 'neustart') return n;
   const neu = neueErfolge(n);
   if (!neu.length) return n;
-  // Beim Laden alter Spielstände werden Abzeichen still nachgetragen.
-  return { ...n, erfolge: { ...n.erfolge, ...Object.fromEntries(neu.map((e) => [e, heute()])) }, erfolgeNeu: a.t === 'geladen' ? n.erfolgeNeu : [...n.erfolgeNeu, ...neu] };
+  // Beim Laden und beim Abgleich werden Abzeichen still nachgetragen.
+  return { ...n, erfolge: { ...n.erfolge, ...Object.fromEntries(neu.map((e) => [e, heute()])) }, erfolgeNeu: a.t === 'geladen' || a.t === 'server' ? n.erfolgeNeu : [...n.erfolgeNeu, ...neu] };
+}
+/** Mit Konto kommt jede Änderung zusätzlich auf die Warteliste. Ohne Konto übernimmt der Server später den ganzen Stand. */
+function melden(s: Stand, n: Stand, a: Aktion): Stand {
+  if (!n.konto || !a.eid || n === s) return n;
+  const dazu = (e: Ereignis, leer = false): Stand => ({ ...n, warteliste: [...n.warteliste, e], offen: leer ? START.offen : n.offen });
+  switch (a.t) {
+    case 'geschafft': return dazu({ id: a.eid, t: 'geschafft', lektion: a.lektion, modus: a.modus, ...n.offen }, true);
+    case 'mix': return dazu({ id: a.eid, t: 'mix', ...n.offen }, true);
+    case 'mythos': return dazu({ id: a.eid, t: 'mythos', ref: a.id });
+    case 'deko': return dazu({ id: a.eid, t: 'deko', ref: a.id });
+    case 'mission': return dazu({ id: a.eid, t: 'schritte', n: n.missionen.length });
+    default: return n;
+  }
+}
+/** Der Server hat recht. Was er noch nicht kennt, kommt obendrauf, damit auf dem Bildschirm nichts verschwindet. */
+function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
+  const meins = s.konto === x.id, rest = meins ? s.warteliste.filter((e) => !erledigt.includes(e.id)) : [], offen = meins ? s.offen : START.offen;
+  // Ein fremder Stand auf dem Gerät darf sich nie mit diesem Konto mischen.
+  const basis = !s.konto || meins ? s : { ...START, einstellungen: s.einstellungen };
+  const n: Stand = { ...basis, begruesst: true, konto: x.id, hatteKonto: true, groschen: x.groschen, stufen: x.stufen, deko: x.deko, erfolge: x.erfolge, warteliste: rest, offen,
+    mythen: Object.fromEntries(x.mythen.map((m) => [m, basis.mythen[m] ?? true])), zaehler: { ...basis.zaehler, rechnungen: x.zaehler.rechnungen + offen.rechnungen, gerettet: x.zaehler.gerettet + offen.gerettet } };
+  return rest.reduce((z, e) => {
+    if (e.t === 'geschafft' || e.t === 'mix') { const y = schritt(z, e.t === 'mix' ? { t: 'mix' } : { t: 'geschafft', lektion: e.lektion, modus: e.modus }); return { ...y, angefangen: z.angefangen, zaehler: { ...z.zaehler, rechnungen: z.zaehler.rechnungen + e.rechnungen, gerettet: z.zaehler.gerettet + e.gerettet } }; }
+    if (e.t === 'mythos') return schritt(z, { t: 'mythos', id: e.ref, antwort: basis.mythen[e.ref] ?? true });
+    return e.t === 'deko' ? schritt(z, { t: 'deko', id: e.ref }) : z;
+  }, n);
 }
 function schritt(s: Stand, a: Aktion): Stand {
   switch (a.t) {
@@ -63,7 +100,8 @@ function schritt(s: Stand, a: Aktion): Stand {
     case 'antwort': {
       const wackelte = s.wackler.includes(a.frage);
       const zaehler = !a.richtig ? s.zaehler : { ...s.zaehler, rechnungen: s.zaehler.rechnungen + (a.rechnung ? 1 : 0), gerettet: s.zaehler.gerettet + (wackelte ? 1 : 0) };
-      return { ...s, zaehler, wackler: a.richtig ? (wackelte ? s.wackler.filter((x) => x !== a.frage) : s.wackler) : wackelte ? s.wackler : [...s.wackler, a.frage] };
+      const offen = s.konto ? { rechnungen: s.offen.rechnungen + zaehler.rechnungen - s.zaehler.rechnungen, gerettet: s.offen.gerettet + zaehler.gerettet - s.zaehler.gerettet } : s.offen;
+      return { ...s, zaehler, offen, wackler: a.richtig ? (wackelte ? s.wackler.filter((x) => x !== a.frage) : s.wackler) : wackelte ? s.wackler : [...s.wackler, a.frage] };
     }
     case 'angefangen': return { ...s, angefangen: a.stelle };
     case 'mythos': return a.id in s.mythen || !MYTHEN.some((m) => m.id === a.id) ? s : { ...s, mythen: { ...s.mythen, [a.id]: a.antwort }, groschen: s.groschen + LOHN_MYTHOS };
@@ -76,7 +114,10 @@ function schritt(s: Stand, a: Aktion): Stand {
     }
     case 'ki': return { ...s, ki: s.ki.tag === heute() ? { ...s.ki, anzahl: s.ki.anzahl + 1 } : { tag: heute(), anzahl: 1 } };
     case 'einstellung': return { ...s, einstellungen: { ...s.einstellungen, [a.name]: !s.einstellungen[a.name] } };
-    case 'neustart': return { ...START, einstellungen: s.einstellungen };
+    case 'neustart': return { ...START, hatteKonto: s.hatteKonto, einstellungen: s.einstellungen };
+    case 'server': return vomServer(s, a.stand, a.erledigt);
+    case 'abgemeldet': return { ...START, begruesst: true, hatteKonto: true, einstellungen: s.einstellungen };
+    case 'kontoGeloescht': return a.behalten ? { ...s, konto: null, hatteKonto: true, warteliste: [], offen: START.offen } : { ...START, begruesst: true, hatteKonto: true, einstellungen: s.einstellungen };
   }
 }
 
