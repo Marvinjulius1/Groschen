@@ -4,7 +4,8 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { useThema } from '@/ui/Thema';
-import { F, T, stil } from './theme';
+import type { Farbname } from '@/content/typen';
+import { F, FARBE, T, stil } from './theme';
 
 /** Grundknopf: gibt beim Drücken nach und federt zurück. */
 export function Tipp({ onPress, children, style, label, role = 'button', state, disabled, hitSlop }: {
@@ -34,8 +35,14 @@ const PFADE = {
   zu: 'M5 5 L19 19 M19 5 L5 19', haken: 'M5 13 L10 18 L19 7', zurueck: 'M15 5 L8 12 L15 19', senden: 'M12 19 V5 M6 11 L12 5 L18 11',
   regler: 'M4 8 H11 M17 8 H20 M4 16 H7 M13 16 H20 M14 5.5 V10.5 M10 13.5 V18.5', loeschen: 'M9 6 H20 V18 H9 L3 12 Z M12 10 L16 14 M16 10 L12 14', weiter: 'M9 5 L16 12 L9 19', suche: 'M10.5 4 a6.5 6.5 0 1 0 0.01 0 M15.5 15.5 L20 20', raster: 'M5 5 H10 V10 H5 Z M14 5 H19 V10 H14 Z M5 14 H10 V19 H5 Z M14 14 H19 V19 H14 Z',
   person: 'M12 5 a3.8 3.8 0 1 0 0.01 0 M4.5 20 Q5 14.5 12 14.5 Q19 14.5 19.5 20', punkte: 'M5 12 H5.1 M12 12 H12.1 M19 12 H19.1', plus: 'M12 5 V19 M5 12 H19',
+  mischen: 'M4 7 H7 Q10 7 12 12 T17 17 H20 M17 14 L20 17 L17 20 M4 17 H7 Q9 17 10.3 14.8 M13.7 9.2 Q15 7 17 7 H20 M17 4 L20 7 L17 10', frage: 'M8 9 A4 4 0 1 1 13.5 12.7 Q12 13.4 12 15 M12 19 H12.1',
+  rechner: 'M6 3.5 H18 V20.5 H6 Z M9.5 7.5 H14.5 M9.5 12 H9.6 M14.4 12 H14.5 M9.5 16 H9.6 M14.4 16 H14.5', baum: 'M12 21 V11 M12 16.5 L15 13.5 M12 14 L9.5 11.5 M9 17 H8 A5 5 0 0 1 6.5 7.5 A5.6 5.6 0 0 1 17.5 7.5 A5 5 0 0 1 16 17 H15',
+  stern: 'M12 3.5 L14.6 9 L20.5 9.7 L16.1 13.8 L17.3 19.8 L12 16.8 L6.7 19.8 L7.9 13.8 L3.5 9.7 L9.4 9 Z', liste: 'M4 7 L6 9 L9.5 5 M13 7 H20 M4 16 L6 18 L9.5 14 M13 16 H20', buch: 'M12 6.5 Q8.5 4 4 5 V18 Q8.5 17 12 19.5 Q15.5 17 20 18 V5 Q15.5 4 12 6.5 V19.5',
+  zug: 'M7 4 H17 Q19 4 19 6 V14 Q19 17 16 17 H8 Q5 17 5 14 V6 Q5 4 7 4 Z M5 11 H19 M8.5 17 L6.5 20.5 M15.5 17 L17.5 20.5', ton: 'M4 10 V14 H7.5 L12 18 V6 L7.5 10 Z M15.5 9 Q17.5 12 15.5 15 M18.5 6.5 Q22 12 18.5 17.5',
+  handy: 'M8 4 H16 V20 H8 Z M4 9 V15 M20 9 V15', welle: 'M3 12 Q6 5 9 12 T15 12 T21 12', blatt: 'M6 3.5 H14 L18 7.5 V20.5 H6 Z M9.5 12 H14.5 M9.5 16 H14.5', neu: 'M19 12 A7 7 0 1 1 16.5 6.6 M17 3 V7 H13',
   schloss: 'M6 11 H18 V19 H6 Z M9 11 V8 A3 3 0 0 1 15 8 V11',
 } as const;
+export type Zeichenname = keyof typeof PFADE;
 export function Zeichen({ name, groesse = 24, farbe = F.tinte }: { name: keyof typeof PFADE; groesse?: number; farbe?: string }) {
   return <Svg width={groesse} height={groesse} viewBox="0 0 24 24" aria-hidden><Path d={PFADE[name]} stroke={farbe} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg>;
 }
@@ -56,24 +63,32 @@ export function Kopf({ titel, onZurueck }: { titel: string; onZurueck: () => voi
     </View>
   );
 }
+/** Rundes Zeichen in kräftiger Farbe. */
+export function Scheibe({ zeichen, farbe, groesse = 46, aus }: { zeichen: Zeichenname; farbe: string; groesse?: number; aus?: boolean }) {
+  useThema();
+  return <View style={{ width: groesse, height: groesse, borderRadius: groesse / 2, backgroundColor: aus ? F.feld : farbe, alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeichen} groesse={groesse * 0.5} farbe={aus ? F.grau : farbe === F.blau ? F.rein : F.schwarz} /></View>;
+}
 /** Zeile mit Schalter. */
-export function Schalter({ titel, text, an, onPress, disabled }: { titel: string; text?: string; an: boolean; onPress: () => void; disabled?: boolean }) {
+export function Schalter({ titel, text, an, onPress, disabled, zeichen, farbe = 'blau' }: { zeichen?: Zeichenname; farbe?: Farbname; titel: string; text?: string; an: boolean; onPress: () => void; disabled?: boolean }) {
   useThema();
   return (
-    <Tipp role="switch" state={{ checked: an }} label={titel} onPress={onPress} disabled={disabled} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, borderBottomWidth: 1, borderColor: F.linie }}>
+    <Tipp role="switch" state={{ checked: an }} label={titel} onPress={onPress} disabled={disabled} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, borderBottomWidth: zeichen ? 0 : 1, borderColor: F.linie }}>
+      {zeichen && <Scheibe zeichen={zeichen} farbe={FARBE[farbe]} />}
       <View style={{ flex: 1 }}><Text style={T.fett}>{titel}</Text>{text && <Text style={T.klein}>{text}</Text>}</View>
       <View style={{ width: 58, height: 34, borderRadius: 17, padding: 4, backgroundColor: an ? F.gruen : F.rand, alignItems: an ? 'flex-end' : 'flex-start' }}><View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: F.rein }} /></View>
     </Tipp>
   );
 }
-/** Zeile, die irgendwohin führt. */
-export function Zeile({ titel, text, onPress, aus, marke }: { titel: string; text?: string; onPress: () => void; aus?: boolean; marke?: number }) {
+/** Zeile, die irgendwohin führt. Mit Zeichen steht sie frei, ohne trennt eine Linie. */
+export function Zeile({ titel, text, onPress, aus, marke, zeichen, farbe = 'blau', wert }: { zeichen?: Zeichenname; farbe?: Farbname; wert?: string; titel: string; text?: string; onPress: () => void; aus?: boolean; marke?: number }) {
   useThema();
   return (
-    <Tipp disabled={aus} onPress={onPress} style={{ minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderColor: F.linie, paddingVertical: 12 }}>
-      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 20, lineHeight: 26 }, aus && { color: F.grau }]}>{titel}</Text>{text && <Text style={T.klein}>{text}</Text>}</View>
+    <Tipp disabled={aus} onPress={onPress} style={{ minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: zeichen ? 14 : 12, borderBottomWidth: zeichen ? 0 : 1, borderColor: F.linie, paddingVertical: zeichen ? 9 : 12 }}>
+      {zeichen && <Scheibe zeichen={zeichen} farbe={FARBE[farbe]} aus={aus} />}
+      <View style={{ flex: 1 }}><Text style={[T.fett, !zeichen && { fontSize: 20, lineHeight: 26 }, aus && { color: F.grau }]}>{titel}</Text>{text && <Text style={T.klein}>{text}</Text>}</View>
       {!!marke && <View style={{ minWidth: 30, height: 30, borderRadius: 15, paddingHorizontal: 9, backgroundColor: F.gelb, alignItems: 'center', justifyContent: 'center' }}><Text style={[T.fett, { fontSize: 16, color: F.schwarz }]}>{marke}</Text></View>}
-      {!aus && <Zeichen name="weiter" groesse={22} farbe={F.grau} />}
+      {wert && <Text style={[T.fett, { fontSize: 16 }]}>{wert}</Text>}
+      {!aus && !wert && <Zeichen name="weiter" groesse={22} farbe={F.grau} />}
     </Tipp>
   );
 }

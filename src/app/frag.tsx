@@ -8,7 +8,7 @@ import { fragenZu } from '@/content';
 import { KI_FRAGEN_FREI, kiUebrig, useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
-import { zurueck } from '@/ui/Seite';
+import { useOben, zurueck } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, schrift, T, stil } from '@/ui/theme';
 
@@ -16,7 +16,7 @@ interface Runde { frage: string; antwort?: FragAntwort; fehler?: boolean }
 export default function Frag() {
   useThema();
   const { lektion } = useLocalSearchParams<{ lektion?: string }>();
-  const { stand, tu } = useStand(), r = useSafeAreaInsets();
+  const { stand, tu } = useStand(), r = useSafeAreaInsets(), oben = useOben();
   const [runden, setRunden] = useState<Runde[]>([]), [text, setText] = useState(''), [wartet, setWartet] = useState(false);
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
   const datei = fragenZu(lektion), uebrig = kiUebrig(stand);
@@ -32,7 +32,7 @@ export default function Frag() {
   };
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>
-      <View style={[st.kopf, { paddingTop: Math.max(r.top, 14) }]}>
+      <View style={[st.kopf, { paddingTop: oben }]}>
         <View style={{ marginLeft: -10 }}><RundKnopf name="zu" label="Zurück zur Lektion" onPress={zurueck} leer /></View>
         <Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>Frag {MARKE.figur}</Text>
         {fragDienst.quelle === 'demo' && <View style={st.demo}><Text style={[T.fett, { fontSize: 15, color: F.schwarz }]}>Demo</Text></View>}

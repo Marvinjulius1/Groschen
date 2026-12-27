@@ -13,6 +13,7 @@ import { useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Schalter, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { Qr } from '@/ui/Qr';
+import { useOben } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
@@ -109,10 +110,10 @@ export default function Konto() {
 }
 function Rahmen({ children, oben, unten }: { children: React.ReactNode; oben?: React.ReactNode; unten?: React.ReactNode }) {
   useThema();
-  const r = useSafeAreaInsets();
+  const platzOben = useOben();
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={st.seite}>
-      <View style={[st.breit, { paddingTop: Math.max(r.top, 14) }]}>{oben}</View>
+      <View style={[st.breit, { paddingTop: platzOben }]}>{oben}</View>
       <ScrollView style={{ width: '100%', maxWidth: BREITE }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 22, paddingVertical: 14, gap: 20 }}>{children}</ScrollView>
       {unten && <View style={[st.breit, { paddingTop: 10 }]}>{unten}</View>}
     </KeyboardAvoidingView>

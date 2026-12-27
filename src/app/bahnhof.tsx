@@ -65,7 +65,7 @@ export default function Bahnhof() {
         <Knopf text="Link teilen" onPress={() => { Share.share({ message: `Besuch meine Stadt in Groschen: ${link}` }).catch(() => setCode(true)); }} />
         <Tipp onPress={() => setCode(!code)} style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={T.fett}>{code ? 'QR-Code ausblenden' : 'QR-Code zeigen'}</Text></Tipp>
       </View>
-      <Zeile titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
+      <Zeile zeichen="baum" farbe="gruen" titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
     </Seite>
   );
 }

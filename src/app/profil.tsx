@@ -22,10 +22,10 @@ export default function ProfilSeite() {
         <Viertelleiste stufen={stand.stufen} />
         <Abzeichenwand ids={Object.keys(stand.erfolge)} oben={ich.angeheftet} />
         <View>
-          <Zeile titel="Avatar, Name und Lieblinge" text="Bis zu 3 Abzeichen kannst du oben anheften" onPress={() => router.push('/profil-bauen')} />
-          <Zeile titel="Wer sieht was?" text={ich.oeffentlich ? 'Dein Profil ist öffentlich' : 'Dein Profil ist privat'} onPress={() => router.push('/sichtbarkeit')} />
-          <Zeile titel="Konto verwalten" text="Daten, Blockierte, Abmelden, Löschen" onPress={() => router.push('/konto-verwalten')} />
-          {ich.admin && <Zeile titel="Meldungen bearbeiten" text="Nur für das Team" onPress={() => router.push('/meldungen')} />}
+          <Zeile zeichen="person" farbe="gelb" titel="Avatar, Name und Lieblinge" text="Bis zu 3 Abzeichen kannst du oben anheften" onPress={() => router.push('/profil-bauen')} />
+          <Zeile zeichen="schloss" farbe="blau" titel="Wer sieht was?" text={ich.oeffentlich ? 'Dein Profil ist öffentlich' : 'Dein Profil ist privat'} onPress={() => router.push('/sichtbarkeit')} />
+          <Zeile zeichen="regler" farbe="gruen" titel="Konto verwalten" text="Daten, Blockierte, Abmelden, Löschen" onPress={() => router.push('/konto-verwalten')} />
+          {ich.admin && <Zeile zeichen="blatt" farbe="koralle" titel="Meldungen bearbeiten" text="Nur für das Team" onPress={() => router.push('/meldungen')} />}
         </View>
       </View>
     </Seite>

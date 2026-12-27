@@ -2,16 +2,17 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { MARKE } from '@/config/marke';
+import type { Farbname } from '@/content/typen';
 import { useStand, type Aussehen } from '@/state/stand';
-import { Knopf, Schalter, Tipp } from '@/ui/Bausteine';
+import { Knopf, Schalter, Tipp, Zeile, type Zeichenname } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
-const SCHALTER: { name: 'ton' | 'haptik' | 'ruhig'; titel: string; text: string }[] = [
-  { name: 'ton', titel: 'Ton', text: 'Der Klang, wenn der Groschen fällt' },
-  { name: 'haptik', titel: 'Vibration', text: 'Kurzes Feedback beim Tippen' },
-  { name: 'ruhig', titel: 'Bewegung reduzieren', text: 'Gilt auch, wenn dein Gerät es so eingestellt hat' },
+const SCHALTER: { name: 'ton' | 'haptik' | 'ruhig'; titel: string; text: string; zeichen: Zeichenname; farbe: Farbname }[] = [
+  { name: 'ton', zeichen: 'ton', farbe: 'gelb', titel: 'Ton', text: 'Der Klang, wenn der Groschen fällt' },
+  { name: 'haptik', zeichen: 'handy', farbe: 'koralle', titel: 'Vibration', text: 'Kurzes Feedback beim Tippen' },
+  { name: 'ruhig', zeichen: 'welle', farbe: 'blau', titel: 'Bewegung reduzieren', text: 'Gilt auch, wenn dein Gerät es so eingestellt hat' },
 ];
 const AUSSEHEN: [Aussehen, string][] = [['auto', 'Wie das Handy'], ['hell', 'Hell'], ['dunkel', 'Dunkel']];
 export default function Einstellungen() {
@@ -20,26 +21,40 @@ export default function Einstellungen() {
   const [sicher, setSicher] = useState(false);
   return (
     <Seite titel="Einstellungen">
-      {SCHALTER.map((s) => <Schalter key={s.name} titel={s.titel} text={s.text} an={stand.einstellungen[s.name]} onPress={() => tu({ t: 'einstellung', name: s.name })} />)}
-      <View style={{ gap: 10, marginTop: 22 }}>
-        <Text style={T.fett}>Aussehen der App</Text>
-        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 5, padding: 5, borderRadius: 27, backgroundColor: F.feld }}>
+      {SCHALTER.map((s) => <Schalter key={s.name} zeichen={s.zeichen} farbe={s.farbe} titel={s.titel} text={s.text} an={stand.einstellungen[s.name]} onPress={() => tu({ t: 'einstellung', name: s.name })} />)}
+      <View style={{ gap: 12, marginTop: 22 }}>
+        <Text accessibilityRole="header" style={T.titel}>Aussehen der App</Text>
+        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>
           {AUSSEHEN.map(([wert, text]) => { const an = stand.einstellungen.aussehen === wert; return (
-            <View key={wert} style={{ flexGrow: wert === 'auto' ? 1.7 : 1, flexBasis: 0 }}><Tipp role="radio" state={{ checked: an, selected: an }} label={text} onPress={() => tu({ t: 'aussehen', wert })} style={{ minHeight: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: an ? F.tinte : 'transparent' }}><Text maxFontSizeMultiplier={1.15} numberOfLines={1} style={[T.fett, { fontSize: 16, color: an ? F.weiss : F.tinte }]}>{text}</Text></Tipp></View>); })}
+            <View key={wert} style={{ flex: 1 }}><Tipp role="radio" state={{ checked: an, selected: an }} label={text} onPress={() => tu({ t: 'aussehen', wert })} style={{ gap: 8, alignItems: 'center' }}>
+              <View style={{ width: '100%', padding: 4, borderRadius: 26, borderWidth: 3, borderColor: an ? F.blauText : 'transparent' }}><Vorschau wert={wert} /></View>
+              <Text maxFontSizeMultiplier={1.15} numberOfLines={1} style={[T.fett, { fontSize: 15, lineHeight: 20, color: an ? F.tinte : F.grau }]}>{text}</Text>
+            </Tipp></View>); })}
         </View>
         <Text style={T.klein}>Deine Stadt hat ihre eigene Uhr: Ab 8 Uhr ist es dort hell, ab 18 Uhr gehen die Laternen an.</Text>
       </View>
-      <View style={{ gap: 12, marginTop: 26 }}>
-        <Knopf art="leise" text="Quellen und Stand der Werte" onPress={() => router.push('/quellen')} />
-        <Knopf art="leise" text={`${MARKE.pro} ansehen`} onPress={() => router.push('/pro')} />
-        <Knopf art="leise" text="Regeln und Datenschutz" onPress={() => router.push('/regeln')} />
-        {stand.konto ? <Knopf art="leise" text="Konto verwalten" onPress={() => router.push('/konto-verwalten')} /> : sicher ? <View style={{ gap: 12, backgroundColor: F.koralleHell, borderRadius: 28, padding: 18 }}>
+      <View style={{ marginTop: 20 }}>
+        <Zeile zeichen="blatt" farbe="gruen" titel="Quellen" text="Woher die Zahlen kommen und von wann" onPress={() => router.push('/quellen')} />
+        <Zeile zeichen="stern" farbe="gelb" titel={MARKE.pro} text="Was später dazukommt" onPress={() => router.push('/pro')} />
+        <Zeile zeichen="schloss" farbe="blau" titel="Regeln und Datenschutz" onPress={() => router.push('/regeln')} />
+        {stand.konto ? <Zeile zeichen="person" farbe="koralle" titel="Konto verwalten" onPress={() => router.push('/konto-verwalten')} /> : sicher ? <View style={{ gap: 12, backgroundColor: F.koralleHell, borderRadius: 28, padding: 18 }}>
           <Text style={T.text}>Das löscht deine Stadt und deine {MARKE.waehrung} auf diesem Gerät.</Text>
           <Knopf text="Ja, neu anfangen" onPress={() => { tu({ t: 'neustart' }); router.dismissTo('/'); router.replace('/willkommen'); }} />
           <Knopf art="leise" text="Lieber behalten" onPress={() => setSicher(false)} />
-        </View> : <Knopf art="leise" text="Neu anfangen" onPress={() => setSicher(true)} />}
+        </View> : <Zeile zeichen="neu" farbe="koralle" titel="Neu anfangen" onPress={() => setSicher(true)} />}
         <Text style={[T.klein, { marginTop: 8 }]}>{MARKE.name}. {MARKE.slogan} Prototyp. {stand.konto ? 'Dein Fortschritt ist in deinem Konto gesichert.' : 'Dein Fortschritt bleibt auf diesem Gerät.'} {MARKE.name} erklärt Wissen und ersetzt keine Anlage-, Steuer- oder Rechtsberatung.</Text>
       </View>
     </Seite>
   );
+}
+/** Kleines Bild der App, hell, dunkel oder halb und halb. */
+function Vorschau({ wert }: { wert: Aussehen }) {
+  const halb = (d: boolean) => (
+    <View key={String(d)} style={{ flex: 1, backgroundColor: d ? '#15181D' : '#FFFFFF', justifyContent: 'flex-end', gap: 6, padding: 11 }}>
+      <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: F.gelb, marginBottom: 6 }} />
+      <View style={{ height: 7, borderRadius: 4, backgroundColor: d ? '#F4F5F7' : '#111318' }} />
+      <View style={{ height: 7, width: '65%', borderRadius: 4, backgroundColor: d ? '#4D5560' : '#C9CED4' }} />
+    </View>
+  );
+  return <View aria-hidden style={{ height: 96, borderRadius: 19, borderWidth: 1, borderColor: F.linie, overflow: 'hidden', flexDirection: 'row' }}>{wert === 'auto' ? [halb(false), halb(true)] : halb(wert === 'dunkel')}</View>;
 }
