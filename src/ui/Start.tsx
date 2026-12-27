@@ -7,6 +7,7 @@ import { F } from './theme';
 
 /**
  * Liegt beim Öffnen genau über dem Ladebild (assets/images/splash.png: gleiche Figur, gleiche Größe, gleiche Mitte).
+ * Der Grund ist wie beim App-Icon immer blau: Das Ladebild kennt nur die Einstellung des Handys, nicht die der App. Hell und dunkel würden sonst blitzen.
  * Groschen zwinkert einmal, dann gibt das Blatt die App frei. Zusammen keine Sekunde, die App lädt darunter weiter.
  */
 export function Start({ onDa, onFrei, onWeg }: { onDa: () => void; onFrei: () => void; onWeg: () => void }) {
@@ -23,7 +24,7 @@ export function Start({ onDa, onFrei, onWeg }: { onDa: () => void; onFrei: () =>
   const blatt = useAnimatedStyle(() => ({ opacity: sicht.get() }));
   const kopf = useAnimatedStyle(() => ({ transform: [{ rotate: `${neigt.get() * 8}deg` }, { scale: 1 + neigt.get() * 0.06 + (1 - sicht.get()) * 0.25 }] }));
   return (
-    <Animated.View onLayout={onDa} aria-hidden style={[StyleSheet.absoluteFill, { backgroundColor: F.weiss, alignItems: 'center', justifyContent: 'center' }, blatt]}>
+    <Animated.View onLayout={onDa} aria-hidden style={[StyleSheet.absoluteFill, { backgroundColor: F.blau, alignItems: 'center', justifyContent: 'center' }, blatt]}>
       <Animated.View style={kopf}><Figur groesse={160} mimik={mimik} schatten={false} /></Animated.View>
     </Animated.View>
   );

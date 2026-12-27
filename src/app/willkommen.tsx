@@ -12,10 +12,10 @@ import { BewegteFigur, type Auftritt } from '@/ui/Figur';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, T } from '@/ui/theme';
 
-const SEITEN: { titel: string; text: string; knopf: string; mimik: Mimik; auftritt: Auftritt; grund: string }[] = [
-  { titel: `Hi, ich bin ${MARKE.figur}.`, text: 'Ich erkläre dir Geld. So, dass es hängen bleibt.', knopf: 'Hi', mimik: 'frech', auftritt: 'faellt', grund: F.gelbHell },
-  { titel: 'Verstanden? Dann falle ich.', text: 'Bei jeder richtigen Antwort. Tipp mich mal an.', knopf: 'Weiter', mimik: 'froh', auftritt: 'da', grund: F.gruenHell },
-  { titel: 'Dein Wissen baut eine Stadt.', text: 'Was du verstehst, bleibt stehen. Auch wenn du mal lange weg bist.', knopf: 'Zur Stadt', mimik: 'neutral', auftritt: 'faellt', grund: F.blauHell },
+const SEITEN: { titel: string; text: string; knopf: string; mimik: Mimik; auftritt: Auftritt; grund: 'gelbHell' | 'gruenHell' | 'blauHell' }[] = [
+  { titel: `Hi, ich bin ${MARKE.figur}.`, text: 'Ich erkläre dir Geld. So, dass es hängen bleibt.', knopf: 'Hi', mimik: 'frech', auftritt: 'faellt', grund: 'gelbHell' },
+  { titel: 'Verstanden? Dann falle ich.', text: 'Bei jeder richtigen Antwort. Tipp mich mal an.', knopf: 'Weiter', mimik: 'froh', auftritt: 'da', grund: 'gruenHell' },
+  { titel: 'Dein Wissen baut eine Stadt.', text: 'Was du verstehst, bleibt stehen. Auch wenn du mal lange weg bist.', knopf: 'Zur Stadt', mimik: 'neutral', auftritt: 'faellt', grund: 'blauHell' },
 ];
 export default function Willkommen() {
   useThema();
@@ -27,7 +27,7 @@ export default function Willkommen() {
     tu({ t: 'begruesst' }); router.replace('/stadt');
   };
   return (
-    <View style={{ flex: 1, backgroundColor: s.grund, alignItems: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: F[s.grund], alignItems: 'center' }}>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', width: '100%', paddingTop: r.top }}>
         <Tipp label={`${MARKE.figur} fallen lassen`} onPress={() => { setFalls(falls + 1); g.groschen(); }}>
           <BewegteFigur key={`${i}-${falls}`} auftritt={falls ? 'faellt' : s.auftritt} hoehe={460} groesse={230} mimik={falls ? 'froh' : s.mimik} />

@@ -34,10 +34,12 @@ function Seiten() {
   const blatt = { presentation: 'modal' as const };
   // Beim allerersten Öffnen wartet die Begrüßung, damit man ihre Bewegung von Anfang an sieht.
   const seiten = ruhig || stand.begruesst || start !== 'zwinkert';
-  // Oben auf der Stadtseite ist Himmel, dort zählt die Tageszeit und nicht das Aussehen der App.
+  // Farbe von Uhrzeit, WLAN und Akku. Oben auf der Stadtseite ist Himmel, dort zählt die Tageszeit und nicht das Aussehen der App.
+  // Auf dem iPhone entscheidet die Seite im Stack, <StatusBar> gilt dort nur, solange noch keine Seite da ist. Deshalb steht es an beiden Stellen.
+  const leiste = (seite: string) => ((!ruhig && start === 'zwinkert') || (seite === 'stadt' ? nacht : dunkel) ? 'light' as const : 'dark' as const);
   return (<>
-    <StatusBar style={(pfad === '/stadt' ? nacht : dunkel) ? 'light' : 'dark'} />
-    {seiten && <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' }}>
+    <StatusBar style={leiste(pfad.slice(1))} />
+    {seiten && <Stack screenOptions={({ route }) => ({ headerShown: false, statusBarStyle: leiste(route.name), contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' })}>
       <Stack.Screen name="index" />
       <Stack.Screen name="willkommen" options={{ animation: 'fade' }} />
       <Stack.Screen name="stadt" options={{ animation: 'fade' }} />

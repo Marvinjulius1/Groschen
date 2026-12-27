@@ -32,11 +32,7 @@
         {
           "image": "./assets/images/splash.png",
           "imageWidth": 160,
-          "backgroundColor": "#FFFFFF",
-          "dark": {
-            "image": "./assets/images/splash.png",
-            "backgroundColor": "#15181D"
-          }
+          "backgroundColor": "#0A55F5"
         }
       ],
       [

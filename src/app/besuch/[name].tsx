@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -47,7 +47,8 @@ function Drin({ name }: { name: string }) {
   const himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const wer = p.anzeige ?? `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
-  return (
+  return (<>
+    <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
     <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
       {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
         : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: himmel.wiese }} />}
@@ -69,7 +70,9 @@ function Drin({ name }: { name: string }) {
         {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}
       </View>
     </ScrollView>
-  );
+    {/* Hält Uhrzeit und Akku beim Scrollen lesbar. */}
+    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: r.top, backgroundColor: himmel.wiese }} />
+  </>);
 }
 function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Promise<unknown>) => Promise<boolean> }) {
   useThema();
