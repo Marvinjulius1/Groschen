@@ -102,7 +102,6 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       })}
       {!ruhig && (nacht ? <Gluehwuermchen m={m} /> : <><Wolkenschatten m={m} /><Voegel m={m} /></>)}
       {!ruhig && <Saison zeit={jahreszeit(new Date())} m={m} />}
-      {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={muetze && <Muetze g={42 * m} />} /></View>}
       {zo && zeiger && <Animated.View key={zeiger.haus} entering={ruhig ? undefined : FadeInUp.duration(320)} pointerEvents="none" style={{ position: 'absolute', left: (zo.x - 22) * m, top: (zo.y - zo.hoehe - 46) * m }}>
         <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={muetze && <Muetze g={44 * m} />} />
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
@@ -117,6 +116,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       </>}
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} c={schild} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
+      {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={muetze && <Muetze g={42 * m} />} /></View>}
       {leuteTipp(false)}
       {/* Was vorn steht, wird auch zuerst getroffen: erst die hinteren Viertel, dann die vorderen. Nur wer etwas möchte, liegt über den Häusern. */}
       {REIHEN.map((k) => { const v = VIERTEL[k]; return vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />); })}
