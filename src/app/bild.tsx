@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { Zeichnung } from '@/city/Bild';
 import { zeichneStadt } from '@/city/haus';
@@ -6,7 +6,7 @@ import { useNacht } from '@/city/useNacht';
 import { DREHT, HIMMEL, mitte, welt, WELT, zeichneRad } from '@/city/zeichnen';
 import { MARKE } from '@/config/marke';
 import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
-import { bildTeilen } from '@/lib/bildTeilen';
+import { bildMachen, bildTeilen, bildWeg } from '@/lib/bildTeilen';
 import { tausend } from '@/lib/zahl';
 import { einwohner, useStand } from '@/state/stand';
 import { Knopf, Tipp } from '@/ui/Bausteine';
@@ -24,10 +24,16 @@ export default function BildSeite() {
   const { stand } = useStand(), jetztNacht = useNacht(), { width, height } = useWindowDimensions(), karte = useRef<ComponentRef<typeof View>>(null);
   const [format, setFormat] = useState<Format>('hoch'), [nacht, setNacht] = useState(jetztNacht), [laeuft, setLaeuft] = useState(false), [hinweis, setHinweis] = useState('');
   const h = FORMAT[format], passt = Math.min((Math.min(width, BREITE) - 44) / B, (height * 0.5) / h, 1);
+  // Das Bild entsteht schon, während man noch schaut. Beim Tippen geht dann sofort das Teilen-Menü auf.
+  const fertig = useRef<Promise<string>>(undefined);
+  useEffect(() => {
+    const t = setTimeout(() => { fertig.current ??= bildMachen(karte, 1080, h * 3); fertig.current.catch(() => {}); }, 600);
+    return () => { clearTimeout(t); fertig.current?.then(bildWeg, () => {}); fertig.current = undefined; };
+  }, [h, nacht, stand.stufen, stand.deko]);
   const teile = async () => {
     setLaeuft(true); setHinweis('');
-    try { if (!(await bildTeilen(karte, 1080, h * 3))) setHinweis('Teilen geht nur in der App auf dem Handy.'); }
-    catch { setHinweis('Das hat nicht geklappt. Versuch es bitte noch einmal.'); }
+    try { fertig.current ??= bildMachen(karte, 1080, h * 3); if (!(await bildTeilen(await fertig.current))) setHinweis('Teilen geht nur in der App auf dem Handy.'); }
+    catch { fertig.current = undefined; setHinweis('Das hat nicht geklappt. Versuch es bitte noch einmal.'); }
     setLaeuft(false);
   };
   return (
@@ -38,8 +44,8 @@ export default function BildSeite() {
         </View>
       </View>
       <View style={{ gap: 10, marginTop: 18 }}>
-        <Wahl label="Format" teile={[['hoch', 'Story'], ['quadrat', 'Quadrat']]} wert={format} onWahl={(x) => setFormat(x as Format)} />
-        <Wahl label="Tageszeit" teile={[['tag', 'Tag'], ['nacht', 'Nacht']]} wert={nacht ? 'nacht' : 'tag'} onWahl={(x) => setNacht(x === 'nacht')} />
+        <Wahl label="Format" teile={[['hoch', 'Story'], ['quadrat', 'Quadrat']]} wert={format} onWahl={(x) => !laeuft && setFormat(x as Format)} />
+        <Wahl label="Tageszeit" teile={[['tag', 'Tag'], ['nacht', 'Nacht']]} wert={nacht ? 'nacht' : 'tag'} onWahl={(x) => !laeuft && setNacht(x === 'nacht')} />
       </View>
       <Text style={[T.klein, { marginTop: 12, textAlign: 'center' }]}>Dein Name steht nicht auf dem Bild.</Text>
     </Seite>
