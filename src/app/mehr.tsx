@@ -7,7 +7,7 @@ import { useKonto } from '@/konto/Konto';
 import { ERFOLGE } from '@/state/erfolge';
 import { einwohner, useStand } from '@/state/stand';
 import { Zeile } from '@/ui/Bausteine';
-import { Figur } from '@/ui/Figur';
+import { BewegteFigur } from '@/ui/Figur';
 import { Seite } from '@/ui/Seite';
 import { F, T } from '@/ui/theme';
 
@@ -32,7 +32,7 @@ export default function Mehr() {
   return (
     <Seite titel="Deine Stadt">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: F.gelbHell, borderRadius: 30, padding: 18, marginBottom: 10 }}>
-        <Figur groesse={68} mimik={leute ? 'froh' : 'frech'} />
+        <BewegteFigur auftritt="da" groesse={68} mimik={leute ? 'froh' : 'frech'} />
         <View style={{ flex: 1 }}><Text style={T.titel}>{leute ? `${leute} Leute wohnen hier.` : 'Noch wohnt hier niemand.'}</Text><Text style={T.neben}>{leute ? 'Mit jedem Können ziehen mehr ein.' : 'Bau das erste Gebäude, dann zieht jemand ein.'}</Text></View>
       </View>
       {zeilen.map((z) => (

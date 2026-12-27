@@ -15,7 +15,7 @@ export function Tipp({ onPress, children, style, label, role = 'button', state, 
   return (
     <Pressable accessibilityRole={role} accessibilityLabel={label} accessibilityState={{ disabled, ...state }} aria-checked={state?.checked} disabled={disabled} hitSlop={hitSlop}
       onPressIn={() => { g.tipp(); if (!ruhig) s.set(withTiming(0.955, { duration: 80 })); }}
-      onPressOut={() => { s.set(withSpring(1, { damping: 11, stiffness: 320 })); }}
+      onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 420, mass: 1 })); }}
       onPress={onPress} style={StyleSheet.flatten(style)?.flex ? { flex: 1 } : undefined}>
       <Animated.View style={[style, stil]}>{children}</Animated.View>
     </Pressable>

@@ -18,20 +18,22 @@ export function LektionsBild({ bild, lektion }: { bild: Bild; lektion: Lektion }
   if (bild.art === 'linie') return <Linie {...bild} />;
   return <Abrechnung lektion={lektion} hell={bild.hell} />;
 }
+/** Der Balken zeigt nur das Verhältnis. Namen und Beträge stehen darunter und haben immer Platz. */
 function Balken({ teile }: Extract<Bild, { art: 'balken' }>) {
-  const { width } = useWindowDimensions(), summe = teile.reduce((s, x) => s + x.betrag, 0), platz = Math.min(width, BREITE) - 44 - 6 * (teile.length - 1);
   return (
-    <View style={{ flexDirection: 'row', gap: 6, minHeight: 124 }} accessible accessibilityLabel={teile.map((t) => `${t.name}: ${t.text}`).join(', ')}>
-      {teile.map((t, i) => {
-        const links = i === 0, rechts = i === teile.length - 1, anteil = t.betrag / summe, schmal = anteil < 0.35;
-        const min = 84, innen = Math.max(min, platz * anteil) - (schmal ? 12 : 36), farbe = t.farbe === 'blau' ? F.weiss : F.tinte;
-        return (
-          <View key={t.name} style={{ flexGrow: t.betrag, flexBasis: 0, minWidth: min, backgroundColor: FARBE[t.farbe], paddingVertical: 16, paddingHorizontal: schmal ? 6 : 18, justifyContent: 'space-between', alignItems: schmal ? 'center' : 'flex-start', borderTopLeftRadius: links ? 26 : 10, borderBottomLeftRadius: links ? 26 : 10, borderTopRightRadius: rechts ? 26 : 10, borderBottomRightRadius: rechts ? 26 : 10 }}>
-            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: passend(t.name.split(' ').reduce((a, x) => (x.length > a.length ? x : a), ''), innen, 17, 12), color: farbe }]}>{t.name}</Text>
-            <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[schrift(700), { fontSize: passend(t.text, innen, schmal ? 20 : 40), letterSpacing: schmal ? -0.5 : -1, color: farbe }]}>{t.text}</Text>
+    <View style={{ gap: 18 }} accessible accessibilityLabel={teile.map((t) => `${t.name}: ${t.text}`).join(', ')}>
+      <View style={{ flexDirection: 'row', gap: 5, height: 76, borderRadius: 26, overflow: 'hidden' }}>
+        {teile.map((t) => <View key={t.name} style={{ flexGrow: t.betrag, flexBasis: 0, minWidth: 14, borderRadius: 8, backgroundColor: FARBE[t.farbe] }} />)}
+      </View>
+      <View style={{ gap: 12, paddingHorizontal: 4 }}>
+        {teile.map((t) => (
+          <View key={t.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: FARBE[t.farbe] }} />
+            <Text style={[T.fett, { flex: 1 }]}>{t.name}</Text>
+            <Text style={[schrift(700), { fontSize: 21, lineHeight: 27, color: F.tinte, fontVariant: ['tabular-nums'] }]}>{t.text}</Text>
           </View>
-        );
-      })}
+        ))}
+      </View>
     </View>
   );
 }
@@ -68,7 +70,7 @@ function Abrechnung({ lektion, hell }: { lektion: Lektion; hell: string[] }) {
       {zeilen.map(([n, w]) => {
         const an = hell.includes(n), rand = n === 'Brutto' || n === 'Netto';
         return (
-          <View key={n} style={[st.zeile, n === 'Netto' && { marginTop: 6 }, an && { backgroundColor: F.gelb }]} accessible accessibilityLabel={`${n} ${w}`}>
+          <View key={n} style={[st.zeile, { minHeight: 42, paddingVertical: 8 }, n === 'Netto' && { marginTop: 6 }, an && { backgroundColor: F.gelb }]} accessible accessibilityLabel={`${n} ${w}`}>
             <Text maxFontSizeMultiplier={1.25} style={[{ flexShrink: 1, fontSize: 16, color: an || rand ? F.tinte : F.grau }, schrift(an || rand ? 600 : 500)]}>{n}</Text>
             <Text maxFontSizeMultiplier={1.25} style={[{ fontSize: rand ? 18 : 16, color: an || rand ? F.tinte : F.grau, fontVariant: ['tabular-nums'] }, schrift(an || rand ? 700 : 500)]}>{w}</Text>
           </View>
@@ -78,11 +80,11 @@ function Abrechnung({ lektion, hell }: { lektion: Lektion; hell: string[] }) {
   );
 }
 function Zahl({ wert, text, farbe }: Extract<Bild, { art: 'zahl' }>) {
-  const { width } = useWindowDimensions(), gross = passend(wert, Math.min(width, BREITE) - 92, 54, 24);
+  const { width } = useWindowDimensions(), gross = passend(wert, Math.min(width, BREITE) - 96, 54, 24);
   return (
-    <View style={{ backgroundColor: HELL[farbe], borderRadius: 32, padding: 22, gap: 4 }} accessible accessibilityLabel={`${wert} ${text}`}>
-      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: gross, lineHeight: gross * 1.15, letterSpacing: gross * -0.035 }]}>{wert}</Text>
-      <Text style={[T.fett, { fontSize: 17 }]}>{text}</Text>
+    <View style={{ backgroundColor: HELL[farbe], borderRadius: 32, paddingHorizontal: 24, paddingVertical: 26, gap: 10 }} accessible accessibilityLabel={`${wert} ${text}`}>
+      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: gross, lineHeight: gross * 1.2, letterSpacing: gross * -0.02 }]}>{wert}</Text>
+      <Text style={[T.fett, { fontSize: 18, lineHeight: 26 }]}>{text}</Text>
     </View>
   );
 }
@@ -93,8 +95,8 @@ function Liste({ zeilen, hell }: Extract<Bild, { art: 'liste' }>) {
         const an = hell.includes(n);
         return (
           <View key={n} style={[st.zeile, an && { backgroundColor: F.gelb }]} accessible accessibilityLabel={`${n}: ${w}`}>
-            <Text maxFontSizeMultiplier={1.25} style={[{ flexShrink: 1, fontSize: 16.5, lineHeight: 21, color: F.tinte }, schrift(600)]}>{silben(n)}</Text>
-            <Text maxFontSizeMultiplier={1.25} style={[{ flexShrink: 1, textAlign: 'right', fontSize: 16.5, lineHeight: 21, color: an ? F.tinte : F.grau }, schrift(500)]}>{w}</Text>
+            <Text maxFontSizeMultiplier={1.25} style={[{ flexShrink: 1, fontSize: 17, lineHeight: 24, color: F.tinte }, schrift(600)]}>{silben(n)}</Text>
+            <Text maxFontSizeMultiplier={1.25} style={[{ flexShrink: 1, textAlign: 'right', fontSize: 17, lineHeight: 24, color: an ? F.tinte : F.grau }, schrift(500)]}>{w}</Text>
           </View>
         );
       })}
@@ -107,7 +109,7 @@ function Kette({ teile }: Extract<Bild, { art: 'kette' }>) {
   return (
     <View accessible accessibilityLabel={teile.join(', dann ')}>
       {teile.map((t, i) => (
-        <View key={t} style={{ marginLeft: i * 22, marginTop: i ? -8 : 0, alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: KETTE[i % 4], borderRadius: 26, borderTopLeftRadius: i ? 8 : 26, paddingHorizontal: 20, paddingVertical: 14, borderWidth: 3, borderColor: F.weiss }}>
+        <View key={t} style={{ marginLeft: i * 22, marginTop: i ? 6 : 0, alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: KETTE[i % 4], borderRadius: 26, borderTopLeftRadius: i ? 8 : 26, paddingHorizontal: 22, paddingVertical: 15 }}>
           <Text maxFontSizeMultiplier={1.25} style={T.fett}>{t}</Text>
         </View>
       ))}
@@ -131,6 +133,6 @@ function Linie({ von, bis, linien }: Extract<Bild, { art: 'linie' }>) {
   );
 }
 const st = StyleSheet.create({
-  zettel: { backgroundColor: F.feld, borderRadius: 28, padding: 10 },
-  zeile: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, minHeight: 40, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 18 },
+  zettel: { backgroundColor: F.feld, borderRadius: 28, padding: 12, gap: 3 },
+  zeile: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 16, minHeight: 46, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18 },
 });

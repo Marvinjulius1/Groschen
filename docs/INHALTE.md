@@ -47,6 +47,7 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 - **Gebäude** in `stadt.json`: `platz` ist Spalte und Reihe im Viertel (0 bis 2, jeder Platz nur einmal), `hoehe` meist 0.9 bis 2.2. `form`: `haus`, `laden`, `rund`, `giebel`, `saeulen`, `stufen`.
 - **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund` oder `platz`. `ort` ist die Stelle im Viertel.
 - **Mythen** in `mythen.json`: `satz`, `wahr` und `warum`.
+- **Sprüche** in `sprueche.json`: was Groschen nach einer Antwort und am Ende sagt. Kurz, höchstens 26 Zeichen bei Antworten, nie hämisch.
 - **Beratungsfragen** in `beratung.json`: Stichworte, bei denen „Frag Groschen“ keine Empfehlung gibt, sondern das Prinzip erklärt.
 - Eine `id` nie ändern, wenn die App schon benutzt wird. Der Fortschritt hängt daran.
 

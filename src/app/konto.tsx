@@ -11,7 +11,7 @@ import { Baukasten, besuche, Fehler, Feld, Haken, Wahl, Zustand } from '@/konto/
 import type { AvatarBau } from '@/konto/typen';
 import { useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Schalter, Tipp } from '@/ui/Bausteine';
-import { Figur } from '@/ui/Figur';
+import { BewegteFigur } from '@/ui/Figur';
 import { Qr } from '@/ui/Qr';
 import { BREITE, F, T } from '@/ui/theme';
 
@@ -68,7 +68,7 @@ export default function Konto() {
       </View>}>
 
       {schritt === 'email' && <>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}><Figur groesse={84} mimik="froh" /><Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>{stand.hatteKonto || schonda ? 'Willkommen zurück.' : 'Sichere deine Stadt und finde deine Freunde.'}</Text></View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}><BewegteFigur auftritt="da" groesse={84} mimik="froh" /><Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>{stand.hatteKonto || schonda ? 'Willkommen zurück.' : 'Sichere deine Stadt und finde deine Freunde.'}</Text></View>
         <Text style={T.neben}>{schonda ? 'Melde dich mit derselben Adresse an wie beim letzten Mal.' : 'Ohne Passwort. Du bekommst einen Code per E-Mail. Was du schon gebaut hast, nimmst du mit.'}</Text>
         <Feld titel="E-Mail" value={email} onChangeText={setEmail} placeholder="du@beispiel.de" autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" autoCorrect={false} maxLength={200} onSubmitEditing={() => email.includes('@') && schicken()} returnKeyType="next" hinweis="Sieht niemand außer dir. Wir schicken keine Werbung." />
         {apple && <Knopf text="Mit Apple anmelden" onPress={() => mit(server.mitApple)} />}

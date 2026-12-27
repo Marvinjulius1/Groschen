@@ -24,7 +24,7 @@ export default function MythosSeite() {
   return (
     <Seite titel="Stimmt das?" unten={wahl !== undefined && <><Knopf text="Noch einer" onPress={naechster} /><Knopf art="leise" text="Reicht für heute" onPress={() => { tu({ t: 'erfolgeGesehen' }); if (router.canGoBack()) router.back(); else router.replace('/stadt'); }} /></>}>
       <View style={{ gap: 20 }}>
-        <View style={{ alignItems: 'center' }}><BewegteFigur key={`${m.id}${wahl}`} auftritt={wahl === undefined ? 'da' : richtig ? 'faellt' : 'kante'} groesse={120} mimik={wahl === undefined ? 'denkt' : richtig ? 'froh' : 'frech'} /></View>
+        <View style={{ alignItems: 'center' }}><BewegteFigur key={`${m.id}${wahl}`} auftritt={wahl === undefined ? 'da' : richtig ? 'faellt' : 'kante'} funken={wahl !== undefined && richtig} groesse={120} mimik={wahl === undefined ? 'denkt' : richtig ? 'froh' : 'frech'} /></View>
         <Text style={[T.titel, { fontSize: 28, lineHeight: 35, textAlign: 'center' }]}>{m.satz}</Text>
         {wahl === undefined ? <View style={{ flexDirection: 'row', gap: 12 }}>
           {[true, false].map((a) => <Tipp key={String(a)} onPress={() => antworte(a)} style={{ flex: 1, minHeight: 92, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: a ? '#7FDDAA' : '#FFAA9F' }}><Text style={[T.titel, { fontSize: 23 }]}>{a ? 'Stimmt' : 'Quatsch'}</Text></Tipp>)}

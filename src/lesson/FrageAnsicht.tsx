@@ -32,7 +32,7 @@ function Auswahl({ frage, schluessel, gesperrt, onAntwort }: P<AuswahlFrage>) {
   const [wahl, setWahl] = useState<string>();
   return (
     <View style={{ gap: 12 }}>
-      {liste.map((a) => <Feld key={a.text} text={a.text} disabled={gesperrt} an={wahl === a.text} onPress={() => { setWahl(a.text); onAntwort({ richtig: !!a.richtig, meine: a.text, warum: a.warum }); }} />)}
+      {liste.map((a) => <Feld key={a.text} text={a.text} disabled={gesperrt} an={wahl === a.text} onPress={() => { setWahl(a.text); onAntwort({ richtig: !!a.richtig, meine: `Deine Antwort: ${a.text}`, warum: a.warum }); }} />)}
     </View>
   );
 }
@@ -42,11 +42,11 @@ function Luecke({ frage, schluessel, gesperrt, onAntwort }: P<LueckeFrage>) {
   const [vor, nach] = frage.satz.split('___');
   return (
     <View style={{ gap: 28 }}>
-      <Text style={[T.titel, { fontSize: 25, lineHeight: 38 }]} accessibilityLabel={`${vor} ${wahl ?? 'Lücke'} ${nach}`}>
+      <Text style={[T.titel, { fontSize: 24, lineHeight: 40 }]} accessibilityLabel={`${vor} ${wahl ?? 'Lücke'} ${nach}`}>
         {vor}<Text style={{ backgroundColor: wahl ? F.gelb : F.blauHell, color: wahl ? F.tinte : F.blau }}>{wahl ? ` ${wahl} ` : ' \u2003?\u2003 '}</Text>{nach}
       </Text>
       <View style={{ gap: 12 }}>
-        {liste.map((w) => <Feld key={w} text={w} disabled={gesperrt} an={wahl === w} onPress={() => { setWahl(w); onAntwort({ richtig: w === frage.richtig, meine: w, warum: frage.warum, loesung: `Richtig ist: ${frage.richtig}.` }); }} />)}
+        {liste.map((w) => <Feld key={w} text={w} disabled={gesperrt} an={wahl === w} onPress={() => { setWahl(w); onAntwort({ richtig: w === frage.richtig, meine: `Deine Antwort: ${w}`, warum: frage.warum, loesung: `Richtig ist: ${frage.richtig}.` }); }} />)}
       </View>
     </View>
   );
@@ -86,7 +86,7 @@ function Zuordnen({ frage, schluessel, gesperrt, onAntwort }: P<ZuordnenFrage>) 
 function Paar({ text, farbe, an, onPress, disabled, label }: { text: string; farbe?: string; an?: boolean; onPress: () => void; disabled?: boolean; label: string }) {
   return (
     <Tipp onPress={onPress} disabled={disabled} label={label} state={{ selected: an }} style={[st.paar, { backgroundColor: farbe ?? F.feld, borderColor: an ? F.blau : 'transparent' }]}>
-      <Text maxFontSizeMultiplier={1.25} style={[schrift(600), { fontSize: 15.5, lineHeight: 20, color: F.tinte }]}>{silben(text)}</Text>
+      <Text maxFontSizeMultiplier={1.25} style={[schrift(600), { fontSize: 16, lineHeight: 22, color: F.tinte }]}>{silben(text)}</Text>
     </Tipp>
   );
 }
@@ -103,7 +103,7 @@ function Sortieren({ frage, schluessel, gesperrt, onAntwort }: P<SortierenFrage>
       <View style={{ height: 6 }} />
       <Knopf text="Prüfen" disabled={folge.length < liste.length || gesperrt} onPress={() => {
         const ok = folge.every((t, i) => t === frage.reihenfolge[i]);
-        onAntwort({ richtig: ok, meine: 'Deine Reihenfolge', warum: frage.warum, loesung: frage.reihenfolge.map((t, i) => `${i + 1}. ${t}`).join('\n') });
+        onAntwort({ richtig: ok, meine: '', warum: frage.warum, loesung: frage.reihenfolge.map((t, i) => `${i + 1}. ${t}`).join('\n') });
       }} />
     </View>
   );
@@ -138,14 +138,14 @@ function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
           </View>
         ))}
       </View>
-      <Knopf text="Prüfen" disabled={!t || gesperrt} onPress={() => onAntwort({ richtig: Math.abs(alsZahl(t) - frage.ergebnis) < 0.005, meine: `${frage.einheit === '€' ? alsEuro(alsZahl(t)) : gruppiert} ${frage.einheit}`, warum: frage.warum })} />
+      <Knopf text="Prüfen" disabled={!t || gesperrt} onPress={() => onAntwort({ richtig: Math.abs(alsZahl(t) - frage.ergebnis) < 0.005, meine: `Deine Antwort: ${frage.einheit === '€' ? alsEuro(alsZahl(t)) : gruppiert} ${frage.einheit}`, warum: frage.warum })} />
     </View>
   );
 }
 const st = StyleSheet.create({
-  feld: { minHeight: 68, borderRadius: 24, borderWidth: 2.5, paddingHorizontal: 18, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  feld: { minHeight: 68, borderRadius: 24, borderWidth: 2.5, paddingHorizontal: 20, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   nummer: { width: 32, height: 32, borderRadius: 16, backgroundColor: F.weiss, alignItems: 'center', justifyContent: 'center' },
-  paar: { minHeight: 64, borderRadius: 20, borderWidth: 2.5, paddingHorizontal: 12, paddingVertical: 10, justifyContent: 'center' },
+  paar: { minHeight: 64, borderRadius: 20, borderWidth: 2.5, paddingHorizontal: 14, paddingVertical: 12, justifyContent: 'center' },
   anzeige: { flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 3, borderColor: F.tinte, paddingVertical: 6, paddingHorizontal: 4 },
   taste: { height: 50, borderRadius: 18, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
 });

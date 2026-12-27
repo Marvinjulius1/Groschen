@@ -7,7 +7,7 @@ import { MARKE } from '@/config/marke';
 import { fragenZu } from '@/content';
 import { KI_FRAGEN_FREI, kiUebrig, useStand } from '@/state/stand';
 import { Knopf, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
-import { Figur } from '@/ui/Figur';
+import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
 import { BREITE, F, schrift, T } from '@/ui/theme';
 
@@ -37,7 +37,7 @@ export default function Frag() {
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 10, gap: 18 }} onContentSizeChange={() => { if (runden.length) rolle.current?.scrollToEnd({ animated: true }); }}>
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
-          <Figur groesse={72} mimik={wartet ? 'denkt' : 'frech'} />
+          <BewegteFigur auftritt="da" groesse={72} mimik={wartet ? 'denkt' : 'frech'} />
           <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 25 }]}>Frag alles zum Thema. In der Demo sind meine Antworten vorbereitet, noch keine echte KI.</Text>
         </View>
         {runden.map((x, i) => (
