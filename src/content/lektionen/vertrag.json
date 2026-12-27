@@ -35,7 +35,7 @@
    "figur": "denkt"
   },
   {
-   "titel": "\"Lies es dir in Ruhe durch.\"",
+   "titel": "„Lies es dir in Ruhe durch.“",
    "text": "Guter Satz. Nimm ihn wörtlich. Du darfst den Vertrag auch mit nach Hause nehmen.",
    "figur": "frech"
   }
@@ -279,7 +279,7 @@
    "nochmal": {
     "id": "f5b",
     "art": "auswahl",
-    "frage": "Dein Chef schreibt \"Du bist gekündigt\" per Chat. Gilt das?",
+    "frage": "Dein Chef schreibt „Du bist gekündigt“ per Chat. Gilt das?",
     "antworten": [
      {
       "text": "Nein, es braucht Papier und Unterschrift",
@@ -484,7 +484,7 @@
   {
    "id": "p1",
    "art": "auswahl",
-   "frage": "Im Vertrag steht \"Überstunden sind mit dem Gehalt abgegolten\". Was denkst du?",
+   "frage": "Im Vertrag steht „Überstunden sind mit dem Gehalt abgegolten“. Was denkst du?",
    "antworten": [
     {
      "text": "So pauschal ist das oft unwirksam",

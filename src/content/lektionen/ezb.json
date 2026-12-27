@@ -30,7 +30,7 @@
  "einstieg": [
   {
    "titel": "Eilmeldung auf dem Handy:",
-   "text": "\"EZB dreht an der Zinsschraube.\"",
+   "text": "„EZB dreht an der Zinsschraube.“",
    "figur": "denkt"
   },
   {
@@ -317,7 +317,7 @@
   {
    "id": "w1",
    "art": "auswahl",
-   "frage": "Du hörst \"Die EZB pausiert\". Was heißt das?",
+   "frage": "Du hörst „Die EZB pausiert“. Was heißt das?",
    "antworten": [
     {
      "text": "Die Zinsen bleiben vorerst gleich",

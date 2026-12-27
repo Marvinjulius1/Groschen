@@ -28,7 +28,7 @@
  "einstieg": [
   {
    "titel": "Post von der Vermietung.",
-   "text": "\"Nebenkostenabrechnung. Nachzahlung: 180 €.\"",
+   "text": "„Nebenkostenabrechnung. Nachzahlung: 180 €.“",
    "figur": "denkt"
   },
   {
@@ -232,7 +232,7 @@
    "nochmal": {
     "id": "f3b",
     "art": "auswahl",
-    "frage": "Auf deiner Abrechnung steht \"Reparatur Dachrinne, 90 €\". Was denkst du?",
+    "frage": "Auf deiner Abrechnung steht „Reparatur Dachrinne, 90 €“. Was denkst du?",
     "antworten": [
      {
       "text": "Das gehört da nicht hin",

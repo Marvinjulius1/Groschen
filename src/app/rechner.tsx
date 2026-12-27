@@ -1,11 +1,11 @@
 import { useState, type ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { alsEuro } from '@/lesson/ablauf';
 import { kredit, sozialabgaben, sparMonate, sparplan } from '@/tools/rechnen';
 import { Tipp } from '@/ui/Bausteine';
 import { Regler } from '@/ui/Regler';
 import { Seite } from '@/ui/Seite';
-import { F, T } from '@/ui/theme';
+import { BREITE, F, passend, T } from '@/ui/theme';
 
 const euro = (n: number) => `${alsEuro(Math.round(n)).replace(',00', '')}\u00a0€`, cent = (n: number) => `${alsEuro(n)}\u00a0€`;
 const prozent = (n: number) => `${String(n).replace('.', ',')} %`;
@@ -25,9 +25,10 @@ export default function Rechner() {
   );
 }
 function Ergebnis({ gross, text, zeilen, grund = F.gruenHell }: { gross: string; text: string; zeilen?: [string, string][]; grund?: string }) {
+  const { width } = useWindowDimensions(), groesse = passend(gross, Math.min(width, BREITE) - 92, 46, 22);
   return (
     <View accessibilityLiveRegion="polite" style={{ backgroundColor: grund, borderRadius: 32, padding: 22, gap: 4 }}>
-      <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: 46, lineHeight: 54 }]}>{gross}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: groesse, lineHeight: 54 }]}>{gross}</Text>
       <Text style={T.fett}>{text}</Text>
       {zeilen && <View style={{ marginTop: 10, gap: 5 }}>{zeilen.map(([n, w]) => <View key={n} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10 }}><Text style={[T.neben, { flexShrink: 1, color: F.tinte }]}>{n}</Text><Text style={[T.fett, { fontSize: 17 }]}>{w}</Text></View>)}</View>}
     </View>

@@ -267,7 +267,7 @@
    "nochmal": {
     "id": "f5b",
     "art": "auswahl",
-    "frage": "Im Vertrag steht \"Staffelmiete\". Was erwartest du?",
+    "frage": "Im Vertrag steht „Staffelmiete“. Was erwartest du?",
     "antworten": [
      {
       "text": "Die Miete steigt nach einem festen Plan",
@@ -472,7 +472,7 @@
   {
    "id": "p1",
    "art": "auswahl",
-   "frage": "Im Vertrag: \"Beide Seiten verzichten für 2 Jahre auf Kündigung.\" Was heißt das für dich?",
+   "frage": "Im Vertrag: „Beide Seiten verzichten für 2 Jahre auf Kündigung.“ Was heißt das für dich?",
    "antworten": [
     {
      "text": "Ich komme 2 Jahre lang nicht normal raus",

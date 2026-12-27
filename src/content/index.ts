@@ -13,7 +13,7 @@ const laden = <T,>(ordner: { keys(): string[]; (id: string): unknown }): T[] =>
   ordner.keys().map((k) => {
     const m = ordner(k) as T & { default?: T };
     // Geschütztes Leerzeichen, damit Betrag und Euro-Zeichen nie getrennt umbrechen.
-    return JSON.parse(JSON.stringify(m.default ?? m).replace(/(\d|X) €/g, '$1\u00a0€')) as T;
+    return JSON.parse(JSON.stringify(m.default ?? m).replace(/(\d|X) (€|%)/g, '$1\u00a0$2')) as T;
   });
 
 export const LEKTIONEN = laden<Lektion>(lektionsOrdner);

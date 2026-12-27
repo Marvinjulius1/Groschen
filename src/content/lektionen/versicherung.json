@@ -51,7 +51,7 @@
   },
   {
    "titel": "Stell dir eine einzige Frage.",
-   "text": "\"Könnte mich das ruinieren?\" Wenn ja: versichern. Wenn nein: sparen.",
+   "text": "„Könnte mich das ruinieren?“ Wenn ja: versichern. Wenn nein: sparen.",
    "figur": "frech",
    "bild": {
     "art": "liste",
@@ -307,7 +307,7 @@
   {
    "id": "w1",
    "art": "auswahl",
-   "frage": "\"150 € Selbstbeteiligung.\" Was bedeutet das bei einem Schaden von 500 €?",
+   "frage": "„150 € Selbstbeteiligung.“ Was bedeutet das bei einem Schaden von 500 €?",
    "antworten": [
     {
      "text": "Ich zahle 150 €, die Versicherung 350 €",

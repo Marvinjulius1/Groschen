@@ -32,7 +32,7 @@
    "figur": "froh"
   },
   {
-   "titel": "Dann liest du das Wort \"kalt\".",
+   "titel": "Dann liest du das Wort „kalt“.",
    "text": "Und fragst dich, was da noch kommt.",
    "figur": "denkt",
    "bild": {
@@ -414,7 +414,7 @@
   {
    "id": "w2",
    "art": "auswahl",
-   "frage": "\"Traumwohnung! Erst Kaution überweisen, dann Schlüssel per Post.\" Was tust du?",
+   "frage": "„Traumwohnung! Erst Kaution überweisen, dann Schlüssel per Post.“ Was tust du?",
    "antworten": [
     {
      "text": "Nicht zahlen",
@@ -466,7 +466,7 @@
    "nochmal": {
     "id": "w3b",
     "art": "auswahl",
-    "frage": "In der Anzeige steht \"KM 390 €\". Was heißt das?",
+    "frage": "In der Anzeige steht „KM 390 €“. Was heißt das?",
     "antworten": [
      {
       "text": "390 € Kaltmiete",
@@ -563,7 +563,7 @@
   {
    "id": "p2",
    "art": "auswahl",
-   "frage": "Im Vertrag steht \"Indexmiete\". Was heißt das?",
+   "frage": "Im Vertrag steht „Indexmiete“. Was heißt das?",
    "antworten": [
     {
      "text": "Die Miete kann mit den Preisen steigen",

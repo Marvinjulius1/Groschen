@@ -26,7 +26,7 @@
  "einstieg": [
   {
    "titel": "Vor zwei Jahren suchte jede Firma Azubis.",
-   "text": "Jetzt heißt es: \"Wir stellen gerade niemanden ein.\"",
+   "text": "Jetzt heißt es: „Wir stellen gerade niemanden ein.“",
    "figur": "denkt"
   },
   {
@@ -39,19 +39,19 @@
     "bis": "Jahr 10",
     "linien": [
      {
-      "name": "Wirtschaftsleistung",
+      "name": "Wirtschaft, stark vereinfacht",
       "farbe": "blau",
       "punkte": [
+       60,
+       74,
+       90,
        100,
-       103,
-       107,
-       109,
-       107,
-       104,
-       103,
-       106,
-       110,
-       113
+       94,
+       76,
+       64,
+       72,
+       92,
+       112
       ]
      }
     ]

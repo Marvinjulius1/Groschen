@@ -28,7 +28,7 @@
  "einstieg": [
   {
    "titel": "Du leihst deiner Schwester 100 €.",
-   "text": "Sie sagt: \"Nächstes Jahr kriegst du 105 € zurück.\"",
+   "text": "Sie sagt: „Nächstes Jahr kriegst du 105 € zurück.“",
    "figur": "froh"
   },
   {
@@ -417,7 +417,7 @@
   {
    "id": "w3",
    "art": "auswahl",
-   "frage": "\"5 % Zinsen!*\" und unten: \"*für 3 Monate, bis 1.000 €\". Wie viel bringt das ungefähr?",
+   "frage": "„5 % Zinsen!*“ und unten: „*für 3 Monate, bis 1.000 €“. Wie viel bringt das ungefähr?",
    "antworten": [
     {
      "text": "Etwa 12,50 €",

@@ -30,7 +30,7 @@
    "figur": "denkt"
   },
   {
-   "titel": "\"Nur 79 € im Monat!\"",
+   "titel": "„Nur 79 € im Monat!“",
    "text": "Klingt machbar. Aber wie lange eigentlich?",
    "figur": "frech",
    "bild": {
@@ -383,7 +383,7 @@
   {
    "id": "w2",
    "art": "auswahl",
-   "frage": "\"0 % Finanzierung!\" Worauf achtest du?",
+   "frage": "„0 % Finanzierung!“ Worauf achtest du?",
    "antworten": [
     {
      "text": "Preis, Laufzeit und Zusatzkosten",

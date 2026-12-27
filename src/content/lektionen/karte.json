@@ -25,7 +25,7 @@
  ],
  "einstieg": [
   {
-   "titel": "An der Kasse: \"Mit Karte?\"",
+   "titel": "An der Kasse: „Mit Karte?“",
    "text": "Klar. Aber in deinem Portemonnaie stecken zwei. Welche nimmst du?",
    "figur": "frech"
   },
@@ -521,12 +521,12 @@
   {
    "id": "p2",
    "art": "auswahl",
-   "frage": "Im Urlaub fragt das Kartengerät: \"In Euro oder in Landeswährung zahlen?\"",
+   "frage": "Im Urlaub fragt das Kartengerät: „In Euro oder in Landeswährung zahlen?“",
    "antworten": [
     {
      "text": "Landeswährung",
      "richtig": true,
-     "warum": "Dann rechnet deine Bank um. Bei \"Euro\" rechnet der Automatenbetreiber, oft zu einem schlechteren Kurs."
+     "warum": "Dann rechnet deine Bank um. Bei „Euro“ rechnet der Automatenbetreiber, oft zu einem schlechteren Kurs."
     },
     {
      "text": "Euro, da weiß ich, was es kostet",
@@ -552,5 +552,5 @@
    }
   }
  ],
- "mission": "Speichere 116 116 im Handy unter \"Karte sperren\"."
+ "mission": "Speichere 116 116 im Handy unter „Karte sperren“."
 }

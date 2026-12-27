@@ -1,0 +1,547 @@
+{
+ "id": "vorsorge",
+ "titel": "Geld für dein altes Ich",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "rentenalter",
+  "rv"
+ ],
+ "gelernt": [
+  "Die gesetzliche Rente läuft über Umlage: Heute Arbeitende zahlen für heutige Rentner.",
+  "Altersvorsorge steht auf drei Beinen: gesetzlich, Betrieb, privat.",
+  "Früh anfangen hilft mehr als viel einzahlen."
+ ],
+ "begriffe": [
+  {
+   "name": "Umlageverfahren",
+   "text": "Beiträge von heute bezahlen direkt die Renten von heute."
+  },
+  {
+   "name": "Rentenlücke",
+   "text": "Der Unterschied zwischen dem, was du im Alter brauchst, und der gesetzlichen Rente."
+  },
+  {
+   "name": "Betriebsrente",
+   "text": "Ein Teil deines Gehalts wird über den Betrieb fürs Alter angelegt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du, mit 67.",
+   "text": "Klingt wie ein anderer Planet. Aber auch dort muss jemand die Pizza bezahlen.",
+   "figur": "frech"
+  },
+  {
+   "titel": "„Die Rente reicht doch eh nicht.“",
+   "text": "Hört man oft. Ganz so einfach ist es nicht.",
+   "figur": "denkt"
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Deine Beiträge liegen nicht auf einem Konto.",
+   "text": "Sie bezahlen die Renten von heute. Dafür sammelst du Ansprüche für später.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du arbeitest",
+     "Dein Beitrag zahlt Omas Rente",
+     "Später zahlen andere deine"
+    ]
+   }
+  },
+  {
+   "titel": "Das System steht unter Druck.",
+   "text": "Es gibt mehr Ältere und weniger Jüngere. Darum schießt der Staat viel Geld dazu.",
+   "figur": "denkt"
+  },
+  {
+   "titel": "Drei Beine stehen besser als eins.",
+   "text": "Gesetzliche Rente, Betriebsrente und was du selbst sparst. Je mehr davon, desto stabiler.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Gesetzlich",
+      "meist Pflicht im Job"
+     ],
+     [
+      "Betrieblich",
+      "frag deinen Betrieb"
+     ],
+     [
+      "Privat",
+      "du entscheidest"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Zeit ist dein größter Vorteil.",
+   "text": "50 € im Monat bei angenommenen 4 % Zinsen. So viel wäre es mit 67, je nach Startalter.",
+   "figur": "frech",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Start mit 20",
+      "betrag": 81,
+      "text": "81.000 €",
+      "farbe": "gruen"
+     },
+     {
+      "name": "Mit 30",
+      "betrag": 50,
+      "text": "50.000 €",
+      "farbe": "gelb"
+     }
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was passiert mit deinem Rentenbeitrag?",
+   "antworten": [
+    {
+     "text": "Er bezahlt die Renten von heute",
+     "richtig": true,
+     "warum": "Du sammelst dafür Ansprüche. Das heißt Umlageverfahren."
+    },
+    {
+     "text": "Er liegt auf meinem Konto",
+     "warum": "Ein eigenes Sparkonto ist es nicht. Er bezahlt die Renten von heute."
+    },
+    {
+     "text": "Er wird gespendet",
+     "warum": "Nein. Er bezahlt die Renten von heute, und du sammelst Ansprüche."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Umlage",
+    "satz": "Die Beiträge von heute bezahlen die ___ von heute.",
+    "woerter": [
+     "Renten",
+     "Straßen",
+     "Partys"
+    ],
+    "richtig": "Renten",
+    "warum": "Darum ist wichtig, wie viele Menschen arbeiten."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Welches Bein ist das?",
+   "paare": [
+    [
+     "Abzug auf der Gehaltsabrechnung",
+     "Gesetzliche Rente"
+    ],
+    [
+     "Vertrag über die Firma",
+     "Betriebsrente"
+    ],
+    [
+     "Eigenes Sparen fürs Alter",
+     "Private Vorsorge"
+    ]
+   ],
+   "warum": "Viele haben zuerst nur das erste. Das ist normal.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Welche Vorsorge läuft über deinen Arbeitgeber?",
+    "antworten": [
+     {
+      "text": "Die Betriebsrente",
+      "richtig": true,
+      "warum": "Frag in der Personalabteilung nach. Oft gibt es einen Zuschuss."
+     },
+     {
+      "text": "Die Kfz-Versicherung",
+      "warum": "Die schützt dein Auto. Gemeint ist die Betriebsrente."
+     },
+     {
+      "text": "Der Bausparvertrag",
+      "warum": "Der ist privat. Gemeint ist die Betriebsrente."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Wie groß ist die Lücke?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Bedarf im Alter",
+     "1.900 €"
+    ],
+    [
+     "Gesetzliche Rente",
+     "− 1.350 €"
+    ]
+   ],
+   "ergebnis": 550,
+   "einheit": "€",
+   "formel": "1900-1350",
+   "tipp": "Bedarf minus Rente.",
+   "warum": "550 € im Monat fehlen in diesem Beispiel. Das ist die Rentenlücke.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Du brauchst 2.000 €, die Rente bringt 1.500 €. Wie groß ist die Lücke?",
+    "antworten": [
+     {
+      "text": "500 €",
+      "richtig": true,
+      "warum": "So viel müsste aus anderen Quellen kommen."
+     },
+     {
+      "text": "3.500 €",
+      "warum": "Hier wurde addiert. Es sind 500 €."
+     },
+     {
+      "text": "0 €",
+      "warum": "Es fehlen noch 500 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Warum hilft früh anfangen so sehr?",
+   "antworten": [
+    {
+     "text": "Weil Zinsen länger Zinsen bringen",
+     "richtig": true,
+     "warum": "Zeit arbeitet für dich, auch bei kleinen Beträgen."
+    },
+    {
+     "text": "Weil Banken Junge lieber mögen",
+     "warum": "Darum geht es nicht. Zinsen haben länger Zeit zu wachsen."
+    },
+    {
+     "text": "Weil man später alles vergisst",
+     "warum": "Vielleicht. Vor allem haben Zinsen länger Zeit."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Dein Vorteil",
+    "satz": "Beim Vorsorgen ist ___ dein größter Vorteil.",
+    "woerter": [
+     "Zeit",
+     "Glück",
+     "Lautstärke"
+    ],
+    "richtig": "Zeit",
+    "warum": "Davon hast du mit 18 mehr als fast alle anderen."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Was kommt zuerst?",
+   "reihenfolge": [
+    "Teure Schulden loswerden",
+    "Notgroschen aufbauen",
+    "Betriebsrente erfragen",
+    "Privat vorsorgen"
+   ],
+   "warum": "Fürs Alter sparen und gleichzeitig teuren Dispo zahlen ergibt selten Sinn.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du hast 800 € Dispo-Schulden. Was hat Vorrang?",
+    "antworten": [
+     {
+      "text": "Den Dispo abzahlen",
+      "richtig": true,
+      "warum": "Dispozinsen sind meistens höher als jeder sichere Ertrag."
+     },
+     {
+      "text": "Fürs Alter sparen",
+      "warum": "Wichtig, aber erst der teure Dispo."
+     },
+     {
+      "text": "Neues Handy",
+      "warum": "Netter Versuch. Erst der Dispo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Mit welchem Alter ist für dich nach heutigem Gesetz die Regelaltersrente vorgesehen?",
+   "antworten": [
+    {
+     "text": "67",
+     "richtig": true,
+     "warum": "Das gilt für alle ab Jahrgang 1964. Gesetze können sich bis dahin ändern."
+    },
+    {
+     "text": "60",
+     "warum": "Das ist nach heutigem Gesetz zu früh. Es sind 67."
+    },
+    {
+     "text": "80",
+     "warum": "So spät dann doch nicht. Es sind 67."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Stand heute",
+    "satz": "Die Regelaltersgrenze liegt für Jahrgänge ab 1964 bei ___ Jahren.",
+    "woerter": [
+     "67",
+     "57",
+     "77"
+    ],
+    "richtig": "67",
+    "warum": "Früher geht oft auch, dann meistens mit Abzügen."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Warum gerät das Umlageverfahren unter Druck?",
+   "antworten": [
+    {
+     "text": "Weniger Jüngere zahlen für mehr Ältere",
+     "richtig": true,
+     "warum": "Das heißt demografischer Wandel."
+    },
+    {
+     "text": "Weil Münzen schwerer werden",
+     "warum": "Leider nein. Weniger Jüngere zahlen für mehr Ältere."
+    },
+    {
+     "text": "Weil niemand mehr alt wird",
+     "warum": "Im Gegenteil. Es gibt mehr Ältere."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Bevölkerung",
+    "satz": "Mehr Ältere, weniger Jüngere: Das heißt demografischer ___.",
+    "woerter": [
+     "Wandel",
+     "Handel",
+     "Mantel"
+    ],
+    "richtig": "Wandel",
+    "warum": "Darüber, wie man reagiert, wird politisch viel gestritten."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "rechnung",
+   "frage": "Was zahlst du für die Rente?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Brutto",
+     "2.800 €"
+    ],
+    [
+     "Rentenversicherung",
+     "9,3 %"
+    ]
+   ],
+   "ergebnis": 260.4,
+   "einheit": "€",
+   "formel": "2800*0.093",
+   "tipp": "1 % sind 28 €.",
+   "warum": "9,3 mal 28 € sind 260,40 €. Dein Betrieb zahlt noch mal genauso viel.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Brutto 2.000 €, Rentenbeitrag 9,3 %. Dein Anteil?",
+    "antworten": [
+     {
+      "text": "186 €",
+      "richtig": true,
+      "warum": "9,3 mal 20 €."
+     },
+     {
+      "text": "93 €",
+      "warum": "Das wäre bei 1.000 €. Es sind 186 €."
+     },
+     {
+      "text": "372 €",
+      "warum": "Das ist mit dem Anteil vom Betrieb. Deiner sind 186 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "Dein Betrieb gibt zur Betriebsrente etwas dazu. Was fragst du?",
+   "antworten": [
+    {
+     "text": "Wie viel, und was passiert bei Jobwechsel?",
+     "richtig": true,
+     "warum": "Zuschuss, Kosten und Mitnahme sind die drei wichtigen Punkte."
+    },
+    {
+     "text": "Wo ist der Haken-Emoji?",
+     "warum": "Frag lieber nach Zuschuss, Kosten und Mitnahme."
+    },
+    {
+     "text": "Nichts, einfach unterschreiben",
+     "warum": "Erst fragen: Zuschuss, Kosten, Mitnahme."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Vorher fragen",
+    "satz": "Bei der Betriebsrente fragst du nach Zuschuss, Kosten und was beim ___ passiert.",
+    "woerter": [
+     "Jobwechsel",
+     "Mittagessen",
+     "Betriebsfest"
+    ],
+    "richtig": "Jobwechsel",
+    "warum": "Ansprüche gehen oft mit, aber nicht immer einfach."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Was ist der Haken?",
+   "paare": [
+    [
+     "Nur gesetzliche Rente",
+     "Lücke möglich"
+    ],
+    [
+     "Geld lange fest angelegt",
+     "Nicht verfügbar"
+    ],
+    [
+     "Alles auf dem Girokonto",
+     "Verliert durch Inflation"
+    ]
+   ],
+   "warum": "Kein Weg ist perfekt. Darum mischen viele.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "200 € liegen 40 Jahre unverzinst auf dem Girokonto. Was ist das Problem?",
+    "antworten": [
+     {
+      "text": "Die Inflation frisst Kaufkraft",
+      "richtig": true,
+      "warum": "Bei 2 % ist nach 40 Jahren weniger als die Hälfte der Kaufkraft übrig."
+     },
+     {
+      "text": "Sie werden gelöscht",
+      "warum": "Die Zahl bleibt. Aber sie kauft viel weniger."
+     },
+     {
+      "text": "Keins",
+      "warum": "Doch: Die Kaufkraft sinkt über so lange Zeit stark."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Eigener Anteil an der Vorsorge: Wie viel Prozent vom Netto?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Netto",
+     "1.750 €"
+    ],
+    [
+     "Sparen fürs Alter",
+     "70 €"
+    ]
+   ],
+   "ergebnis": 4,
+   "einheit": "%",
+   "formel": "70/1750*100",
+   "tipp": "Sparbetrag geteilt durch Netto, mal 100.",
+   "warum": "70 geteilt durch 1.750 sind 0,04, also 4 %. Es gibt keine Zahl, die für alle passt.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "60 € von 2.000 € netto. Wie viel Prozent?",
+    "antworten": [
+     {
+      "text": "3 %",
+      "richtig": true,
+      "warum": "60 geteilt durch 2.000."
+     },
+     {
+      "text": "30 %",
+      "warum": "Das wären 600 €. Es sind 3 %."
+     },
+     {
+      "text": "6 %",
+      "warum": "Das wären 120 €. Es sind 3 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Was ist der Unterschied zwischen Umlage und Kapitaldeckung?",
+   "antworten": [
+    {
+     "text": "Umlage zahlt sofort aus, Kapitaldeckung legt an",
+     "richtig": true,
+     "warum": "Die eine hängt an Jobs und Geburten, die andere an Märkten."
+    },
+    {
+     "text": "Keiner",
+     "warum": "Doch: Umlage gibt weiter, Kapitaldeckung legt an."
+    },
+    {
+     "text": "Kapitaldeckung ist verboten",
+     "warum": "Private Vorsorge läuft meistens genau so. Umlage gibt dagegen sofort weiter."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Zwei Systeme",
+    "satz": "Bei der ___ wird Geld angelegt statt sofort weitergegeben.",
+    "woerter": [
+     "Kapitaldeckung",
+     "Umlage",
+     "Abdeckung"
+    ],
+    "richtig": "Kapitaldeckung",
+    "warum": "Verschiedene Risiken zu mischen kann stabiler sein."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Zahlen und gleichbleibende Zinsen. Keine Empfehlung.",
+ "mission": "Frag in deinem Betrieb: Gibt es eine Betriebsrente, und wie viel gibt der Betrieb dazu?"
+}

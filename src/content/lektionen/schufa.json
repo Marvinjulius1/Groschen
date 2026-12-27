@@ -27,7 +27,7 @@
  ],
  "einstieg": [
   {
-   "titel": "\"Bitte Schufa-Auskunft mitbringen.\"",
+   "titel": "„Bitte Schufa-Auskunft mitbringen.“",
    "text": "Steht in der Wohnungsanzeige. Klingt nach Geheimdienst.",
    "figur": "denkt"
   },
@@ -290,7 +290,7 @@
     },
     {
      "text": "Gar nichts",
-     "warum": "Vergleichen ist gut. Sag dabei \"Konditionsanfrage\"."
+     "warum": "Vergleichen ist gut. Sag dabei „Konditionsanfrage“."
     }
    ],
    "nochmal": {
@@ -312,7 +312,7 @@
   {
    "id": "w1",
    "art": "auswahl",
-   "frage": "Eine App bietet dir gegen Geld \"Score verbessern\" an. Was hältst du davon?",
+   "frage": "Eine App bietet dir gegen Geld „Score verbessern“ an. Was hältst du davon?",
    "antworten": [
     {
      "text": "Nichts, das kann niemand kaufen",

@@ -32,7 +32,7 @@
  "einstieg": [
   {
    "titel": "Deine Tante schwört auf eine einzige Firma.",
-   "text": "\"Mit der kann nichts schiefgehen.\" Hat sie 2019 auch gesagt.",
+   "text": "„Mit der kann nichts schiefgehen.“ Hat sie 2019 auch gesagt.",
    "figur": "frech"
   },
   {
@@ -484,7 +484,7 @@
    "nochmal": {
     "id": "w4b",
     "art": "auswahl",
-    "frage": "\"Thesaurierend\" steht am Fonds. Was passiert mit den Dividenden?",
+    "frage": "„Thesaurierend“ steht am Fonds. Was passiert mit den Dividenden?",
     "antworten": [
      {
       "text": "Sie bleiben im Fonds und werden wieder angelegt",
@@ -552,12 +552,12 @@
   {
    "id": "p2",
    "art": "auswahl",
-   "frage": "Ein \"Welt-ETF\" besteht zu mehr als der Hälfte aus US-Firmen. Warum?",
+   "frage": "Ein „Welt-ETF“ besteht zu mehr als der Hälfte aus US-Firmen. Warum?",
    "antworten": [
     {
      "text": "Große Firmen zählen mehr, und viele der größten sitzen in den USA",
      "richtig": true,
-     "warum": "\"Welt\" heißt also nicht gleich verteilt. Schau in die Zusammensetzung."
+     "warum": "„Welt“ heißt also nicht gleich verteilt. Schau in die Zusammensetzung."
     },
     {
      "text": "Weil Amerika gewonnen hat",

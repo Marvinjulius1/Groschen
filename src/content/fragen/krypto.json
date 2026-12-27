@@ -1,0 +1,54 @@
+{
+ "lektion": "krypto",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Soll ich Bitcoin kaufen?",
+   "stichworte": [
+    "kaufen",
+    "soll ich",
+    "bitcoin kaufen"
+   ],
+   "antwort": "Das kann ich dir nicht empfehlen oder ausreden. Ich kann nur erklären: Der Kurs schwankt extrem, und alles kann weg sein.",
+   "beispiel": "Frag dich: Könnte ich morgen auf den ganzen Betrag verzichten?"
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist ein NFT?",
+   "stichworte": [
+    "nft",
+    "bild"
+   ],
+   "antwort": "Ein digitaler Eintrag, der sagt: Dieses eine Stück gehört dir. Viele NFTs verloren fast ihren ganzen Wert.",
+   "beispiel": "Ein Affenbild für 1.000 €: Gehören tut dir der Eintrag, kopieren kann das Bild jeder."
+  },
+  {
+   "id": "a3",
+   "frage": "Ist Krypto illegal?",
+   "stichworte": [
+    "illegal",
+    "erlaubt",
+    "verboten"
+   ],
+   "antwort": "Nein. In der EU gibt es dafür Regeln, und Anbieter brauchen eine Erlaubnis. Die Kurse werden dadurch nicht sicherer.",
+   "beispiel": "In der Datenbank der BaFin kannst du nachsehen, wer eine Erlaubnis hat."
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist der Unterschied zu normalem Geld?",
+   "stichworte": [
+    "unterschied",
+    "euro",
+    "geld"
+   ],
+   "antwort": "Hinter dem Euro stehen Zentralbank und Staaten, und jeder Laden nimmt ihn. Bei Kryptowerten ist beides meistens nicht so.",
+   "beispiel": "Ein Brötchen kostet morgen fast dasselbe in Euro. In Bitcoin vielleicht 8 % mehr oder weniger."
+  }
+ ]
+}

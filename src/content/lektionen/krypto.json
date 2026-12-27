@@ -1,0 +1,554 @@
+{
+ "id": "krypto",
+ "titel": "Bitcoin und Co. nüchtern erklärt",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "kryptohalte"
+ ],
+ "gelernt": [
+  "Kryptowährungen sind digitale Werte ohne Bank und ohne Garantie.",
+  "Kurse schwanken extrem, ein Totalverlust ist möglich.",
+  "Wer deine geheimen Wörter hat, hat dein Geld."
+ ],
+ "begriffe": [
+  {
+   "name": "Blockchain",
+   "text": "Eine gemeinsame, öffentliche Liste aller Überweisungen, die viele Computer gleichzeitig führen."
+  },
+  {
+   "name": "Wallet",
+   "text": "Eine digitale Brieftasche mit den Schlüsseln zu deinen Kryptowerten."
+  },
+  {
+   "name": "Stablecoin",
+   "text": "Ein Kryptowert, der den Wert zum Beispiel eines Euros oder Dollars nachbilden soll."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Ein Kumpel zeigt dir sein Handy.",
+   "text": "„Plus 180 Prozent. Ich kündige bald.“",
+   "figur": "frech"
+  },
+  {
+   "titel": "Drei Monate später fragst du nach.",
+   "text": "Er redet plötzlich lieber über Fußball.",
+   "figur": "denkt",
+   "bild": {
+    "art": "linie",
+    "von": "Januar",
+    "bis": "Juni",
+    "linien": [
+     {
+      "name": "Sein Coin, ausgedacht",
+      "farbe": "koralle",
+      "punkte": [
+       50,
+       70,
+       65,
+       110,
+       140,
+       120,
+       60,
+       45,
+       30,
+       38
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Eine Liste, die alle führen.",
+   "text": "Statt einer Bank merken sich viele Computer, wem was gehört. Diese gemeinsame Liste heißt Blockchain.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Du sendest",
+     "Viele Computer prüfen",
+     "Eintrag bleibt für immer"
+    ]
+   }
+  },
+  {
+   "titel": "Woher kommt der Wert?",
+   "text": "Hinter einer Aktie steht eine Firma. Hinter vielen Coins steht nur, dass andere sie haben wollen.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Aktie",
+      "Firma mit Gewinn"
+     ],
+     [
+      "Anleihe",
+      "Zinsen"
+     ],
+     [
+      "Viele Coins",
+      "nur Nachfrage"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Es gibt kein „Passwort vergessen“.",
+   "text": "Verlierst du die geheimen Wörter deiner Wallet, ist alles weg. Hat sie jemand anders, auch.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "0",
+    "text": "Hotlines holen eine falsche Krypto-Überweisung zurück.",
+    "farbe": "koralle"
+   }
+  },
+  {
+   "titel": "Mach es dir ehrlich.",
+   "text": "Interessant? Ja. Notwendig, um gut mit Geld umzugehen? Nein.",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was ist eine Blockchain?",
+   "antworten": [
+    {
+     "text": "Eine gemeinsame Liste, die viele Computer führen",
+     "richtig": true,
+     "warum": "Darin steht, wer wem was geschickt hat."
+    },
+    {
+     "text": "Eine Bank für Bitcoin",
+     "warum": "Eine Bank gibt es dort gerade nicht. Es ist eine gemeinsame Liste."
+    },
+    {
+     "text": "Ein Fahrradschloss",
+     "warum": "Fast. Es ist eine gemeinsame Liste vieler Computer."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Gemeinsam geführt",
+    "satz": "Die Blockchain ist eine öffentliche ___ aller Überweisungen.",
+    "woerter": [
+     "Liste",
+     "Bank",
+     "Party"
+    ],
+    "richtig": "Liste",
+    "warum": "Alte Einträge lassen sich kaum noch ändern."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "auswahl",
+   "frage": "Was steht hinter dem Wert vieler Coins?",
+   "antworten": [
+    {
+     "text": "Vor allem die Nachfrage",
+     "richtig": true,
+     "warum": "Wollen alle verkaufen, fehlt ein Boden."
+    },
+    {
+     "text": "Die Bundesbank",
+     "warum": "Sie garantiert hier nichts. Es zählt die Nachfrage."
+    },
+    {
+     "text": "Gold im Keller",
+     "warum": "Meistens nicht. Es zählt die Nachfrage."
+    }
+   ],
+   "nochmal": {
+    "id": "f2b",
+    "art": "luecke",
+    "frage": "Ohne Boden",
+    "satz": "Viele Coins sind nur so viel wert, wie ___ dafür zahlen.",
+    "woerter": [
+     "andere",
+     "Banken",
+     "Staaten"
+    ],
+    "richtig": "andere",
+    "warum": "Darum kann der Kurs auch auf null fallen."
+   }
+  },
+  {
+   "id": "f3",
+   "art": "rechnung",
+   "frage": "Minus 70 %: Was bleibt?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Eingesetzt",
+     "300 €"
+    ],
+    [
+     "Verlust",
+     "70 %"
+    ]
+   ],
+   "ergebnis": 90,
+   "einheit": "€",
+   "formel": "300*0.3",
+   "tipp": "Es bleiben 30 %.",
+   "warum": "30 % von 300 € sind 90 €. Solche Einbrüche gab es bei Kryptowerten schon mehrmals.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "500 € fallen um 80 %. Was ist noch da?",
+    "antworten": [
+     {
+      "text": "100 €",
+      "richtig": true,
+      "warum": "20 % von 500 €."
+     },
+     {
+      "text": "400 €",
+      "warum": "Das ist der Verlust. Übrig sind 100 €."
+     },
+     {
+      "text": "420 €",
+      "warum": "80 sind Prozent, nicht Euro. Übrig sind 100 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "zuordnen",
+   "frage": "Was bedeutet das?",
+   "paare": [
+    [
+     "Wallet",
+     "Digitale Brieftasche"
+    ],
+    [
+     "Seed Phrase",
+     "Geheime Wörter für den Zugang"
+    ],
+    [
+     "Stablecoin",
+     "Soll einer Währung folgen"
+    ]
+   ],
+   "warum": "Die geheimen Wörter fragt nie jemand Seriöses ab.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Der „Support“ fragt nach deinen geheimen Wörtern. Was ist los?",
+    "antworten": [
+     {
+      "text": "Betrug",
+      "richtig": true,
+      "warum": "Echter Support braucht sie nie."
+     },
+     {
+      "text": "Normaler Service",
+      "warum": "Nie. Wer danach fragt, will dein Geld."
+     },
+     {
+      "text": "Ein Test",
+      "warum": "Falls ja, hast du ihn mit „nein“ bestanden. Es ist Betrug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du hast an die falsche Adresse gesendet. Wer holt es zurück?",
+   "antworten": [
+    {
+     "text": "Meistens niemand",
+     "richtig": true,
+     "warum": "Es gibt keine Bank, die etwas rückgängig machen kann."
+    },
+    {
+     "text": "Die Polizei auf Knopfdruck",
+     "warum": "Diesen Knopf gibt es nicht. Meistens holt es niemand zurück."
+    },
+    {
+     "text": "Meine Hausbank",
+     "warum": "Die hat damit nichts zu tun. Meistens holt es niemand zurück."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Kein Zurück",
+    "satz": "Eine Krypto-Überweisung lässt sich normalerweise ___ zurückholen.",
+    "woerter": [
+     "nicht",
+     "leicht",
+     "montags"
+    ],
+    "richtig": "nicht",
+    "warum": "Darum die Adresse immer doppelt prüfen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Bevor du überhaupt daran denkst: Was klärst du?",
+   "reihenfolge": [
+    "Keine teuren Schulden",
+    "Notgroschen steht",
+    "Verstehe ich, was es ist?",
+    "Kann ich alles davon verlieren?"
+   ],
+   "warum": "Ist eine Antwort „nein“, ist die Sache klar.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Welches Geld gehört niemals in Kryptowerte?",
+    "antworten": [
+     {
+      "text": "Geld, das ich brauche",
+      "richtig": true,
+      "warum": "Ein Totalverlust ist möglich. Miete und Notgroschen bleiben draußen."
+     },
+     {
+      "text": "Ausländisches Geld",
+      "warum": "Darum geht es nicht. Es geht um Geld, das du brauchst."
+     },
+     {
+      "text": "Geld vom Flohmarkt",
+      "warum": "Woher es kommt, ist egal. Es geht um Geld, das du brauchst."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "„Dieser Coin steigt sicher, ein Promi ist dabei.“ Was denkst du?",
+   "antworten": [
+    {
+     "text": "Vielleicht wird der Promi bezahlt",
+     "richtig": true,
+     "warum": "Und „sicher“ gibt es hier nicht."
+    },
+    {
+     "text": "Dann muss es stimmen",
+     "warum": "Bekannt heißt nicht ehrlich. „Sicher“ gibt es hier nicht."
+    },
+    {
+     "text": "Ich leihe mir Geld dafür",
+     "warum": "Bitte nicht. „Sicher“ gibt es hier nicht."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Werbung",
+    "satz": "Wer im Netz einen Coin anpreist, bekommt dafür oft ___.",
+    "woerter": [
+     "Geld",
+     "Hausverbot",
+     "Blumen"
+    ],
+    "richtig": "Geld",
+    "warum": "Such nach dem Wort „Anzeige“ oder „Werbung“."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "zuordnen",
+   "frage": "Wo ist das Risiko?",
+   "paare": [
+    [
+     "Börse geht pleite",
+     "Zugriff weg"
+    ],
+    [
+     "Geheime Wörter verloren",
+     "Zugriff weg für immer"
+    ],
+    [
+     "Kurs bricht ein",
+     "Wert weg"
+    ]
+   ],
+   "warum": "Drei verschiedene Wege, Geld zu verlieren. Streuen hilft nur gegen einen.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Deine Coins liegen bei einer Krypto-Börse, und sie geht pleite. Was hilft dir?",
+    "antworten": [
+     {
+      "text": "Oft wenig, die Einlagensicherung gilt dafür nicht",
+      "richtig": true,
+      "warum": "Sie schützt Guthaben in Euro auf Bankkonten, keine Coins."
+     },
+     {
+      "text": "Die Einlagensicherung zahlt",
+      "warum": "Sie gilt für Bankguthaben, nicht für Coins."
+     },
+     {
+      "text": "Neu starten",
+      "warum": "Hilft beim Handy. Bei einer Pleite oft wenig."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "rechnung",
+   "frage": "Erst plus 100 %, dann minus 50 %. Was hast du?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Start",
+     "200 €"
+    ],
+    [
+     "Erst",
+     "+ 100 %"
+    ],
+    [
+     "Dann",
+     "− 50 %"
+    ]
+   ],
+   "ergebnis": 200,
+   "einheit": "€",
+   "formel": "200*2*0.5",
+   "tipp": "Schritt für Schritt rechnen.",
+   "warum": "Erst 400 €, dann wieder 200 €. Nach „plus 100, minus 50“ ist nichts gewonnen.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "100 € steigen um 50 % und fallen dann um 50 %. Was hast du?",
+    "antworten": [
+     {
+      "text": "75 €",
+      "richtig": true,
+      "warum": "Erst 150 €, dann die Hälfte."
+     },
+     {
+      "text": "100 €",
+      "warum": "Das klingt logisch, ist aber falsch. Es sind 75 €."
+     },
+     {
+      "text": "150 €",
+      "warum": "Das ist nach dem Plus. Danach sind es 75 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Ist jede Kryptowährung dasselbe wie Bitcoin?",
+   "antworten": [
+    {
+     "text": "Nein, es gibt Tausende sehr verschiedene",
+     "richtig": true,
+     "warum": "Manche haben eine Technik dahinter, andere sind ein Witz mit Logo."
+    },
+    {
+     "text": "Ja",
+     "warum": "Nein. Es gibt Tausende sehr verschiedene."
+    },
+    {
+     "text": "Es gibt nur zwei",
+     "warum": "Es sind Tausende, und viele verschwinden wieder."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Vielfalt",
+    "satz": "Coins, die vor allem aus einem Scherz im Netz entstanden sind, heißen ___.",
+    "woerter": [
+     "Memecoins",
+     "Minimünzen",
+     "Minicoins"
+    ],
+    "richtig": "Memecoins",
+    "warum": "Ihr Kurs hängt fast nur an Aufmerksamkeit."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Warum verbraucht das Bitcoin-Netz so viel Strom?",
+   "antworten": [
+    {
+     "text": "Computer lösen um die Wette Rechenaufgaben",
+     "richtig": true,
+     "warum": "Das sichert das Netz und heißt Mining. Andere Netze arbeiten sparsamer."
+    },
+    {
+     "text": "Weil Münzen gegossen werden",
+     "warum": "Es gibt keine echten Münzen. Computer rechnen um die Wette."
+    },
+    {
+     "text": "Wegen der Beleuchtung",
+     "warum": "Nein. Computer rechnen um die Wette."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Rechnen um die Wette",
+    "satz": "Das stromhungrige Verfahren hinter Bitcoin heißt ___.",
+    "woerter": [
+     "Mining",
+     "Meeting",
+     "Dining"
+    ],
+    "richtig": "Mining",
+    "warum": "Wer gewinnt, bekommt neue Bitcoins."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Du verkaufst Coins mit Gewinn. Musst du an Steuern denken?",
+   "antworten": [
+    {
+     "text": "Ja, Gewinne können steuerpflichtig sein",
+     "richtig": true,
+     "warum": "Es zählt unter anderem, wie lange du sie hattest. Die Regeln werden gerade diskutiert, also aktuell nachlesen."
+    },
+    {
+     "text": "Nein, das Internet ist steuerfrei",
+     "warum": "Leider nicht. Gewinne können steuerpflichtig sein."
+    },
+    {
+     "text": "Nur in Bitcoin",
+     "warum": "Steuern zahlst du in Euro. Und Gewinne können steuerpflichtig sein."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Nicht vergessen",
+    "satz": "Auch auf Gewinne mit Kryptowerten können ___ anfallen.",
+    "woerter": [
+     "Steuern",
+     "Zinsen",
+     "Pfand"
+    ],
+    "richtig": "Steuern",
+    "warum": "Schreib Kaufdatum und Preis auf, sonst wird es später mühsam."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Kurse. Keine Empfehlung, nichts davon ist ein Kaufsignal.",
+ "mission": "Such einen Coin, über den gerade alle reden, und sieh dir seinen Kurs über drei Jahre an."
+}

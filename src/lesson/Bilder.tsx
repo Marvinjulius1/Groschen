@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import type { Bild, Farbname, Lektion } from '@/content/typen';
 import { useRuhig } from '@/lib/gefuehl';
-import { F, FARBE, schrift, T } from '@/ui/theme';
+import { BREITE, F, FARBE, passend, schrift, T } from '@/ui/theme';
 import { alsEuro, silben } from './ablauf';
 
 const HELL: Record<Farbname, string> = { gruen: F.gruenHell, blau: F.blauHell, gelb: F.gelbHell, koralle: F.koralleHell, rosa: '#FFE3EE' };
@@ -19,14 +19,16 @@ export function LektionsBild({ bild, lektion }: { bild: Bild; lektion: Lektion }
   return <Abrechnung lektion={lektion} hell={bild.hell} />;
 }
 function Balken({ teile }: Extract<Bild, { art: 'balken' }>) {
+  const { width } = useWindowDimensions(), summe = teile.reduce((s, x) => s + x.betrag, 0), platz = Math.min(width, BREITE) - 44 - 6 * (teile.length - 1);
   return (
     <View style={{ flexDirection: 'row', gap: 6, minHeight: 124 }} accessible accessibilityLabel={teile.map((t) => `${t.name}: ${t.text}`).join(', ')}>
       {teile.map((t, i) => {
-        const links = i === 0, rechts = i === teile.length - 1, schmal = t.betrag / teile.reduce((s, x) => s + x.betrag, 0) < 0.35;
+        const links = i === 0, rechts = i === teile.length - 1, anteil = t.betrag / summe, schmal = anteil < 0.35;
+        const min = 84, innen = Math.max(min, platz * anteil) - (schmal ? 12 : 36), farbe = t.farbe === 'blau' ? F.weiss : F.tinte;
         return (
-          <View key={t.name} style={{ flexGrow: t.betrag, flexBasis: 0, minWidth: 66, backgroundColor: FARBE[t.farbe], paddingVertical: 16, paddingHorizontal: schmal ? 4 : 18, justifyContent: 'space-between', alignItems: schmal ? 'center' : 'flex-start', borderTopLeftRadius: links ? 26 : 10, borderBottomLeftRadius: links ? 26 : 10, borderTopRightRadius: rechts ? 26 : 10, borderBottomRightRadius: rechts ? 26 : 10 }}>
-            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 17, color: F.tinte }]}>{t.name}</Text>
-            <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[schrift(700), { fontSize: schmal ? 19 : 40, letterSpacing: schmal ? -0.5 : -1.4, color: F.tinte }]}>{t.text}</Text>
+          <View key={t.name} style={{ flexGrow: t.betrag, flexBasis: 0, minWidth: min, backgroundColor: FARBE[t.farbe], paddingVertical: 16, paddingHorizontal: schmal ? 6 : 18, justifyContent: 'space-between', alignItems: schmal ? 'center' : 'flex-start', borderTopLeftRadius: links ? 26 : 10, borderBottomLeftRadius: links ? 26 : 10, borderTopRightRadius: rechts ? 26 : 10, borderBottomRightRadius: rechts ? 26 : 10 }}>
+            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: passend(t.name.split(' ').reduce((a, x) => (x.length > a.length ? x : a), ''), innen, 17, 12), color: farbe }]}>{t.name}</Text>
+            <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={[schrift(700), { fontSize: passend(t.text, innen, schmal ? 20 : 40), letterSpacing: schmal ? -0.5 : -1, color: farbe }]}>{t.text}</Text>
           </View>
         );
       })}
@@ -76,9 +78,10 @@ function Abrechnung({ lektion, hell }: { lektion: Lektion; hell: string[] }) {
   );
 }
 function Zahl({ wert, text, farbe }: Extract<Bild, { art: 'zahl' }>) {
+  const { width } = useWindowDimensions(), gross = passend(wert, Math.min(width, BREITE) - 92, 54, 24);
   return (
     <View style={{ backgroundColor: HELL[farbe], borderRadius: 32, padding: 22, gap: 4 }} accessible accessibilityLabel={`${wert} ${text}`}>
-      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: 54, lineHeight: 62, letterSpacing: -2 }]}>{wert}</Text>
+      <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: gross, lineHeight: gross * 1.15, letterSpacing: gross * -0.035 }]}>{wert}</Text>
       <Text style={[T.fett, { fontSize: 17 }]}>{text}</Text>
     </View>
   );

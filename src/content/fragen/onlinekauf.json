@@ -1,0 +1,56 @@
+{
+ "lektion": "onlinekauf",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was ist Käuferschutz?",
+   "stichworte": [
+    "käuferschutz",
+    "paypal",
+    "schutz"
+   ],
+   "antwort": "Ein Dienst, der dir dein Geld zurückgeben kann, wenn Ware nicht kommt oder falsch ist. Die Regeln stehen beim Anbieter.",
+   "beispiel": "Paket kommt nie an: Du meldest den Fall, der Dienst prüft und erstattet."
+  },
+  {
+   "id": "a2",
+   "frage": "Wer zahlt den Rückversand?",
+   "stichworte": [
+    "rückversand",
+    "retoure",
+    "porto"
+   ],
+   "antwort": "Oft du, wenn der Shop das vorher gesagt hat. Viele Shops übernehmen es freiwillig.",
+   "beispiel": "Schau vor dem Kauf nach „kostenlose Retoure“."
+  },
+  {
+   "id": "a3",
+   "frage": "Was mache ich bei kaputter Ware?",
+   "stichworte": [
+    "kaputt",
+    "defekt",
+    "mangel",
+    "reklamation"
+   ],
+   "antwort": "Melde es dem Shop. Er muss erst reparieren oder neu liefern. Klappt das nicht, kannst du oft Geld zurückbekommen.",
+   "beispiel": "Kopfhörer knacken nach zwei Monaten: Foto oder Video machen, Shop anschreiben."
+  },
+  {
+   "id": "a4",
+   "frage": "Woran erkenne ich echte Bewertungen?",
+   "stichworte": [
+    "bewertungen",
+    "sterne",
+    "echt"
+   ],
+   "antwort": "Sie nennen Details und sind nicht alle gleich begeistert. Viele kurze Fünf-Sterne-Texte an einem Tag sind verdächtig.",
+   "beispiel": "„Naht nach zwei Wochen lose, Tausch klappte“ klingt echter als „Super!!!“."
+  }
+ ]
+}

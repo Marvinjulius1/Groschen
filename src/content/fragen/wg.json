@@ -1,0 +1,55 @@
+{
+ "lektion": "wg",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Was gehört in eine WG-Regel?",
+   "stichworte": [
+    "regeln",
+    "wg regel",
+    "absprache"
+   ],
+   "antwort": "Miete pro Zimmer, gemeinsamer Topf, Putzen, Besuch und was bei Auszug passiert. Eine Seite reicht.",
+   "beispiel": "„Wer auszieht, sucht mit und zahlt bis Monatsende.“"
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist eine Wohnungsgeberbestätigung?",
+   "stichworte": [
+    "bestätigung",
+    "wohnungsgeber",
+    "ummelden"
+   ],
+   "antwort": "Ein Zettel, auf dem steht, dass du eingezogen bist. Du brauchst ihn beim Ummelden.",
+   "beispiel": "Bei Untermiete stellt ihn die Person aus, die dir das Zimmer gibt."
+  },
+  {
+   "id": "a3",
+   "frage": "Darf die Vermietung meine WG verbieten?",
+   "stichworte": [
+    "verbieten",
+    "wg erlaubt",
+    "mitbewohner"
+   ],
+   "antwort": "Das hängt vom Vertrag ab. Fragt vorher schriftlich. Bei Streit hilft ein Mieterverein.",
+   "beispiel": "Steht „Vermietung an Wohngemeinschaft“ im Vertrag, ist ein Wechsel oft leichter."
+  },
+  {
+   "id": "a4",
+   "frage": "Was mache ich bei Streit ums Geld?",
+   "stichworte": [
+    "streit",
+    "zahlt nicht",
+    "schulden"
+   ],
+   "antwort": "Erst reden, dann schriftlich mit Betrag und Datum. Zeigt euch die Belege.",
+   "beispiel": "„Du hast noch 45 € für Strom offen, bitte bis zum 15.“ ist klar und nett."
+  }
+ ]
+}

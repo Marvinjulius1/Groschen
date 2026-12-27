@@ -1,0 +1,56 @@
+{
+ "lektion": "steuererklaerung",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Muss ich eine Steuererklärung machen?",
+   "stichworte": [
+    "muss ich",
+    "pflicht",
+    "verpflichtet"
+   ],
+   "antwort": "Viele Angestellte nicht. Pflicht kann es zum Beispiel sein, wenn du gleichzeitig mehrere normale Jobs hattest. Ob es für dich gilt, sagt dir das Finanzamt.",
+   "beispiel": "Ein Job, Steuerklasse 1, sonst nichts: oft keine Pflicht."
+  },
+  {
+   "id": "a2",
+   "frage": "Wer kann mir helfen?",
+   "stichworte": [
+    "hilfe",
+    "wer hilft",
+    "steuerberater",
+    "lohnsteuerhilfe"
+   ],
+   "antwort": "Lohnsteuerhilfevereine helfen Angestellten gegen einen Jahresbeitrag. Steuerberatende helfen bei schwierigen Fällen. Ich darf nur das Prinzip erklären.",
+   "beispiel": "Einfacher Fall: ELSTER oder ein Steuerprogramm reicht vielen."
+  },
+  {
+   "id": "a3",
+   "frage": "Was kann ich absetzen?",
+   "stichworte": [
+    "absetzen",
+    "was zählt",
+    "kosten"
+   ],
+   "antwort": "Typisch sind Fahrten zur Arbeit, Fachliteratur, Arbeitsmittel und Bewerbungskosten. Ob es bei dir zählt, entscheidet das Finanzamt.",
+   "beispiel": "20 Bewerbungen mit Porto und Fotos: Belege aufheben."
+  },
+  {
+   "id": "a4",
+   "frage": "Wann kommt das Geld?",
+   "stichworte": [
+    "wann",
+    "dauer",
+    "wie lange"
+   ],
+   "antwort": "Das ist unterschiedlich, oft dauert es ein paar Wochen bis Monate. Zuerst kommt der Bescheid.",
+   "beispiel": "Abgegeben im März, Bescheid im Mai, Geld kurz danach."
+  }
+ ]
+}

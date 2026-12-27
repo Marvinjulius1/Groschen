@@ -60,7 +60,7 @@ export default function StadtSeite() {
 
   const aktuell = VIERTEL.find((v) => v.id === (wahl?.viertel ?? naechstes(stand).viertel.id))!;
   const steht = aktuell.gebaeude.filter((x) => (stand.stufen[x.id] ?? 0) > 0).length;
-  const unter = steht === aktuell.gebaeude.length ? 'Alle Gebäude stehen' : `${steht} von ${aktuell.gebaeude.length} Gebäuden ${steht === 1 ? 'steht' : 'stehen'}`;
+  const unter = steht === aktuell.gebaeude.length ? 'Alle Gebäude stehen' : `${steht} von ${aktuell.gebaeude.length}${width < 360 ? '' : ' Gebäuden'} ${steht === 1 ? 'steht' : 'stehen'}`;
 
   return (
     <View style={{ flex: 1, backgroundColor: F.wiese }}>
@@ -135,7 +135,7 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
     </Rahmen>
   );
   return (
-    <Rahmen titel={frisch ? `Dein ${x.name} steht.` : x.name} onZu={onZu}>
+    <Rahmen titel={frisch ? `${x.name} steht.` : x.name} onZu={onZu}>
       {frisch ? <Text style={T.neben}>{FRISCH[stufe]}</Text> : <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe="#007A3E" /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
       <Stufen stufe={stufe} />
       {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}

@@ -30,7 +30,7 @@
  "einstieg": [
   {
    "titel": "Das Café um die Ecke sucht Leute.",
-   "text": "\"Minijob, zahlen gut.\" Klingt entspannt neben Schule oder Ausbildung.",
+   "text": "„Minijob, zahlen gut.“ Klingt entspannt neben Schule oder Ausbildung.",
    "figur": "froh"
   },
   {
@@ -307,7 +307,7 @@
    "nochmal": {
     "id": "f6b",
     "art": "auswahl",
-    "frage": "\"Anmelden brauchen wir dich nicht, gibt's bar.\" Was denkst du?",
+    "frage": "„Anmelden brauchen wir dich nicht, gibt's bar.“ Was denkst du?",
     "antworten": [
      {
       "text": "Finger weg, das ist Schwarzarbeit",

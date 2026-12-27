@@ -10,10 +10,14 @@ Dafür brauchst du keinen Code, nur JSON-Dateien.
 ## Aufbau
 
 - `einstieg`: Alltagssituation, ein Gedanke pro Karte
-- `erklaerung`: Erklärkarten, gern mit `bild` (`konto`, `balken`, `abrechnung`, `haelften`)
+- `erklaerung`: Erklärkarten, gern mit `bild` (siehe unten)
 - `fragen`: 5 bis 7 Fragen. `wiederholung` gehört zu Stufe 2, `profi` zu Stufe 3.
 - Jede Frage braucht `nochmal`: dieselbe Idee in anderer Form. Sie erscheint nach einer falschen Antwort.
 - `gelernt`: kurze Sätze für den Abschluss und das Gebäude
+- `begriffe`: Fachwörter mit `name` und `text`. Sie landen automatisch im Lexikon.
+- `mission`: ein freiwilliger, kleiner Schritt im echten Leben. Nie etwas kaufen oder abschließen lassen.
+
+## Fragen
 
 | `art` | Felder |
 | --- | --- |
@@ -21,7 +25,30 @@ Dafür brauchst du keinen Code, nur JSON-Dateien.
 | `zuordnen` | `paare`, `warum` |
 | `sortieren` | `reihenfolge` in richtiger Folge, `warum` |
 | `luecke` | `satz` mit `___`, `woerter`, `richtig`, `warum` |
-| `rechnung` | `zeilen`, `ergebnis`, `einheit`, `tipp`, `warum` |
+| `rechnung` | `zeilen`, `ergebnis`, `einheit`, `tipp`, `warum`, optional `formel` |
+
+`formel` ist nur für die Prüfung da: `npm run inhalte` rechnet damit nach, zum Beispiel `"3*43-120"`.
+
+## Bilder auf Karten
+
+| `art` | Zeigt |
+| --- | --- |
+| `balken` | Teile eines Ganzen: `teile` mit `name`, `betrag`, `text`, `farbe` |
+| `zahl` | eine große Zahl: `wert`, `text`, `farbe` |
+| `liste` | zwei Spalten: `zeilen`, dazu `hell` für die hervorgehobene Zeile |
+| `kette` | 2 bis 4 Schritte nacheinander: `teile` |
+| `linie` | ein Verlauf: `von`, `bis`, `linien` mit `name`, `farbe`, `punkte` |
+| `haelften`, `konto`, `abrechnung` | zwei gleiche Teile, eine Buchung, eine Gehaltsabrechnung |
+
+Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
+
+## Stadt, Deko und Mythen
+
+- **Gebäude** in `stadt.json`: `platz` ist Spalte und Reihe im Viertel (0 bis 2, jeder Platz nur einmal), `hoehe` meist 0.9 bis 2.2. `form`: `haus`, `laden`, `rund`, `giebel`, `saeulen`, `stufen`.
+- **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund` oder `platz`. `ort` ist die Stelle im Viertel.
+- **Mythen** in `mythen.json`: `satz`, `wahr` und `warum`.
+- **Beratungsfragen** in `beratung.json`: Stichworte, bei denen „Frag Groschen“ keine Empfehlung gibt, sondern das Prinzip erklärt.
+- Eine `id` nie ändern, wenn die App schon benutzt wird. Der Fortschritt hängt daran.
 
 ## Zahlen, die sich ändern
 

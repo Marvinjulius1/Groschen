@@ -37,7 +37,7 @@
    "figur": "denkt"
   },
   {
-   "titel": "\"Dann werden wir eben viele.\"",
+   "titel": "„Dann werden wir eben viele.“",
    "text": "Die Firma teilt sich in 100.000 Stücke und verkauft einige davon.",
    "figur": "frech",
    "bild": {
@@ -423,7 +423,7 @@
   {
    "id": "w3",
    "art": "auswahl",
-   "frage": "Jemand verspricht im Chat: \"Diese Aktie verdoppelt sich garantiert.\" Was denkst du?",
+   "frage": "Jemand verspricht im Chat: „Diese Aktie verdoppelt sich garantiert.“ Was denkst du?",
    "antworten": [
     {
      "text": "Garantien gibt es bei Aktien nicht",
@@ -570,6 +570,6 @@
    }
   }
  ],
- "beispiel": "Beispiel: ausgedachte Firma \"Limo AG\" mit frei gewählten Zahlen. Keine Empfehlung.",
+ "beispiel": "Beispiel: ausgedachte Firma „Limo AG“ mit frei gewählten Zahlen. Keine Empfehlung.",
  "mission": "Such dir eine Firma, die du magst, und finde heraus, ob sie an der Börse ist und was sie verdient."
 }

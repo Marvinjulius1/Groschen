@@ -542,7 +542,7 @@
   {
    "id": "p2",
    "art": "auswahl",
-   "frage": "Jemand verspricht \"10 % im Monat, garantiert\". Was sagt dir die Mathematik?",
+   "frage": "Jemand verspricht „10 % im Monat, garantiert“. Was sagt dir die Mathematik?",
    "antworten": [
     {
      "text": "Unmöglich auf Dauer, sehr wahrscheinlich Betrug",

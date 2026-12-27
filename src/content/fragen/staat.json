@@ -1,0 +1,54 @@
+{
+ "lektion": "staat",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Warum zahlen wir Steuern?",
+   "stichworte": [
+    "warum",
+    "wozu",
+    "sinn"
+   ],
+   "antwort": "Damit Dinge möglich sind, die allein kaum jemand bezahlen kann: Schulen, Straßen, Hilfe in Not.",
+   "beispiel": "Ein Kilometer Autobahn kostet viele Millionen Euro. Geteilt durch alle ist es wenig."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist der Unterschied zwischen Steuern und Beiträgen?",
+   "stichworte": [
+    "unterschied",
+    "beiträge",
+    "sozialabgaben"
+   ],
+   "antwort": "Steuern fließen in einen großen Topf ohne festen Zweck. Beiträge sind für etwas Bestimmtes, zum Beispiel deine Krankenversicherung.",
+   "beispiel": "Lohnsteuer: allgemeiner Topf. Rentenbeitrag: für die Rente."
+  },
+  {
+   "id": "a3",
+   "frage": "Wie viele Schulden hat Deutschland?",
+   "stichworte": [
+    "wie viele schulden",
+    "staatsverschuldung"
+   ],
+   "antwort": "Insgesamt mehrere Billionen Euro. Die aktuelle Zahl veröffentlicht das Statistische Bundesamt.",
+   "beispiel": "Wichtig ist auch das Verhältnis: Wie groß sind die Schulden, verglichen mit der Wirtschaftsleistung?"
+  },
+  {
+   "id": "a4",
+   "frage": "Was ist Steuerhinterziehung?",
+   "stichworte": [
+    "hinterziehung",
+    "schwarzarbeit",
+    "illegal"
+   ],
+   "antwort": "Wenn jemand Einnahmen absichtlich verschweigt. Das ist strafbar. Schwarzarbeit gehört oft dazu.",
+   "beispiel": "„Brauchst du eine Rechnung?“ ist beim Handwerker manchmal so ein Moment."
+  }
+ ]
+}

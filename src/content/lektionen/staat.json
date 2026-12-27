@@ -1,0 +1,561 @@
+{
+ "id": "staat",
+ "titel": "Wohin gehen die Steuern?",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "haushalt"
+ ],
+ "gelernt": [
+  "Der größte Posten im Bundeshaushalt ist Arbeit und Soziales, vor allem die Rente.",
+  "Bund, Länder und Gemeinden haben getrennte Kassen.",
+  "Neue Schulden sind weder nur gut noch nur schlecht."
+ ],
+ "begriffe": [
+  {
+   "name": "Bundeshaushalt",
+   "text": "Der Plan, was der Bund in einem Jahr einnimmt und ausgibt."
+  },
+  {
+   "name": "Mehrwertsteuer",
+   "text": "Der Steueranteil, der in fast jedem Preis steckt. Offiziell heißt sie Umsatzsteuer."
+  },
+  {
+   "name": "Schuldenbremse",
+   "text": "Eine Regel im Grundgesetz, die neue Schulden begrenzt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du kaufst einen Radiergummi.",
+   "text": "Und bezahlst damit ein winziges Stück Autobahn, Rente und Bundestag.",
+   "figur": "frech"
+  },
+  {
+   "titel": "In fast jedem Preis steckt Steuer.",
+   "text": "Meistens 19 %, bei vielen Lebensmitteln 7 %.",
+   "figur": "denkt",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Für den Laden",
+      "betrag": 84,
+      "text": "10,00 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Steuer",
+      "betrag": 16,
+      "text": "1,90 €",
+      "farbe": "koralle"
+     }
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Der Bund plant 561 Milliarden Euro.",
+   "text": "So viel will er 2027 ausgeben. Pro Einwohner sind das ungefähr 6.700 €.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "561 Mrd. €",
+    "text": "Ausgaben des Bundes 2027, geplant",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Der größte Posten: Arbeit und Soziales.",
+   "text": "Gut ein Drittel. Das meiste davon geht in die Rente.",
+   "figur": "neutral",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Alles andere",
+      "betrag": 358,
+      "text": "358 Mrd.",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Soziales",
+      "betrag": 203,
+      "text": "203 Mrd.",
+      "farbe": "gruen"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Drei Kassen, drei Aufgaben.",
+   "text": "Die Autobahn zahlt der Bund, die Lehrkraft das Land, das Freibad die Stadt.",
+   "figur": "froh",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Bund",
+      "Rente, Bundeswehr, Autobahn"
+     ],
+     [
+      "Land",
+      "Schule, Polizei"
+     ],
+     [
+      "Gemeinde",
+      "Kita, Freibad, Müll"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Und wenn es nicht reicht?",
+   "text": "Dann leiht sich der Staat Geld. Das kann Brücken bezahlen, kostet aber jedes Jahr Zinsen.",
+   "figur": "denkt"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Wofür gibt der Bund am meisten aus?",
+   "antworten": [
+    {
+     "text": "Arbeit und Soziales",
+     "richtig": true,
+     "warum": "Vor allem für die Rente."
+    },
+    {
+     "text": "Autobahnen",
+     "warum": "Wichtig, aber viel kleiner. Vorn liegt Arbeit und Soziales."
+    },
+    {
+     "text": "Den Bundestag",
+     "warum": "Das ist nur ein kleiner Teil. Vorn liegt Arbeit und Soziales."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Nummer eins",
+    "satz": "Der größte Posten im Bundeshaushalt geht an ___.",
+    "woerter": [
+     "Arbeit und Soziales",
+     "Raumfahrt",
+     "Kultur"
+    ],
+    "richtig": "Arbeit und Soziales",
+    "warum": "Das meiste davon fließt in die Rente."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viel Steuer steckt drin?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis ohne Steuer",
+     "10 €"
+    ],
+    [
+     "Mehrwertsteuer",
+     "19 %"
+    ]
+   ],
+   "ergebnis": 1.9,
+   "einheit": "€",
+   "formel": "10*0.19",
+   "tipp": "1 % von 10 € sind 0,10 €.",
+   "warum": "19 mal 10 Cent sind 1,90 €. An der Kasse zahlst du 11,90 €.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Ein Brot kostet ohne Steuer 4 €, dazu 7 %. Wie viel Steuer ist das?",
+    "antworten": [
+     {
+      "text": "0,28 €",
+      "richtig": true,
+      "warum": "7 mal 4 Cent."
+     },
+     {
+      "text": "7 €",
+      "warum": "Das wäre ein teures Brot. Es sind 0,28 €."
+     },
+     {
+      "text": "0,76 €",
+      "warum": "Das wären 19 %. Bei 7 % sind es 0,28 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Wer bezahlt das meistens?",
+   "paare": [
+    [
+     "Autobahn",
+     "Bund"
+    ],
+    [
+     "Lehrkräfte",
+     "Land"
+    ],
+    [
+     "Freibad",
+     "Gemeinde"
+    ]
+   ],
+   "warum": "Darum hilft es wenig, sich beim Kanzleramt über das Freibad zu beschweren.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Dein Schulklo ist kaputt. Wer ist meistens fürs Gebäude zuständig?",
+    "antworten": [
+     {
+      "text": "Die Gemeinde oder der Kreis",
+      "richtig": true,
+      "warum": "Lehrkräfte zahlt das Land, Gebäude meistens die Gemeinde oder der Kreis."
+     },
+     {
+      "text": "Die Bundeswehr",
+      "warum": "Die hat andere Aufgaben. Zuständig ist meistens Gemeinde oder Kreis."
+     },
+     {
+      "text": "Die EZB",
+      "warum": "Die kümmert sich um den Euro. Zuständig ist meistens Gemeinde oder Kreis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Was spricht dafür, dass ein Staat Schulden macht?",
+   "antworten": [
+    {
+     "text": "Große Bauwerke nutzen viele Jahre",
+     "richtig": true,
+     "warum": "Dann zahlen auch die mit, die sie später benutzen."
+    },
+    {
+     "text": "Geld ist ihm egal",
+     "warum": "Die Zinsen muss er zahlen. Dafür sprechen langlebige Bauwerke."
+    },
+    {
+     "text": "Es gibt keine Zinsen",
+     "warum": "Doch, Milliarden im Jahr. Dafür sprechen langlebige Bauwerke."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Der Haken",
+    "satz": "Für Schulden zahlt auch der Staat jedes Jahr ___.",
+    "woerter": [
+     "Zinsen",
+     "Miete",
+     "Eintritt"
+    ],
+    "richtig": "Zinsen",
+    "warum": "Dieses Geld fehlt dann woanders."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Zahlst du auch Steuern, wenn du kein Einkommen hast?",
+   "antworten": [
+    {
+     "text": "Ja, bei fast jedem Einkauf",
+     "richtig": true,
+     "warum": "Mehrwertsteuer zahlen alle, vom Baby bis zur Oma."
+    },
+    {
+     "text": "Nein",
+     "warum": "Doch: In fast jedem Preis steckt Mehrwertsteuer."
+    },
+    {
+     "text": "Nur in den Ferien",
+     "warum": "Das ganze Jahr. In fast jedem Preis steckt Mehrwertsteuer."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Steckt überall drin",
+    "satz": "In fast jedem Preis steckt ___.",
+    "woerter": [
+     "Mehrwertsteuer",
+     "Lohnsteuer",
+     "Trinkgeld"
+    ],
+    "richtig": "Mehrwertsteuer",
+    "warum": "Schau mal unten auf den Kassenzettel."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "Wie entsteht ein Bundeshaushalt?",
+   "reihenfolge": [
+    "Regierung macht einen Entwurf",
+    "Bundestag diskutiert und ändert",
+    "Bundestag stimmt ab",
+    "Geld darf ausgegeben werden"
+   ],
+   "warum": "Das Recht, über das Geld zu entscheiden, gilt als wichtigstes Recht des Parlaments.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Wer entscheidet am Ende über den Bundeshaushalt?",
+    "antworten": [
+     {
+      "text": "Der Bundestag",
+      "richtig": true,
+      "warum": "Die Regierung schlägt vor, das Parlament beschließt."
+     },
+     {
+      "text": "Der Kanzler allein",
+      "warum": "Er schlägt mit der Regierung vor. Beschließen muss der Bundestag."
+     },
+     {
+      "text": "Das Finanzamt",
+      "warum": "Das sammelt Steuern ein. Beschließen muss der Bundestag."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Welcher Anteil geht an Arbeit und Soziales?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Soziales",
+     "203 Mrd. €"
+    ],
+    [
+     "Alles",
+     "580 Mrd. € (leichter gerechnet)"
+    ]
+   ],
+   "ergebnis": 35,
+   "einheit": "%",
+   "formel": "203/580*100",
+   "tipp": "Teil durch Ganzes, mal 100.",
+   "warum": "203 geteilt durch 580 sind 0,35, also 35 %. Mit den echten 561 Milliarden sind es rund 36 %.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Eine Stadt gibt 20 von 80 Millionen für Kitas aus. Wie viel Prozent?",
+    "antworten": [
+     {
+      "text": "25 %",
+      "richtig": true,
+      "warum": "Ein Viertel."
+     },
+     {
+      "text": "20 %",
+      "warum": "20 sind die Millionen. Es ist ein Viertel, also 25 %."
+     },
+     {
+      "text": "40 %",
+      "warum": "Das wären 32 Millionen. Es sind 25 %."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Zwei Leute verdienen 1.500 € und 6.000 €. Wen trifft die Mehrwertsteuer im Verhältnis stärker?",
+   "antworten": [
+    {
+     "text": "Die Person mit 1.500 €",
+     "richtig": true,
+     "warum": "Wer wenig hat, gibt fast alles aus und zahlt darauf Steuer."
+    },
+    {
+     "text": "Die Person mit 6.000 €",
+     "warum": "In Euro mehr, im Verhältnis zum Einkommen meistens weniger."
+    },
+    {
+     "text": "Beide gleich",
+     "warum": "Der Satz ist gleich. Im Verhältnis zum Einkommen trifft er die kleinere Summe stärker."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Im Verhältnis",
+    "satz": "Wer weniger verdient, gibt meistens einen größeren ___ davon aus.",
+    "woerter": [
+     "Teil",
+     "Stein",
+     "Kuchen"
+    ],
+    "richtig": "Teil",
+    "warum": "Bei der Einkommensteuer ist es andersherum: Wer mehr verdient, zahlt einen höheren Satz."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Welche Steuer ist das?",
+   "paare": [
+    [
+     "Vom Gehalt",
+     "Lohnsteuer"
+    ],
+    [
+     "Beim Einkaufen",
+     "Mehrwertsteuer"
+    ],
+    [
+     "Von Firmen an die Stadt",
+     "Gewerbesteuer"
+    ]
+   ],
+   "warum": "Es gibt noch viel mehr, sogar eine auf Kaffee.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Welche Steuer bekommt vor allem deine Stadt?",
+    "antworten": [
+     {
+      "text": "Die Gewerbesteuer",
+      "richtig": true,
+      "warum": "Darum freuen sich Städte über große Firmen."
+     },
+     {
+      "text": "Die Kaffeesteuer",
+      "warum": "Die gibt es wirklich, sie geht an den Bund. An die Stadt geht vor allem die Gewerbesteuer."
+     },
+     {
+      "text": "Die Kirchensteuer",
+      "warum": "Die geht an Kirchen. An die Stadt geht vor allem die Gewerbesteuer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Was macht die Schuldenbremse?",
+   "antworten": [
+    {
+     "text": "Sie begrenzt neue Schulden des Staates",
+     "richtig": true,
+     "warum": "Es gibt Ausnahmen, und über sie wird viel gestritten."
+    },
+    {
+     "text": "Sie zahlt alte Schulden ab",
+     "warum": "Sie begrenzt nur neue."
+    },
+    {
+     "text": "Sie stoppt meine Kreditkarte",
+     "warum": "Das musst du selbst machen. Sie begrenzt neue Staatsschulden."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Bremse",
+    "satz": "Die Schuldenbremse steht im ___.",
+    "woerter": [
+     "Grundgesetz",
+     "Mietvertrag",
+     "Kinderbuch"
+    ],
+    "richtig": "Grundgesetz",
+    "warum": "Ändern kann man sie nur mit einer Zweidrittelmehrheit."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Im Preis steckt die Steuer schon: Wie viel ist es?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis an der Kasse",
+     "119 €"
+    ],
+    [
+     "Mehrwertsteuer",
+     "19 %"
+    ]
+   ],
+   "ergebnis": 19,
+   "einheit": "€",
+   "formel": "119-119/1.19",
+   "tipp": "Teil den Preis durch 1,19. Das ist der Preis ohne Steuer.",
+   "warum": "119 geteilt durch 1,19 sind 100. Die Steuer sind also 19 €, nicht 19 % von 119 €.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "An der Kasse 107 €, darin 7 % Steuer. Wie viel Steuer ist das?",
+    "antworten": [
+     {
+      "text": "7 €",
+      "richtig": true,
+      "warum": "Ohne Steuer sind es 100 €."
+     },
+     {
+      "text": "7,49 €",
+      "warum": "Das sind 7 % vom Kassenpreis. Gerechnet wird vom Preis ohne Steuer: 7 €."
+     },
+     {
+      "text": "100 €",
+      "warum": "Das ist der Preis ohne Steuer. Die Steuer sind 7 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Die Zinsen steigen. Was heißt das für den Staat?",
+   "antworten": [
+    {
+     "text": "Neue Schulden werden teurer",
+     "richtig": true,
+     "warum": "Dann bleibt weniger für andere Aufgaben."
+    },
+    {
+     "text": "Er bekommt mehr Taschengeld",
+     "warum": "Eher weniger. Neue Schulden werden teurer."
+    },
+    {
+     "text": "Nichts",
+     "warum": "Doch: Neue Schulden werden teurer."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Teurer leihen",
+    "satz": "Höhere Zinsen machen neue ___ für den Staat teurer.",
+    "woerter": [
+     "Schulden",
+     "Gesetze",
+     "Brücken"
+    ],
+    "richtig": "Schulden",
+    "warum": "Alte Anleihen laufen mit ihrem alten Zins weiter."
+   }
+  }
+ ],
+ "beispiel": "Zahlen aus dem Bundeshaushalt 2027, so wie ihn der Haushaltsausschuss am 13. November 2026 beschlossen hat. Gerundet.",
+ "mission": "Schau auf deinen nächsten Kassenzettel und finde die Mehrwertsteuer."
+}

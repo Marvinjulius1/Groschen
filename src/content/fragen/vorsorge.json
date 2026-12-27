@@ -1,0 +1,55 @@
+{
+ "lektion": "vorsorge",
+ "vorschlaege": [
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "antworten": [
+  {
+   "id": "a1",
+   "frage": "Bekomme ich überhaupt noch Rente?",
+   "stichworte": [
+    "überhaupt noch",
+    "bekomme ich",
+    "rente sicher"
+   ],
+   "antwort": "Nach heutigem Recht ja, wenn du genug Beitragsjahre hast. Wie hoch sie einmal ist, kann niemand genau sagen.",
+   "beispiel": "Ab 27 schickt dir die Rentenversicherung nach fünf Beitragsjahren jährlich eine Renteninformation."
+  },
+  {
+   "id": "a2",
+   "frage": "Was ist das Altersvorsorgedepot?",
+   "stichworte": [
+    "altersvorsorgedepot",
+    "depot",
+    "riester"
+   ],
+   "antwort": "Eine neue staatlich geförderte Form, privat fürs Alter anzulegen, geplanter Start Januar 2027. Bedingungen und Kosten solltest du bei Verbraucherzentrale oder Finanztest nachlesen.",
+   "beispiel": "Ob es zu dir passt, kann ich dir nicht sagen. Ich erkläre nur das Prinzip."
+  },
+  {
+   "id": "a3",
+   "frage": "Zählt meine Ausbildung für die Rente?",
+   "stichworte": [
+    "ausbildung",
+    "zählt",
+    "beitragsjahre"
+   ],
+   "antwort": "Ja. In einer betrieblichen Ausbildung zahlst du Beiträge und sammelst Ansprüche.",
+   "beispiel": "Drei Jahre Ausbildung sind drei Beitragsjahre."
+  },
+  {
+   "id": "a4",
+   "frage": "Wie viel soll ich fürs Alter sparen?",
+   "stichworte": [
+    "wie viel",
+    "soll ich",
+    "betrag"
+   ],
+   "antwort": "Eine Empfehlung kann ich dir nicht geben. Hilfreich ist, klein und regelmäßig zu starten, wenn Notgroschen und Schulden geklärt sind.",
+   "beispiel": "25 € im Monat sind 300 € im Jahr. Erhöhen kannst du mit jedem Gehaltssprung."
+  }
+ ]
+}

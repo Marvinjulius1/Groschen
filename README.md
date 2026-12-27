@@ -17,22 +17,26 @@ Danach den QR-Code mit Expo Go öffnen (iPhone: Kamera, Android: Expo Go). Mit `
 ## Prüfen
 
 ```bash
-npm run typecheck && npm run lint && npm run inhalte
+npm run typecheck && npm run lint && npm run inhalte && npm test
 ```
 
-`inhalte` prüft jede Lektion auf fehlende Angaben, rechnet die Beispiele nach und listet Werte mit PRÜFEN auf.
+`inhalte` prüft jede Lektion auf fehlende Angaben, rechnet die Beispiele nach und listet Werte mit PRÜFEN auf. `npm test` prüft die Spielregeln (Belohnungen, Abzeichen, gespeicherter Stand) und die Rechner.
 
 ## Wo was liegt
 
 | Ordner | Inhalt |
 | --- | --- |
-| `src/config/marke.ts` | Name, Slogan, Name der Figur. Für den Store zusätzlich `app.json` ändern. |
+| `src/config/marke.ts` | Name, Slogan, Name der Figur und `PRO_OFFEN`: Solange es `true` ist, sind die Pro-Viertel zum Testen offen. Für den Store zusätzlich `app.json` ändern. |
 | `src/content/` | Lektionen, Demo-Antworten, Stadt, Deko und Werte als JSON. Anleitung: [docs/INHALTE.md](docs/INHALTE.md) |
 | `src/app/` | Bildschirme (Expo Router) |
 | `src/city/` | Zeichnung der Stadt und Bauanimation |
 | `src/lesson/` | Ablauf einer Lektion und alle Fragetypen |
 | `src/ask/dienst.ts` | „Frag Groschen“ |
-| `src/state/stand.tsx` | Fortschritt, nur auf dem Gerät gespeichert |
+| `src/state/regeln.ts` | Alle Spielregeln: Belohnungen, Stufen, Tageslimit. Ohne Bildschirm testbar |
+| `src/state/erfolge.ts` | Abzeichen und ihre Bedingungen |
+| `src/state/stand.tsx` | Speichert den Fortschritt, nur auf dem Gerät |
+| `src/tools/rechnen.ts` | Formeln der Rechner |
+| `tests/` | Automatische Tests |
 
 ## Echte KI anbinden
 

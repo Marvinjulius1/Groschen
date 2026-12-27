@@ -28,13 +28,13 @@
  ],
  "einstieg": [
   {
-   "titel": "\"Nur 4,99 € im Monat!\"",
-   "text": "Klingt nach geschenkt. Du tippst fast schon auf \"Jetzt holen\".",
+   "titel": "„Nur 4,99 € im Monat!“",
+   "text": "Klingt nach geschenkt. Du tippst fast schon auf „Jetzt holen“.",
    "figur": "frech"
   },
   {
    "titel": "Kleingedruckt darunter:",
-   "text": "\"In den ersten 3 Monaten. Danach 19,99 €. Laufzeit 24 Monate.\"",
+   "text": "„In den ersten 3 Monaten. Danach 19,99 €. Laufzeit 24 Monate.“",
    "figur": "denkt",
    "bild": {
     "art": "liste",
@@ -426,7 +426,7 @@
    "frage": "Wo findest du online oft den schnellsten Weg raus?",
    "antworten": [
     {
-     "text": "Beim Knopf \"Verträge hier kündigen\"",
+     "text": "Beim Knopf „Verträge hier kündigen“",
      "richtig": true,
      "warum": "Wer online Abos verkauft, muss so einen Knopf auf der Website haben."
     },
@@ -436,14 +436,14 @@
     },
     {
      "text": "Nur per Fax",
-     "warum": "Zum Glück nicht. Such auf der Website nach \"Verträge hier kündigen\"."
+     "warum": "Zum Glück nicht. Such auf der Website nach „Verträge hier kündigen“."
     }
    ],
    "nochmal": {
     "id": "w3b",
     "art": "luecke",
     "frage": "Der Knopf",
-    "satz": "Auf der Website muss ein Knopf wie \"Verträge hier ___\" stehen.",
+    "satz": "Auf der Website muss ein Knopf wie „Verträge hier ___“ stehen.",
     "woerter": [
      "kündigen",
      "feiern",

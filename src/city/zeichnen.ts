@@ -124,7 +124,7 @@ export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number): Fl
   const h = g.hoehe;
   s.schatten(x, y, w, w, h, g.form === 'rund' ? w / 2 - 0.001 : 0.35);
   if (g.form === 'giebel') { // Das Dach bleibt immer oben, neue Stockwerke schieben sich darunter.
-    const wand = stufe >= 2 ? h + 0.75 : h, dach = stufe > 0 ? material(misch(c, '#0b1a4a', 0.12)) : (['#ffffff', '#e9eff2', '#c6d2da'] as Material);
+    const wand = stufe >= 2 ? h + 0.75 : h, dach = stufe > 0 ? ([misch(c, '#ffffff', 0.12), c, misch(c, g.farbe === 'gelb' ? '#e0560b' : '#0b1a4a', 0.26)] as Material) : (['#ffffff', '#e9eff2', '#c6d2da'] as Material);
     haus(s, x, y, w, wand, 'giebel', stufe > 0 ? ([mat[0], misch(c, '#ffffff', 0.42), misch(c, '#ffffff', 0.12)] as Material) : mat, stufe > 0 ? '#ffffff' : hell, stufe > 0 ? misch(c, '#ffffff', 0.8) : dunkel);
     giebeldach(s, x, y, w, wand, stufe > 0 ? misch(c, '#ffffff', 0.42) : mat[1], dach);
     if (stufe >= 3) muenze(s, x + w / 2, y + w / 2, wand + GIEBEL - 0.12);

@@ -1,0 +1,573 @@
+{
+ "id": "wg",
+ "titel": "Zusammen wohnen, fair teilen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "kaution",
+  "mietfrist",
+  "meldefrist",
+  "rundfunk"
+ ],
+ "gelernt": [
+  "Im Mietvertrag steht, wer am Ende wirklich zahlen muss.",
+  "Gemeinsame Kosten klappen mit festen Regeln besser als mit gutem Willen.",
+  "Nach dem Einzug hast du zwei Wochen Zeit, dich umzumelden."
+ ],
+ "begriffe": [
+  {
+   "name": "Hauptmieter",
+   "text": "Die Person, die direkt mit der Vermietung den Vertrag hat."
+  },
+  {
+   "name": "Untermiete",
+   "text": "Du mietest von einer Person, die selbst nur mietet."
+  },
+  {
+   "name": "Gesamtschuld",
+   "text": "Mehrere haften zusammen. Jede Person kann allein für alles in Anspruch genommen werden."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Zimmer frei! 380 €, Altbau, nette Leute.",
+   "text": "Du ziehst ein. Alle sind super.",
+   "figur": "froh"
+  },
+  {
+   "titel": "Drei Monate später ist Kim weg.",
+   "text": "Und mit Kim die Miete für ein Zimmer. Wer zahlt jetzt?",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Kims Zimmer",
+      "leer"
+     ],
+     [
+      "Miete für alles",
+      "läuft weiter"
+     ],
+     [
+      "Wer zahlt?",
+      "steht im Vertrag"
+     ]
+    ],
+    "hell": [
+     "Wer zahlt?"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Es kommt auf den Vertrag an.",
+   "text": "Stehen alle drin, haften oft alle für die ganze Miete. Mietest du nur unter, zahlst du nur dein Zimmer.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Alle im Vertrag",
+      "alle haften für alles"
+     ],
+     [
+      "Untermiete",
+      "du haftest für deinen Teil"
+     ],
+     [
+      "Einzelverträge",
+      "jede Person für sich"
+     ]
+    ],
+    "hell": []
+   }
+  },
+  {
+   "titel": "Teilt nach einer Regel.",
+   "text": "Internet und Rundfunkbeitrag durch alle. Miete nach Zimmergröße. Hauptsache, ihr legt es vorher fest.",
+   "figur": "froh",
+   "bild": {
+    "art": "balken",
+    "teile": [
+     {
+      "name": "Großes Zimmer",
+      "betrag": 450,
+      "text": "450 €",
+      "farbe": "gelb"
+     },
+     {
+      "name": "Kleines",
+      "betrag": 330,
+      "text": "330 €",
+      "farbe": "blau"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Ein gemeinsamer Topf spart Streit.",
+   "text": "Alle zahlen jeden Monat denselben Betrag für Klopapier, Öl und Spüli. Kein Nachrechnen wegen 1,49 €.",
+   "figur": "frech"
+  },
+  {
+   "titel": "Melde dich um.",
+   "text": "Nach dem Einzug hast du zwei Wochen. Du brauchst dafür eine Bestätigung von der Person, die dir die Wohnung gibt.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Einziehen",
+     "Bestätigung holen",
+     "In zwei Wochen ummelden"
+    ]
+   }
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Alle drei stehen im selben Mietvertrag. Einer zahlt nicht. Was kann die Vermietung tun?",
+   "antworten": [
+    {
+     "text": "Die ganze Miete von den anderen verlangen",
+     "richtig": true,
+     "warum": "Das heißt Gesamtschuld. Ihr könnt es euch danach von der Person zurückholen."
+    },
+    {
+     "text": "Nichts",
+     "warum": "Leider doch. Sie kann die ganze Miete von euch verlangen."
+    },
+    {
+     "text": "Nur ein Drittel verlangen",
+     "warum": "Bei einem gemeinsamen Vertrag haften oft alle für alles."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Mitgefangen",
+    "satz": "Stehen alle im selben Vertrag, haften oft alle für die ___ Miete.",
+    "woerter": [
+     "ganze",
+     "halbe",
+     "alte"
+    ],
+    "richtig": "ganze",
+    "warum": "Such dir also Leute aus, denen du vertraust."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Rundfunkbeitrag: Wie viel zahlt jede Person?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Beitrag im Monat",
+     "18,36 €"
+    ],
+    [
+     "Personen",
+     "3"
+    ]
+   ],
+   "ergebnis": 6.12,
+   "einheit": "€",
+   "formel": "18.36/3",
+   "tipp": "Durch die Zahl der Personen teilen.",
+   "warum": "6,12 € pro Person. Der Beitrag gilt pro Wohnung, nicht pro Kopf.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Internet kostet 36 € im Monat, ihr seid zu viert. Dein Anteil?",
+    "antworten": [
+     {
+      "text": "9 €",
+      "richtig": true,
+      "warum": "36 € durch 4."
+     },
+     {
+      "text": "36 €",
+      "warum": "Dann surfen die anderen gratis. Dein Anteil sind 9 €."
+     },
+     {
+      "text": "12 €",
+      "warum": "Das wäre bei dreien. Zu viert sind es 9 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Welche Vertragsform ist das?",
+   "paare": [
+    [
+     "Alle unterschreiben gemeinsam",
+     "Gemeinsame Hauptmiete"
+    ],
+    [
+     "Kim vermietet dir ein Zimmer",
+     "Untermiete"
+    ],
+    [
+     "Jede Person hat einen eigenen Vertrag",
+     "Einzelverträge"
+    ]
+   ],
+   "warum": "Frag vor dem Einzug, welche Form es ist.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Du mietest dein Zimmer von Kim. Kim mietet die Wohnung. Was bist du?",
+    "antworten": [
+     {
+      "text": "Untermieter oder Untermieterin",
+      "richtig": true,
+      "warum": "Kim ist die Person mit dem Hauptvertrag."
+     },
+     {
+      "text": "Hauptmieter",
+      "warum": "Das ist Kim. Du mietest unter."
+     },
+     {
+      "text": "Eigentümer",
+      "warum": "Schön wär's. Du mietest unter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Kim will dir ein Zimmer untervermieten. Was sollte Kim vorher haben?",
+   "antworten": [
+    {
+     "text": "Die Erlaubnis der Vermietung",
+     "richtig": true,
+     "warum": "Ohne Erlaubnis kann es Ärger bis zur Kündigung geben."
+    },
+    {
+     "text": "Ein zweites Sofa",
+     "warum": "Nett, aber wichtiger ist die Erlaubnis."
+    },
+    {
+     "text": "Nichts",
+     "warum": "Doch: die Erlaubnis der Vermietung."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Erst fragen",
+    "satz": "Wer untervermietet, braucht dafür die ___ der Vermietung.",
+    "woerter": [
+     "Erlaubnis",
+     "Couch",
+     "Telefonnummer"
+    ],
+    "richtig": "Erlaubnis",
+    "warum": "Oft gibt es einen Anspruch darauf, gefragt werden muss trotzdem."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "sortieren",
+   "frage": "Einzug in die WG: Was passiert wann?",
+   "reihenfolge": [
+    "Vertrag lesen",
+    "Einziehen und Zustand fotografieren",
+    "Bestätigung vom Wohnungsgeber holen",
+    "Ummelden"
+   ],
+   "warum": "Für das Ummelden hast du zwei Wochen ab Einzug.",
+   "nochmal": {
+    "id": "f5b",
+    "art": "auswahl",
+    "frage": "Du bist am 1. März eingezogen. Bis wann meldest du dich um?",
+    "antworten": [
+     {
+      "text": "Bis Mitte März",
+      "richtig": true,
+      "warum": "Du hast zwei Wochen Zeit."
+     },
+     {
+      "text": "Bis Dezember",
+      "warum": "Zu spät. Es sind zwei Wochen."
+     },
+     {
+      "text": "Gar nicht, ist ja nur ein Zimmer",
+      "warum": "Auch dann. Du hast zwei Wochen Zeit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f6",
+   "art": "auswahl",
+   "frage": "Wie verhindert ihr Streit um Kleinkram am besten?",
+   "antworten": [
+    {
+     "text": "Gemeinsamer Topf mit festem Betrag",
+     "richtig": true,
+     "warum": "Alle zahlen gleich viel ein, niemand führt Strichlisten."
+    },
+    {
+     "text": "Wer zuerst einkauft, zahlt immer",
+     "warum": "Das geht genau zwei Wochen gut. Besser ist ein gemeinsamer Topf."
+    },
+    {
+     "text": "Klopapier abschließen",
+     "warum": "Kreativ. Ein gemeinsamer Topf ist netter."
+    }
+   ],
+   "nochmal": {
+    "id": "f6b",
+    "art": "luecke",
+    "frage": "Der Topf",
+    "satz": "Mit einem festen Betrag pro ___ für alle spart ihr euch das Nachrechnen.",
+    "woerter": [
+     "Monat",
+     "Streit",
+     "Teller"
+    ],
+    "richtig": "Monat",
+    "warum": "Bleibt etwas übrig, gibt es Pizza."
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Miete nach Fläche: Was zahlst du?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis pro m²",
+     "22 €"
+    ],
+    [
+     "Dein Zimmer",
+     "15 m²"
+    ]
+   ],
+   "ergebnis": 330,
+   "einheit": "€",
+   "formel": "22*15",
+   "tipp": "Quadratmeter mal Preis.",
+   "warum": "22 mal 15 sind 330 €. Küche und Bad teilt ihr extra oder rechnet sie mit ein.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "24 € pro m², dein Zimmer hat 20 m². Was zahlst du?",
+    "antworten": [
+     {
+      "text": "480 €",
+      "richtig": true,
+      "warum": "24 mal 20."
+     },
+     {
+      "text": "44 €",
+      "warum": "Hier wurde addiert. Es sind 480 €."
+     },
+     {
+      "text": "240 €",
+      "warum": "Das wären 10 m². Es sind 480 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Du ziehst aus, die anderen bleiben. Ihr steht alle im Vertrag. Was ist wichtig?",
+   "antworten": [
+    {
+     "text": "Schriftlich aus dem Vertrag entlassen werden",
+     "richtig": true,
+     "warum": "Sonst haftest du vielleicht weiter, obwohl du weg bist."
+    },
+    {
+     "text": "Tür zu und fertig",
+     "warum": "Dann haftest du vielleicht weiter. Du brauchst eine schriftliche Entlassung."
+    },
+    {
+     "text": "Schlüssel behalten",
+     "warum": "Lieber nicht. Du brauchst eine schriftliche Entlassung aus dem Vertrag."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Sauber raus",
+    "satz": "Wer auszieht, sollte ___ aus dem gemeinsamen Vertrag entlassen werden.",
+    "woerter": [
+     "schriftlich",
+     "leise",
+     "singend"
+    ],
+    "richtig": "schriftlich",
+    "warum": "Dafür müssen Vermietung und die anderen zustimmen."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Wer bekommt die Kaution?",
+   "paare": [
+    [
+     "Hauptmiete",
+     "Die Vermietung"
+    ],
+    [
+     "Untermiete",
+     "Die Person, die mir untervermietet"
+    ],
+    [
+     "Nachmieter zahlt mir direkt",
+     "Nur mit klarer schriftlicher Abmachung"
+    ]
+   ],
+   "warum": "Lass dir jede Zahlung bestätigen, auch unter Freunden.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Du gibst Kim 600 € Kaution bar. Was brauchst du?",
+    "antworten": [
+     {
+      "text": "Eine Quittung",
+      "richtig": true,
+      "warum": "Datum, Betrag, Unterschrift. Das ist kein Misstrauen."
+     },
+     {
+      "text": "Vertrauen reicht",
+      "warum": "Vertrauen ist schön, eine Quittung hilft beim Auszug."
+     },
+     {
+      "text": "Ein Foto vom Essen",
+      "warum": "Ein Foto von der Quittung wäre besser."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Dein Laptop wird bei einem Brand in der WG zerstört. Wer zahlt?",
+   "antworten": [
+    {
+     "text": "Höchstens eine Hausratversicherung",
+     "richtig": true,
+     "warum": "Frag, ob es für die WG eine gibt und wer mitversichert ist."
+    },
+    {
+     "text": "Die Vermietung immer",
+     "warum": "Nur, wenn sie schuld ist. Deine Sachen schützt eine Hausratversicherung."
+    },
+    {
+     "text": "Der Rundfunkbeitrag",
+     "warum": "Der bezahlt Fernsehen und Radio. Hier hilft eine Hausratversicherung."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Deine Sachen",
+    "satz": "Dein Eigentum in der WG schützt eine ___.",
+    "woerter": [
+     "Hausratversicherung",
+     "Mietkaution",
+     "Hausordnung"
+    ],
+    "richtig": "Hausratversicherung",
+    "warum": "Ob du sie brauchst, hängt davon ab, was deine Sachen wert sind."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Einer zieht aus. Was kostet es euch pro Kopf mehr?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Miete",
+     "1.140 €"
+    ],
+    [
+     "Vorher",
+     "3 Personen"
+    ],
+    [
+     "Jetzt",
+     "2 Personen"
+    ]
+   ],
+   "ergebnis": 190,
+   "einheit": "€",
+   "formel": "1140/2-1140/3",
+   "tipp": "Rechne beide Anteile aus und zieh sie ab.",
+   "warum": "Vorher 380 €, jetzt 570 €. Das sind 190 € mehr pro Kopf, bis jemand Neues kommt.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "900 € Miete, erst zu dritt, dann zu zweit. Wie viel mehr zahlt jede Person?",
+    "antworten": [
+     {
+      "text": "150 €",
+      "richtig": true,
+      "warum": "Erst 300 €, dann 450 €."
+     },
+     {
+      "text": "450 €",
+      "warum": "Das ist der neue Anteil. Mehr sind es 150 €."
+     },
+     {
+      "text": "300 €",
+      "warum": "Das war der alte Anteil. Mehr sind es 150 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Bei welcher Form musst du bei Auszug am wenigsten mit den anderen klären?",
+   "antworten": [
+    {
+     "text": "Bei Einzelverträgen",
+     "richtig": true,
+     "warum": "Du kündigst nur deinen eigenen Vertrag."
+    },
+    {
+     "text": "Bei einem gemeinsamen Vertrag",
+     "warum": "Da müssen alle mitmachen. Einzelverträge sind einfacher."
+    },
+    {
+     "text": "Bei allen gleich",
+     "warum": "Nein. Mit Einzelvertrag kündigst du nur deinen eigenen."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Allein kündigen",
+    "satz": "Einen gemeinsamen Vertrag könnt ihr nur ___ kündigen.",
+    "woerter": [
+     "gemeinsam",
+     "telefonisch",
+     "nachts"
+    ],
+    "richtig": "gemeinsam",
+    "warum": "Darum lohnt sich der Blick in den Vertrag vor dem Einzug."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: WG mit drei Personen und ausgedachten Kosten.",
+ "mission": "Frag jemanden mit WG-Erfahrung: Was würdest du heute vorher schriftlich festlegen?"
+}

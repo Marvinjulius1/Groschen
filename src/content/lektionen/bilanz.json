@@ -30,7 +30,7 @@
  "einstieg": [
   {
    "titel": "Der Skateshop deiner Freundin läuft super.",
-   "text": "\"Wir haben 100.000 € Umsatz gemacht!\"",
+   "text": "„Wir haben 100.000 € Umsatz gemacht!“",
    "figur": "froh"
   },
   {
@@ -208,19 +208,19 @@
   {
    "id": "f2",
    "art": "auswahl",
-   "frage": "\"Wir haben eine Million Umsatz!\" Was fragst du?",
+   "frage": "„Wir haben eine Million Umsatz!“ Was fragst du?",
    "antworten": [
     {
-     "text": "\"Und wie viel Gewinn?\"",
+     "text": "„Und wie viel Gewinn?“",
      "richtig": true,
      "warum": "Umsatz sagt nur, wie viel verkauft wurde."
     },
     {
-     "text": "\"Kaufst du mir ein Auto?\"",
+     "text": "„Kaufst du mir ein Auto?“",
      "warum": "Frag erst nach dem Gewinn. Vielleicht gibt es keinen."
     },
     {
-     "text": "\"Wie viele Follower?\"",
+     "text": "„Wie viele Follower?“",
      "warum": "Auch spannend. Wichtiger ist der Gewinn."
     }
    ],

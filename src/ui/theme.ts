@@ -24,3 +24,5 @@ export const T = {
 } satisfies Record<string, TextStyle>;
 /** Größte Inhaltsbreite, damit die App auf Tablets nicht auseinanderläuft. */
 export const BREITE = 520;
+/** Schriftgröße, mit der der Text sicher in eine Zeile passt. Geist und SF brauchen fett etwa 0,6 em pro Zeichen. */
+export const passend = (text: string, breite: number, max: number, min = 14) => Math.max(min, Math.min(max, Math.floor(breite / (text.length * 0.6))));

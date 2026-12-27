@@ -42,7 +42,7 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
   const [i, setI] = useState(anfang.i);
   const [antwort, setAntwort] = useState<Antwort | null>(null);
   const [blatt, setBlatt] = useState(0);
-  const { width } = useWindowDimensions();
+  const { width, height: hoch } = useWindowDimensions();
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
   const s = plan[i];
   // Merkt sich die Stelle, damit man später hier weitermachen kann.
@@ -71,15 +71,16 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ padding: 22, paddingTop: 14, paddingBottom: antwort ? blatt + 16 : 24, flexGrow: 1 }}>
         <Animated.View key={s.schluessel} entering={ruhig ? undefined : FadeInRight.duration(240)} style={{ gap: 22 }}>
-          <View style={{ flexDirection: 'row', gap: 10, minHeight: 96 }}>
+          <View style={{ flexDirection: 'row', gap: 10, minHeight: karte && !bild ? 0 : 96 }}>
             <View style={{ flex: 1, gap: 4 }}>
               {!karte && s.nochmal ? <Text style={T.neben}>Noch mal, anders gefragt</Text> : !l && <Text style={T.neben}>{thema.titel}</Text>}
-              <Text accessibilityRole="header" style={[T.gross, titel.length > 34 || width < 360 ? { fontSize: width < 360 ? 23 : 26, lineHeight: width < 360 ? 28 : 31, letterSpacing: -0.7 } : { fontSize: 33, lineHeight: 37 }]} accessibilityLabel={titel}>{silben(titel)}</Text>
+              <Text accessibilityRole="header" style={[T.gross, (titel.length > 34 && !(karte && !bild)) || width < 360 ? { fontSize: width < 360 ? 23 : 26, lineHeight: width < 360 ? 28 : 31, letterSpacing: -0.7 } : { fontSize: 33, lineHeight: 37 }]} accessibilityLabel={titel}>{silben(titel)}</Text>
             </View>
-            <BewegteFigur key={`${s.schluessel}${antwort ? 'x' : ''}`} auftritt={!antwort ? 'da' : antwort.richtig ? 'faellt' : 'kante'} groesse={96}
-              mimik={antwort ? (antwort.richtig ? 'froh' : 'denkt') : karte ? (s.karte.figur ?? 'neutral') : 'denkt'} />
+            {(!karte || bild) && <BewegteFigur key={`${s.schluessel}${antwort ? 'x' : ''}`} auftritt={!antwort ? 'da' : antwort.richtig ? 'faellt' : 'kante'} groesse={96}
+              mimik={antwort ? (antwort.richtig ? 'froh' : 'denkt') : karte ? (s.karte.figur ?? 'neutral') : 'denkt'} />}
           </View>
           {karte && <Text style={T.text}>{s.karte.text}</Text>}
+          {karte && !bild && <View style={{ alignItems: 'center', paddingTop: hoch < 640 ? 0 : 34 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 120 : 210} mimik={s.karte.figur ?? 'neutral'} /></View>}
           {bild && <LektionsBild bild={bild} lektion={thema} />}
           {beispiel && <Tipp onPress={() => router.push({ pathname: '/quellen', params: { lektion: thema.id } })} style={{ minHeight: 32, justifyContent: 'center', marginTop: -12 }} hitSlop={8} label="Beispiel. Annahmen und Quellen ansehen"><Text style={T.klein}>Beispielrechnung. <Text style={{ textDecorationLine: 'underline' }}>Annahmen und Quellen</Text></Text></Tipp>}
           {!karte && <FrageAnsicht frage={s.frage} schluessel={s.schluessel} gesperrt={!!antwort} onAntwort={beantwortet} />}

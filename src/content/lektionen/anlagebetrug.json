@@ -25,7 +25,7 @@
  ],
  "einstieg": [
   {
-   "titel": "\"Aus 250 € mach ich dir 2.000 €. In 7 Tagen.\"",
+   "titel": "„Aus 250 € mach ich dir 2.000 €. In 7 Tagen.“",
    "text": "Schreibt dir ein Typ mit Sportwagen im Profilbild.",
    "figur": "frech"
   },
@@ -69,7 +69,7 @@
   },
   {
    "titel": "Nummer zwei: Zeitdruck.",
-   "text": "\"Nur noch heute\" soll dich vom Denken abhalten. Echte gute Entscheidungen haben morgen auch noch Zeit.",
+   "text": "„Nur noch heute“ soll dich vom Denken abhalten. Echte gute Entscheidungen haben morgen auch noch Zeit.",
    "figur": "frech"
   },
   {
@@ -107,16 +107,16 @@
    "frage": "Welcher Satz ist das größte Warnzeichen?",
    "antworten": [
     {
-     "text": "\"Garantiert 20 % im Monat\"",
+     "text": "„Garantiert 20 % im Monat“",
      "richtig": true,
      "warum": "So etwas kann niemand garantieren."
     },
     {
-     "text": "\"Kurse können fallen\"",
+     "text": "„Kurse können fallen“",
      "warum": "Das ist ehrlich. Gefährlich ist die Garantie."
     },
     {
-     "text": "\"Lesen Sie die Unterlagen in Ruhe\"",
+     "text": "„Lesen Sie die Unterlagen in Ruhe“",
      "warum": "Das ist ein gutes Zeichen. Gefährlich ist die Garantie."
     }
    ],
@@ -140,15 +140,15 @@
    "frage": "Was ist das?",
    "paare": [
     [
-     "\"Nur noch heute!\"",
+     "„Nur noch heute!“",
      "Zeitdruck"
     ],
     [
-     "\"Sag es keinem weiter\"",
+     "„Sag es keinem weiter“",
      "Geheimnis"
     ],
     [
-     "\"Erst Gebühr zahlen, dann Gewinn\"",
+     "„Erst Gebühr zahlen, dann Gewinn“",
      "Vorkasse"
     ]
    ],
@@ -156,7 +156,7 @@
    "nochmal": {
     "id": "f2b",
     "art": "auswahl",
-    "frage": "\"Zahl erst 300 € Steuern, dann überweisen wir deinen Gewinn.\" Was ist das?",
+    "frage": "„Zahl erst 300 € Steuern, dann überweisen wir deinen Gewinn.“ Was ist das?",
     "antworten": [
      {
       "text": "Betrug per Vorkasse",
@@ -177,7 +177,7 @@
   {
    "id": "f3",
    "art": "auswahl",
-   "frage": "Dein Gewinn in der App steht bei 1.900 €. Auszahlen geht \"gerade nicht\". Was bedeutet das wahrscheinlich?",
+   "frage": "Dein Gewinn in der App steht bei 1.900 €. Auszahlen geht „gerade nicht“. Was bedeutet das wahrscheinlich?",
    "antworten": [
     {
      "text": "Die Zahl ist erfunden",
@@ -325,16 +325,16 @@
    "frage": "Eine Freundin hat 200 € verloren. Was sagst du?",
    "antworten": [
     {
-     "text": "\"Das passiert vielen. Komm, wir melden das.\"",
+     "text": "„Das passiert vielen. Komm, wir melden das.“",
      "richtig": true,
      "warum": "Schämen muss sich nur, wer betrügt. Melden schützt andere."
     },
     {
-     "text": "\"Selbst schuld\"",
+     "text": "„Selbst schuld“",
      "warum": "Das hilft nicht. Betrug ist professionell gemacht. Helft euch und meldet es."
     },
     {
-     "text": "\"Zahl noch mal 200 €, vielleicht klappt's\"",
+     "text": "„Zahl noch mal 200 €, vielleicht klappt's“",
      "warum": "Bitte nicht. Meldet es bei der Polizei."
     }
    ],
@@ -387,7 +387,7 @@
   {
    "id": "w3",
    "art": "auswahl",
-   "frage": "Nach dem Betrug meldet sich eine Firma: \"Wir holen dein Geld zurück, gegen Gebühr.\" Was denkst du?",
+   "frage": "Nach dem Betrug meldet sich eine Firma: „Wir holen dein Geld zurück, gegen Gebühr.“ Was denkst du?",
    "antworten": [
     {
      "text": "Das ist oft der zweite Betrug",
@@ -495,7 +495,7 @@
   {
    "id": "p2",
    "art": "rechnung",
-   "frage": "\"10 % pro Monat\" klingt klein. Was wird aus 1.000 € nach 3 Monaten?",
+   "frage": "„10 % pro Monat“ klingt klein. Was wird aus 1.000 € nach 3 Monaten?",
    "beispiel": true,
    "zeilen": [
     [

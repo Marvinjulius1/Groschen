@@ -33,7 +33,7 @@
  "einstieg": [
   {
    "titel": "Dein Kumpel will dir 20 € schicken.",
-   "text": "\"Schick mal deine Kontodaten.\" Welche Zahl braucht er eigentlich?",
+   "text": "„Schick mal deine Kontodaten.“ Welche Zahl braucht er eigentlich?",
    "figur": "denkt"
   },
   {
@@ -309,7 +309,7 @@
   {
    "id": "f6",
    "art": "auswahl",
-   "frage": "Deine App zeigt: \"Name passt nicht zur IBAN.\" Was machst du?",
+   "frage": "Deine App zeigt: „Name passt nicht zur IBAN.“ Was machst du?",
    "antworten": [
     {
      "text": "Stoppen und nachfragen",
@@ -530,7 +530,7 @@
   {
    "id": "p2",
    "art": "sortieren",
-   "frage": "Ein Anruf: \"Hier ist deine Bank, wir brauchen eine TAN.\" Was tust du?",
+   "frage": "Ein Anruf: „Hier ist deine Bank, wir brauchen eine TAN.“ Was tust du?",
    "reihenfolge": [
     "Auflegen",
     "Nummer der Bank selbst raussuchen",

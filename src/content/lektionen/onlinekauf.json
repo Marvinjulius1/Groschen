@@ -1,0 +1,547 @@
+{
+ "id": "onlinekauf",
+ "titel": "Sicher online kaufen",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "widerruf",
+  "lastschrift"
+ ],
+ "gelernt": [
+  "Ein Preis, der zu gut ist, ist dein erstes Warnzeichen.",
+  "Zahlung auf Rechnung oder mit Käuferschutz ist sicherer als Vorkasse.",
+  "Online gekaufte Sachen kannst du meistens 14 Tage lang widerrufen."
+ ],
+ "begriffe": [
+  {
+   "name": "Fake-Shop",
+   "text": "Ein Online-Shop, der echt aussieht, aber nie liefert."
+  },
+  {
+   "name": "Vorkasse",
+   "text": "Du zahlst, bevor die Ware kommt."
+  },
+  {
+   "name": "Impressum",
+   "text": "Die Pflichtangabe, wer hinter einer Website steckt."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Der Sneaker für 49 €.",
+   "text": "Überall sonst kostet er 160 €. Noch drei Paar da, sagt der Shop.",
+   "figur": "froh"
+  },
+  {
+   "titel": "Zahlen kannst du nur per Überweisung.",
+   "text": "Und plötzlich klingelt es in deinem Bauch. Hör hin.",
+   "figur": "denkt",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Preis",
+      "viel zu gut"
+     ],
+     [
+      "Bezahlen",
+      "nur Vorkasse"
+     ],
+     [
+      "Bewertungen",
+      "alle von gestern"
+     ]
+    ],
+    "hell": [
+     "Bezahlen"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Fake-Shops sehen perfekt aus.",
+   "text": "Logos und Fotos sind schnell kopiert. Schau lieber auf Impressum, Zahlungsarten und Bewertungen außerhalb des Shops.",
+   "figur": "neutral"
+  },
+  {
+   "titel": "Wie du zahlst, entscheidet.",
+   "text": "Bei Rechnung kommt erst die Ware, dann dein Geld. Bei Vorkasse ist dein Geld weg, bevor etwas passiert.",
+   "figur": "neutral",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Rechnung",
+      "du zahlst zuletzt"
+     ],
+     [
+      "Käuferschutz",
+      "Hilfe bei Ärger"
+     ],
+     [
+      "Vorkasse",
+      "dein Risiko"
+     ]
+    ],
+    "hell": [
+     "Vorkasse"
+    ]
+   }
+  },
+  {
+   "titel": "14 Tage Bedenkzeit.",
+   "text": "Bei Online-Käufen von einer Firma kannst du meistens ohne Grund widerrufen. Schick dafür eine kurze, klare Nachricht.",
+   "figur": "froh",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Paket kommt",
+     "Du widerrufst",
+     "Du schickst zurück",
+     "Geld zurück"
+    ]
+   }
+  },
+  {
+   "titel": "Privat ist anders.",
+   "text": "Kaufst du von einer Privatperson, gibt es kein Widerrufsrecht. Vor Ort ansehen und erst dann zahlen hilft.",
+   "figur": "denkt"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Was ist das stärkste Warnzeichen für einen Fake-Shop?",
+   "antworten": [
+    {
+     "text": "Viel zu günstig und nur Vorkasse",
+     "richtig": true,
+     "warum": "Diese Kombination ist typisch."
+    },
+    {
+     "text": "Der Shop hat ein buntes Logo",
+     "warum": "Das haben viele. Achte auf Traumpreis plus Vorkasse."
+    },
+    {
+     "text": "Es gibt nur wenige Farben",
+     "warum": "Das kommt vor. Achte auf Traumpreis plus Vorkasse."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Finger weg",
+    "satz": "Traumpreis und nur ___: Das passt zu einem Fake-Shop.",
+    "woerter": [
+     "Vorkasse",
+     "Rechnung",
+     "Abholung"
+    ],
+    "richtig": "Vorkasse",
+    "warum": "Ist das Geld überwiesen, ist es meistens weg."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "zuordnen",
+   "frage": "Wie sicher ist das für dich?",
+   "paare": [
+    [
+     "Rechnung",
+     "Erst Ware, dann Geld"
+    ],
+    [
+     "Käuferschutz",
+     "Hilfe, wenn nichts kommt"
+    ],
+    [
+     "Vorkasse",
+     "Erst Geld, dann hoffen"
+    ]
+   ],
+   "warum": "Bei unbekannten Shops lohnt sich die sichere Variante.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Ein unbekannter Shop bietet vier Zahlungsarten. Welche ist für dich am sichersten?",
+    "antworten": [
+     {
+      "text": "Rechnung",
+      "richtig": true,
+      "warum": "Du zahlst erst, wenn die Ware da ist."
+     },
+     {
+      "text": "Überweisung vorab",
+      "warum": "Dann trägst du das Risiko. Rechnung ist sicherer."
+     },
+     {
+      "text": "Gutscheinkarten-Code per Mail",
+      "warum": "Das verlangen fast nur Betrüger. Rechnung ist sicherer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "auswahl",
+   "frage": "Wo findest du, wer hinter einem Shop steckt?",
+   "antworten": [
+    {
+     "text": "Im Impressum",
+     "richtig": true,
+     "warum": "Fehlt es oder klingt es komisch, lass es."
+    },
+    {
+     "text": "Im Warenkorb",
+     "warum": "Da liegen nur deine Sachen. Schau ins Impressum."
+    },
+    {
+     "text": "In der Produktbeschreibung",
+     "warum": "Eher nicht. Schau ins Impressum."
+    }
+   ],
+   "nochmal": {
+    "id": "f3b",
+    "art": "luecke",
+    "frage": "Wer ist das?",
+    "satz": "Name und Adresse der Firma stehen im ___.",
+    "woerter": [
+     "Impressum",
+     "Newsletter",
+     "Kleingeld"
+    ],
+    "richtig": "Impressum",
+    "warum": "Kopier die Adresse und such danach. Oft reicht das schon."
+   }
+  },
+  {
+   "id": "f4",
+   "art": "sortieren",
+   "frage": "Neuer Shop. Wie prüfst du ihn?",
+   "reihenfolge": [
+    "Preis mit anderen vergleichen",
+    "Impressum ansehen",
+    "Shopnamen plus „Erfahrungen“ suchen",
+    "Sicher bezahlen"
+   ],
+   "warum": "Das dauert drei Minuten und kann 49 € retten.",
+   "nochmal": {
+    "id": "f4b",
+    "art": "auswahl",
+    "frage": "Alle Bewertungen auf der Shop-Seite haben 5 Sterne. Was heißt das?",
+    "antworten": [
+     {
+      "text": "Wenig, die kann der Shop selbst schreiben",
+      "richtig": true,
+      "warum": "Such auf anderen Seiten."
+     },
+     {
+      "text": "Der Shop ist sicher",
+      "warum": "Die Sterne kann er selbst vergeben. Such auf anderen Seiten."
+     },
+     {
+      "text": "Ich muss schnell sein",
+      "warum": "Gerade nicht. Such auf anderen Seiten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Die Jacke passt nicht. Online bestellt, vor 5 Tagen angekommen. Was geht?",
+   "antworten": [
+    {
+     "text": "Widerrufen, ohne Grund",
+     "richtig": true,
+     "warum": "Meistens hast du 14 Tage ab Erhalt."
+    },
+    {
+     "text": "Nichts, gekauft ist gekauft",
+     "warum": "Online meistens doch. Du hast 14 Tage ab Erhalt."
+    },
+    {
+     "text": "Nur mit ärztlichem Attest",
+     "warum": "Ein Grund ist nicht nötig. Du hast meistens 14 Tage."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Bedenkzeit",
+    "satz": "Einen Online-Kauf kannst du meistens innerhalb von ___ Tagen widerrufen.",
+    "woerter": [
+     "14",
+     "3",
+     "100"
+    ],
+    "richtig": "14",
+    "warum": "Ausnahmen gibt es zum Beispiel bei Maßanfertigungen."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "rechnung",
+   "frage": "Was kostet dich der „Schnapper“ wirklich?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis",
+     "49 €"
+    ],
+    [
+     "Versand",
+     "9,90 €"
+    ],
+    [
+     "Zoll und Gebühr",
+     "17 €"
+    ]
+   ],
+   "ergebnis": 75.9,
+   "einheit": "€",
+   "formel": "49+9.9+17",
+   "tipp": "Alles zusammenzählen.",
+   "warum": "75,90 €. Bei Shops außerhalb der EU können solche Kosten dazukommen.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Handyhülle 12 €, Versand 5,90 €. Was zahlst du?",
+    "antworten": [
+     {
+      "text": "17,90 €",
+      "richtig": true,
+      "warum": "Versand gehört zum Preis dazu."
+     },
+     {
+      "text": "12 €",
+      "warum": "Da fehlt der Versand. Es sind 17,90 €."
+     },
+     {
+      "text": "6,10 €",
+      "warum": "Hier wurde abgezogen. Es sind 17,90 €."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "auswahl",
+   "frage": "Du kaufst ein Handy von privat. Was ist am klügsten?",
+   "antworten": [
+    {
+     "text": "Treffen, testen, dann zahlen",
+     "richtig": true,
+     "warum": "Und zwar an einem belebten Ort."
+    },
+    {
+     "text": "„Geld an Freunde senden“ vorab",
+     "warum": "Dabei fehlt meistens der Käuferschutz. Besser treffen und testen."
+    },
+    {
+     "text": "Ausweisfoto schicken",
+     "warum": "Damit kann jemand Unfug treiben. Besser treffen und testen."
+    }
+   ],
+   "nochmal": {
+    "id": "w1b",
+    "art": "luecke",
+    "frage": "Von privat",
+    "satz": "Beim Kauf von einer Privatperson gibt es kein ___.",
+    "woerter": [
+     "Widerrufsrecht",
+     "Handy",
+     "Treffen"
+    ],
+    "richtig": "Widerrufsrecht",
+    "warum": "Darum genau ansehen, bevor du zahlst."
+   }
+  },
+  {
+   "id": "w2",
+   "art": "sortieren",
+   "frage": "Der Shop liefert nicht. Was tust du?",
+   "reihenfolge": [
+    "Shop anschreiben und Frist setzen",
+    "Bank oder Zahlungsdienst informieren",
+    "Beweise sichern",
+    "Anzeige erstatten"
+   ],
+   "warum": "Je schneller du dich bei der Bank meldest, desto besser.",
+   "nochmal": {
+    "id": "w2b",
+    "art": "auswahl",
+    "frage": "Du hast an einen Fake-Shop überwiesen. Wen rufst du sofort an?",
+    "antworten": [
+     {
+      "text": "Meine Bank",
+      "richtig": true,
+      "warum": "Manchmal lässt sich die Überweisung noch stoppen."
+     },
+     {
+      "text": "Den Shop",
+      "warum": "Da geht niemand ran. Ruf sofort deine Bank an."
+     },
+     {
+      "text": "Niemanden",
+      "warum": "Doch, sofort deine Bank. Manchmal klappt es noch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w3",
+   "art": "auswahl",
+   "frage": "SMS: „Ihr Paket wartet, zahlen Sie 1,99 € Zoll.“ Was ist das wahrscheinlich?",
+   "antworten": [
+    {
+     "text": "Ein Trick, um an meine Daten zu kommen",
+     "richtig": true,
+     "warum": "Öffne die App des Paketdienstes selbst und schau dort nach."
+    },
+    {
+     "text": "Ein nettes Angebot",
+     "warum": "Eher ein Trick. Schau in der echten App nach."
+    },
+    {
+     "text": "Mein Geburtstagsgeschenk",
+     "warum": "Schön wär's. Schau in der echten App nach."
+    }
+   ],
+   "nochmal": {
+    "id": "w3b",
+    "art": "luecke",
+    "frage": "Klick nicht",
+    "satz": "Statt auf den Link in der SMS zu tippen, öffnest du die ___ selbst.",
+    "woerter": [
+     "App",
+     "Tür",
+     "Dose"
+    ],
+    "richtig": "App",
+    "warum": "So landest du sicher auf der echten Seite."
+   }
+  },
+  {
+   "id": "w4",
+   "art": "zuordnen",
+   "frage": "Darfst du zurückgeben?",
+   "paare": [
+    [
+     "T-Shirt aus dem Online-Shop",
+     "Meistens ja, 14 Tage"
+    ],
+    [
+     "Shirt mit deinem Namen bedruckt",
+     "Meistens nein"
+    ],
+    [
+     "Shirt aus dem Laden",
+     "Nur, wenn der Laden es anbietet"
+    ]
+   ],
+   "warum": "Bei kaputter Ware hast du überall eigene Rechte. Das heißt Gewährleistung.",
+   "nochmal": {
+    "id": "w4b",
+    "art": "auswahl",
+    "frage": "Die Kopfhörer sind nach drei Monaten von allein kaputt. Wer ist zuerst zuständig?",
+    "antworten": [
+     {
+      "text": "Der Shop, bei dem ich gekauft habe",
+      "richtig": true,
+      "warum": "Das heißt Gewährleistung und gilt bei neuer Ware zwei Jahre."
+     },
+     {
+      "text": "Niemand",
+      "warum": "Doch, der Shop. Die Gewährleistung gilt bei neuer Ware zwei Jahre."
+     },
+     {
+      "text": "Meine Eltern",
+      "warum": "Die trösten höchstens. Zuständig ist der Shop."
+     }
+    ]
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "auswahl",
+   "frage": "Was ist der Unterschied zwischen Garantie und Gewährleistung?",
+   "antworten": [
+    {
+     "text": "Gewährleistung ist Gesetz, Garantie freiwillig",
+     "richtig": true,
+     "warum": "Garantie gibt oft der Hersteller, zu seinen eigenen Regeln."
+    },
+    {
+     "text": "Beides ist dasselbe",
+     "warum": "Nein. Gewährleistung ist Gesetz, Garantie freiwillig."
+    },
+    {
+     "text": "Garantie ist Gesetz",
+     "warum": "Andersrum. Garantie ist freiwillig."
+    }
+   ],
+   "nochmal": {
+    "id": "p1b",
+    "art": "luecke",
+    "frage": "Gesetz oder Zugabe?",
+    "satz": "Die ___ steht im Gesetz, die Garantie ist freiwillig.",
+    "woerter": [
+     "Gewährleistung",
+     "Verpackung",
+     "Werbung"
+    ],
+    "richtig": "Gewährleistung",
+    "warum": "„Leider keine Garantie mehr“ heißt also nicht, dass du keine Rechte hast."
+   }
+  },
+  {
+   "id": "p2",
+   "art": "rechnung",
+   "frage": "Drei Raten statt sofort zahlen: Was kostet dich das extra?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Preis",
+     "120 €"
+    ],
+    [
+     "Raten",
+     "3 mal 43 €"
+    ]
+   ],
+   "ergebnis": 9,
+   "einheit": "€",
+   "formel": "3*43-120",
+   "tipp": "Erst alle Raten zusammenrechnen.",
+   "warum": "3 mal 43 € sind 129 €. Du zahlst 9 € mehr für dieselben Schuhe.",
+   "nochmal": {
+    "id": "p2b",
+    "art": "auswahl",
+    "frage": "Sofort 200 € oder 6 Raten zu 36 €. Was ist teurer?",
+    "antworten": [
+     {
+      "text": "Die Raten, um 16 €",
+      "richtig": true,
+      "warum": "6 mal 36 € sind 216 €."
+     },
+     {
+      "text": "Sofort zahlen",
+      "warum": "6 mal 36 € sind 216 €. Die Raten kosten mehr."
+     },
+     {
+      "text": "Beides gleich",
+      "warum": "216 € gegen 200 €. Die Raten kosten mehr."
+     }
+    ]
+   }
+  }
+ ],
+ "mission": "Prüfe den nächsten Online-Shop, den du nicht kennst: Impressum, Zahlungsarten, Bewertungen."
+}

@@ -1,0 +1,541 @@
+{
+ "id": "steuererklaerung",
+ "titel": "Geld zurück vom Finanzamt",
+ "minuten": 4,
+ "stand": "2026-12-26",
+ "werte": [
+  "anp",
+  "steuerfrist",
+  "gfb"
+ ],
+ "gelernt": [
+  "Hast du Lohnsteuer gezahlt, kann sich eine Steuererklärung lohnen.",
+  "Freiwillig hast du dafür vier Jahre Zeit.",
+  "Kosten für den Job zählen erst richtig, wenn sie über der Pauschale liegen."
+ ],
+ "begriffe": [
+  {
+   "name": "Steuererklärung",
+   "text": "Deine Abrechnung mit dem Finanzamt: Was hast du verdient, was hattest du an Kosten?"
+  },
+  {
+   "name": "Werbungskosten",
+   "text": "Ausgaben für deinen Job, zum Beispiel Fahrten oder Fachbücher."
+  },
+  {
+   "name": "ELSTER",
+   "text": "Das kostenlose Online-Portal der Finanzämter."
+  }
+ ],
+ "einstieg": [
+  {
+   "titel": "Du hast im August angefangen zu arbeiten.",
+   "text": "Gute Stelle, gutes Gehalt. Und jeden Monat ging Lohnsteuer weg.",
+   "figur": "froh"
+  },
+  {
+   "titel": "Das Finanzamt rechnete, als wäre es immer so.",
+   "text": "Dabei hast du nur fünf Monate verdient. Vielleicht war das zu viel Steuer.",
+   "figur": "frech",
+   "bild": {
+    "art": "liste",
+    "zeilen": [
+     [
+      "Steuer gerechnet für",
+      "12 Monate"
+     ],
+     [
+      "Wirklich verdient",
+      "5 Monate"
+     ]
+    ],
+    "hell": [
+     "Wirklich verdient"
+    ]
+   }
+  }
+ ],
+ "erklaerung": [
+  {
+   "titel": "Steuern gelten fürs ganze Jahr.",
+   "text": "Der Betrieb zieht jeden Monat ab, was ungefähr passt. Genau abgerechnet wird erst mit der Steuererklärung.",
+   "figur": "neutral",
+   "bild": {
+    "art": "kette",
+    "teile": [
+     "Monatlich geschätzt",
+     "Am Jahresende gerechnet",
+     "Zu viel? Zurück"
+    ]
+   }
+  },
+  {
+   "titel": "Jobkosten senken die Steuer.",
+   "text": "Fahrten, Arbeitskleidung, Fachbücher. Eine Pauschale von 1.230 € zieht das Finanzamt immer ab, auch ohne Belege.",
+   "figur": "neutral",
+   "bild": {
+    "art": "zahl",
+    "wert": "1.230 €",
+    "text": "Pauschale pro Jahr, Stand Dezember 2026",
+    "farbe": "gruen"
+   }
+  },
+  {
+   "titel": "Du hast Zeit.",
+   "text": "Musst du keine Erklärung abgeben, kannst du es freiwillig tun. Dafür hast du vier Jahre.",
+   "figur": "froh",
+   "bild": {
+    "art": "zahl",
+    "wert": "4 Jahre",
+    "text": "Zeit für die freiwillige Erklärung",
+    "farbe": "blau"
+   }
+  },
+  {
+   "titel": "Es geht kostenlos.",
+   "text": "Mit ELSTER gibst du sie online ab. Viele Daten kennt das Finanzamt schon.",
+   "figur": "frech"
+  }
+ ],
+ "fragen": [
+  {
+   "id": "f1",
+   "art": "auswahl",
+   "frage": "Wann lohnt sich eine Steuererklärung oft?",
+   "antworten": [
+    {
+     "text": "Wenn ich nur einen Teil des Jahres gearbeitet und Lohnsteuer gezahlt habe",
+     "richtig": true,
+     "warum": "Dann wurde oft zu viel abgezogen."
+    },
+    {
+     "text": "Wenn ich nie Steuern gezahlt habe",
+     "warum": "Ohne gezahlte Steuer gibt es meistens nichts zurück."
+    },
+    {
+     "text": "Nur für Millionäre",
+     "warum": "Gerade beim Berufsstart kann es sich lohnen."
+    }
+   ],
+   "nochmal": {
+    "id": "f1b",
+    "art": "luecke",
+    "frage": "Ohne geht nichts",
+    "satz": "Zurückbekommen kannst du nur Steuer, die du vorher ___ hast.",
+    "woerter": [
+     "gezahlt",
+     "gegoogelt",
+     "geerbt"
+    ],
+    "richtig": "gezahlt",
+    "warum": "Schau auf der Abrechnung bei „Lohnsteuer“."
+   }
+  },
+  {
+   "id": "f2",
+   "art": "rechnung",
+   "frage": "Wie viel bekommst du in diesem Beispiel zurück?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Lohnsteuer gezahlt",
+     "640 €"
+    ],
+    [
+     "Wirklich fällig",
+     "− 215 €"
+    ]
+   ],
+   "ergebnis": 425,
+   "einheit": "€",
+   "formel": "640-215",
+   "tipp": "Gezahlt minus fällig.",
+   "warum": "640 € minus 215 € sind 425 €. So einfach ist die Idee dahinter.",
+   "nochmal": {
+    "id": "f2b",
+    "art": "auswahl",
+    "frage": "Gezahlt 300 €, fällig 300 €. Was gibt es zurück?",
+    "antworten": [
+     {
+      "text": "Nichts",
+      "richtig": true,
+      "warum": "Dann hat alles genau gepasst."
+     },
+     {
+      "text": "300 €",
+      "warum": "Die waren ja fällig. Es gibt nichts zurück."
+     },
+     {
+      "text": "600 €",
+      "warum": "Leider nein. Es gibt nichts zurück."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f3",
+   "art": "zuordnen",
+   "frage": "Zählt das als Kosten für den Job?",
+   "paare": [
+    [
+     "Fahrt zur Arbeit",
+     "Ja, als Weg"
+    ],
+    [
+     "Fachbuch für die Ausbildung",
+     "Ja, als Lernmittel"
+    ],
+    [
+     "Kinoabend",
+     "Nein, privat"
+    ]
+   ],
+   "warum": "Entscheidend ist, dass du es für den Beruf brauchst.",
+   "nochmal": {
+    "id": "f3b",
+    "art": "auswahl",
+    "frage": "Was sind Werbungskosten?",
+    "antworten": [
+     {
+      "text": "Ausgaben für meinen Job",
+      "richtig": true,
+      "warum": "Der Name ist alt und hat nichts mit Reklame zu tun."
+     },
+     {
+      "text": "Kosten für Plakate",
+      "warum": "Klingt so. Gemeint sind Ausgaben für deinen Job."
+     },
+     {
+      "text": "Geschenke",
+      "warum": "Nein. Gemeint sind Ausgaben für deinen Job."
+     }
+    ]
+   }
+  },
+  {
+   "id": "f4",
+   "art": "auswahl",
+   "frage": "Deine Jobkosten liegen bei 700 €. Was bringt es, sie einzeln einzutragen?",
+   "antworten": [
+    {
+     "text": "Nichts extra, die Pauschale ist höher",
+     "richtig": true,
+     "warum": "1.230 € werden sowieso abgezogen."
+    },
+    {
+     "text": "700 € zurück",
+     "warum": "Kosten senken nur das Einkommen, auf das Steuer fällt. Und die Pauschale ist hier höher."
+    },
+    {
+     "text": "Eine Strafe",
+     "warum": "Nein. Die Pauschale ist nur höher."
+    }
+   ],
+   "nochmal": {
+    "id": "f4b",
+    "art": "luecke",
+    "frage": "Mindestens das",
+    "satz": "Den Arbeitnehmer-Pauschbetrag bekommst du auch ohne ___.",
+    "woerter": [
+     "Belege",
+     "Job",
+     "Lohn"
+    ],
+    "richtig": "Belege",
+    "warum": "Einzeln eintragen lohnt sich erst darüber."
+   }
+  },
+  {
+   "id": "f5",
+   "art": "auswahl",
+   "frage": "Du bist nicht verpflichtet und hast es drei Jahre vergessen. Was geht?",
+   "antworten": [
+    {
+     "text": "Ich kann sie noch freiwillig abgeben",
+     "richtig": true,
+     "warum": "Dafür gibt es vier Jahre Zeit."
+    },
+    {
+     "text": "Zu spät",
+     "warum": "Freiwillig hast du vier Jahre Zeit."
+    },
+    {
+     "text": "Ich muss Strafe zahlen",
+     "warum": "Nicht, wenn sie freiwillig ist."
+    }
+   ],
+   "nochmal": {
+    "id": "f5b",
+    "art": "luecke",
+    "frage": "Kein Stress",
+    "satz": "Für die freiwillige Steuererklärung hast du ___ Jahre Zeit.",
+    "woerter": [
+     "vier",
+     "zwei",
+     "zwanzig"
+    ],
+    "richtig": "vier",
+    "warum": "Danach ist das Geld wirklich weg."
+   }
+  },
+  {
+   "id": "f6",
+   "art": "sortieren",
+   "frage": "So läuft es ab.",
+   "reihenfolge": [
+    "Lohnsteuerbescheinigung holen",
+    "Bei ELSTER anmelden",
+    "Ausfüllen und abschicken",
+    "Bescheid prüfen"
+   ],
+   "warum": "Die Bescheinigung kommt meistens Anfang des neuen Jahres von deinem Betrieb.",
+   "nochmal": {
+    "id": "f6b",
+    "art": "auswahl",
+    "frage": "Welches Papier brauchst du zuerst?",
+    "antworten": [
+     {
+      "text": "Die Lohnsteuerbescheinigung",
+      "richtig": true,
+      "warum": "Darauf stehen Jahresgehalt und gezahlte Steuer."
+     },
+     {
+      "text": "Den Führerschein",
+      "warum": "Der hilft hier nicht. Du brauchst die Lohnsteuerbescheinigung."
+     },
+     {
+      "text": "Das Abizeugnis",
+      "warum": "Glückwunsch, aber du brauchst die Lohnsteuerbescheinigung."
+     }
+    ]
+   }
+  }
+ ],
+ "wiederholung": [
+  {
+   "id": "w1",
+   "art": "rechnung",
+   "frage": "Jobkosten über der Pauschale: Wie viel zählt extra?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Fahrten und Laptop",
+     "1.500 €"
+    ],
+    [
+     "Pauschale",
+     "− 1.230 €"
+    ]
+   ],
+   "ergebnis": 270,
+   "einheit": "€",
+   "formel": "1500-1230",
+   "tipp": "Zieh die Pauschale ab.",
+   "warum": "270 € senken zusätzlich dein zu versteuerndes Einkommen. Zurück kommt davon nur ein Teil.",
+   "nochmal": {
+    "id": "w1b",
+    "art": "auswahl",
+    "frage": "Kosten 1.400 €, Pauschale 1.230 €. Was zählt zusätzlich?",
+    "antworten": [
+     {
+      "text": "170 €",
+      "richtig": true,
+      "warum": "Nur der Teil über der Pauschale bringt mehr."
+     },
+     {
+      "text": "1.400 €",
+      "warum": "Die Pauschale steckt schon drin. Zusätzlich zählen 170 €."
+     },
+     {
+      "text": "2.630 €",
+      "warum": "Hier wurde addiert. Zusätzlich zählen 170 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "art": "auswahl",
+   "frage": "Jemand sagt: „Ich setze den Laptop ab, dann ist er gratis.“ Stimmt das?",
+   "antworten": [
+    {
+     "text": "Nein, ich spare nur einen Teil als Steuer",
+     "richtig": true,
+     "warum": "Absetzen heißt: Auf diesen Betrag fällt keine Steuer an."
+    },
+    {
+     "text": "Ja",
+     "warum": "Leider nein. Du sparst nur den Steueranteil."
+    },
+    {
+     "text": "Nur bei Apple",
+     "warum": "Die Marke ist egal. Du sparst nur den Steueranteil."
+    }
+   ],
+   "nochmal": {
+    "id": "w2b",
+    "art": "luecke",
+    "frage": "Absetzen",
+    "satz": "Wer etwas von der Steuer absetzt, spart nur einen ___ des Preises.",
+    "woerter": [
+     "Teil",
+     "Berg",
+     "Schein"
+    ],
+    "richtig": "Teil",
+    "warum": "Bei 25 % Steuersatz sind das von 100 € höchstens 25 €."
+   }
+  },
+  {
+   "id": "w3",
+   "art": "zuordnen",
+   "frage": "Wer ist wer?",
+   "paare": [
+    [
+     "ELSTER",
+     "Portal zum Abgeben"
+    ],
+    [
+     "Bescheid",
+     "Ergebnis vom Finanzamt"
+    ],
+    [
+     "Einspruch",
+     "Widerspruch, wenn etwas falsch ist"
+    ]
+   ],
+   "warum": "Für den Einspruch hast du nur einen Monat Zeit. Darum gleich prüfen.",
+   "nochmal": {
+    "id": "w3b",
+    "art": "auswahl",
+    "frage": "Der Bescheid weicht von deiner Rechnung ab. Was tust du?",
+    "antworten": [
+     {
+      "text": "Prüfen und notfalls Einspruch einlegen",
+      "richtig": true,
+      "warum": "Dafür hast du einen Monat Zeit."
+     },
+     {
+      "text": "Wegwerfen",
+      "warum": "Schau genau hin. Einspruch geht einen Monat lang."
+     },
+     {
+      "text": "Neu ausdrucken",
+      "warum": "Das ändert nichts. Prüf ihn und leg notfalls Einspruch ein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "w4",
+   "art": "auswahl",
+   "frage": "Dein Azubi-Gehalt lag unter dem Freibetrag, Lohnsteuer 0 €. Was bringt die Steuererklärung?",
+   "antworten": [
+    {
+     "text": "Meistens keine Rückzahlung",
+     "richtig": true,
+     "warum": "Es wurde ja nichts gezahlt. Ein Blick kann trotzdem helfen, etwa bei Kapitalerträgen."
+    },
+    {
+     "text": "Den ganzen Lohn zurück",
+     "warum": "Schön wär's. Ohne gezahlte Steuer gibt es meistens nichts."
+    },
+    {
+     "text": "Eine Strafe",
+     "warum": "Nein. Es gibt nur meistens nichts zurück."
+    }
+   ],
+   "nochmal": {
+    "id": "w4b",
+    "art": "luecke",
+    "frage": "Null bleibt null",
+    "satz": "Wo keine Lohnsteuer abging, gibt es meistens ___ zurück.",
+    "woerter": [
+     "nichts",
+     "alles",
+     "Zinsen"
+    ],
+    "richtig": "nichts",
+    "warum": "Sozialabgaben bekommst du über die Steuererklärung normalerweise nicht wieder."
+   }
+  }
+ ],
+ "profi": [
+  {
+   "id": "p1",
+   "art": "rechnung",
+   "frage": "Ungefähre Ersparnis: Was bringen 400 € Extrakosten?",
+   "beispiel": true,
+   "zeilen": [
+    [
+     "Zählt zusätzlich",
+     "400 €"
+    ],
+    [
+     "Steuersatz auf den letzten Euro",
+     "25 %"
+    ]
+   ],
+   "ergebnis": 100,
+   "einheit": "€",
+   "formel": "400*0.25",
+   "tipp": "Ein Viertel von 400 €.",
+   "warum": "Rund 100 €. Der Rest bleibt deine Ausgabe.",
+   "nochmal": {
+    "id": "p1b",
+    "art": "auswahl",
+    "frage": "1.000 € Extrakosten, 30 % Steuersatz auf den letzten Euro. Ersparnis?",
+    "antworten": [
+     {
+      "text": "300 €",
+      "richtig": true,
+      "warum": "30 % von 1.000 €."
+     },
+     {
+      "text": "1.000 €",
+      "warum": "Du bekommst nicht alles zurück. Es sind 300 €."
+     },
+     {
+      "text": "30 €",
+      "warum": "Da fehlt eine Null. Es sind 300 €."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "art": "auswahl",
+   "frage": "Warum kann eine freiwillige Erklärung trotzdem zu einer Nachzahlung führen?",
+   "antworten": [
+    {
+     "text": "Weil am Ende das ganze Jahr genau gerechnet wird",
+     "richtig": true,
+     "warum": "Bei freiwilliger Abgabe kannst du den Antrag oft noch zurücknehmen. Lass dich im Zweifel beraten."
+    },
+    {
+     "text": "Weil das Finanzamt Zinsen auf Kaffee nimmt",
+     "warum": "Nein. Es wird nur alles genau gerechnet."
+    },
+    {
+     "text": "Das ist unmöglich",
+     "warum": "Doch, etwa bei weiteren Einkünften. Es wird alles genau gerechnet."
+    }
+   ],
+   "nochmal": {
+    "id": "p2b",
+    "art": "luecke",
+    "frage": "Genau gerechnet",
+    "satz": "Mit der Steuererklärung wird dein ganzes ___ abgerechnet.",
+    "woerter": [
+     "Jahr",
+     "Leben",
+     "Sparschwein"
+    ],
+    "richtig": "Jahr",
+    "warum": "Darum zählen auch Nebenjobs und andere Einnahmen."
+   }
+  }
+ ],
+ "beispiel": "Beispiel: ausgedachte Beträge. Wie viel du zurückbekommst, hängt von deinem Fall ab.",
+ "mission": "Such deine letzte Lohnsteuerbescheinigung und schau, wie viel Lohnsteuer du gezahlt hast."
+}

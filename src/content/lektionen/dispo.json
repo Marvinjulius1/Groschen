@@ -6,7 +6,7 @@
  "werte": [],
  "gelernt": [
   "Der Dispo ist bequem, schnell und meistens teuer.",
-  "\"Später bezahlen\" bleibt eine Schuld, auch ohne Zinsen.",
+  "„Später bezahlen“ bleibt eine Schuld, auch ohne Zinsen.",
   "Aus dem Minus kommst du mit Plan, nicht mit Schuldgefühl."
  ],
  "begriffe": [
@@ -75,7 +75,7 @@
    }
   },
   {
-   "titel": "\"Bezahl in 30 Tagen\" ist auch Minus.",
+   "titel": "„Bezahl in 30 Tagen“ ist auch Minus.",
    "text": "Es steht nur nicht auf dem Konto. Drei solche Käufe, und du verlierst leicht den Überblick.",
    "figur": "frech",
    "bild": {
@@ -195,7 +195,7 @@
   {
    "id": "f3",
    "art": "auswahl",
-   "frage": "\"In 30 Tagen bezahlen\". Was hast du nach dem Klick?",
+   "frage": "„In 30 Tagen bezahlen“. Was hast du nach dem Klick?",
    "antworten": [
     {
      "text": "Schulden, bis ich gezahlt habe",
@@ -425,7 +425,7 @@
   {
    "id": "w3",
    "art": "auswahl",
-   "frage": "Fünf Käufe mit \"später bezahlen\" in fünf Apps. Was ist das Problem?",
+   "frage": "Fünf Käufe mit „später bezahlen“ in fünf Apps. Was ist das Problem?",
    "antworten": [
     {
      "text": "Man verliert leicht den Überblick",
