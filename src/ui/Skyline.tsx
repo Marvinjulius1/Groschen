@@ -1,76 +1,96 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useWindowDimensions, View } from 'react-native';
+import Animated, { Extrapolation, interpolate, useAnimatedReaction, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
+import { Zeichnung } from '@/city/Bild';
+import { HOECHSTES, zeichneMitDach, zeichneRand } from '@/city/haus';
+import { ortVon } from '@/city/zeichnen';
 import { GEBAEUDE, VIERTEL } from '@/content';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
+import { Tipp } from './Bausteine';
 import { Figur } from './Figur';
 import { useThema } from './Thema';
-import { F, FARBE } from './theme';
+import { F, stil } from './theme';
 
-const HOCH = 116, MUENZE = 32, LUFT = 10, SPALT = 2.5;
-/** Höhe je Stufe. Die kleine Abweichung macht aus Balken eine Skyline, die Stufen bleiben klar getrennt. */
-const hoehe = (stufe: number, i: number) => [11, 42, 72, 102][stufe] + (stufe ? ((i * 7) % 5) * 3 : 0);
+const MUENZE = 40, WIESE = 22;
+/** Ausschnitt um ein Gebäude in Weltpunkten: halbe Breite und Platz unter dem Fuß. Fahnen ragen übers Dach, deshalb oben Luft. */
+const HALB = 72, UNTEN = 8, OBEN = 40;
 export const STUFENWORT = ['Noch nicht gebaut', 'Lektion geschafft', 'Wiederholung geschafft', 'Ganz ausgebaut'];
+const viertelVon = (i: number) => VIERTEL.indexOf(GEBAEUDE[i].viertel);
 
-/** Alle Gebäude als Skyline. Mit dem Finger darüberwischen: Groschen springt von Dach zu Dach. */
-export function Skyline({ stufen, wahl, onWahl }: { stufen: Record<string, number>; wahl?: number; onWahl: (i?: number) => void }) {
-  useThema();
-  const [breite, setBreite] = useState(0), g = useGefuehl(), ruhig = useRuhig();
-  const griff = useRef<{ links: number; vorher?: number; bewegt: boolean }>({ links: 0, bewegt: false });
-  const orte = useMemo(() => {
-    const b = Math.max(1, (breite - (VIERTEL.length - 1) * LUFT - (GEBAEUDE.length - VIERTEL.length) * SPALT) / GEBAEUDE.length);
-    return GEBAEUDE.map((h, i) => { const davor = VIERTEL.indexOf(h.viertel); return { x: i * b + (i - davor) * SPALT + davor * LUFT, b }; });
-  }, [breite]);
+/**
+ * Die eigenen Gebäude als Straße zum Durchscrollen, dieselben Zeichnungen wie in der Stadt.
+ * In der Mitte steht Groschen und hüpft beim Scrollen von Dach zu Dach. wahl: Nummer des Gebäudes in der Mitte, undefined solange noch niemand gescrollt hat.
+ */
+export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
+  const dunkel = useThema(), { width } = useWindowDimensions(), g = useGefuehl(), ruhig = useRuhig();
+  const m = Math.min(1.5, width / 250), zelle = Math.round(76 * m), rand = (width - zelle) / 2, haus = HOECHSTES * m, hoch = Math.round(haus + WIESE + MUENZE);
   const stufe = (i: number) => stufen[GEBAEUDE[i].id] ?? 0;
-  const letztes = GEBAEUDE.reduce((n, _, i) => (stufe(i) > 0 ? i : n), 0), steht = wahl ?? letztes;
-  const nimm = (pageX: number) => {
-    const x = pageX - griff.current.links;
-    let n = 0;
-    orte.forEach((o, i) => { if (Math.abs(o.x + o.b / 2 - x) < Math.abs(orte[n].x + o.b / 2 - x)) n = i; });
-    if (n !== wahl) { onWahl(n); g.tipp(); }
-    return n;
-  };
-  const schritt = (d: number) => onWahl(Math.min(GEBAEUDE.length - 1, Math.max(0, wahl === undefined ? letztes : wahl + d)));
+  // Los geht es beim Gebäude, das am weitesten hinten schon steht.
+  const [start] = useState(() => GEBAEUDE.reduce((n, _, i) => (stufe(i) > 0 ? i : n), 0));
+  const mitte = wahl ?? start;
+  const rolle = useAnimatedRef<Animated.ScrollView>(), x = useSharedValue(start * zelle), bereit = useRef(false);
+  const beimScrollen = useAnimatedScrollHandler((e) => { x.set(e.contentOffset.x); });
+  const hin = (i: number, sanft = !ruhig) => rolle.current?.scrollTo({ x: i * zelle, animated: sanft });
 
-  const zielX = orte[steht].x + orte[steht].b / 2 - MUENZE / 2, zielY = hoehe(stufe(steht), steht) - 1;
-  const x = useSharedValue(0), y = useSharedValue(0), da = useRef(false);
-  useEffect(() => {
-    if (!breite) return;
-    if (ruhig || !da.current) { x.set(zielX); y.set(zielY); da.current = true; return; }
-    x.set(withSpring(zielX, { damping: 20, stiffness: 320, mass: 1 }));
-    y.set(withSpring(zielY, { damping: 13, stiffness: 300, mass: 1 }));
-  }, [zielX, zielY, breite, ruhig, x, y]);
-  const muenze = useAnimatedStyle(() => ({ transform: [{ translateX: x.get() }, { translateY: -y.get() }] }));
+  // Nur die Häuser in der Nähe werden sofort gezeichnet, der Rest gleich danach. So geht die Seite ohne Ruckeln auf.
+  const [weite, setWeite] = useState(3);
+  useEffect(() => { if (weite >= GEBAEUDE.length) return; const t = setTimeout(() => setWeite(weite + 4), weite === 3 ? 500 : 60); return () => clearTimeout(t); }, [weite]);
 
-  const name = GEBAEUDE[steht];
+  const jetzt = useRef(start);
+  const neueMitte = useCallback((i: number) => {
+    if (!bereit.current || i === jetzt.current) return;
+    jetzt.current = i; g.tipp(); onWahl(i);
+  }, [g, onWahl]);
+  const letztes = GEBAEUDE.length - 1;
+  useAnimatedReaction(() => Math.min(letztes, Math.max(0, Math.round(x.get() / zelle))), (n, vorher) => { if (vorher !== null && n !== vorher) scheduleOnRN(neueMitte, n); }, [zelle, neueMitte]);
+  useEffect(() => { const t = setTimeout(() => { hin(start, false); setTimeout(() => { bereit.current = true; }, 80); }, 0); return () => clearTimeout(t); }, [zelle]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const daecher = useMemo(() => GEBAEUDE.map((h) => { const s = stufen[h.id] ?? 0, o = ortVon(viertelVon(GEBAEUDE.indexOf(h)), h, s); return (o.fuss - o.y + o.hoehe + (s >= 3 ? 8 : 0)) * m; }), [stufen, m]);
+  const muenze = useAnimatedStyle(() => {
+    const p = Math.min(letztes, Math.max(0, x.get() / zelle)), i = Math.floor(p), t = p - i;
+    const y = daecher[i] + (daecher[Math.min(letztes, i + 1)] - daecher[i]) * t;
+    return { transform: [{ translateY: -y - (ruhig ? 0 : Math.sin(Math.PI * t) * 24) }, { rotate: `${ruhig ? 0 : Math.sin(2 * Math.PI * t) * 14}deg` }] };
+  });
   return (
-    <View accessible accessibilityRole="adjustable" accessibilityLabel="Deine Gebäude" accessibilityHint="Nach oben oder unten wischen, um ein Gebäude zu wählen"
-      accessibilityValue={{ text: wahl === undefined ? 'Keins gewählt' : `${name.name}, ${STUFENWORT[stufe(steht)]}` }}
-      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => schritt(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
-      onLayout={(e) => setBreite(e.nativeEvent.layout.width)}
-      onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true}
-      // Hoch und runter gehört der Seite, nur seitlich wird gewählt.
-      onResponderTerminationRequest={() => true} {...{ onShouldBlockNativeResponder: () => false }}
-      onResponderGrant={(e) => { griff.current = { links: e.nativeEvent.pageX - e.nativeEvent.locationX, vorher: wahl, bewegt: false }; nimm(e.nativeEvent.pageX); }}
-      onResponderMove={(e) => { if (nimm(e.nativeEvent.pageX) !== griff.current.vorher) griff.current.bewegt = true; }}
-      onResponderRelease={(e) => { if (nimm(e.nativeEvent.pageX) === griff.current.vorher && !griff.current.bewegt) onWahl(undefined); }}
-      style={{ height: HOCH + MUENZE + 4, justifyContent: 'flex-end' }}>
-      {breite > 0 && <View pointerEvents="none" style={{ height: HOCH }}>
-        {VIERTEL.map((v, k) => <Block key={v.id} k={k} ruhig={ruhig}>
-          {GEBAEUDE.map((h, i) => (h.viertel.id !== v.id ? null : (
-            <View key={h.id} style={{ position: 'absolute', bottom: 0, left: orte[i].x, width: orte[i].b, height: hoehe(stufe(i), i), borderTopLeftRadius: orte[i].b / 2, borderTopRightRadius: orte[i].b / 2, borderBottomLeftRadius: 2, borderBottomRightRadius: 2,
-              backgroundColor: stufe(i) ? FARBE[h.farbe] : wahl === i ? F.rand : F.matt, opacity: wahl === undefined || wahl === i ? 1 : 0.3 }} />
-          )))}
-        </Block>)}
-      </View>}
-      {breite > 0 && <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, bottom: 0 }, muenze]}><Figur groesse={MUENZE} mimik={wahl === undefined ? 'neutral' : stufe(steht) ? 'froh' : 'denkt'} schatten={false} /></Animated.View>}
+    <View>
+      <View style={{ width, height: hoch }}>
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: WIESE + 18 * m, backgroundColor: F.gruenHell }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 9, backgroundColor: F.linie }} />
+        <Animated.ScrollView ref={rolle} horizontal showsHorizontalScrollIndicator={false} onScroll={beimScrollen} scrollEventThrottle={16} snapToInterval={zelle} decelerationRate="fast"
+          contentOffset={{ x: start * zelle, y: 0 }} contentContainerStyle={{ paddingHorizontal: rand }} style={{ width, height: hoch }}>
+          {GEBAEUDE.map((h, i) => (
+            <Haus key={h.id} i={i} stufe={stufe(i)} deko={deko} da={Math.abs(i - start) <= weite} x={x} zelle={zelle} m={m} hoch={hoch} dunkel={dunkel}
+              onPress={() => { if (i === mitte) { if (wahl === undefined) onWahl(i); else onOeffnen(i); } else hin(i); }} />
+          ))}
+        </Animated.ScrollView>
+        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (width - MUENZE) / 2, bottom: WIESE - 5 }, muenze]}><Figur groesse={MUENZE} mimik={stufe(mitte) ? 'froh' : 'denkt'} schatten={false} /></Animated.View>
+      </View>
+      <View style={st.viertel}>
+        {VIERTEL.map((v, k) => {
+          const steht = v.gebaeude.filter((x) => (stufen[x.id] ?? 0) > 0).length, hier = viertelVon(mitte) === k;
+          return (
+            <View key={v.id} style={{ flex: 1 }}><Tipp onPress={() => hin(GEBAEUDE.indexOf(GEBAEUDE.find((x) => x.viertel === v)!))} state={{ selected: hier }} label={`Zu ${v.name}, ${steht} von ${v.gebaeude.length} Gebäuden stehen`} style={{ height: 44, justifyContent: 'center' }}>
+              <View style={{ height: hier ? 12 : 7, borderRadius: 6, backgroundColor: hier ? F.matt : F.linie, overflow: 'hidden' }}><View style={{ height: 12, width: `${(steht / v.gebaeude.length) * 100}%`, backgroundColor: F.gruen }} /></View>
+            </Tipp></View>
+          );
+        })}
+      </View>
     </View>
   );
 }
-/** Ein Viertel wächst beim Öffnen kurz aus dem Boden, eins nach dem anderen. */
-function Block({ k, ruhig, children }: { k: number; ruhig: boolean; children: React.ReactNode }) {
-  const auf = useSharedValue(ruhig ? 1 : 0);
-  useEffect(() => { auf.set(ruhig ? 1 : withDelay(120 + k * 45, withTiming(1, { duration: 420, easing: Easing.out(Easing.back(1.4)) }))); }, [auf, k, ruhig]);
-  const stil = useAnimatedStyle(() => ({ transform: [{ scaleY: auf.get() }] }));
-  return <Animated.View style={[{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, transformOrigin: 'bottom' }, stil]}>{children}</Animated.View>;
-}
+/** Je näher an der Mitte, desto größer. Im dunklen Aussehen brennt in gebauten Häusern Licht. */
+const Haus = memo(function Haus({ i, stufe, deko, da, x, zelle, m, hoch, dunkel, onPress }: { i: number; stufe: number; deko: string[]; da: boolean; x: SharedValue<number>; zelle: number; m: number; hoch: number; dunkel: boolean; onPress: () => void }) {
+  const h = GEBAEUDE[i], k = viertelVon(i), o = ortVon(k, h, stufe), amEnde = GEBAEUDE[i + 1]?.viertel !== h.viertel;
+  const flaechen = useMemo(() => (da ? [...zeichneMitDach(k, h, stufe, deko), ...(i % 2 || amEnde ? zeichneRand(k, h, amEnde ? 'laterne' : 'baum') : [])] : []), [da, k, h, i, stufe, deko, amEnde]);
+  const hoehe = HOECHSTES + OBEN + UNTEN, box = useMemo(() => [o.x - HALB, o.fuss + UNTEN - hoehe, 2 * HALB, hoehe] as const, [o.x, o.fuss, hoehe]);
+  const nah = useAnimatedStyle(() => { const d = Math.abs(x.get() / zelle - i); return { transform: [{ scale: interpolate(d, [0, 1], [1, 0.8], Extrapolation.CLAMP) }] }; });
+  return (
+    <Tipp onPress={onPress} label={`${h.name}, ${STUFENWORT[stufe]}`} style={{ width: zelle, height: hoch }}>
+      <Animated.View style={[{ position: 'absolute', left: zelle / 2 - HALB * m, bottom: WIESE - UNTEN * m, width: 2 * HALB * m, height: hoehe * m, transformOrigin: 'bottom' }, nah]}>
+        {da && <Zeichnung flaechen={flaechen} nacht={dunkel} box={box} />}
+      </Animated.View>
+    </Tipp>
+  );
+});
+const st = stil(() => ({ viertel: { flexDirection: 'row', gap: 6, paddingHorizontal: 22, marginTop: 6 } }));

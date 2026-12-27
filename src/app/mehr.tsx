@@ -23,6 +23,7 @@ export default function Mehr() {
   const steht = GEBAEUDE.filter((g) => (stand.stufen[g.id] ?? 0) > 0).length, leute = einwohner(stand), kann = steht > 0;
   const haus = wahl === undefined ? undefined : GEBAEUDE[wahl], stufe = haus ? stand.stufen[haus.id] ?? 0 : 0;
   const gross = haus ? haus.name : `${tausend(leute)} ${leute === 1 ? 'Mensch' : 'Leute'}`, platz = Math.min(width, BREITE) - 44;
+  const zuHaus = (i: number) => { const g = GEBAEUDE[i]; router.dismissTo({ pathname: '/stadt', params: { viertel: g.viertel.id, haus: g.id } }); };
   const wackelt = stand.wackler.length, erledigt = stand.missionen.length;
   const schnell: { titel: string; label: string; zeichen: Zeichenname; farbe: string; ziel: Href; aus?: boolean; marke?: number }[] = [
     { titel: 'Üben', label: !kann ? 'Bunt gemischt üben, geht nach deiner ersten Lektion' : wackelt ? `Bunt gemischt üben, ${wackelt} ${wackelt === 1 ? 'Frage wackelt' : 'Fragen wackeln'} noch` : 'Bunt gemischt üben', zeichen: 'mischen', farbe: F.gruen, ziel: '/lektion/mix', aus: !kann, marke: wackelt },
@@ -43,11 +44,11 @@ export default function Mehr() {
           <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: passend(gross, platz, 50, 24), lineHeight: 60, letterSpacing: -1.4 }]}>{gross}</Text>
           <Text numberOfLines={1} style={[T.fett, { color: haus ? (stufe ? F.gruenText : F.grau) : kann ? F.gruenText : F.grau }]}>{haus ? STUFENWORT[stufe] : kann ? `${steht} von ${GEBAEUDE.length} Gebäuden ${steht === 1 ? 'steht' : 'stehen'}` : 'Bau dein erstes Haus.'}</Text>
         </View>
-        <Skyline stufen={stand.stufen} wahl={wahl} onWahl={setWahl} />
+        <View style={{ marginHorizontal: -(width - platz) / 2 }}><Skyline stufen={stand.stufen} deko={stand.deko} wahl={wahl} onWahl={setWahl} onOeffnen={zuHaus} /></View>
         <View style={st.unter}>
-          {haus ? <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { viertel: haus.viertel.id, haus: haus.id } })} label={`${haus.name} in der Stadt ansehen`} style={st.pille}>
+          {haus ? <Tipp onPress={() => zuHaus(wahl!)} label={`${haus.name} in der Stadt ansehen`} style={st.pille}>
             <Text numberOfLines={1} style={[T.fett, { fontSize: 16, color: F.weiss, flexShrink: 1 }]}>{haus.thema}</Text><Zeichen name="weiter" groesse={18} farbe={F.weiss} />
-          </Tipp> : <Text style={T.klein}>Wisch über die Häuser.</Text>}
+          </Tipp> : <Text style={T.klein}>Wisch durch deine Straße.</Text>}
         </View>
         <View style={st.schnell}>
           {schnell.map((s) => (
@@ -75,7 +76,7 @@ export default function Mehr() {
 const st = stil((F) => ({
   leiste: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, flexDirection: 'row', alignItems: 'center', gap: 8 },
   geld: { minHeight: 44, borderRadius: 22, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: F.feld },
-  unter: { minHeight: 62, justifyContent: 'center', alignItems: 'flex-start' },
+  unter: { minHeight: 56, justifyContent: 'center', alignItems: 'flex-start' },
   pille: { minHeight: 44, maxWidth: '100%', borderRadius: 22, paddingLeft: 18, paddingRight: 13, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: F.tinte },
   schnell: { flexDirection: 'row', marginTop: 8, marginBottom: 6 },
   marke: { position: 'absolute', top: -3, right: -6, minWidth: 25, height: 25, borderRadius: 13, paddingHorizontal: 6, borderWidth: 2.5, borderColor: F.weiss, backgroundColor: F.tinte, alignItems: 'center', justifyContent: 'center' },

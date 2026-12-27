@@ -8,11 +8,12 @@ import type { Stand } from '@/state/stand';
 import { BewegteFigur } from '@/ui/Figur';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
+import { zeichneMitDach } from './haus';
 import { Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt } from './Verkehr';
-import { BAHNHOF, DREHT, GROSS, mitte, ortVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, DREHT, GROSS, mitte, ortVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
@@ -40,7 +41,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
     const e: { hinten: Flaeche[]; ziel: Flaeche[]; vorn: Flaeche[] } = { hinten: [], ziel: [], vorn: [] }, da = DEKO.filter((d) => d.viertel === v.id && deko.includes(d.id));
     let ebene = e.hinten;
     for (const g of vonHintenNachVorn(v.gebaeude)) {
-      const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => [...zeichneGebaeude(k, g, s), ...(s > 0 ? da.filter((d) => d.haus === g.id).flatMap((d) => zeichneDach(k, g, s, d.art, d.farbe)) : [])];
+      const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => zeichneMitDach(k, g, s, deko);
       if (g.id === neu?.id) { if (neu.alt > 0) e.hinten.push(...zeichne(neu.alt)); e.ziel.push(...zeichne(stufe)); ebene = e.vorn; }
       else ebene.push(...zeichne(stufe));
     }
