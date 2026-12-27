@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { describe } from 'node:test';
-import { DEKO, LEKTIONEN, MYTHEN, VIERTEL } from '@/content';
+import { DEKO, EREIGNISSE, LEKTIONEN, MYTHEN, VIERTEL } from '@/content';
 import { START, weiter } from '@/state/regeln';
 import { AVATAR, anmelden, befreunden, ereignis, lerne, person, ruf, sql } from './hilfe.mjs';
 
@@ -49,11 +49,19 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const z = await ruf(p, 'abgleichen', { ereignisse: alle.filter((e) => r.spaeter.includes(e.id)) });
     assert.equal(z.spaeter.length, 0); assert.equal(Object.values(z.stand.stufen).filter((s) => s === 3).length, LEKTIONEN.length); assert.ok(z.stand.erfolge.ganz);
   });
-  test('Deko kostet Groschen und gibt es nur einmal', async () => {
-    const p = await person(), d = DEKO.find((x) => !x.pro && x.preis <= 40);
-    await lerne(p, 'konto');
-    const { stand } = await ruf(p, 'abgleichen', { ereignisse: [ereignis('deko', { ref: d.id }), ereignis('deko', { ref: d.id })] });
-    assert.deepEqual([stand.deko, stand.groschen], [[d.id], 40 - d.preis]);
+  test('Deko kostet Groschen, gibt es nur einmal und erst im fertigen Viertel', async () => {
+    const p = await person(), d = DEKO.find((x) => !x.pro && x.viertel === 'taschengeld' && x.preis <= 40), [erste, ...rest] = VIERTEL[0].gebaeude.map((g) => g.lektion), kauf = () => ereignis('deko', { ref: d.id });
+    await lerne(p, erste);
+    assert.deepEqual((await ruf(p, 'abgleichen', { ereignisse: [kauf()] })).stand.deko, []);
+    for (const l of rest) await lerne(p, l);
+    const { stand } = await ruf(p, 'abgleichen', { ereignisse: [kauf(), kauf()] });
+    assert.deepEqual([stand.deko, stand.groschen], [[d.id], 240 - d.preis]);
+  });
+  test('Schritte zählen höchstens je geschaffter Lektion, Ereignisse nur einmal', async () => {
+    const p = await person(); await lerne(p, 'konto');
+    const e = () => ereignis('ereignis', { ref: EREIGNISSE[0].id });
+    const { stand } = await ruf(p, 'abgleichen', { ereignisse: [ereignis('schritte', { n: 150 }), ereignis('schritte', { n: 1 }), e(), e(), ereignis('ereignis', { ref: 'quatsch' })] });
+    assert.deepEqual([stand.groschen, stand.schritte, stand.ereignisse], [40 + 15 + 5, 1, [EREIGNISSE[0].id]]);
   });
   test('App und Server rechnen gleich', async () => {
     const p = await person(), zufall = (() => { let x = 7; return (n) => (x = (x * 48271) % 2147483647) % n; })();
@@ -65,7 +73,8 @@ describe('Abgleich', { concurrency: 6 }, () => {
       s = weiter(s, { t: 'geschafft', lektion: g.lektion, modus }); ereignisse.push(ereignis('geschafft', { lektion: g.lektion, modus, rechnungen: r, gerettet: w }));
     }
     for (const m of MYTHEN.slice(0, 16)) { s = weiter(s, { t: 'mythos', id: m.id, antwort: true }); ereignisse.push(ereignis('mythos', { ref: m.id })); }
-    for (const l of LEKTIONEN.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: l.id });
+    for (const g of VIERTEL[0].gebaeude.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: g.lektion });
+    for (const x of EREIGNISSE.slice(0, 3)) { s = weiter(s, { t: 'ereignis', id: x.id }); ereignisse.push(ereignis('ereignis', { ref: x.id })); }
     ereignisse.push(ereignis('schritte', { n: 5 }));
     for (const d of DEKO.slice(0, 6)) { s = weiter(s, { t: 'deko', id: d.id }); ereignisse.push(ereignis('deko', { ref: d.id })); }
     const { stand } = await ruf(p, 'abgleichen', { ereignisse });

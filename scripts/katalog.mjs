@@ -4,7 +4,7 @@
  * npm run katalog -- --pruefen   prüft nur
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { DEKO, GEBAEUDE, MYTHEN } from '../src/content/index.ts';
+import { DEKO, EREIGNISSE, GEBAEUDE, MYTHEN } from '../src/content/index.ts';
 import { ERFOLGE } from '../src/state/erfolge.ts';
 
 const ordner = new URL('../supabase/migrations/', import.meta.url);
@@ -14,11 +14,14 @@ export const sql = `-- Automatisch erzeugt mit "npm run katalog". Nicht von Hand
 insert into intern.lektionen (id, gebaeude, viertel, pro) values
 ${zeilen(GEBAEUDE.filter((g) => g.lektion).map((g) => [t(g.lektion), t(g.id), t(g.viertel.id), !!g.viertel.pro]))}
 on conflict (id) do update set gebaeude = excluded.gebaeude, viertel = excluded.viertel, pro = excluded.pro;
-insert into intern.deko (id, preis, pro) values
-${zeilen(DEKO.map((d) => [t(d.id), d.preis, !!d.pro]))}
-on conflict (id) do update set preis = excluded.preis, pro = excluded.pro;
+insert into intern.deko (id, preis, pro, viertel) values
+${zeilen(DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel)]))}
+on conflict (id) do update set preis = excluded.preis, pro = excluded.pro, viertel = excluded.viertel;
 insert into intern.mythen (id) values
 ${zeilen(MYTHEN.map((m) => [t(m.id)]))}
+on conflict do nothing;
+insert into intern.ereignisse (id) values
+${zeilen(EREIGNISSE.map((e) => [t(e.id)]))}
 on conflict do nothing;
 insert into public.achievements (id, name, description) values
 ${zeilen(ERFOLGE.map((e) => [t(e.id), t(e.name), t(e.text)]))}

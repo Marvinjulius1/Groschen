@@ -86,7 +86,7 @@ export const server = {
   loeschen: () => ruf<null>('konto_loeschen'),
   // Lernen
   abgleichen: (ereignisse: Ereignis[]) => ruf<{ stand: MeinKonto; spaeter: string[] }>('abgleichen', { ereignisse }),
-  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, mythen: Object.keys(s.mythen), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: s.missionen.length } }),
+  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, mythen: Object.keys(s.mythen), ereignisse: Object.keys(s.ereignisse), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: Math.max(s.missionen.length, s.schritte) } }),
   // Freunde
   profil: (name: string) => ruf<Profil | null>('profil', { name }),
   bahnhof: () => ruf<Bahnhof>('bahnhof'),

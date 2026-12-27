@@ -12,9 +12,11 @@ import { Figur } from './Figur';
 import { useThema } from './Thema';
 import { F, stil } from './theme';
 
-const MUENZE = 40, WIESE = 22;
+const MUENZE = 40, WIESE = 52, STRASSE = 26;
 /** Ausschnitt um ein Gebäude in Weltpunkten: halbe Breite und Platz unter dem Fuß. Fahnen ragen übers Dach, deshalb oben Luft. */
-const HALB = 72, UNTEN = 8, OBEN = 40;
+const HALB = 72, UNTEN = 16, OBEN = 40;
+/** Straße, Bordstein und Mittelstreifen, hell und dunkel. */
+const ASPHALT = [['#DCE4E9', '#F4F8FA', '#FFFFFF'], ['#232B38', '#3A4454', '#566274']] as const;
 export const STUFENWORT = ['Noch nicht gebaut', 'Lektion geschafft', 'Wiederholung geschafft', 'Ganz ausgebaut'];
 const viertelVon = (i: number) => VIERTEL.indexOf(GEBAEUDE[i].viertel);
 
@@ -55,8 +57,8 @@ export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Rec
   return (
     <View>
       <View style={{ width, height: hoch }}>
-        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: WIESE + 18 * m, backgroundColor: F.gruenHell }} />
-        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 9, backgroundColor: F.linie }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: WIESE + 20 * m, backgroundColor: F.gruenHell }} />
+        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: STRASSE, backgroundColor: ASPHALT[Number(dunkel)][0], borderTopWidth: 5, borderColor: ASPHALT[Number(dunkel)][1] }} />
         <Animated.ScrollView ref={rolle} horizontal showsHorizontalScrollIndicator={false} onScroll={beimScrollen} scrollEventThrottle={16} snapToInterval={zelle} decelerationRate="fast"
           contentOffset={{ x: start * zelle, y: 0 }} contentContainerStyle={{ paddingHorizontal: rand }} style={{ width, height: hoch }}>
           {GEBAEUDE.map((h, i) => (
@@ -81,12 +83,13 @@ export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Rec
 }
 /** Je näher an der Mitte, desto größer. Im dunklen Aussehen brennt in gebauten Häusern Licht. */
 const Haus = memo(function Haus({ i, stufe, deko, da, x, zelle, m, hoch, dunkel, onPress }: { i: number; stufe: number; deko: string[]; da: boolean; x: SharedValue<number>; zelle: number; m: number; hoch: number; dunkel: boolean; onPress: () => void }) {
-  const h = GEBAEUDE[i], k = viertelVon(i), o = ortVon(k, h, stufe), amEnde = GEBAEUDE[i + 1]?.viertel !== h.viertel;
-  const flaechen = useMemo(() => (da ? [...zeichneMitDach(k, h, stufe, deko), ...(i % 2 || amEnde ? zeichneRand(k, h, amEnde ? 'laterne' : 'baum') : [])] : []), [da, k, h, i, stufe, deko, amEnde]);
+  const h = GEBAEUDE[i], k = viertelVon(i), o = ortVon(k, h, stufe);
+  const flaechen = useMemo(() => { if (!da) return []; const r = zeichneRand(k, h, i); return [...r.hinten, ...zeichneMitDach(k, h, stufe, deko), ...r.vorn]; }, [da, k, h, i, stufe, deko]);
   const hoehe = HOECHSTES + OBEN + UNTEN, box = useMemo(() => [o.x - HALB, o.fuss + UNTEN - hoehe, 2 * HALB, hoehe] as const, [o.x, o.fuss, hoehe]);
   const nah = useAnimatedStyle(() => { const d = Math.abs(x.get() / zelle - i); return { transform: [{ scale: interpolate(d, [0, 1], [1, 0.8], Extrapolation.CLAMP) }] }; });
   return (
     <Tipp onPress={onPress} label={`${h.name}, ${STUFENWORT[stufe]}`} style={{ width: zelle, height: hoch }}>
+      <View style={{ position: 'absolute', left: zelle * 0.3, bottom: 9, width: zelle * 0.4, height: 3, borderRadius: 2, backgroundColor: ASPHALT[Number(dunkel)][2] }} />
       <Animated.View style={[{ position: 'absolute', left: zelle / 2 - HALB * m, bottom: WIESE - UNTEN * m, width: 2 * HALB * m, height: hoehe * m, transformOrigin: 'bottom' }, nah]}>
         {da && <Zeichnung flaechen={flaechen} nacht={dunkel} box={box} />}
       </Animated.View>

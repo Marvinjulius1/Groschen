@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DEKO, GEBAEUDE, LEKTIONEN, LEXIKON, MYTHEN, SPIELBAR } from '@/content';
+import { DEKO, EREIGNISSE, GEBAEUDE, LEKTIONEN, LEXIKON, MYTHEN, SPIELBAR } from '@/content';
 import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/ablauf';
+import { ereignisHeute } from '@/lesson/ereignis';
 import { mythosHeute } from '@/lesson/mythos';
 import { ERFOLGE } from '@/state/erfolge';
-import { belohnung, einwohner, ergaenzt, kiUebrig, START, weiter } from '@/state/regeln';
+import { belohnung, einwohner, ergaenzt, kiUebrig, START, viertelFertig, weiter } from '@/state/regeln';
 
 const mach = (...a) => a.reduce(weiter, START);
 const fertig = (lektion, modus = 'lektion') => ({ t: 'geschafft', lektion, modus });
@@ -24,10 +25,32 @@ test('voller Lohn nur einmal je Stufe', () => {
   assert.equal(s.groschen, 40);
   assert.equal(belohnung(s, 'konto', 'lektion').groschen, 5);
 });
+const fertigesViertel = (v) => Object.fromEntries(GEBAEUDE.filter((g) => g.viertel.id === v).map((g) => [g.id, 1]));
+test('Deko gibt es erst, wenn das ganze Viertel steht. Gekauftes bleibt', () => {
+  const d = DEKO.find((x) => x.viertel === 'gehalt'), voll = fertigesViertel('gehalt'), { lohnbuero: _, ...fast } = voll;
+  assert.equal(viertelFertig(fast, 'gehalt'), false); assert.equal(viertelFertig(voll, 'gehalt'), true); assert.equal(viertelFertig(voll, 'gibtsnicht'), false);
+  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: fast }, { t: 'deko', id: d.id }).deko, []);
+  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: voll }, { t: 'deko', id: d.id }).deko, [d.id]);
+  assert.deepEqual(weiter({ ...START, deko: [d.id] }, fertig('konto')).deko, [d.id]);
+});
+test('Schritte im echten Leben: erst die Lektion, dann einmal 15 Groschen, auch bei mehrfachem Abhaken', () => {
+  const m = { t: 'mission', lektion: 'konto' };
+  assert.deepEqual(mach(m).missionen, []);
+  const s = mach(fertig('konto'), m); assert.deepEqual([s.missionen, s.groschen], [['konto'], 55]);
+  assert.equal([m, m, m].reduce(weiter, s).groschen, 55);
+  assert.equal([fertig('karte'), { ...m, lektion: 'karte' }].reduce(weiter, s).groschen, 110);
+});
+test('Stadtereignisse: ab zwei Gebäuden, höchstens eins am Tag, jedes einmal belohnt', () => {
+  assert.equal(ereignisHeute(mach(fertig('konto'))), undefined);
+  const s = mach(fertig('sparen'), fertig('konto')), e = ereignisHeute(s); assert.ok(e);
+  const n = [{ t: 'ereignis', id: e.id }, { t: 'ereignis', id: e.id }, { t: 'ereignis', id: 'quatsch' }].reduce(weiter, s);
+  assert.equal(n.groschen, s.groschen + 5); assert.equal(ereignisHeute(n), undefined); assert.notEqual(ereignisHeute(n, 'morgen')?.id, e.id);
+  assert.equal(ereignisHeute({ stufen: s.stufen, ereignisse: Object.fromEntries(EREIGNISSE.map((x) => [x.id, 'x'])) }), undefined);
+});
 test('Deko: nur einmal und nur mit genug Groschen', () => {
   const d = DEKO[0], arm = mach({ t: 'deko', id: d.id });
   assert.deepEqual(arm.deko, []);
-  const s = [{ t: 'deko', id: d.id }, { t: 'deko', id: d.id }].reduce(weiter, { ...START, groschen: 500 });
+  const s = [{ t: 'deko', id: d.id }, { t: 'deko', id: d.id }].reduce(weiter, { ...START, groschen: 500, stufen: fertigesViertel(d.viertel) });
   assert.deepEqual([s.deko, s.groschen], [[d.id], 500 - d.preis]);
 });
 test('Deko-Kennungen sind eindeutig, die ersten sieben bleiben für alte Spielstände gültig', () => {

@@ -1,0 +1,457 @@
+{
+  "_hinweis": "Stadtereignisse sind erfundene Beispiele. Sie nennen keine aktuellen Zahlen, damit sie nicht veralten. pfeil: hoch, runter oder weglassen.",
+  "ereignisse": [
+    {
+      "id": "inflation",
+      "titel": "Die Inflation steigt",
+      "text": "Fast alles wird schneller teurer als sonst. Komm mit, wir sehen uns an, wo du das merkst.",
+      "farbe": "koralle",
+      "stationen": [
+        {
+          "haus": "supermarkt",
+          "pfeil": "hoch",
+          "titel": "Der Einkauf kostet mehr",
+          "text": "Im Korb liegt genau dasselbe wie letztes Jahr. Nur die Zahl unten auf dem Bon ist größer."
+        },
+        {
+          "haus": "lohnbuero",
+          "titel": "Dein Lohn steht erst mal still",
+          "text": "Bleibt dein Gehalt gleich, kannst du dir davon weniger kaufen. Man sagt: Der Reallohn sinkt."
+        },
+        {
+          "haus": "sparturm",
+          "pfeil": "runter",
+          "titel": "Erspartes verliert Kaufkraft",
+          "text": "Auf dem Konto steht dieselbe Zahl. Liegen die Zinsen unter der Inflation, bekommst du dafür weniger."
+        },
+        {
+          "haus": "wohnhaus",
+          "pfeil": "hoch",
+          "titel": "Manche Mieten ziehen mit",
+          "text": "Bei einer Indexmiete kann die Miete mit den Verbraucherpreisen steigen. Das muss im Vertrag stehen, und es gelten Grenzen."
+        },
+        {
+          "haus": "zentralbank",
+          "pfeil": "hoch",
+          "titel": "Hier wird gegengesteuert",
+          "text": "Die EZB will auf Dauer 2 % Inflation. Ist sie deutlich höher, kann sie die Leitzinsen anheben."
+        }
+      ],
+      "merke": "Inflation heißt nicht, dass Geld verschwindet. Es kauft nur weniger.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Die Preise steigen um 5 %, dein Lohn um 2 %. Was gilt?",
+        "antworten": [
+          {
+            "text": "Du kannst dir weniger kaufen",
+            "richtig": true,
+            "warum": "Genau. Dein Lohn steigt zwar, aber langsamer als die Preise."
+          },
+          {
+            "text": "Du kannst dir mehr kaufen",
+            "warum": "Auf dem Papier hast du mehr. Die Preise sind aber stärker gestiegen."
+          },
+          {
+            "text": "Es ändert sich nichts",
+            "warum": "Das wäre nur so, wenn Lohn und Preise gleich stark steigen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zinsen-hoch",
+      "titel": "Die EZB erhöht die Zinsen",
+      "text": "Geld zu leihen wird für Banken teurer. Das wandert durch die ganze Stadt.",
+      "farbe": "blau",
+      "stationen": [
+        {
+          "haus": "zentralbank",
+          "pfeil": "hoch",
+          "titel": "Hier fängt es an",
+          "text": "Die EZB hebt die Leitzinsen an. Meist will sie damit eine zu hohe Inflation bremsen."
+        },
+        {
+          "haus": "kreditbuero",
+          "pfeil": "hoch",
+          "titel": "Neue Kredite werden teurer",
+          "text": "Banken geben höhere Zinsen oft schnell weiter. Ein laufender Kredit mit festem Zins ändert sich nicht."
+        },
+        {
+          "haus": "zentrale",
+          "pfeil": "hoch",
+          "titel": "Sparen kann mehr bringen",
+          "text": "Auch Sparzinsen können steigen. Das dauert aber oft länger, und jede Bank entscheidet selbst."
+        },
+        {
+          "haus": "anleihehaus",
+          "pfeil": "runter",
+          "titel": "Alte Anleihen verlieren an Wert",
+          "text": "Neue Anleihen bringen jetzt mehr Zinsen. Wer eine alte verkaufen will, bekommt meist weniger dafür."
+        },
+        {
+          "haus": "gruenderhaus",
+          "pfeil": "runter",
+          "titel": "Firmen überlegen länger",
+          "text": "Neue Maschinen auf Kredit kosten mehr. Manche Pläne werden deshalb verschoben."
+        }
+      ],
+      "merke": "Höhere Zinsen bremsen: Es wird weniger geliehen und weniger ausgegeben.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Die Zinsen steigen. Wen trifft das nicht direkt?",
+        "antworten": [
+          {
+            "text": "Wer einen Kredit mit festem Zins hat",
+            "richtig": true,
+            "warum": "Richtig. Der Zins ist für die vereinbarte Zeit festgeschrieben."
+          },
+          {
+            "text": "Wer gerade einen neuen Kredit braucht",
+            "warum": "Doch, neue Kredite werden meist teurer."
+          },
+          {
+            "text": "Wer eine alte Anleihe verkaufen will",
+            "warum": "Doch, ihr Kurs fällt meist, wenn neue mehr Zinsen bringen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "abschwung",
+      "titel": "Die Wirtschaft schrumpft",
+      "text": "Es wird weniger bestellt und weniger gekauft. So etwas kommt immer wieder vor, und es geht auch wieder vorbei.",
+      "farbe": "gelb",
+      "stationen": [
+        {
+          "haus": "messehalle",
+          "pfeil": "runter",
+          "titel": "Weniger Aufträge",
+          "text": "In der Werft liegt nur noch ein Schiff statt drei. Auch die Zulieferer spüren das."
+        },
+        {
+          "haus": "lohnbuero",
+          "pfeil": "runter",
+          "titel": "Kurzarbeit statt Kündigung",
+          "text": "Betriebe können Kurzarbeit anmelden. Dann ersetzt die Agentur für Arbeit einen Teil des ausgefallenen Lohns."
+        },
+        {
+          "haus": "kaufhaus",
+          "pfeil": "runter",
+          "titel": "Die Leute warten ab",
+          "text": "Wer unsicher ist, verschiebt große Einkäufe. Dadurch verkaufen die Läden noch weniger."
+        },
+        {
+          "haus": "rathaus",
+          "pfeil": "runter",
+          "titel": "Weniger Steuern kommen rein",
+          "text": "Gleichzeitig braucht es mehr Geld für Hilfen. Der Staat macht dann oft Schulden, um gegenzusteuern."
+        },
+        {
+          "haus": "boersensaal",
+          "titel": "Die Börse ist oft früher dran",
+          "text": "Kurse zeigen, was viele erwarten. Sie fallen oft vor dem Abschwung und steigen vor dem Aufschwung."
+        }
+      ],
+      "merke": "Die Wirtschaft läuft in Wellen. Ein Abschwung ist unangenehm, aber normal.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Wozu gibt es Kurzarbeit?",
+        "antworten": [
+          {
+            "text": "Damit Leute ihren Job behalten",
+            "richtig": true,
+            "warum": "Genau. Der Betrieb spart Lohn, ohne Leute zu entlassen."
+          },
+          {
+            "text": "Damit Betriebe mehr verkaufen",
+            "warum": "Verkauft wird dadurch nicht mehr. Es geht um die Jobs."
+          },
+          {
+            "text": "Damit alle länger Urlaub haben",
+            "warum": "Kurzarbeit ist kein Urlaub. Sie überbrückt eine Flaute."
+          }
+        ]
+      }
+    },
+    {
+      "id": "boerse-faellt",
+      "titel": "Die Börse rutscht ab",
+      "text": "Überall rote Zahlen. Bevor jemand in Panik gerät: Schauen wir genau hin.",
+      "farbe": "koralle",
+      "stationen": [
+        {
+          "haus": "boersensaal",
+          "pfeil": "runter",
+          "titel": "Viele wollen verkaufen",
+          "text": "Gibt es mehr Verkäufer als Käufer, fallen die Kurse. Oft steckt Angst dahinter, nicht immer ein echter Schaden."
+        },
+        {
+          "haus": "korbhalle",
+          "pfeil": "runter",
+          "titel": "Der Korb fällt mit",
+          "text": "Ein ETF streut über viele Firmen. Fällt der ganze Markt, fällt er aber auch."
+        },
+        {
+          "haus": "wetterwarte",
+          "titel": "Schwanken ist normal",
+          "text": "Ein Minus steht erst mal nur auf dem Papier. Fest wird der Verlust, wenn man verkauft. Eine Garantie auf Erholung gibt es nicht."
+        },
+        {
+          "haus": "sparturm",
+          "titel": "Hier zahlt sich Vorsorge aus",
+          "text": "Wer einen Notgroschen auf dem Konto hat, muss nicht gerade jetzt verkaufen."
+        },
+        {
+          "haus": "leuchtturm",
+          "titel": "Achtung, falsche Retter",
+          "text": "In solchen Zeiten werben Betrüger mit sicheren Gewinnen. Die gibt es nicht."
+        }
+      ],
+      "merke": "Schwankungen gehören dazu. Geld, das man bald braucht, gehört deshalb nicht an die Börse.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Wann wird aus einem Kursverlust ein fester Verlust?",
+        "antworten": [
+          {
+            "text": "Wenn man verkauft",
+            "richtig": true,
+            "warum": "Richtig. Vorher kann sich der Kurs noch ändern, in beide Richtungen."
+          },
+          {
+            "text": "Sobald der Kurs fällt",
+            "warum": "Dann ist es erst mal ein Verlust auf dem Papier."
+          },
+          {
+            "text": "Am Ende des Jahres",
+            "warum": "Das Datum spielt dafür keine Rolle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "energie",
+      "titel": "Energie wird teurer",
+      "text": "Gas und Strom kosten plötzlich mehr. Das zieht weitere Kreise, als man denkt.",
+      "farbe": "gelb",
+      "stationen": [
+        {
+          "haus": "heizwerk",
+          "pfeil": "hoch",
+          "titel": "Heizen kostet mehr",
+          "text": "Dein Abschlag kann steigen. War er zu niedrig, kommt später eine Nachzahlung."
+        },
+        {
+          "haus": "wohnhaus",
+          "pfeil": "hoch",
+          "titel": "Die Warmmiete steigt",
+          "text": "Die Kaltmiete bleibt gleich. Teurer werden die Nebenkosten, die obendrauf kommen."
+        },
+        {
+          "haus": "supermarkt",
+          "pfeil": "hoch",
+          "titel": "Auch Brot hängt am Strom",
+          "text": "Backen, kühlen, liefern: Überall steckt Energie drin. Läden geben die Kosten oft weiter."
+        },
+        {
+          "haus": "messehalle",
+          "pfeil": "hoch",
+          "titel": "Die Produktion wird teurer",
+          "text": "Stahl braucht viel Energie. Firmen müssen Preise erhöhen, sparen oder weniger verdienen."
+        },
+        {
+          "haus": "markthalle",
+          "titel": "Zeit für einen Blick ins Budget",
+          "text": "Steigen die festen Kosten, bleibt weniger für den Rest. Wer das früh sieht, kann in Ruhe umplanen."
+        }
+      ],
+      "merke": "Energie steckt in fast allem. Darum steigen oft viele Preise auf einmal.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Heizen wird teurer. Welcher Teil der Miete steigt dadurch?",
+        "antworten": [
+          {
+            "text": "Die Nebenkosten",
+            "richtig": true,
+            "warum": "Genau. Heizkosten gehören zu den Nebenkosten und damit zur Warmmiete."
+          },
+          {
+            "text": "Die Kaltmiete",
+            "warum": "Die Kaltmiete zahlst du für die Räume selbst."
+          },
+          {
+            "text": "Die Kaution",
+            "warum": "Die Kaution ist eine Sicherheit und hat damit nichts zu tun."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mindestlohn",
+      "titel": "Der Mindestlohn steigt",
+      "text": "Ab jetzt muss jede Stunde mehr wert sein. Wer hat etwas davon?",
+      "farbe": "gruen",
+      "stationen": [
+        {
+          "haus": "minijob",
+          "pfeil": "hoch",
+          "titel": "Mehr pro Stunde",
+          "text": "Wer zum Mindestlohn arbeitet, bekommt mehr. Die Minijob-Grenze steigt mit, sonst müsste man Stunden streichen."
+        },
+        {
+          "haus": "vertragshaus",
+          "titel": "Azubis sind ausgenommen",
+          "text": "In der Ausbildung gilt der Mindestlohn nicht. Dafür gibt es eine eigene Mindestvergütung."
+        },
+        {
+          "haus": "finanzamt",
+          "pfeil": "hoch",
+          "titel": "Mehr Lohn, mehr Abzüge",
+          "text": "Von mehr Brutto kommt nicht alles an. Mehr Netto bleibt in der Regel trotzdem."
+        },
+        {
+          "haus": "kontorhaus",
+          "pfeil": "runter",
+          "titel": "Der Betrieb rechnet neu",
+          "text": "Höhere Löhne sind höhere Kosten. Verkauft der Betrieb nicht mehr, sinkt sein Gewinn."
+        },
+        {
+          "haus": "supermarkt",
+          "pfeil": "hoch",
+          "titel": "Manche Preise ziehen nach",
+          "text": "Betriebe können einen Teil der Kosten auf die Preise legen. Wie stark, ist von Branche zu Branche verschieden."
+        }
+      ],
+      "merke": "Ein höherer Mindestlohn hilft vielen direkt. Bezahlt wird er von Betrieben und zum Teil über Preise.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Für wen gilt der Mindestlohn nicht?",
+        "antworten": [
+          {
+            "text": "Für Azubis",
+            "richtig": true,
+            "warum": "Richtig. Für sie gibt es die Mindestausbildungsvergütung."
+          },
+          {
+            "text": "Für Minijobs",
+            "warum": "Doch, auch im Minijob gilt der Mindestlohn."
+          },
+          {
+            "text": "Für Teilzeit",
+            "warum": "Doch, er gilt pro Stunde, egal wie viele es sind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaffee",
+      "titel": "Kaffee wird knapp",
+      "text": "Eine schlechte Ernte am anderen Ende der Welt. Und hier merkt es jeder am Morgen.",
+      "farbe": "koralle",
+      "stationen": [
+        {
+          "haus": "grossmarkt",
+          "pfeil": "hoch",
+          "titel": "Weniger da, gleich viele Käufer",
+          "text": "Das Angebot sinkt, die Nachfrage bleibt. Also steigt der Preis."
+        },
+        {
+          "haus": "minijob",
+          "pfeil": "hoch",
+          "titel": "Der Becher wird teurer",
+          "text": "Im Preis stecken auch Lohn, Miete und Milch. Deshalb steigt er meist weniger stark als der Preis für Bohnen."
+        },
+        {
+          "haus": "supermarkt",
+          "titel": "Einige steigen um",
+          "text": "Wird Kaffee teuer, kaufen manche Tee. So bremst sich ein Preis oft selbst."
+        },
+        {
+          "haus": "kontorhaus",
+          "pfeil": "runter",
+          "titel": "Wer zahlt den Rest?",
+          "text": "Gibt das Café die Kosten nicht ganz weiter, bleibt weniger Gewinn übrig."
+        }
+      ],
+      "merke": "Preise sind Signale. Sie zeigen, dass etwas knapp ist oder dass es viel davon gibt.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Das Angebot sinkt, die Nachfrage bleibt gleich. Was macht der Preis?",
+        "antworten": [
+          {
+            "text": "Er steigt",
+            "richtig": true,
+            "warum": "Genau. Mehr Leute wollen etwas, als davon da ist."
+          },
+          {
+            "text": "Er sinkt",
+            "warum": "Das passiert eher, wenn es zu viel davon gibt."
+          },
+          {
+            "text": "Er bleibt gleich",
+            "warum": "Dann gäbe es zu wenig für alle, die kaufen wollen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "neue-firma",
+      "titel": "Eine große Firma zieht her",
+      "text": "Hunderte neue Jobs auf einmal. Klingt nur gut? Sehen wir mal nach.",
+      "farbe": "gruen",
+      "stationen": [
+        {
+          "haus": "gruenderhaus",
+          "pfeil": "hoch",
+          "titel": "Neue Aufträge für die Kleinen",
+          "text": "Die Firma braucht Handwerk, Essen und Software. Davon leben bald auch andere Betriebe."
+        },
+        {
+          "haus": "lohnbuero",
+          "pfeil": "hoch",
+          "titel": "Leute werden gesucht",
+          "text": "Suchen viele Betriebe gleichzeitig, können Löhne steigen. Du hast dann bessere Karten."
+        },
+        {
+          "haus": "wohnhaus",
+          "pfeil": "hoch",
+          "titel": "Wohnungen werden knapp",
+          "text": "Mehr Menschen suchen, gebaut ist aber nicht so schnell. Neue Mieten steigen dann oft."
+        },
+        {
+          "haus": "rathaus",
+          "pfeil": "hoch",
+          "titel": "Die Stadt nimmt mehr ein",
+          "text": "Macht die Firma Gewinn, zahlt sie Gewerbesteuer. Die landet zum größten Teil bei der Gemeinde."
+        }
+      ],
+      "merke": "Fast jede gute Nachricht hat auch einen Preis. Es lohnt sich, beide Seiten anzusehen.",
+      "frage": {
+        "id": "f",
+        "art": "auswahl",
+        "frage": "Bei wem landet der größte Teil der Gewerbesteuer?",
+        "antworten": [
+          {
+            "text": "Bei der Gemeinde",
+            "richtig": true,
+            "warum": "Richtig. Sie bezahlt damit zum Beispiel Schulen und Straßen."
+          },
+          {
+            "text": "Bei der EZB",
+            "warum": "Die EZB bekommt keine Steuern."
+          },
+          {
+            "text": "Bei der Bank der Firma",
+            "warum": "Steuern gehen an den Staat, nicht an Banken."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
+import { hatBesonderes } from '@/city/besonders';
 import { beleuchtet, DREHT, GROSS, zeichneAuto, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, zeichneStrasse } from '@/city/zeichnen';
 import { bisWechsel, istNacht, jahreszeit } from '@/city/zeit';
 import { ergaenzt, START, weiter } from '@/state/regeln';
@@ -26,6 +27,7 @@ test('jede Zeichnung ist bei Tag und Nacht gültig', () => {
     for (const c of [f.f, f.s]) if (c) assert.match(c, /^(#[0-9a-f]{6}|none|schein)$/i);
   }
 });
+test('jedes Gebäude hat eigene Merkmale', () => assert.deepEqual(GEBAEUDE.filter((g) => !hatBesonderes(g.id)).map((g) => g.id), []));
 test('Lampen sind am Tag aus, nachts brennt Licht nur in gebauten Häusern', () => {
   assert.ok(!beleuchtet(alles(), false).some((f) => f.f === 'schein'));
   const licht = (s) => zeichneGebaeude(1, VIERTEL[1].gebaeude[0], s).filter((f) => f.licht).length;

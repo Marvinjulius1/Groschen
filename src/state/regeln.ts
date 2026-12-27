@@ -1,6 +1,6 @@
 /** Alle Spielregeln an einer Stelle: ohne React, ohne Speicher, dadurch direkt testbar (tests/). */
 import { PRO_OFFEN } from '@/config/marke';
-import { DEKO, gebaeudeZuLektion, MYTHEN } from '@/content';
+import { DEKO, EREIGNISSE, gebaeudeZuLektion, MYTHEN, VIERTEL } from '@/content';
 import { neueErfolge } from './erfolge';
 
 export type Modus = 'lektion' | 'wiederholung' | 'profi';
@@ -8,7 +8,7 @@ export const STUFE: Record<Modus, 1 | 2 | 3> = { lektion: 1, wiederholung: 2, pr
 /** Beim ersten Mal gibt es den vollen Betrag, danach einen kleinen fürs Üben. */
 const LOHN: Record<Modus, number> = { lektion: 40, wiederholung: 25, profi: 35 };
 const LOHN_UEBEN = 5;
-const LOHN_MIX = 10, LOHN_MYTHOS = 2;
+const LOHN_MIX = 10, LOHN_MYTHOS = 2, LOHN_SCHRITT = 15, LOHN_EREIGNIS = 5;
 export const KI_FRAGEN_FREI = 5;
 
 /** Eine angefangene Lektion, damit man später genau dort weitermachen kann. */
@@ -17,9 +17,9 @@ export interface Angefangen { lektion: string; modus: Modus; i: number; schritte
 /** Was der Server noch erfahren muss. Jedes Ereignis hat eine eigene Kennung und zählt dort höchstens einmal. */
 export type Ereignis = { id: string } & (
   | { t: 'geschafft'; lektion: string; modus: Modus; rechnungen: number; gerettet: number } | { t: 'mix'; rechnungen: number; gerettet: number }
-  | { t: 'mythos'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number });
+  | { t: 'mythos'; ref: string } | { t: 'ereignis'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number });
 /** Der Teil des Stands, den der Server verwaltet. */
-export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; zaehler: { rechnungen: number; gerettet: number } }
+export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; zaehler: { rechnungen: number; gerettet: number } }
 
 /** Aussehen der App. 'auto' folgt den Einstellungen des Handys. */
 export type Aussehen = 'auto' | 'hell' | 'dunkel';
@@ -30,18 +30,20 @@ export interface Stand {
   zaehler: { rechnungen: number; gerettet: number; mixe: number };
   /** Abzeichen mit Datum. Einmal verdient, bleiben sie für immer. */
   erfolge: Record<string, string>; erfolgeNeu: string[];
-  mythen: Record<string, boolean>; missionen: string[]; angefangen: Angefangen | null;
+  mythen: Record<string, boolean>; missionen: string[]; /** So viele Schritte wurden schon belohnt. Abhaken, wegnehmen und neu abhaken bringt nichts. */ schritte: number;
+  /** Gesehene Stadtereignisse mit Datum. */
+  ereignisse: Record<string, string>; angefangen: Angefangen | null;
   /** Kennung des Kontos, zu dem dieser Stand gehört. hatteKonto: Hier war schon einmal jemand angemeldet. */
   konto: string | null; hatteKonto: boolean; warteliste: Ereignis[]; offen: { rechnungen: number; gerettet: number };
   ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus }
   | { t: 'mix' } | { t: 'antwort'; frage: string; richtig: boolean; rechnung: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
-  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'erfolgeGesehen' }
+  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' }
   | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
@@ -72,6 +74,7 @@ function melden(s: Stand, n: Stand, a: Aktion): Stand {
     case 'geschafft': return dazu({ id: a.eid, t: 'geschafft', lektion: a.lektion, modus: a.modus, ...n.offen }, true);
     case 'mix': return dazu({ id: a.eid, t: 'mix', ...n.offen }, true);
     case 'mythos': return dazu({ id: a.eid, t: 'mythos', ref: a.id });
+    case 'ereignis': return dazu({ id: a.eid, t: 'ereignis', ref: a.id });
     case 'deko': return dazu({ id: a.eid, t: 'deko', ref: a.id });
     case 'mission': return dazu({ id: a.eid, t: 'schritte', n: n.missionen.length });
     default: return n;
@@ -83,13 +86,18 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
   // Ein fremder Stand auf dem Gerät darf sich nie mit diesem Konto mischen.
   const basis = !s.konto || meins ? s : { ...START, einstellungen: s.einstellungen };
   const n: Stand = { ...basis, begruesst: true, konto: x.id, hatteKonto: true, groschen: x.groschen, stufen: x.stufen, deko: x.deko, erfolge: x.erfolge, warteliste: rest, offen,
+    schritte: x.schritte ?? 0, ereignisse: Object.fromEntries((x.ereignisse ?? []).map((e) => [e, basis.ereignisse[e] ?? ''])),
     mythen: Object.fromEntries(x.mythen.map((m) => [m, basis.mythen[m] ?? true])), zaehler: { ...basis.zaehler, rechnungen: x.zaehler.rechnungen + offen.rechnungen, gerettet: x.zaehler.gerettet + offen.gerettet } };
   return rest.reduce((z, e) => {
     if (e.t === 'geschafft' || e.t === 'mix') { const y = schritt(z, e.t === 'mix' ? { t: 'mix' } : { t: 'geschafft', lektion: e.lektion, modus: e.modus }); return { ...y, angefangen: z.angefangen, zaehler: { ...z.zaehler, rechnungen: z.zaehler.rechnungen + e.rechnungen, gerettet: z.zaehler.gerettet + e.gerettet } }; }
     if (e.t === 'mythos') return schritt(z, { t: 'mythos', id: e.ref, antwort: basis.mythen[e.ref] ?? true });
-    return e.t === 'deko' ? schritt(z, { t: 'deko', id: e.ref }) : z;
+    if (e.t === 'schritte') return mitSchritten(z, e.n);
+    if (e.t === 'ereignis') return { ...schritt(z, { t: 'ereignis', id: e.ref }), ...(basis.ereignisse[e.ref] ? { ereignisse: { ...z.ereignisse, [e.ref]: basis.ereignisse[e.ref] } } : {}) };
+    return schritt(z, { t: 'deko', id: e.ref });
   }, n);
 }
+/** Jeder weitere Schritt im echten Leben wird einmal belohnt. */
+const mitSchritten = (s: Stand, n: number): Stand => (n > s.schritte ? { ...s, schritte: n, groschen: s.groschen + (n - s.schritte) * LOHN_SCHRITT } : s);
 function schritt(s: Stand, a: Aktion): Stand {
   switch (a.t) {
     case 'geladen': return a.stand;
@@ -107,11 +115,18 @@ function schritt(s: Stand, a: Aktion): Stand {
     }
     case 'angefangen': return { ...s, angefangen: a.stelle };
     case 'mythos': return a.id in s.mythen || !MYTHEN.some((m) => m.id === a.id) ? s : { ...s, mythen: { ...s.mythen, [a.id]: a.antwort }, groschen: s.groschen + LOHN_MYTHOS };
-    case 'mission': return { ...s, missionen: s.missionen.includes(a.lektion) ? s.missionen.filter((x) => x !== a.lektion) : [...s.missionen, a.lektion] };
+    case 'mission': {
+      if (s.missionen.includes(a.lektion)) return { ...s, missionen: s.missionen.filter((x) => x !== a.lektion) };
+      const g = gebaeudeZuLektion(a.lektion);
+      if (!g || !(s.stufen[g.id] > 0)) return s; // Erst die Lektion, dann der Schritt.
+      const missionen = [...s.missionen, a.lektion];
+      return mitSchritten({ ...s, missionen }, missionen.length);
+    }
+    case 'ereignis': return a.id in s.ereignisse || !EREIGNISSE.some((e) => e.id === a.id) ? s : { ...s, ereignisse: { ...s.ereignisse, [a.id]: heute() }, groschen: s.groschen + LOHN_EREIGNIS };
     case 'erfolgeGesehen': return s.erfolgeNeu.length ? { ...s, erfolgeNeu: [] } : s;
     case 'deko': {
       const d = DEKO.find((x) => x.id === a.id);
-      if (!d || (d.pro && !PRO_OFFEN) || s.deko.includes(a.id) || s.groschen < d.preis) return s;
+      if (!d || !viertelFertig(s.stufen, d.viertel) || (d.pro && !PRO_OFFEN) || s.deko.includes(a.id) || s.groschen < d.preis) return s;
       return { ...s, groschen: s.groschen - d.preis, deko: [...s.deko, a.id] };
     }
     case 'ki': return { ...s, ki: s.ki.tag === heute() ? { ...s.ki, anzahl: s.ki.anzahl + 1 } : { tag: heute(), anzahl: 1 } };
@@ -126,7 +141,9 @@ function schritt(s: Stand, a: Aktion): Stand {
 
 /** Ergänzt gespeicherte Stände um Felder, die es beim Speichern noch nicht gab. */
 export const ergaenzt = (d: Partial<Stand>): Stand => ({ ...START, ...d, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } });
-export const LOHN_FEST = { mix: LOHN_MIX, mythos: LOHN_MYTHOS };
+export const LOHN_FEST = { mix: LOHN_MIX, mythos: LOHN_MYTHOS, schritt: LOHN_SCHRITT, ereignis: LOHN_EREIGNIS };
+/** Deko für ein Viertel gibt es erst, wenn dort alle Gebäude stehen. */
+export const viertelFertig = (stufen: Record<string, number>, id: string) => !!VIERTEL.find((v) => v.id === id)?.gebaeude.every((g) => stufen[g.id] > 0);
 /** Je mehr du kannst, desto mehr Leute ziehen in deine Stadt. */
 export const einwohner = (s: Pick<Stand, 'stufen'>) => Object.values(s.stufen).reduce((n, x) => n + ([0, 14, 32, 60][x] ?? 0), 0);
 export const kiUebrig = (s: Stand) => Math.max(0, KI_FRAGEN_FREI - (s.ki.tag === heute() ? s.ki.anzahl : 0));

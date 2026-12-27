@@ -41,3 +41,5 @@ export interface FragenDatei {
   antworten: (DemoAntwort & { id: string; frage: string; stichworte: string[] })[];
 }
 export interface BeratungsDatei { beratung: Record<'anlage' | 'steuer' | 'recht' | 'anbieter', DemoAntwort>; unbekannt: DemoAntwort }
+/** Eine erfundene Nachricht, die Groschen Gebäude für Gebäude erklärt. pfeil: Steigt oder sinkt dort etwas? */
+export interface Ereignis { id: string; titel: string; text: string; farbe: Farbname; stationen: { haus: string; pfeil?: 'hoch' | 'runter'; titel: string; text: string }[]; merke: string; frage: AuswahlFrage }

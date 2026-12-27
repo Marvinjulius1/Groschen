@@ -23,7 +23,7 @@ export const ERFOLGE: Erfolg[] = [
   { id: 'rechnen', name: 'Rechnet selbst', text: '25 Rechenaufgaben richtig gelöst.', farbe: 'gelb', form: 'eckig', zeichnung: 'zahlen', stand: (s) => [s.zaehler.rechnungen, 25] },
   { id: 'betrug', name: 'Mich legst du nicht rein', text: 'Du erkennst Anlagebetrug, auch beim zweiten Mal.', farbe: 'koralle', form: 'eckig', zeichnung: 'schild', stand: (s) => [ab(s, bau('anlagebetrug'), 2), 1] },
   { id: 'mythen', name: 'Mythenjagd', text: '15 Geldmythen überprüft.', farbe: 'rosa', form: 'rund', zeichnung: 'lupe', stand: (s) => [Object.keys(s.mythen).length, 15] },
-  { id: 'macher', name: 'Einfach gemacht', text: 'Fünf Schritte im echten Leben erledigt.', farbe: 'blau', form: 'rund', zeichnung: 'haken', stand: (s) => [s.missionen.length, 5] },
+  { id: 'macher', name: 'Einfach gemacht', text: 'Fünf Schritte im echten Leben erledigt.', farbe: 'blau', form: 'rund', zeichnung: 'haken', stand: (s) => [Math.max(s.missionen.length, s.schritte), 5] },
   { id: 'halb', name: 'Halbe Stadt', text: 'Die Hälfte aller Gebäude steht.', farbe: 'gruen', form: 'sechseck', zeichnung: 'bruecke', stand: (s) => [ab(s, alle, 1), Math.ceil(alle.length / 2)] },
   { id: 'ganz', name: 'Ganze Stadt', text: 'Alle Gebäude stehen. Alles deins.', farbe: 'gelb', form: 'sechseck', zeichnung: 'stadt', stand: (s) => [ab(s, alle, 1), alle.length] },
 ];

@@ -4,17 +4,16 @@ import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE } from '@/config/marke';
-import { GEBAEUDE, LEXIKON } from '@/content';
+import { GEBAEUDE } from '@/content';
 import { useKonto } from '@/konto/Konto';
-import { ERFOLGE } from '@/state/erfolge';
+import { tausend } from '@/lib/zahl';
 import { einwohner, useStand } from '@/state/stand';
-import { MiniMuenze, RundKnopf, Scheibe, Tipp, Zeichen, Zeile, type Zeichenname } from '@/ui/Bausteine';
+import { MiniMuenze, RundKnopf, Tipp, Zeichen, type Zeichenname } from '@/ui/Bausteine';
 import { useOben, zurueck } from '@/ui/Seite';
 import { Skyline, STUFENWORT } from '@/ui/Skyline';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, passend, stil, T } from '@/ui/theme';
 
-const tausend = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 /** Übersicht: die eigene Stadt als Skyline, darunter alles, was man machen kann. */
 export default function Mehr() {
   useThema();
@@ -24,12 +23,12 @@ export default function Mehr() {
   const haus = wahl === undefined ? undefined : GEBAEUDE[wahl], stufe = haus ? stand.stufen[haus.id] ?? 0 : 0;
   const gross = haus ? haus.name : `${tausend(leute)} ${leute === 1 ? 'Mensch' : 'Leute'}`, platz = Math.min(width, BREITE) - 44;
   const zuHaus = (i: number) => { const g = GEBAEUDE[i]; router.dismissTo({ pathname: '/stadt', params: { viertel: g.viertel.id, haus: g.id } }); };
-  const wackelt = stand.wackler.length, erledigt = stand.missionen.length;
-  const schnell: { titel: string; label: string; zeichen: Zeichenname; farbe: string; ziel: Href; aus?: boolean; marke?: number }[] = [
-    { titel: 'Üben', label: !kann ? 'Bunt gemischt üben, geht nach deiner ersten Lektion' : wackelt ? `Bunt gemischt üben, ${wackelt} ${wackelt === 1 ? 'Frage wackelt' : 'Fragen wackeln'} noch` : 'Bunt gemischt üben', zeichen: 'mischen', farbe: F.gruen, ziel: '/lektion/mix', aus: !kann, marke: wackelt },
-    { titel: 'Mythen', label: 'Stimmt das? Geldmythen prüfen', zeichen: 'frage', farbe: F.koralle, ziel: '/mythos' },
-    { titel: 'Rechner', label: 'Rechner', zeichen: 'rechner', farbe: F.blau, ziel: '/rechner' },
-    { titel: 'Deko', label: 'Deko kaufen', zeichen: 'baum', farbe: F.gelb, ziel: '/deko' },
+  const wackelt = stand.wackler.length;
+  const schnell: { titel: string; label: string; zeichen: Zeichenname; ziel: Href; aus?: boolean; marke?: number }[] = [
+    { titel: 'Üben', label: !kann ? 'Bunt gemischt üben, geht nach deiner ersten Lektion' : wackelt ? `Bunt gemischt üben, ${wackelt} ${wackelt === 1 ? 'Frage wackelt' : 'Fragen wackeln'} noch` : 'Bunt gemischt üben', zeichen: 'mischen', ziel: '/lektion/mix', aus: !kann, marke: wackelt },
+    { titel: 'Mythen', label: 'Stimmt das? Geldmythen prüfen', zeichen: 'frage', ziel: '/mythos' },
+    { titel: 'Deko', label: 'Deko kaufen', zeichen: 'baum', ziel: '/deko' },
+    { titel: 'Teilen', label: 'Deine Stadt als Bild teilen', zeichen: 'teilen', ziel: '/bild' },
   ];
   return (
     <View style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>
@@ -53,24 +52,32 @@ export default function Mehr() {
         <View style={st.schnell}>
           {schnell.map((s) => (
             <View key={s.titel} style={{ flex: 1 }}><Tipp disabled={s.aus} onPress={() => router.push(s.ziel)} label={s.label} style={{ alignItems: 'center', gap: 8 }}>
-              <View><Scheibe zeichen={s.zeichen} farbe={s.farbe} groesse={width < 360 ? 54 : 62} aus={s.aus} />{!!s.marke && <View style={st.marke}><Text maxFontSizeMultiplier={1.1} style={[T.fett, { fontSize: 14, lineHeight: 18, color: F.weiss }]}>{s.marke}</Text></View>}</View>
+              <View><View style={[st.rund, s.titel === 'Üben' && !s.aus && { backgroundColor: F.gruen }]}><Zeichen name={s.zeichen} groesse={26} farbe={s.aus ? F.grau : s.titel === 'Üben' ? F.schwarz : F.tinte} /></View>{!!s.marke && <View style={st.marke}><Text maxFontSizeMultiplier={1.1} style={[T.fett, { fontSize: 14, lineHeight: 18, color: F.weiss }]}>{s.marke}</Text></View>}</View>
               <Text numberOfLines={1} maxFontSizeMultiplier={1.3} style={[T.fett, { fontSize: 15, lineHeight: 20 }, s.aus && { color: F.grau }]}>{s.titel}</Text>
             </Tipp></View>
           ))}
         </View>
-        {KONTEN_AN && <>
-          <Text accessibilityRole="header" style={st.abschnitt}>Freunde</Text>
-          {stand.konto ? <>
-            <Zeile zeichen="zug" farbe="blau" titel="Bahnhof" text="Freunde besuchen und einladen" marke={ich?.anfragen} onPress={() => router.push('/bahnhof')} />
-            <Zeile zeichen="person" farbe="gruen" titel="Dein Profil" text={ich ? `@${ich.username}` : 'Avatar, Abzeichen, Sichtbarkeit'} onPress={() => router.push('/profil')} />
-          </> : <Zeile zeichen="person" farbe="blau" titel="Konto anlegen oder anmelden" text="Sichere deine Stadt und finde deine Freunde" onPress={() => router.push('/konto')} />}
-        </>}
-        <Text accessibilityRole="header" style={st.abschnitt}>Dein Wissen</Text>
-        <Zeile zeichen="stern" farbe="gelb" titel="Abzeichen" text="Was du schon draufhast" wert={`${Object.keys(stand.erfolge).length} von ${ERFOLGE.length}`} onPress={() => router.push('/erfolge')} />
-        <Zeile zeichen="liste" farbe="gruen" titel="Im echten Leben" text="Kleine Schritte" wert={erledigt ? `${erledigt} erledigt` : undefined} onPress={() => router.push('/missionen')} />
-        <Zeile zeichen="buch" farbe="koralle" titel="Lexikon" text="Einfach erklärt" wert={`${LEXIKON.length} Wörter`} onPress={() => router.push('/lexikon')} />
+        <View style={st.liste}>
+          {KONTEN_AN && !stand.konto && <Reihe zeichen="person" titel="Konto anlegen oder anmelden" ziel="/konto" />}
+          {KONTEN_AN && stand.konto && <><Reihe zeichen="zug" titel="Freunde" marke={ich?.anfragen} ziel="/bahnhof" /><Reihe zeichen="person" titel="Dein Profil" ziel="/profil" /></>}
+          <Reihe zeichen="stern" titel="Abzeichen" ziel="/erfolge" />
+          <Reihe zeichen="liste" titel="Im echten Leben" ziel="/missionen" />
+          <Reihe zeichen="zeitung" titel="Stadtereignisse" ziel="/ereignisse" />
+          <Reihe zeichen="buch" titel="Lexikon" ziel="/lexikon" />
+        </View>
       </ScrollView>
     </View>
+  );
+}
+/** Eine ruhige Zeile: Zeichen, Name, fertig. */
+function Reihe({ zeichen, titel, ziel, marke }: { zeichen: Zeichenname; titel: string; ziel: Href; marke?: number }) {
+  useThema();
+  return (
+    <Tipp onPress={() => router.push(ziel)} label={marke ? `${titel}, ${marke} neue Anfragen` : titel} style={st.reihe}>
+      <Zeichen name={zeichen} groesse={25} /><Text style={[T.fett, { flex: 1 }]}>{titel}</Text>
+      {!!marke && <View style={st.zahl}><Text maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 15, color: F.schwarz }]}>{marke}</Text></View>}
+      <Zeichen name="weiter" groesse={18} farbe={F.grau} />
+    </Tipp>
   );
 }
 const st = stil((F) => ({
@@ -79,6 +86,9 @@ const st = stil((F) => ({
   unter: { minHeight: 56, justifyContent: 'center', alignItems: 'flex-start' },
   pille: { minHeight: 44, maxWidth: '100%', borderRadius: 22, paddingLeft: 18, paddingRight: 13, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: F.tinte },
   schnell: { flexDirection: 'row', marginTop: 8, marginBottom: 6 },
+  rund: { width: 60, height: 60, borderRadius: 30, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
+  liste: { marginTop: 22, borderTopWidth: 1, borderColor: F.linie },
+  reihe: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: 16, borderBottomWidth: 1, borderColor: F.linie },
+  zahl: { minWidth: 28, height: 28, borderRadius: 14, paddingHorizontal: 8, backgroundColor: F.gelb, alignItems: 'center', justifyContent: 'center' },
   marke: { position: 'absolute', top: -3, right: -6, minWidth: 25, height: 25, borderRadius: 13, paddingHorizontal: 6, borderWidth: 2.5, borderColor: F.weiss, backgroundColor: F.tinte, alignItems: 'center', justifyContent: 'center' },
-  abschnitt: { ...T.titel, color: F.tinte, marginTop: 26, marginBottom: 6 },
 }));

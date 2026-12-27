@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { DEKO, SPIELBAR, VIERTEL } from '@/content';
 import type { Gebaeude } from '@/content/typen';
 import { useRuhig } from '@/lib/gefuehl';
 import type { Stand } from '@/state/stand';
+import { Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
@@ -25,7 +26,8 @@ const HOCH = 165, TIEF = 100;
 
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
-export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch }: {
+export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch, zeiger }: {
+  /** Stadtereignis: Groschen steht auf diesem Gebäude und zeigt, ob dort etwas steigt oder sinkt. */ zeiger?: { haus: string; pfeil?: 'hoch' | 'runter' };
   stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut?: () => void;
   /** Nur mit Konten: Ein Bahnhof am Stadtrand führt zu den Freunden. */
   onBahnhof?: () => void; anfragen?: number; /** Fremde Stadt: ohne den eigenen Groschen. */ zuBesuch?: boolean;
@@ -58,6 +60,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const naechstes = SPIELBAR.find((g) => (stand.angefangen ? g.lektion === stand.angefangen.lektion : !(stufen[g.id] > 0))) ?? SPIELBAR[0];
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
   const [fx, fy] = welt(mitte(kf), 1.75, 3.15);
+  const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
 
   return (
     <View style={{ width: breite, height: WELT.h * m }}>
@@ -79,7 +82,11 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       })}
       {!ruhig && (nacht ? <Gluehwuermchen m={m} /> : <><Wolkenschatten m={m} /><Voegel m={m} /></>)}
       {!ruhig && <Saison zeit={jahreszeit(new Date())} m={m} />}
-      {!zuBesuch && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={nacht && <Muetze g={42 * m} />} /></View>}
+      {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={nacht && <Muetze g={42 * m} />} /></View>}
+      {zo && zeiger && <Animated.View key={zeiger.haus} entering={ruhig ? undefined : FadeInUp.duration(320)} pointerEvents="none" style={{ position: 'absolute', left: (zo.x - 22) * m, top: (zo.y - zo.hoehe - 46) * m }}>
+        <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={nacht && <Muetze g={44 * m} />} />
+        {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
+      </Animated.View>}
       {onBahnhof && <>
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={520} bis={WELT.h} />
         <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 60) * m, width: 124 * m, height: 112 * m, alignItems: 'center', justifyContent: 'flex-end' }}>

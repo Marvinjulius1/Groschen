@@ -7,8 +7,10 @@ import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { DEKO, gebaeude, VIERTEL } from '@/content';
 import type { Deko } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
+import { viertelFertig } from '@/state/regeln';
 import { useStand } from '@/state/stand';
-import { MiniMuenze, Tipp } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, Tipp } from '@/ui/Bausteine';
+import { Figur } from '@/ui/Figur';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
@@ -16,14 +18,22 @@ import { F, FARBE, T } from '@/ui/theme';
 export default function DekoSeite() {
   useThema();
   const { stand } = useStand();
+  // Nur fertige Viertel bekommen Deko. Was jemand schon gekauft hat, bleibt immer zu sehen.
+  const zeigt = VIERTEL.map((v) => ({ v, liste: DEKO.filter((d) => d.viertel === v.id && (viertelFertig(stand.stufen, v.id) || stand.deko.includes(d.id))) })).filter((x) => x.liste.length);
+  const naechstes = VIERTEL.find((v) => !viertelFertig(stand.stufen, v.id)), fehlen = naechstes?.gebaeude.filter((g) => !(stand.stufen[g.id] > 0)).length ?? 0;
   return (
     <Seite titel="Deko für deine Stadt">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}><MiniMuenze groesse={24} /><Text style={T.titel}>{stand.groschen}</Text></View>
       <Text style={[T.neben, { marginBottom: 16 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
-      {VIERTEL.map((v) => (
-        <View key={v.id} style={{ marginTop: 14 }}>
+      {naechstes && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.gelbHell, borderRadius: 28, padding: 18 }}>
+        <Figur groesse={58} mimik="frech" schatten={false} />
+        <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Noch ${fehlen} Gebäude, dann gibt es Deko für ${naechstes.name}.`}</Text></View>
+      </View>}
+      {!zeigt.length && <Knopf text="Zur Stadt" onPress={() => router.dismissTo('/stadt')} style={{ marginTop: 16 }} />}
+      {zeigt.map(({ v, liste }) => (
+        <View key={v.id} style={{ marginTop: 22 }}>
           <Text accessibilityRole="header" style={[T.titel, { marginBottom: 6 }]}>{v.name}</Text>
-          {DEKO.filter((d) => d.viertel === v.id).map((d) => <Zeile key={d.id} d={d} />)}
+          {liste.map((d) => <Zeile key={d.id} d={d} />)}
         </View>
       ))}
     </Seite>
@@ -33,12 +43,11 @@ function Zeile({ d }: { d: Deko }) {
   useThema();
   const { stand, tu } = useStand(), g = useGefuehl();
   const da = stand.deko.includes(d.id), zu = d.pro && !PRO_OFFEN, fehlt = d.preis - stand.groschen;
-  // Ein Dach braucht erst ein Haus.
-  const haus = gebaeude(d.haus), ohneHaus = !!haus && !(stand.stufen[haus.id] > 0), geht = !da && !zu && !ohneHaus && fehlt <= 0;
+  const haus = gebaeude(d.haus), geht = !da && !zu && fehlt <= 0;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
       <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: '#D6F5E1', alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
-      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : ohneHaus ? `Baue zuerst: ${haus.name}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
+      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
       {da ? <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
         : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{d.preis}</Text></Tipp>}
     </View>

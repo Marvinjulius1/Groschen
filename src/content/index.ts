@@ -1,9 +1,10 @@
 import beratungDatei from './beratung.json';
 import dekoDatei from './deko.json';
+import ereignisDatei from './ereignisse.json';
 import mythenDatei from './mythen.json';
 import stadtDatei from './stadt.json';
 import werteDatei from './werte.json';
-import type { BeratungsDatei, Deko, FragenDatei, Gebaeude, Lektion, Mythos, Viertel, Wert } from './typen';
+import type { BeratungsDatei, Deko, Ereignis, FragenDatei, Gebaeude, Lektion, Mythos, Viertel, Wert } from './typen';
 
 /** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
 const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
@@ -21,6 +22,8 @@ const FRAGEN = laden<FragenDatei>(fragenOrdner);
 export const VIERTEL = stadtDatei.viertel as unknown as Viertel[];
 export const DEKO = dekoDatei.deko as unknown as Deko[];
 export const MYTHEN = mythenDatei.mythen as Mythos[];
+/** Stadtereignisse: Groschen erklärt an den Gebäuden, was eine Nachricht bedeutet. */
+export const EREIGNISSE = JSON.parse(JSON.stringify(ereignisDatei.ereignisse).replace(/(\d) (€|%)/g, '$1\u00a0$2')) as Ereignis[];
 export const WERTE = werteDatei.werte as Wert[];
 export const WERTE_ABGERUFEN = werteDatei.abgerufen;
 

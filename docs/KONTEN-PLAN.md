@@ -37,7 +37,7 @@ Was dein Vorschlag nicht hatte und ich ergänzt habe: `consents`, `entitlements`
 
 Tabellen für gemeinsame Ziele kommen erst im letzten Schritt.
 
-**Nicht gespeichert werden:** Geburtsdatum, Klarname, Standort, Kontakte, falsche Antworten, KI-Fragen und Eingaben in den Rechnern. Auch die erledigten Schritte im echten Leben bleiben auf dem Gerät. Der Server erfährt nur ihre Anzahl, damit das Abzeichen dafür möglich ist.
+**Nicht gespeichert werden:** Geburtsdatum, Klarname, Standort, Kontakte, falsche Antworten, KI-Fragen und Eingaben in den Rechnern. Auch die erledigten Schritte im echten Leben bleiben auf dem Gerät. Der Server erfährt nur ihre Anzahl, höchstens eine je geschaffter Lektion, damit das Abzeichen dafür möglich ist.
 
 ## 2. Wer darf was sehen?
 

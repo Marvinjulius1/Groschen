@@ -40,6 +40,12 @@ function bild(b, p) {
   else pruefe(['konto', 'abrechnung', 'haelften'].includes(b.art), `${p}: unbekanntes bild ${b.art}`);
 }
 const ids = new Set();
+const haeuser = lies('stadt.json').viertel.flatMap((v) => v.gebaeude.map((g) => g.id)), { ereignisse } = lies('ereignisse.json');
+for (const e of ereignisse) {
+  pruefe(e.titel && e.text && e.merke && FARBEN.includes(e.farbe) && e.stationen.length >= 3 && e.stationen.length <= 6, `Ereignis ${e.id}: unvollständig oder nicht 3 bis 6 Stationen`);
+  for (const s of e.stationen) pruefe(haeuser.includes(s.haus) && s.titel && s.text.length <= 170 && [undefined, 'hoch', 'runter'].includes(s.pfeil), `Ereignis ${e.id}/${s.haus}: Gebäude, Text (höchstens 170 Zeichen) oder Pfeil falsch`);
+  frage(e.frage, `Ereignis ${e.id}`);
+}
 for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
   const l = lies(`lektionen/${datei}`);
   ids.add(l.id);
@@ -72,7 +78,7 @@ const viertel = lies('stadt.json').viertel;
 pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.id))).length, `stadt.json: doppelte Kennung ${doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.id)))}`);
 pruefe(!doppelt(viertel.flatMap((v) => v.gebaeude.map((g) => g.lektion))).length, 'stadt.json: eine Lektion gehört zu zwei Gebäuden');
 for (const v of viertel) pruefe(!doppelt(v.gebaeude.map((g) => String(g.platz))).length, `stadt.json: doppelter Platz in ${v.id}`);
-for (const [datei, feld] of [['deko.json', 'deko'], ['mythen.json', 'mythen'], ['werte.json', 'werte']]) pruefe(!doppelt(lies(datei)[feld].map((x) => x.id)).length, `${datei}: doppelte Kennung`);
+for (const [datei, feld] of [['deko.json', 'deko'], ['mythen.json', 'mythen'], ['werte.json', 'werte'], ['ereignisse.json', 'ereignisse']]) pruefe(!doppelt(lies(datei)[feld].map((x) => x.id)).length, `${datei}: doppelte Kennung`);
 // Dach-Deko braucht ein Gebäude mit flachem Dach im selben Viertel, alles andere einen Ort.
 for (const d of lies('deko.json').deko) {
   const v = viertel.find((x) => x.id === d.viertel), aufDach = ['fahne', 'dachgarten', 'solar'].includes(d.art);
