@@ -77,8 +77,9 @@ npx supabase db push
 
 1. Apple Developer Program (kostenpflichtig, jährlich).
 2. App-ID mit „Sign in with Apple“ anlegen. Vorher die endgültige Kennung in `app.json` festlegen.
-3. In Supabase unter **Authentication, Providers** Apple einschalten und die App-ID eintragen.
-4. Erst danach: `update app_config set value = '{"apple": true, "google": false}' where key = 'anmeldung';`
+3. In `app.json` unter `ios` die Zeile `"usesAppleSignIn": true` ergänzen und die App neu bauen.
+4. In Supabase unter **Authentication, Providers** Apple einschalten und die App-ID eintragen.
+5. Erst danach: `update app_config set value = '{"apple": true, "google": false}' where key = 'anmeldung';`
 
 **Vorher noch zu bauen:** Beim Löschen eines Kontos muss auch die Apple-Anmeldung widerrufen werden. Das braucht eine kleine Serverfunktion mit deinem `.p8`-Schlüssel. Bis dahin bleibt der Schalter aus.
 

@@ -16,6 +16,16 @@ Ohne weitere Einrichtung läuft alles nur auf dem Gerät. Konten, Freunde und di
 
 Danach den QR-Code mit Expo Go öffnen (iPhone: Kamera, Android: Expo Go). Mit `w` läuft die App im Browser.
 
+### Als eigene App aufs iPhone (Mac mit Xcode)
+
+iPhone per Kabel anschließen, entsperren, „Vertrauen“ tippen und den Entwicklermodus einschalten. In Xcode unter **Settings, Accounts** mit der Apple-ID anmelden. Dann:
+
+```bash
+npx expo run:ios --device --configuration Release
+```
+
+So läuft die App auch ohne Mac und ohne WLAN. Zum Entwickeln mit sofortiger Aktualisierung `--configuration Release` weglassen.
+
 ## Prüfen
 
 ```bash
