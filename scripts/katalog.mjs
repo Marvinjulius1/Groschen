@@ -14,9 +14,9 @@ export const sql = `-- Automatisch erzeugt mit "npm run katalog". Nicht von Hand
 insert into intern.lektionen (id, gebaeude, viertel, pro) values
 ${zeilen(GEBAEUDE.filter((g) => g.lektion).map((g) => [t(g.lektion), t(g.id), t(g.viertel.id), !!g.viertel.pro]))}
 on conflict (id) do update set gebaeude = excluded.gebaeude, viertel = excluded.viertel, pro = excluded.pro;
-insert into intern.deko (id, preis, pro, viertel) values
-${zeilen(DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel)]))}
-on conflict (id) do update set preis = excluded.preis, pro = excluded.pro, viertel = excluded.viertel;
+insert into intern.deko (id, preis, pro, viertel, haus) values
+${zeilen(DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel), d.haus ? t(d.haus) : 'null']))}
+on conflict (id) do update set preis = excluded.preis, pro = excluded.pro, viertel = excluded.viertel, haus = excluded.haus;
 insert into intern.mythen (id) values
 ${zeilen(MYTHEN.map((m) => [t(m.id)]))}
 on conflict do nothing;

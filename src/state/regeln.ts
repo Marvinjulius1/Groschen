@@ -126,7 +126,7 @@ function schritt(s: Stand, a: Aktion): Stand {
     case 'erfolgeGesehen': return s.erfolgeNeu.length ? { ...s, erfolgeNeu: [] } : s;
     case 'deko': {
       const d = DEKO.find((x) => x.id === a.id);
-      if (!d || !viertelFertig(s.stufen, d.viertel) || (d.pro && !PRO_OFFEN) || s.deko.includes(a.id) || s.groschen < d.preis) return s;
+      if (!d || !dekoOffen(s.stufen, d) || (d.pro && !PRO_OFFEN) || s.deko.includes(a.id) || s.groschen < d.preis) return s;
       return { ...s, groschen: s.groschen - d.preis, deko: [...s.deko, a.id] };
     }
     case 'ki': return { ...s, ki: s.ki.tag === heute() ? { ...s.ki, anzahl: s.ki.anzahl + 1 } : { tag: heute(), anzahl: 1 } };
@@ -143,6 +143,9 @@ function schritt(s: Stand, a: Aktion): Stand {
 export const ergaenzt = (d: Partial<Stand>): Stand => ({ ...START, ...d, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } });
 export const LOHN_FEST = { mix: LOHN_MIX, mythos: LOHN_MYTHOS, schritt: LOHN_SCHRITT, ereignis: LOHN_EREIGNIS };
 /** Deko für ein Viertel gibt es erst, wenn dort alle Gebäude stehen. */
+/** Deko gibt es, sobald im Viertel das erste Gebäude steht. Für ein Dach muss genau dieses Haus stehen. */
+export const dekoOffen = (stufen: Record<string, number>, d: { viertel: string; haus?: string }) => d.haus ? stufen[d.haus] > 0 : viertelBegonnen(stufen, d.viertel);
+export const viertelBegonnen = (stufen: Record<string, number>, id: string) => !!VIERTEL.find((v) => v.id === id)?.gebaeude.some((g) => stufen[g.id] > 0);
 export const viertelFertig = (stufen: Record<string, number>, id: string) => !!VIERTEL.find((v) => v.id === id)?.gebaeude.every((g) => stufen[g.id] > 0);
 /** Je mehr du kannst, desto mehr Leute ziehen in deine Stadt. */
 export const einwohner = (s: Pick<Stand, 'stufen'>) => Object.values(s.stufen).reduce((n, x) => n + ([0, 14, 32, 60][x] ?? 0), 0);

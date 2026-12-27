@@ -47,7 +47,7 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 - **Gebäude** in `stadt.json`: `platz` ist Spalte und Reihe im Viertel (0 bis 2, jeder Platz nur einmal), `hoehe` meist 0.9 bis 2.2. `form`: `haus`, `laden`, `rund`, `giebel`, `saeulen`, `stufen`.
   - Eigene Merkmale eines Gebäudes (Schild, Turm, Kran) stehen in `src/city/besonders.ts` unter seiner Kennung. Ohne Eintrag ist es ein schlichtes Haus, und ein Test erinnert daran.
 - **Stadtereignisse** in `ereignisse.json`: eine erfundene Nachricht mit 3 bis 6 Stationen. `haus` ist die Kennung des Gebäudes, `pfeil` ist `hoch`, `runter` oder fehlt. Am Ende steht eine Auswahlfrage. Keine aktuellen Zahlen nennen, dann veraltet nichts. Danach `npm run katalog` ausführen.
-- **Deko** gibt es im Laden erst, wenn alle Gebäude ihres Viertels stehen.
+- **Deko** gibt es im Laden, sobald im Viertel das erste Gebäude steht. Deko für ein Dach gibt es erst, wenn dieses Haus steht.
 - **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund`, `katze`, `fahrraeder`, `wagen`, `markt`, `cafe` oder `platz`. `ort` ist die Stelle im Viertel.
   - Große Stücke (`spielplatz`, `sportplatz`, `teich`, `windrad`, `riesenrad`, `buehne`) stehen im Park daneben. Ihr `ort` ist `[5.85, -6.55]` im 1., 3. und 5. Viertel und `[-6.55, 5.85]` im 2., 4. und 6. Viertel. Hohe Stücke (`windrad`, `riesenrad`) stehen etwas weiter vorn, damit das Schild sie nicht verdeckt: `[7.9, -4.5]` oder `[-4.5, 7.9]`. Je Viertel passt eins.
   - Für Dächer gibt es `fahne`, `dachgarten` und `solar`. Dort steht in `haus` die Kennung des Gebäudes, es braucht ein flaches Dach.

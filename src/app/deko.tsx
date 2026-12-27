@@ -7,7 +7,7 @@ import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { DEKO, gebaeude, VIERTEL } from '@/content';
 import type { Deko } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
-import { viertelFertig } from '@/state/regeln';
+import { dekoOffen, viertelBegonnen } from '@/state/regeln';
 import { useStand } from '@/state/stand';
 import { Knopf, MiniMuenze, Tipp } from '@/ui/Bausteine';
 import { Figur } from '@/ui/Figur';
@@ -18,16 +18,16 @@ import { F, FARBE, T } from '@/ui/theme';
 export default function DekoSeite() {
   useThema();
   const { stand } = useStand();
-  // Nur fertige Viertel bekommen Deko. Was jemand schon gekauft hat, bleibt immer zu sehen.
-  const zeigt = VIERTEL.map((v) => ({ v, liste: DEKO.filter((d) => d.viertel === v.id && (viertelFertig(stand.stufen, v.id) || stand.deko.includes(d.id))) })).filter((x) => x.liste.length);
-  const naechstes = VIERTEL.find((v) => !viertelFertig(stand.stufen, v.id)), fehlen = naechstes?.gebaeude.filter((g) => !(stand.stufen[g.id] > 0)).length ?? 0;
+  // Deko gibt es für Viertel, in denen schon ein Gebäude steht. Was jemand schon gekauft hat, bleibt immer zu sehen.
+  const zeigt = VIERTEL.map((v) => ({ v, liste: DEKO.filter((d) => d.viertel === v.id && (dekoOffen(stand.stufen, d) || stand.deko.includes(d.id))) })).filter((x) => x.liste.length);
+  const naechstes = VIERTEL.find((v) => !viertelBegonnen(stand.stufen, v.id));
   return (
     <Seite titel="Deko für deine Stadt">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}><MiniMuenze groesse={24} /><Text style={T.titel}>{stand.groschen}</Text></View>
       <Text style={[T.neben, { marginBottom: 16 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
       {naechstes && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.gelbHell, borderRadius: 28, padding: 18 }}>
         <Figur groesse={58} mimik="frech" schatten={false} />
-        <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Noch ${fehlen} Gebäude, dann gibt es Deko für ${naechstes.name}.`}</Text></View>
+        <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Steht dort dein erstes Gebäude, gibt es Deko für ${naechstes.name}.`}</Text></View>
       </View>}
       {!zeigt.length && <Knopf text="Zur Stadt" onPress={() => router.dismissTo('/stadt')} style={{ marginTop: 16 }} />}
       {zeigt.map(({ v, liste }) => (

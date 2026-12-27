@@ -5,7 +5,7 @@ import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/a
 import { ereignisHeute } from '@/lesson/ereignis';
 import { mythosHeute } from '@/lesson/mythos';
 import { ERFOLGE } from '@/state/erfolge';
-import { belohnung, einwohner, ergaenzt, kiUebrig, START, viertelFertig, weiter } from '@/state/regeln';
+import { belohnung, dekoOffen, einwohner, ergaenzt, kiUebrig, START, viertelFertig, weiter } from '@/state/regeln';
 
 const mach = (...a) => a.reduce(weiter, START);
 const fertig = (lektion, modus = 'lektion') => ({ t: 'geschafft', lektion, modus });
@@ -26,11 +26,12 @@ test('voller Lohn nur einmal je Stufe', () => {
   assert.equal(belohnung(s, 'konto', 'lektion').groschen, 5);
 });
 const fertigesViertel = (v) => Object.fromEntries(GEBAEUDE.filter((g) => g.viertel.id === v).map((g) => [g.id, 1]));
-test('Deko gibt es erst, wenn das ganze Viertel steht. Gekauftes bleibt', () => {
-  const d = DEKO.find((x) => x.viertel === 'gehalt'), voll = fertigesViertel('gehalt'), { lohnbuero: _, ...fast } = voll;
+test('Deko gibt es ab dem ersten Gebäude im Viertel, Dachdeko erst mit dem Haus. Gekauftes bleibt', () => {
+  const d = DEKO.find((x) => x.viertel === 'gehalt' && !x.haus), dach = DEKO.find((x) => x.id === 'solar-klinik'), voll = fertigesViertel('gehalt'), { lohnbuero: _, ...fast } = voll;
   assert.equal(viertelFertig(fast, 'gehalt'), false); assert.equal(viertelFertig(voll, 'gehalt'), true); assert.equal(viertelFertig(voll, 'gibtsnicht'), false);
-  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: fast }, { t: 'deko', id: d.id }).deko, []);
-  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: voll }, { t: 'deko', id: d.id }).deko, [d.id]);
+  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: { filiale: 1 } }, { t: 'deko', id: d.id }).deko, []);
+  assert.deepEqual(weiter({ ...START, groschen: 500, stufen: { lohnbuero: 1 } }, { t: 'deko', id: d.id }).deko, [d.id]);
+  assert.deepEqual([dekoOffen({ lohnbuero: 1 }, dach), dekoOffen({ klinik: 1 }, dach)], [false, true]);
   assert.deepEqual(weiter({ ...START, deko: [d.id] }, fertig('konto')).deko, [d.id]);
 });
 test('Schritte im echten Leben: erst die Lektion, dann einmal 15 Groschen, auch bei mehrfachem Abhaken', () => {

@@ -49,13 +49,16 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const z = await ruf(p, 'abgleichen', { ereignisse: alle.filter((e) => r.spaeter.includes(e.id)) });
     assert.equal(z.spaeter.length, 0); assert.equal(Object.values(z.stand.stufen).filter((s) => s === 3).length, LEKTIONEN.length); assert.ok(z.stand.erfolge.ganz);
   });
-  test('Deko kostet Groschen, gibt es nur einmal und erst im fertigen Viertel', async () => {
-    const p = await person(), d = DEKO.find((x) => !x.pro && x.viertel === 'taschengeld' && x.preis <= 40), [erste, ...rest] = VIERTEL[0].gebaeude.map((g) => g.lektion), kauf = () => ereignis('deko', { ref: d.id });
-    await lerne(p, erste);
-    assert.deepEqual((await ruf(p, 'abgleichen', { ereignisse: [kauf()] })).stand.deko, []);
-    for (const l of rest) await lerne(p, l);
-    const { stand } = await ruf(p, 'abgleichen', { ereignisse: [kauf(), kauf()] });
-    assert.deepEqual([stand.deko, stand.groschen], [[d.id], 240 - d.preis]);
+  test('Deko kostet Groschen, gibt es nur einmal und erst ab dem ersten Gebäude im Viertel', async () => {
+    const p = await person(), d = DEKO.find((x) => !x.pro && !x.haus && x.viertel === 'taschengeld' && x.preis <= 20), dach = DEKO.find((x) => x.id === 'fahne-filiale');
+    const kauf = (x) => ereignis('deko', { ref: x.id }), mit = async (...k) => (await ruf(p, 'abgleichen', { ereignisse: k })).stand;
+    await lerne(p, 'gehaltsabrechnung');
+    assert.deepEqual((await mit(kauf(d))).deko, []);
+    await lerne(p, 'karte');
+    let stand = await mit(kauf(d), kauf(d), kauf(dach));
+    assert.deepEqual([stand.deko, stand.groschen], [[d.id], 80 - d.preis]);
+    await lerne(p, 'konto'); stand = await mit(kauf(dach));
+    assert.deepEqual([stand.deko, stand.groschen], [[d.id, dach.id], 120 - d.preis - dach.preis]);
   });
   test('Schritte zählen höchstens je geschaffter Lektion, Ereignisse nur einmal', async () => {
     const p = await person(); await lerne(p, 'konto');

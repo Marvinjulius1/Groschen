@@ -167,12 +167,14 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {!wahl && <Nebenbei />}
     </Rahmen>
   );
+  const neuesDeko = frisch && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
   return (
     <Rahmen titel={frisch ? `${x.name} steht.` : x.name} onZu={onZu}>
       {frisch ? <Text style={T.neben}>{FRISCH[stufe]}</Text> : <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe={F.gruenText} /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
       <Stufen stufe={stufe} />
       {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
-      {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett. Ab jetzt gibt es Deko dafür.</Text><View style={{ flexDirection: 'row', gap: 10 }}><Knopf art="leise" text="Zur Deko" onPress={() => router.push('/deko')} style={{ flex: 1 }} /><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} style={{ flex: 1 }} /></View></>}
+      {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zur Deko" onPress={() => router.push('/deko')} /></>}
+      {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
       <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
     </Rahmen>
   );
