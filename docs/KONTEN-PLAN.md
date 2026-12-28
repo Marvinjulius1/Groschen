@@ -91,7 +91,7 @@ Groschen, Gebäude, Abzeichen, Aktivitäten und Pro-Status schreibt die App nie 
 **Zum Konto**
 1. Erste Lektion ohne Konto, erstes Gebäude wird gebaut.
 2. Karte: „Sichere deine Stadt und finde deine Freunde.“ Knöpfe „Konto anlegen“ und „Später“.
-3. Anmelden: E-Mail-Code, Apple oder Google. Dazu das Häkchen „Ich bin mindestens 16“ und die Regeln.
+3. Konto anlegen: E-Mail und Passwort, danach ein 6-stelliger Code aus der Mail. Später auch Apple oder Google. Dazu das Häkchen „Ich bin mindestens 16“ und die Regeln.
 4. Nutzername, mit sofortiger Prüfung.
 5. Avatar bauen: Farbe, Gesicht, Hut, Hintergrund. Alles im Groschen-Stil.
 6. Sichtbarkeit, privat ist vorausgewählt:
@@ -153,7 +153,7 @@ Schick mir nie Passwörter oder geheime Schlüssel in den Chat.
 3. Zugangsdaten für Web, iOS und Android anlegen. Die Client-IDs sind nicht geheim, das Web-Secret trägst du selbst bei Supabase ein.
 4. Für den Store zusätzlich ein Play-Console-Konto anlegen.
 
-Zum Anfangen reicht Supabase. Der E-Mail-Code läuft ohne Apple und Google, und auch in Expo Go. Für die Anmeldung mit Google und Apple rechne ich mit einer eigenen Testversion der App statt Expo Go.
+Zum Anfangen reicht Supabase. E-Mail und Passwort laufen ohne Apple und Google, und auch in Expo Go. Für die Anmeldung mit Google und Apple rechne ich mit einer eigenen Testversion der App statt Expo Go.
 
 ## 7. Regeln der Stores
 
@@ -168,7 +168,7 @@ Zum Anfangen reicht Supabase. Der E-Mail-Code läuft ohne Apple und Google, und 
 ## 8. Reihenfolge beim Bauen
 
 1. Datenbank, Regeln und automatische Tests für die Regeln
-2. Konto mit E-Mail-Code, Nutzername, Avatar, Löschen, Export
+2. Konto mit E-Mail und Passwort, Nutzername, Avatar, Löschen, Export
 3. Abgleich
 4. Profil und Sichtbarkeit
 5. Folgen, Blockieren, Melden, Admin-Ansicht

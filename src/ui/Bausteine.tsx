@@ -23,11 +23,11 @@ export function Tipp({ onPress, children, style, label, role = 'button', state, 
     </Pressable>
   );
 }
-export function Knopf({ text, onPress, art = 'voll', disabled, style }: { text: string; onPress: () => void; art?: 'voll' | 'leise'; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
+export function Knopf({ text, onPress, art = 'voll', disabled, style }: { text: string; onPress: () => void; art?: 'voll' | 'leise' | 'blau'; disabled?: boolean; style?: StyleProp<ViewStyle> }) {
   useThema();
   return (
-    <Tipp onPress={onPress} disabled={disabled} style={[st.knopf, art === 'leise' && st.leise, disabled && st.aus, style]}>
-      <Text style={[T.fett, { textAlign: 'center', color: disabled ? F.grau : art === 'voll' ? F.weiss : F.tinte }]}>{text}</Text>
+    <Tipp onPress={onPress} disabled={disabled} style={[st.knopf, art === 'leise' && st.leise, art === 'blau' && st.blau, disabled && st.aus, disabled && art === 'blau' && st.blauAus, style]}>
+      <Text style={[T.fett, { textAlign: 'center', color: disabled ? (art === 'blau' ? F.blauText : F.grau) : art === 'blau' ? F.rein : art === 'voll' ? F.weiss : F.tinte }]}>{text}</Text>
     </Tipp>
   );
 }
@@ -44,6 +44,7 @@ const PFADE = {
   flamme: 'M12 21 Q5.5 21 5.5 14.5 Q5.5 11 8.5 8.5 Q9 11 10.5 11.5 Q13 8 11.5 3.5 Q18.5 7.5 18.5 14.5 Q18.5 21 12 21 Z',
   leute: 'M9 5.5 a3.2 3.2 0 1 0 0.01 0 M3 19 Q3.4 14 9 14 Q14.6 14 15 19 M15.5 6 a2.8 2.8 0 0 1 0 5.4 M17.5 14.4 Q20.6 15.2 21 18.6', kleid: 'M4 15 Q4 6 12 6 Q20 6 20 15 M2.5 15.5 H21.5 M12 6 V3.5',
   haus: 'M4 11 L12 4 L20 11 M6 9.5 V20 H18 V9.5 M10 20 V14.5 H14 V20', tasche: 'M5.5 8 H18.5 L19.5 20 H4.5 Z M8.5 10.5 V7.5 A3.5 3.5 0 0 1 15.5 7.5 V10.5',
+  mail: 'M3.5 6 H20.5 V18 H3.5 Z M4 7 L12 13 L20 7', auge: 'M2.5 12 Q7 5.5 12 5.5 Q17 5.5 21.5 12 Q17 18.5 12 18.5 Q7 18.5 2.5 12 Z M12 9.3 a2.7 2.7 0 1 0 0.01 0', augezu: 'M3 10 Q7 15 12 15 Q17 15 21 10 M12 15 V18.5 M6 13.5 L4.2 16.5 M18 13.5 L19.8 16.5',
   schloss: 'M6 11 H18 V19 H6 Z M9 11 V8 A3 3 0 0 1 15 8 V11',
 } as const;
 export type Zeichenname = keyof typeof PFADE;
@@ -99,6 +100,9 @@ export function Zeile({ titel, text, onPress, aus, marke, zeichen, farbe = 'blau
 const st = stil((F) => ({
   knopf: { minHeight: 56, borderRadius: 28, backgroundColor: F.tinte, justifyContent: 'center', paddingHorizontal: 22, paddingVertical: 12 },
   leise: { backgroundColor: F.feld },
+  /** Mit Kante, für den einen wichtigen Schritt auf einer Seite. */
+  blau: { minHeight: 60, borderRadius: 30, backgroundColor: F.blau, borderBottomWidth: 5, borderColor: '#063BB5' },
+  blauAus: { backgroundColor: F.blauHell, borderColor: F.blauHell },
   aus: { backgroundColor: F.feld },
   rund: { width: 44, height: 44, borderRadius: 22, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
 }));

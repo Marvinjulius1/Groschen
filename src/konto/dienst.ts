@@ -21,6 +21,8 @@ const TEXTE: Record<string, string> = {
   ziel_laeuft: 'Du baust schon einen Park. Erst fertig bauen, dann der nächste.', gesperrt: 'Dein Konto ist für Freunde gesperrt. Lernen geht weiter.',
   anderes_konto: 'Auf diesem Gerät wartet noch Fortschritt aus einem anderen Konto.', wartet_noch: 'Ein Teil deines Fortschritts ist noch nicht gesichert. Geh kurz online und versuch es noch mal.', abgebrochen: 'Kein Problem, versuch es einfach noch mal.', avatar: 'Dieser Avatar geht leider nicht.', nur_oeffentlich: 'Alle geht nur bei einem öffentlichen Profil.',
   zweiter_faktor: 'Bitte bestätige den zweiten Faktor.', verboten: 'Hier darfst du nicht rein.', kein_profil: 'Dein Profil ist noch nicht fertig.',
+  mail: 'Die Mail ging nicht raus. Das liegt an uns, nicht an dir. Versuch es später noch mal.', schon_da: 'Für diese Adresse gibt es schon ein Konto. Melde dich an.', falsch: 'E-Mail oder Passwort stimmt nicht.', unbestaetigt: 'Bestätige zuerst deine E-Mail.',
+  passwort_schwach: 'Dieses Passwort ist zu leicht zu erraten. Nimm ein anderes.', passwort_gleich: 'Das ist schon dein Passwort.',
   code_falsch: 'Der Code stimmt nicht oder ist abgelaufen.', email: 'Diese E-Mail-Adresse sieht nicht richtig aus.', nicht_angemeldet: 'Bitte melde dich neu an.',
   offline: 'Keine Verbindung. Deine Stadt ist sicher.', unbekannt: 'Das hat nicht geklappt. Deine Stadt ist sicher.',
 };
@@ -34,7 +36,15 @@ type Roh = { message?: string; status?: number; code?: string; name?: string };
 function deute(e: Roh, status?: number): KontoFehler {
   const m = e.message ?? '';
   if (m in TEXTE) return new KontoFehler(m);
+  if (/sending .*email/i.test(m)) return new KontoFehler('mail');
+  if (e.code === 'invalid_credentials') return new KontoFehler('falsch');
+  if (e.code === 'email_not_confirmed') return new KontoFehler('unbestaetigt');
+  if (e.code === 'user_already_exists' || e.code === 'email_exists') return new KontoFehler('schon_da');
+  if (e.code === 'weak_password') return new KontoFehler('passwort_schwach');
+  if (e.code === 'same_password') return new KontoFehler('passwort_gleich');
   if (e.code === 'PGRST301' || e.code === 'PGRST303' || status === 401) return new KontoFehler('nicht_angemeldet');
+  // Der Server hat geantwortet, nur mit einem eigenen Fehler. Das ist kein Verbindungsproblem.
+  if ((e.status ?? 0) >= 500) return new KontoFehler('unbekannt');
   if (/fetch|network|timeout|abort/i.test(m) || e.name === 'AuthRetryableFetchError' || status === 0) return new KontoFehler('offline');
   if (e.status === 429 || /rate_limit/.test(e.code ?? '')) return new KontoFehler('zu_schnell');
   if (e.code === 'otp_expired') return new KontoFehler('code_falsch');
@@ -48,6 +58,9 @@ async function ruf<T>(name: string, args?: Record<string, unknown>): Promise<T> 
   return data as T;
 }
 
+/** Jeder Code gilt nur einmal. Klappt danach das Passwort nicht, ist die Person schon angemeldet und braucht keinen neuen. */
+async function pruefeCode(email: string, token: string, type: 'email' | 'recovery') { if ((await da().auth.getSession()).data.session?.user.email === email) return; const { error } = await da().auth.verifyOtp({ email, token, type }); if (error) throw deute(error); }
+async function setzePasswort(password: string) { const { error } = await da().auth.updateUser({ password }); if (error) throw deute(error); }
 export interface Schalter { kontopflicht: Kontopflicht; anmeldung: { apple: boolean; google: boolean } }
 export const server = {
   schalter: async () => {
@@ -56,8 +69,19 @@ export const server = {
     return Object.fromEntries((data as { key: string; value: unknown }[]).map((x) => [x.key, x.value])) as Partial<Schalter>;
   },
   // Anmelden
-  codeSchicken: async (email: string) => { const { error } = await da().auth.signInWithOtp({ email }); if (error) throw deute(error); },
-  codePruefen: async (email: string, token: string) => { const { error } = await da().auth.verifyOtp({ email, token, type: 'email' }); if (error) throw deute(error); },
+  registrieren: async (email: string, password: string) => {
+    const { data, error } = await da().auth.signUp({ email, password });
+    if (error) throw deute(error);
+    // Gibt es die Adresse schon, antwortet Supabase ohne Fehler, schickt aber keine Mail.
+    if (data.user && !data.user.identities?.length) throw new KontoFehler('schon_da');
+  },
+  nochmalSchicken: async (email: string) => { const { error } = await da().auth.resend({ type: 'signup', email }); if (error) throw deute(error); },
+  /** Setzt das Passwort nach dem Code noch einmal. Sonst gälte das einer fremden Person, die sich vorher mit dieser Adresse versucht hat. */
+  bestaetigen: async (email: string, token: string, passwort: string) => { await pruefeCode(email, token, 'email'); await setzePasswort(passwort).catch((e) => { if ((e as KontoFehler).art !== 'passwort_gleich') throw e; }); },
+  anmelden: async (email: string, password: string) => { const { error } = await da().auth.signInWithPassword({ email, password }); if (error) throw deute(error); },
+  passwortVergessen: async (email: string) => { const { error } = await da().auth.resetPasswordForEmail(email); if (error) throw deute(error); },
+  passwortNeu: async (email: string, token: string, passwort: string) => { await pruefeCode(email, token, 'recovery'); await setzePasswort(passwort).catch((e) => { if ((e as KontoFehler).art !== 'passwort_gleich') throw e; }); },
+  passwortAendern: (passwort: string) => setzePasswort(passwort),
   mitApple: async () => {
     const a = await Apple.signInAsync({ requestedScopes: [Apple.AppleAuthenticationScope.EMAIL] }).catch(() => { throw new KontoFehler('abgebrochen'); });
     if (!a.identityToken) throw new KontoFehler('unbekannt');

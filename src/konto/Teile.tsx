@@ -5,19 +5,25 @@ import { Text, TextInput, View, type TextInputProps } from 'react-native';
 import { useThema } from '@/ui/Thema';
 import { FARBE, F, schrift, T, stil } from '@/ui/theme';
 import { Avatar } from '@/ui/Avatar';
-import { Knopf, Tipp, Zeichen } from '@/ui/Bausteine';
+import { Knopf, Tipp, Zeichen, type Zeichenname } from '@/ui/Bausteine';
 import { Figur, type Gesicht } from '@/ui/Figur';
 import type { KontoFehler } from './dienst';
 import { FARBEN, GESICHTER, HUETE, type AvatarBau, type Karte } from './typen';
 
 export const besuche = (name: string) => router.push({ pathname: '/besuch/[name]', params: { name } });
 
-export function Feld({ titel, hinweis, fehler, ...rest }: TextInputProps & { titel: string; hinweis?: string; fehler?: string }) {
+export function Feld({ titel, hinweis, fehler, zeichen, geheim, onSichtbar, ...rest }: TextInputProps & { titel: string; hinweis?: string; fehler?: string; zeichen?: Zeichenname; /** Passwort: verdeckt, mit Auge zum Zeigen. */ geheim?: boolean; onSichtbar?: (an: boolean) => void }) {
   useThema();
+  const [an, setAn] = useState(false), [zeigt, setZeigt] = useState(false);
   return (
     <View style={{ gap: 7 }}>
       <Text style={T.fett}>{titel}</Text>
-      <TextInput accessibilityLabel={titel} placeholderTextColor={F.grau} {...rest} style={[st.feld, !!fehler && { borderColor: F.rotText }, rest.style]} />
+      <View style={{ justifyContent: 'center' }}>
+        <TextInput accessibilityLabel={titel} placeholderTextColor={F.grau} secureTextEntry={geheim && !zeigt} {...rest} onFocus={(e) => { setAn(true); rest.onFocus?.(e); }} onBlur={(e) => { setAn(false); rest.onBlur?.(e); }}
+          style={[st.feld, !!zeichen && { paddingLeft: 52 }, geheim && { paddingRight: 58 }, an && { borderColor: F.blauText, backgroundColor: F.weiss }, !!fehler && { borderColor: F.rotText }, rest.style]} />
+        {zeichen && <View pointerEvents="none" style={{ position: 'absolute', left: 18 }}><Zeichen name={zeichen} groesse={22} farbe={an ? F.blauText : F.grau} /></View>}
+        {geheim && <View style={{ position: 'absolute', right: 6 }}><Tipp label={zeigt ? 'Passwort verbergen' : 'Passwort zeigen'} onPress={() => { setZeigt(!zeigt); onSichtbar?.(!zeigt); }} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeigt ? 'auge' : 'augezu'} farbe={F.grau} /></Tipp></View>}
+      </View>
       {(fehler || hinweis) && <Text accessibilityLiveRegion="polite" style={[T.klein, !!fehler && { color: F.rotText }]}>{fehler ?? hinweis}</Text>}
     </View>
   );
@@ -78,8 +84,8 @@ export function Haken({ an, onPress, children, label }: { an: boolean; onPress: 
 
 const GESICHT = { neutral: 'Ruhig', froh: 'Froh', frech: 'Frech', denkt: 'Denkt', zwinkert: 'Zwinkert' }, HUT = { ohne: 'Ohne', kappe: 'Kappe', muetze: 'Mütze', kopfhoerer: 'Kopfhörer', blume: 'Blume', brille: 'Brille', helm: 'Bauhelm' };
 const FARBNAME = { gelb: 'Gelb', gruen: 'Grün', blau: 'Blau', koralle: 'Koralle', rosa: 'Rosa' };
-const FAECHER = { hut: 'Dazu', gesicht: 'Gesicht', farbe: 'Münze', grund: 'Hintergrund' } as const;
-export function Baukasten({ a, onChange }: { a: AvatarBau; onChange: (a: AvatarBau) => void }) {
+const FAECHER = { hut: 'Dazu', gesicht: 'Gesicht', farbe: 'Münze', grund: 'Rand' } as const;
+export function Baukasten({ a, onChange, ohneBild }: { /** Wenn die Münze schon woanders auf der Seite steht. */ ohneBild?: boolean; a: AvatarBau; onChange: (a: AvatarBau) => void }) {
   useThema();
   const [fach, setFach] = useState<keyof typeof FAECHER>('hut');
   const teile: { wert: AvatarBau; name: string; an: boolean }[] = fach === 'hut' ? HUETE.map((hut) => ({ wert: { ...a, hut }, name: HUT[hut], an: a.hut === hut }))
@@ -87,8 +93,8 @@ export function Baukasten({ a, onChange }: { a: AvatarBau; onChange: (a: AvatarB
     : FARBEN.map((f) => ({ wert: { ...a, [fach]: f }, name: FARBNAME[f], an: a[fach] === f }));
   return (
     <View style={{ gap: 16 }}>
-      <View style={{ alignItems: 'center' }}><Avatar a={a} groesse={168} /></View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>{(Object.keys(FAECHER) as (keyof typeof FAECHER)[]).map((k) => <Klein key={k} text={FAECHER[k]} an={fach === k} onPress={() => setFach(k)} />)}</View>
+      {!ohneBild && <View style={{ alignItems: 'center' }}><Avatar a={a} groesse={168} /></View>}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>{(Object.keys(FAECHER) as (keyof typeof FAECHER)[]).map((k) => <Klein key={k} text={FAECHER[k]} an={fach === k} onPress={() => setFach(k)} />)}</View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
         {teile.map((t) => (
           <Tipp key={t.name} role="radio" state={{ checked: t.an }} label={t.name} onPress={() => onChange(t.wert)} style={[st.teil, t.an && { borderColor: F.tinte }]}>

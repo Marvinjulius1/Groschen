@@ -18,6 +18,7 @@
     "jwt_expiry": 3600,
     "enable_signup": true,
     "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
     "rate_limit": { "email_sent": 1000, "token_verifications": 1000, "sign_in_sign_ups": 1000 },
     "email": {
       "enable_signup": true,
@@ -27,7 +28,8 @@
       "otp_expiry": 600,
       "template": {
         "magic_link": { "subject": "Dein Code für Groschen: {{ .Token }}", "content_path": "./supabase/vorlagen/code.html" },
-        "confirmation": { "subject": "Dein Code für Groschen: {{ .Token }}", "content_path": "./supabase/vorlagen/code.html" }
+        "confirmation": { "subject": "Dein Code für Groschen: {{ .Token }}", "content_path": "./supabase/vorlagen/code.html" },
+        "recovery": { "subject": "Dein Code für Groschen: {{ .Token }}", "content_path": "./supabase/vorlagen/passwort.html" }
       }
     },
     "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
