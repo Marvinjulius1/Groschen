@@ -1,4 +1,5 @@
-// Nur für die lokale Testumgebung (npx supabase start). Das echte Projekt wird im Supabase-Dashboard eingestellt.
+// Oben: lokale Testumgebung (npx supabase start). Unten bei "remotes": was im Supabase-Projekt anders ist.
+// Der Mailversand (SMTP) steht nur im Dashboard, sein Passwort gehört nicht hierher.
 {
   "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "groschen",
@@ -30,5 +31,16 @@
       }
     },
     "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+  },
+  "remotes": {
+    "groschen": {
+      // Die Kennung ist nicht geheim, sie steckt auch in der App.
+      "project_id": "dsjcpelfxhzakcbujgke",
+      "auth": {
+        "site_url": "http://localhost:3000",
+        "rate_limit": { "email_sent": 30, "token_verifications": 30, "sign_in_sign_ups": 30 },
+        "email": { "max_frequency": "1m0s" }
+      }
+    }
   }
 }

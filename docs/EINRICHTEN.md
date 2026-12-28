@@ -35,19 +35,25 @@ npx supabase db push --remote --dry-run
 npx supabase db push --remote
 ```
 
-6. Im Dashboard unter **Authentication, Emails** die Vorlagen „Magic Link“ und „Confirm signup“ öffnen. In beide den Inhalt von `supabase/vorlagen/code.html` einsetzen, Betreff: `Dein Code für Groschen: {{ .Token }}`.
-7. Bei den Einstellungen für die E-Mail-Anmeldung die Code-Länge auf **6** und die Gültigkeit auf **600 Sekunden** stellen.
-8. Unter **API Keys** die Projekt-Adresse und den **publishable key** kopieren. Der `secret key` bleibt, wo er ist.
-9. Im Projektordner eine Datei `.env.local` anlegen (Git ignoriert sie):
+6. Mailvorlage, 6-stelligen Code und Grenzen übertragen. Die Werte stehen in `supabase/config.jsonc` unter `remotes`, dort muss deine Projekt-ID stehen. Der erste Befehl vergleicht nur, der zweite fragt vorher nach:
+
+```bash
+npx supabase config diff
+```
+
+```bash
+npx supabase config push
+```
+
+7. Unter **API Keys** die Projekt-Adresse und den **publishable key** kopieren. Der `secret key` bleibt, wo er ist.
+8. Im Projektordner eine Datei `.env.local` anlegen (Git ignoriert sie):
 
 ```
 EXPO_PUBLIC_SUPABASE_URL=https://DEINE_PROJEKT_ID.supabase.co
 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-10. App neu bauen: `npx expo run:ios --device --configuration Release`
-
-`npx supabase config push` ist für dieses Projekt nicht vorgesehen: `supabase/config.jsonc` enthält Werte für die lokale Testumgebung.
+9. App neu bauen: `npx expo run:ios --device --configuration Release`
 
 ## 2. Schalter ohne App-Update
 
