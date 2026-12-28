@@ -66,4 +66,4 @@ Beitragssätze und Freibeträge stehen mit Quelle und Stand in `src/content/wert
 
 ## Server
 
-Mit eingeschalteten Konten danach `npm run katalog` und `npx supabase db push` ausführen, siehe [EINRICHTEN.md](EINRICHTEN.md).
+Mit eingeschalteten Konten danach `npm run katalog` und `npx supabase db push --remote` ausführen, siehe [EINRICHTEN.md](EINRICHTEN.md).
