@@ -15,7 +15,7 @@ Dafür brauchst du keinen Code, nur JSON-Dateien.
 - Jede Frage braucht `nochmal`: dieselbe Idee in anderer Form. Sie erscheint nach einer falschen Antwort.
 - `gelernt`: kurze Sätze für den Abschluss und das Gebäude
 - `begriffe`: Fachwörter mit `name` und `text`. Sie landen automatisch im Lexikon.
-- `mission`: eine echte, freiwillige Aufgabe im echten Leben. Sie darf ein paar Minuten dauern und bringt einmal 15 Groschen. Nie etwas kaufen oder abschließen lassen.
+- `mission`: eine echte, freiwillige Aufgabe im echten Leben. Sie darf ein paar Minuten dauern und bringt einmal 15 Groschen. Nie etwas kaufen oder abschließen lassen. Die App zeigt sie gerade nirgends an, das Feld darf fehlen.
 
 ## Fragen
 
@@ -51,7 +51,7 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 - **Outfits und Seltenes** in `besonderes.json`: Name und Preis. Ein neues Stück braucht zusätzlich eine Zeichnung in `src/ui/Outfit.tsx` oder `src/city/Selten.tsx`. Danach `npm run katalog`.
 - **Deko** gibt es im Laden, sobald im Viertel das erste Gebäude steht. Deko für ein Dach gibt es erst, wenn dieses Haus steht.
 - **Deko** in `deko.json`: `art` ist `baum`, `beet`, `bank`, `laterne`, `brunnen`, `denkmal`, `ballon`, `hund`, `katze`, `fahrraeder`, `wagen`, `markt`, `cafe` oder `platz`. `ort` ist die Stelle im Viertel.
-  - Große Stücke (`spielplatz`, `sportplatz`, `teich`, `windrad`, `riesenrad`, `buehne`) stehen im Park daneben. Ihr `ort` ist `[5.85, -6.55]` im 1., 3. und 5. Viertel und `[-6.55, 5.85]` im 2., 4. und 6. Viertel. Hohe Stücke (`windrad`, `riesenrad`) stehen etwas weiter vorn, damit das Schild sie nicht verdeckt: `[7.9, -4.5]` oder `[-4.5, 7.9]`. Je Viertel passt eins.
+  - Große Stücke (`spielplatz`, `sportplatz`, `teich`, `windrad`, `riesenrad`, `buehne`) stehen im Park daneben. Ihr `ort` ist `[5.85, -6.55]` im 1., 3., 4. und 6. Viertel und `[-6.55, 5.85]` im 2. und 5. Viertel. Hohe Stücke (`windrad`, `riesenrad`) stehen etwas weiter vorn, damit das Schild sie nicht verdeckt: `[7.9, -4.5]` oder `[-4.5, 7.9]`. Je Viertel passt eins.
   - Für Dächer gibt es `fahne`, `dachgarten` und `solar`. Dort steht in `haus` die Kennung des Gebäudes, es braucht ein flaches Dach.
   - Nach Änderungen an Deko `npm run katalog` ausführen, damit der Server sie kennt.
 - **Mythen** in `mythen.json`: `satz`, `wahr` und `warum`.

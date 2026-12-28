@@ -12,20 +12,24 @@ import { hatOutfit } from '@/ui/Outfit';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
 import { zeichneGeruest, zeichneMitDach } from './haus';
-import { Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
+import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
-import { Nachbar, NachbarTipp } from './Nachbarn';
+import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt } from './Verkehr';
-import { BAHNHOF, DREHT, GROSS, mitte, ortVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, reihenmitte, reiheVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
 const SCHILD = { tag: { grund: '#ffffff', schrift: '#111318' }, nacht: { grund: '#1B2A5C', schrift: '#ffffff' } };
 const GLEISE = zeichneBahnhof();
-const REIHEN = VIERTEL.map((_, i) => VIERTEL.length - 1 - i);
+/** Von hinten nach vorn. In der Mitte steht statt eines Viertels der Marktplatz. */
+const REIHEN = Array.from({ length: VIERTEL.length + 1 }, (_, i) => VIERTEL.length - i);
+const viertelIn = (r: number) => VIERTEL.findIndex((_, k) => reiheVon(k) === r);
+/** So heißt der Marktplatz in der Auswahl. */
+export const MARKTPLATZ = 'markt';
 /** So weit ragen Gebäude, Laternen und Deko einer Reihe nach oben und unten. */
-const HOCH = 165, TIEF = 100;
+const HOCH = 165, TIEF = 100, MITTE = reihenmitte(MARKT);
 
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
@@ -57,6 +61,9 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
     return e;
   }), [stufen, deko, neu, geruest]);
   const gebaut = VIERTEL.map((v) => v.gebaeude.filter((g) => stufen[g.id] > 0).length), alle = gebaut.reduce((a, b) => a + b, 0);
+  const markt = useMemo(() => zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))), [stufen]), uhr = useSpaziergang(ruhig);
+  // Solange Groschen etwas sagt, macht das Schild an dieser Stelle Platz.
+  const frei = (r: number) => { const y = reihenmitte(r)[1] + 38; return !morgen || !!zo || (r % 2 === 1) !== (fx > 195) || (y + 32 / m) < fy - 42 - 56 / m || y > fy; };
   const autos = ruhig ? [] : fahrten(alle);
   const takte = [useFahrt(autos[0]), useFahrt(autos[1]), useFahrt(autos[2]), useFahrt(autos[3]), useFahrt(autos[4]), useFahrt(autos[5]), useFahrt(autos[6])];
   const verkehr = (luecke: number) => autos.map((f, i) => Math.abs(f.k - luecke) <= 1 && <Auto key={i} f={f} t={takte[i]} luecke={luecke} m={m} nacht={nacht} />);
@@ -66,7 +73,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
   // Heute schon gelernt: Groschen wartet neugierig über dem nächsten Bauplatz.
   const kb = platz && !platz.da && !neu ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === platz.haus)) : -1, morgen = kb >= 0 ? ortVon(kb, VIERTEL[kb].gebaeude.find((g) => g.id === platz!.haus)!) : undefined;
-  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), kf % 2 ? 3.15 : 1.75, kf % 2 ? 1.75 : 3.15); // Auf der Seite, auf der gerade niemand fragt.
+  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), 3.05, istRechts(kf) ? 2.4 : 2); // Vorn auf dem Platz, wo gerade niemand läuft.
   const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
 
   // Wer wo steht. Gezeichnet wird jede Person in ihrer Reihe, angetippt über allen Häusern.
@@ -79,14 +86,21 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       return [{ g, k, b, kartons: false, frage: !!onNachbar && x === offen, tipp: onNachbar && (() => onNachbar(x.id)) }];
     });
   }).sort((a, b) => +a.frage - +b.frage); // Wer fragt, steht vor den anderen.
-  const leuteTipp = (wichtig: boolean) => wohnen.map(({ tipp, ...x }) => tipp && (x.frage || x.kartons) === wichtig && <NachbarTipp key={x.g.id} {...x} m={m} onPress={tipp} />);
+  const leuteTipp = (wichtig: boolean) => wohnen.map(({ tipp, ...x }) => tipp && (x.frage || x.kartons) === wichtig && <NachbarTipp key={x.g.id} {...x} uhr={uhr} m={m} onPress={tipp} />);
 
   return (
     <View style={{ width: breite, height: WELT.h * m }}>
       <Bild boden flaechen={boden} nacht={nacht} m={m} />
-      {!ruhig && verkehr(VIERTEL.length)}
-      {REIHEN.map((k) => {
-        const { hinten, ziel, vorn } = reihen[k], y = mitte(k)[1], von = Math.max(0, y - HOCH), bis = Math.min(WELT.h, y + TIEF);
+      {!ruhig && verkehr(REIHEN.length)}
+      {REIHEN.map((r) => {
+        if (r === MARKT) return (
+          <Fragment key={MARKTPLATZ}>
+            <Bild flaechen={markt} nacht={nacht} m={m} von={MITTE[1] - 90} bis={MITTE[1] + TIEF} />
+            {!ruhig && <><Brunnenwasser x={MITTE[0]} y={MITTE[1]} m={m} nacht={nacht} />{alle > 0 && <Leute k={r} markt gebaut={alle} m={m} nacht={nacht} />}</>}
+            {verkehr(r)}
+          </Fragment>
+        );
+        const k = viertelIn(r), { hinten, ziel, vorn } = reihen[k], y = mitte(k)[1], von = Math.max(0, y - HOCH), bis = Math.min(WELT.h, y + TIEF);
         return (
           <Fragment key={VIERTEL[k].id}>
             <Bild flaechen={hinten} nacht={nacht} m={m} von={von} bis={bis} />
@@ -94,9 +108,9 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             <Bild flaechen={vorn} nacht={nacht} m={m} von={von} bis={bis} />
             {DEKO.filter((d) => d.viertel === VIERTEL[k].id && DREHT[d.art] && deko.includes(d.id)).map((d) => <Rad key={d.id} k={k} d={d} m={m} nacht={nacht} ruhig={ruhig} />)}
             {!ruhig && k === heizwerk && (() => { const g = VIERTEL[k].gebaeude.find((x) => x.id === 'heizwerk')!, o = ortVon(k, g, stufen.heizwerk); return <Rauch x={o.x} y={o.y - o.hoehe - 4} m={m} nacht={nacht} />; })()}
-            {!ruhig && <Leute k={k} gebaut={gebaut[k]} m={m} nacht={nacht} />}
-            {wohnen.filter((x) => x.k === k).map(({ tipp, ...x }) => <Nachbar key={x.g.id} {...x} m={m} nacht={nacht} />)}
-            {verkehr(k)}
+            {!ruhig && <Leute k={r} gebaut={gebaut[k]} m={m} nacht={nacht} />}
+            {wohnen.filter((x) => x.k === k).map(({ tipp, ...x }) => <Nachbar key={x.g.id} {...x} uhr={uhr} m={m} nacht={nacht} />)}
+            {verkehr(r)}
           </Fragment>
         );
       })}
@@ -107,7 +121,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
       </Animated.View>}
       {onBahnhof && <>
-        <Bild flaechen={GLEISE} nacht={nacht} m={m} von={520} bis={WELT.h} />
+        <Bild flaechen={GLEISE} nacht={nacht} m={m} von={592} bis={WELT.h} />
         <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 60) * m, width: 124 * m, height: 112 * m, alignItems: 'center', justifyContent: 'flex-end' }}>
           <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>
             <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: schild.schrift }]}>Bahnhof</Text>{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: FARBE.koralle }} />}
@@ -115,11 +129,13 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         </Pressable>
       </>}
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
-      {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && <Schild key={v.id} c={schild} name={v.name} k={k} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
+      {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && frei(reiheVon(k)) && <Schild key={v.id} c={schild} name={v.name} r={reiheVon(k)} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
+      {auswahl?.viertel !== MARKTPLATZ && frei(MARKT) && <Schild c={schild} name="Marktplatz" r={MARKT} m={m} onPress={() => onWahl({ viertel: MARKTPLATZ })} />}
       {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={muetze && <Muetze g={42 * m} />} /></View>}
       {leuteTipp(false)}
       {/* Was vorn steht, wird auch zuerst getroffen: erst die hinteren Viertel, dann die vorderen. Nur wer etwas möchte, liegt über den Häusern. */}
-      {REIHEN.map((k) => { const v = VIERTEL[k]; return vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />); })}
+      <Pressable onPress={() => onWahl({ viertel: MARKTPLATZ })} testID="marktplatz" accessibilityRole="button" accessibilityLabel="Brunnen auf dem Marktplatz" style={{ position: 'absolute', left: (MITTE[0] - 32) * m, top: (MITTE[1] - 34) * m, width: 64 * m, height: 56 * m }} />
+      {REIHEN.map((r) => { const k = viertelIn(r), v = VIERTEL[k]; return v && vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />); })}
       {leuteTipp(true)}
       {morgen && !zo && <View pointerEvents="none" style={{ position: 'absolute', top: (fy - 40) * m - 56, left: Math.max(8, Math.min(breite - 146, fx * m - 69)), width: 138, alignItems: 'center' }}>
         <View style={{ borderRadius: 17, paddingHorizontal: 13, paddingVertical: 7, backgroundColor: schild.grund }}><Text numberOfLines={2} maxFontSizeMultiplier={1.1} style={[schrift(600), { fontSize: 14.5, lineHeight: 19, textAlign: 'center', color: schild.schrift }]}>Morgen zieht hier jemand ein.</Text></View>
@@ -129,11 +145,11 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
 }
 
 /** Steht unten am Rand des Viertels, unterhalb der Figuren und ihrer Sprechblasen. */
-function Schild({ name, k, m, c, onPress }: { c: { grund: string; schrift: string }; name: string; k: number; m: number; onPress: () => void }) {
-  const y = mitte(k)[1], rechts = k % 2 === 1;
+function Schild({ name, r, m, c, onPress }: { c: { grund: string; schrift: string }; name: string; r: number; m: number; onPress: () => void }) {
+  const y = reihenmitte(r)[1], rechts = r % 2 === 1;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Viertel ${name}`} testID={`schild-${k}`} hitSlop={8}
-      style={[{ position: 'absolute', top: (y + 20) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={r === MARKT ? name : `Viertel ${name}`} testID={`schild-${r}`} hitSlop={8}
+      style={[{ position: 'absolute', top: (y + 38) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
       ><Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: c.schrift }]}>{name}</Text></Pressable>
   );
 }

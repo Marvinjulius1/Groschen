@@ -2,7 +2,7 @@
  * "Frag Groschen": Die Oberfläche kennt nur FragDienst.
  * Für eine echte KI wird unten ServerDienst statt DemoDienst eingesetzt. Der API-Schlüssel liegt nur auf dem Server.
  */
-import { ALLE_ANTWORTEN, BERATUNG, fragenZu } from '@/content';
+import { ALLE_ANTWORTEN, BERATUNG, fragenZu, LEXIKON } from '@/content';
 
 export type Quelle = 'demo' | 'ki';
 export interface FragAnfrage { frage: string; lektion?: string }
@@ -23,6 +23,12 @@ export function beratungsArt(frage: string) {
   return REGELN.find(([, r]) => r.test(f))?.[0];
 }
 
+/** Sucht das längste Fachwort aus dem Lexikon, das in der Frage vorkommt, auch in der Mehrzahl. */
+export function ausDemLexikon(frage: string) {
+  const f = klein(frage);
+  return LEXIKON.filter((b) => { const n = klein(b.name).trimEnd(); return ['', 's', 'n', 'en', 'e'].some((e) => f.includes(`${n}${e} `)); }).sort((a, b) => b.name.length - a.name.length)[0];
+}
+
 export class DemoDienst implements FragDienst {
   readonly quelle = 'demo' as const;
   async frage({ frage, lektion }: FragAnfrage): Promise<FragAntwort> {
@@ -37,6 +43,9 @@ export class DemoDienst implements FragDienst {
     const suche = (liste: typeof d.antworten) => [...liste].sort((a, b) => punkte(b) - punkte(a))[0];
     // Erst im Thema der Lektion suchen, dann überall.
     const hier = suche(d.antworten), beste = genau ?? (punkte(hier) > 0 ? hier : suche(ALLE_ANTWORTEN));
+    // Kurze Fragen nach einem Wort ("Was ist ein ETF?") beantwortet das Lexikon.
+    const wort = !genau && (/^ (was (ist|sind|bedeutet|heißt)|erkläre?) /.test(f) || punkte(beste) === 0) ? ausDemLexikon(frage) : undefined;
+    if (wort) return { antwort: wort.text, quelle: 'demo' };
     const { antwort, beispiel } = genau || punkte(beste) > 0 ? beste : BERATUNG.unbekannt;
     return { antwort, beispiel, quelle: 'demo' };
   }

@@ -2,8 +2,8 @@
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { VIERTEL } from '@/content';
 import { zeichneBesonderes } from './besonders';
-import { ABSTAND, E, FELD, GRUND, material, misch, mitte, RASTER, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
-export { beleuchtet, E, HIMMEL, imMondlicht, misch, mitte, WELT, welt, type Flaeche } from './stift';
+import { ABSTAND, E, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
+export { beleuchtet, E, HIMMEL, imMondlicht, istRechts, MARKT, misch, mitte, reihenmitte, reiheVon, WELT, welt, type Flaeche } from './stift';
 
 const reihe = (von: number, bis: number, schritt: number) => { const o: number[] = []; for (let v = von; v <= bis + 1e-6; v += schritt) o.push(v); return o; };
 
@@ -159,20 +159,21 @@ const tiefeVon = (g: Gebaeude) => g.platz[0] + g.platz[1];
 export const vonHintenNachVorn = (gs: Gebaeude[]) => [...gs].sort((a, b) => tiefeVon(a) - tiefeVon(b));
 
 /** Neben jedem Viertel liegt ein Park, abwechselnd rechts und links. Hier steht die große Deko. */
-export const parkSeite = (k: number) => (k % 2 ? -1 : 1);
+export const parkSeite = (k: number) => (istRechts(k) ? -1 : 1);
 /** Wiese, Straßen, Felder und Parks. Ändert sich nur mit dem Belag und der großen Deko. */
 export function zeichneBoden(platz: Record<string, string>, belegt: string[] = []): Flaeche[] {
   const aus: Flaeche[] = [];
-  const zellen: { m: Punkt; k: number | null; seite: number }[] = [];
+  const zellen: { m: Punkt; k: number | null; seite: number; markt: boolean }[] = [];
   const weg = ABSTAND * E;
-  for (let k = -3; k < 9; k++) for (const off of [-2 * weg, 0, 2 * weg]) {
-    const m = mitte(((k % 2) + 2) % 2 ? 1 : 0);
-    zellen.push({ m: [m[0] + off, 566 - (k * weg) / 2], k: off === 0 && k >= 0 && k < VIERTEL.length ? k : null, seite: VIERTEL[k] && belegt.includes(VIERTEL[k].id) && Math.sign(off) === parkSeite(k) ? parkSeite(k) : 0 });
+  for (let r = -3; r < 10; r++) for (const off of [-2 * weg, 0, 2 * weg]) {
+    const m = reihenmitte(r), k = VIERTEL.findIndex((_, i) => reiheVon(i) === r), park = k >= 0 && belegt.includes(VIERTEL[k].id) && Math.sign(off) === parkSeite(k);
+    zellen.push({ m: [m[0] + off, m[1]], k: off === 0 && k >= 0 ? k : null, seite: park ? parkSeite(k) : 0, markt: off === 0 && r === MARKT });
   }
-  for (const { m, k, seite } of zellen.sort((a, b) => a.m[1] - b.m[1])) {
+  for (const { m, k, seite, markt } of zellen.sort((a, b) => a.m[1] - b.m[1])) {
     const s = new Stift(m), h = FELD / 2;
     s.flaeche(s.umriss(-4, -4, 8, 8, 0.01, 1).map((q) => [...q, 0] as [number, number, number]), '#f4fbf6', { s: '#f4fbf6', sw: 1 });
-    s.flaeche(s.umriss(-h, -h, FELD, FELD, 0.8).map((q) => [...q, 0] as [number, number, number]), k === null ? '#bfeccb' : '#d9f4df');
+    s.flaeche(s.umriss(-h, -h, FELD, FELD, 0.8).map((q) => [...q, 0] as [number, number, number]), markt ? '#f6ead7' : k === null ? '#bfeccb' : '#d9f4df');
+    if (markt) { pflaster(s); aus.push(...s.aus); continue; }
     if (k === null) for (const [x, y, g] of [[-2, -1.6, 1.15], [0.3, -2.2, 1], [2.1, -0.9, 1.05], [-0.8, 0.5, 1.15], [1.2, 1.7, 1], [-2.2, 1.9, 0.95]]) if (!seite || Math.hypot(x + seite * 1.83, y - seite * 1.83) > 2.3) s.baum(x, y, g);
     if (k === null) for (const [x, y] of laternen) s.lampe(x, y);
     if (k !== null) {
@@ -186,8 +187,9 @@ export function zeichneBoden(platz: Record<string, string>, belegt: string[] = [
 type Stelle = Pick<Deko, 'art' | 'farbe' | 'ort'>;
 /** Steht im Park neben dem Viertel und braucht dort Platz. */
 export const GROSS: Deko['art'][] = ['spielplatz', 'sportplatz', 'teich', 'windrad', 'riesenrad', 'buehne'];
-export function zeichneDeko(k: number, d: Stelle): Flaeche[] {
-  const s = new Stift(mitte(k)), [x, y] = d.ort, c = GRUND[d.farbe], [a, b] = welt(mitte(k), x, y);
+export const zeichneDeko = (k: number, d: Stelle): Flaeche[] => zeichneDing(mitte(k), d);
+function zeichneDing(m0: Punkt, d: Stelle): Flaeche[] {
+  const s = new Stift(m0), [x, y] = d.ort, c = GRUND[d.farbe], [a, b] = welt(m0, x, y);
   if (d.art === 'baum') s.baum(x, y, 1.2, c);
   if (d.art === 'laterne') s.lampe(x, y, c, true);
   if (d.art === 'brunnen') {
@@ -206,7 +208,7 @@ export function zeichneDeko(k: number, d: Stelle): Flaeche[] {
   if (d.art === 'beet') {
     s.koerper(x - 0.65, y - 0.65, 0, 1.3, 1.3, 0.12, ['#4fc47e', '#35a865', '#268a51'], 0.4);
     for (const [i, j] of [[-0.35, -0.35], [0.1, -0.4], [0.4, -0.1], [-0.4, 0.1], [0, 0], [0.35, 0.35], [-0.1, 0.42]]) {
-      const [p, q] = welt(mitte(k), x + i, y + j, 0.12);
+      const [p, q] = welt(m0, x + i, y + j, 0.12);
       s.aus.push({ d: `M${p} ${q}V${q - 5}`, s: '#1f8a4d', sw: 1.6 }); s.kreis(p, q - 7, 3.1, c); s.kreis(p, q - 7, 1.1, '#ffffff');
     }
   }
@@ -391,7 +393,39 @@ export function zeichneAuto(achse: 'x' | 'y', vor: 1 | -1, farbe: Farbname, bus:
 }
 
 /** Der Bahnhof am Stadtrand. Von hier fährt man zu den Städten der Freunde. */
-export const BAHNHOF: Punkt = [318, 622];
+/** Pflaster des Marktplatzes: ein Ring um den Brunnen und vier Wege. */
+function pflaster(s: Stift) {
+  const [a, b] = s.mitte;
+  for (const [x, y, w, d] of [[-3.4, -0.42, 6.8, 0.84], [-0.42, -3.4, 0.84, 6.8]]) eben(s, x, y, w, d, 0.05, '#fdf8ee');
+  s.kreis(a, b, 46, '#fdf8ee', {}, 23); s.kreis(a, b, 38, '#ecdcc2', {}, 19);
+}
+/** Je Viertel ein Stand auf dem Markt, in Lernreihenfolge. */
+const STAENDE: [number, number, Farbname][] = [[-0.15, -2.55, 'gruen'], [-2.55, -0.1, 'gelb'], [2.05, -2.55, 'koralle'], [-2.55, 1.95, 'blau'], [-2.3, -2.35, 'rosa'], [2.6, -0.55, 'gruen']];
+export const BRUNNEN = 1.15;
+/** Der Marktplatz mit Brunnen. da: In diesen Vierteln steht schon etwas, dafür kommt je ein Stand dazu. */
+export function zeichneMarkt(da: boolean[]): Flaeche[] {
+  const m = reihenmitte(MARKT), [a, b] = m, c = GRUND.blau, dinge: [number, () => Flaeche[]][] = STAENDE.filter((_, i) => da[i]).map(([x, y, farbe]) => [x + y, () => zeichneDing(m, { art: 'markt', farbe, ort: [x, y] })]);
+  const ding = (art: Deko['art'], x: number, y: number, farbe: Farbname) => dinge.push([x + y, () => zeichneDing(m, { art, farbe, ort: [x, y] })]);
+  ding('bank', 0.1, 2.5, 'blau'); ding('beet', 2.55, 2.55, 'koralle'); ding('baum', 2.7, 0.95, 'gruen'); ding('baum', -0.95, 2.75, 'gruen');
+  dinge.push([0, () => { // Brunnen mit zwei Schalen
+    const s = new Stift(m), wasser = misch(c, '#ffffff', 0.55), hell = misch(c, '#ffffff', 0.78), r = BRUNNEN;
+    s.schatten(-r, -r, 2 * r, 2 * r, 0.5, r - 0.001);
+    s.koerper(-r, -r, 0, 2 * r, 2 * r, 0.36, TON, r - 0.001);
+    s.kreis(a, b - 0.38 * E, (r - 0.14) * E * 1.36, wasser, { licht: '#7FA6FF' }, (r - 0.14) * E * 0.68);
+    s.koerper(-0.18, -0.18, 0.36, 0.36, 0.36, 0.72, TON, 0.179);
+    s.koerper(-0.5, -0.5, 1.02, 1, 1, 0.16, TON, 0.499);
+    s.kreis(a, b - 1.2 * E, 10.2, hell, { licht: '#A9C3FF' }, 5.1);
+    s.koerper(-0.1, -0.1, 1.18, 0.2, 0.2, 0.42, TON, 0.099);
+    for (const q of [-1, 1]) s.aus.push({ d: `M${a + q * 10} ${b - 20}Q${a + q * 17} ${b - 21} ${a + q * 18.5} ${b - 6}`, s: hell, sw: 2.2 });
+    s.aus.push({ d: `M${a - 1} ${b - 16.5}Q${a - 2} ${b - 10} ${a - 1} ${b - 3}`, s: hell, sw: 2.2 });
+    s.schein(a, b - 8, 40, 26, 0.6);
+    return s.aus;
+  }]);
+  const s = new Stift(m);
+  for (const [x, y] of laternen) s.lampe(x, y);
+  return [...dinge.sort((p, q) => p[0] - q[0]).flatMap(([, f]) => f()), ...s.aus];
+}
+export const BAHNHOF: Punkt = [318, 694];
 export function zeichneBahnhof(): Flaeche[] {
   const s = new Stift(BAHNHOF);
   eben(s, -2.1, -2.1, 4.2, 4.2, 0.6, '#f4fbf6');

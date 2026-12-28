@@ -4,17 +4,19 @@ import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useSh
 import Svg, { Circle, Ellipse, Rect } from 'react-native-svg';
 import { useThema } from '@/ui/Thema';
 import { FARBE } from '@/ui/theme';
-import { imMondlicht, mitte, welt } from './zeichnen';
+import { imMondlicht, reihenmitte, welt } from './zeichnen';
 
 const HAUT = ['#8d5a3b', '#f0c3a0', '#c98d63', '#5d3a26', '#e8b48c'];
 const KLEID = [FARBE.koralle, FARBE.blau, FARBE.gelb, '#ffffff', FARBE.rosa];
 const VON = 1.5, BIS = 3.05;
+/** Auf dem Marktplatz laufen sie vor dem Brunnen. */
+const MARKTWEG = [0.75, 2.05];
 
-/** Kleine Leute auf dem Platz von Viertel k. Je mehr Gebäude stehen, desto mehr ist los. Nachts bleibt höchstens eine Person wach. */
-export const Leute = memo(function Leute({ k, gebaut, m, nacht }: { k: number; gebaut: number; m: number; nacht: boolean }) {
-  return Array.from({ length: Math.min(nacht ? 1 : 3, Math.ceil(gebaut / 2)) }, (_, i) => <Mensch key={i} k={k} i={i} m={m} nacht={nacht} />);
+/** Kleine Leute auf dem Platz in Reihe k. Je mehr Gebäude stehen, desto mehr ist los. Nachts bleibt höchstens eine Person wach. */
+export const Leute = memo(function Leute({ k, gebaut, m, nacht, markt }: { markt?: boolean; k: number; gebaut: number; m: number; nacht: boolean }) {
+  return Array.from({ length: Math.min(nacht ? 1 : 3, Math.ceil(gebaut / 2)) }, (_, i) => <Mensch key={i} k={k} i={i} m={m} nacht={nacht} markt={markt} />);
 });
-function Mensch({ k, i, m, nacht }: { k: number; i: number; m: number; nacht: boolean }) {
+function Mensch({ k, i, m, nacht, markt }: { markt?: boolean; k: number; i: number; m: number; nacht: boolean }) {
   const licht = (c: string) => (nacht ? imMondlicht(c) : c);
   useThema();
   const t = useSharedValue(0);
@@ -23,7 +25,7 @@ function Mensch({ k, i, m, nacht }: { k: number; i: number; m: number; nacht: bo
     t.value = withDelay(i * 300, withRepeat(withTiming(4, { duration: 34000 + i * 7000 + k * 1500, easing: Easing.linear }), -1));
     return () => cancelAnimation(t);
   }, [t, i, k]);
-  const ecken = [[VON, VON], [BIS, VON], [BIS, BIS], [VON, BIS], [VON, VON]].map(([x, y]) => welt(mitte(k), x, y));
+  const [a, b] = markt ? MARKTWEG : [VON, BIS], ecken = [[a, a], [b, a], [b, b], [a, b], [a, a]].map(([x, y]) => welt(reihenmitte(k), x, y));
   const xs = ecken.map((e) => e[0] * m), ys = ecken.map((e) => e[1] * m), hin = i % 2 ? 1 : -1;
   const stil = useAnimatedStyle(() => {
     const p = (((start + hin * t.value) % 4) + 4) % 4;

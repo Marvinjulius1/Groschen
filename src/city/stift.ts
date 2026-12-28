@@ -4,7 +4,7 @@
  */
 import type { Farbname } from '@/content/typen';
 
-export const WELT = { b: 390, h: 700 };
+export const WELT = { b: 390, h: 772 };
 export const E = 18;
 export const FELD = 6.8, ABSTAND = 8, RASTER = 2.25;
 
@@ -34,8 +34,15 @@ export const material = (c: string): Material => [misch(c, '#ffffff', 0.34), c, 
 export const TON: Material = ['#ffffff', '#e9eff2', '#c6d2da'];
 export const GRUND: Record<Farbname, string> = { blau: '#0a55f5', gruen: '#00b25b', gelb: '#ffc800', koralle: '#ff5c49', rosa: '#ff9ec4' };
 
-/** Mitte eines Stadtviertels. 0 liegt vorne, die nächsten wechseln rechts und links nach hinten. */
-export const mitte = (k: number): Punkt => [195 + (k % 2 ? 1 : -1) * (ABSTAND * E) / 2, 566 - k * (ABSTAND * E) / 2];
+/** Mitte einer Reihe der Stadt. 0 liegt vorne, die nächsten wechseln rechts und links nach hinten. */
+export const reihenmitte = (r: number): Punkt => [195 + (r % 2 ? 1 : -1) * (ABSTAND * E) / 2, 638 - r * (ABSTAND * E) / 2];
+/** In der Mitte der Stadt, zwischen dem 3. und dem 4. Viertel, liegt der Marktplatz. */
+export const MARKT = 3;
+/** Die Reihe, in der Viertel k steht. */
+export const reiheVon = (k: number) => (k < MARKT ? k : k + 1);
+export const mitte = (k: number): Punkt => reihenmitte(reiheVon(k));
+/** Liegt Viertel k rechts in der Stadt? */
+export const istRechts = (k: number) => reiheVon(k) % 2 === 1;
 export const welt = (m: Punkt, x: number, y: number, z = 0): Punkt => [m[0] + (x - y) * E, m[1] + ((x + y) * E) / 2 - z * E];
 
 export class Stift {

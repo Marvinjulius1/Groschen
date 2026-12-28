@@ -1,5 +1,6 @@
 import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, useFonts } from '@expo-google-fonts/geist';
 import { router, Stack, usePathname } from 'expo-router';
+import { getFocusedRouteNameFromRoute } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
@@ -39,13 +40,13 @@ function Seiten() {
   const leiste = (seite: string) => ((!ruhig && start === 'zwinkert') || (seite === 'stadt' ? nacht : dunkel) ? 'light' as const : 'dark' as const);
   return (<>
     <StatusBar style={leiste(pfad.slice(1))} />
-    {seiten && <Stack screenOptions={({ route }) => ({ headerShown: false, statusBarStyle: leiste(route.name), contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' })}>
+    {seiten && <Stack screenOptions={({ route }) => ({ headerShown: false, statusBarStyle: leiste(route.name === '(tabs)' ? getFocusedRouteNameFromRoute(route) ?? 'stadt' : route.name), contentStyle: { backgroundColor: F.weiss }, animation: ruhig ? 'fade' : 'default' })}>
       <Stack.Screen name="index" />
       <Stack.Screen name="willkommen" options={{ animation: 'fade' }} />
-      <Stack.Screen name="stadt" options={{ animation: 'fade' }} />
+      <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="besuch/[name]" />
       <Stack.Screen name="lektion/[id]" options={{ gestureEnabled: false }} />
-      {['mehr', 'nachbarn', 'flamme', 'outfits', 'mythos', 'erfolge', 'missionen', 'ereignisse', 'bild', 'rechner', 'lexikon', 'frag', 'pro', 'deko', 'einstellungen', 'quellen', 'konto', 'bahnhof', 'profil', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'park', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
+      {['nachbarn', 'flamme', 'outfits', 'mythos', 'erfolge', 'ereignisse', 'bild', 'rechner', 'lexikon', 'frag', 'pro', 'einstellungen', 'quellen', 'konto', 'bahnhof', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'park', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
     </Stack>}
     {!ruhig && start !== 'weg' && <Start onDa={ladebildWeg} onFrei={() => setStart('frei')} onWeg={() => setStart('weg')} />}
   </>);

@@ -28,4 +28,6 @@ export const ERFOLGE: Erfolg[] = [
   { id: 'halb', name: 'Halbe Stadt', text: 'Die Hälfte aller Gebäude steht.', farbe: 'gruen', form: 'sechseck', zeichnung: 'bruecke', stand: (s) => [ab(s, alle, 1), Math.ceil(alle.length / 2)] },
   { id: 'ganz', name: 'Ganze Stadt', text: 'Alle Gebäude stehen. Alles deins.', farbe: 'gelb', form: 'sechseck', zeichnung: 'stadt', stand: (s) => [ab(s, alle, 1), alle.length] },
 ];
+/** Die Aufgaben fürs echte Leben gibt es nicht mehr. Wer das Abzeichen dafür hat, behält es, sonst taucht es nicht auf. */
+export const NICHT_MEHR = ['macher'];
 export const neueErfolge = (s: Stand) => ERFOLGE.filter((e) => { if (e.id in s.erfolge) return false; const [a, b] = e.stand(s); return b > 0 && a >= b; }).map((e) => e.id);

@@ -9,13 +9,13 @@ import { F, FARBE, T, stil } from './theme';
 
 /** Grundknopf: gibt beim Drücken nach und federt zurück. */
 export function Tipp({ onPress, children, style, label, role = 'button', state, disabled, hitSlop }: {
-  onPress?: () => void; children: ReactNode; style?: StyleProp<ViewStyle>; label?: string; role?: 'button' | 'link' | 'switch' | 'radio' | 'checkbox'; state?: AccessibilityState; disabled?: boolean; hitSlop?: number;
+  onPress?: () => void; children: ReactNode; style?: StyleProp<ViewStyle>; label?: string; role?: 'button' | 'link' | 'switch' | 'radio' | 'checkbox' | 'tab'; state?: AccessibilityState; disabled?: boolean; hitSlop?: number;
 }) {
   const g = useGefuehl(), ruhig = useRuhig();
   const s = useSharedValue(1);
   const stil = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
-    <Pressable accessibilityRole={role} accessibilityLabel={label} accessibilityState={{ disabled, ...state }} aria-checked={state?.checked} disabled={disabled} hitSlop={hitSlop}
+    <Pressable accessibilityRole={role} accessibilityLabel={label} accessibilityState={{ disabled, ...state }} aria-checked={state?.checked} aria-selected={state?.selected} disabled={disabled} hitSlop={hitSlop}
       onPressIn={() => { g.tipp(); if (!ruhig) s.set(withTiming(0.955, { duration: 80 })); }}
       onPressOut={() => { s.set(withSpring(1, { damping: 14, stiffness: 420, mass: 1 })); }}
       onPress={onPress} style={StyleSheet.flatten(style)?.flex ? { flex: 1 } : undefined}>
@@ -43,6 +43,7 @@ const PFADE = {
   teilen: 'M12 15 V4 M7.5 8 L12 3.5 L16.5 8 M5 12.5 V20 H19 V12.5', zeitung: 'M4 5 H16 V19 H6 Q4 19 4 17 Z M16 9 H20 V17 Q20 19 18 19 H16 M7.5 9 H12.5 M7.5 12.5 H12.5 M7.5 16 H10.5', hoch: 'M12 19 V5 M6 11 L12 5 L18 11', runter: 'M12 5 V19 M6 13 L12 19 L18 13',
   flamme: 'M12 21 Q5.5 21 5.5 14.5 Q5.5 11 8.5 8.5 Q9 11 10.5 11.5 Q13 8 11.5 3.5 Q18.5 7.5 18.5 14.5 Q18.5 21 12 21 Z',
   leute: 'M9 5.5 a3.2 3.2 0 1 0 0.01 0 M3 19 Q3.4 14 9 14 Q14.6 14 15 19 M15.5 6 a2.8 2.8 0 0 1 0 5.4 M17.5 14.4 Q20.6 15.2 21 18.6', kleid: 'M4 15 Q4 6 12 6 Q20 6 20 15 M2.5 15.5 H21.5 M12 6 V3.5',
+  haus: 'M4 11 L12 4 L20 11 M6 9.5 V20 H18 V9.5 M10 20 V14.5 H14 V20', tasche: 'M5.5 8 H18.5 L19.5 20 H4.5 Z M8.5 10.5 V7.5 A3.5 3.5 0 0 1 15.5 7.5 V10.5',
   schloss: 'M6 11 H18 V19 H6 Z M9 11 V8 A3 3 0 0 1 15 8 V11',
 } as const;
 export type Zeichenname = keyof typeof PFADE;

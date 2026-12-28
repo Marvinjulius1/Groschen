@@ -1,7 +1,7 @@
 import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { GRUND, misch, RASTER, Stift, type Punkt } from './stift';
-import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneStrasse, GROSS, vonHintenNachVorn, type Flaeche } from './zeichnen';
+import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
 export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[]): Flaeche[] {
@@ -56,8 +56,9 @@ export function zeichneStadt(stufen: Record<string, number>, deko: string[]): { 
     ...vonHintenNachVorn(v.gebaeude).flatMap((g) => zeichneMitDach(k, g, stufen[g.id] ?? 0, deko)),
     ...da.filter((d) => d.viertel === v.id && !d.haus).sort((a, b) => a.ort[0] + a.ort[1] - b.ort[0] - b.ort[1]).flatMap((d) => zeichneDeko(k, d)),
     ...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0)),
-  ]).reverse().flat();
-  return { boden, stadt };
+  ]);
+  stadt.splice(MARKT, 0, zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))));
+  return { boden, stadt: stadt.reverse().flat() };
 }
 /** Das höchste Gebäude, ganz ausgebaut, vom Boden bis zum Dach in Weltpunkten. */
 export const HOECHSTES = Math.max(...VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => { const o = ortVon(k, g, 3); return o.fuss - o.y + o.hoehe; })));

@@ -1,13 +1,13 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Himmel } from '@/city/Himmel';
-import { Stadt, type Auswahl } from '@/city/Stadt';
+import { MARKTPLATZ, Stadt, type Auswahl } from '@/city/Stadt';
 import { useNacht } from '@/city/useNacht';
 import { Zeichnung } from '@/city/Bild';
-import { HIMMEL, mitte, ortVon, WELT, zeichneGebaeude } from '@/city/zeichnen';
+import { HIMMEL, MARKT, mitte, ortVon, reihenmitte, WELT, zeichneGebaeude } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { EREIGNISSE, gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
@@ -23,7 +23,6 @@ import { heute, lohnMix, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
 import { EreignisBlatt } from '@/ui/EreignisBlatt';
 import { Flamme } from '@/ui/Flamme';
-import { Mission } from '@/ui/Mission';
 import { NachbarBlatt } from '@/ui/NachbarBlatt';
 import { Portrait } from '@/ui/Person';
 import { Knopf, MiniMuenze, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
@@ -35,7 +34,7 @@ const lerne = (id: string, modus: Modus) => router.push({ pathname: '/lektion/[i
 export default function StadtSeite() {
   useThema();
   const { stand } = useStand(), { ich, muss } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width, height: fenster } = useWindowDimensions(), [height, setHoehe] = useState(fenster - 90); // Ohne die Leiste unten.
   const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string; ereignis?: string; nachbar?: string }>();
   const neu = useMemo(() => (p.neu ? { id: p.neu, alt: Number(p.alt ?? 0) } : undefined), [p.neu, p.alt]);
   const [gewaehlt, setWahl] = useState<Auswahl | undefined>(p.viertel ? { viertel: p.viertel, gebaeude: p.haus } : undefined);
@@ -65,11 +64,15 @@ export default function StadtSeite() {
   }, [m, kopf, height, blatt, ruhig]);
 
   const start = useRef(false);
+  // Noch mal auf "Start" tippen: Alles zu, und die Karte zeigt, wo es weitergeht.
+  const navigation = useNavigation();
+  useEffect(() => navigation.addListener('tabPress' as never, () => { if (!navigation.isFocused()) return; setWahl(undefined); setFrisch(undefined); setSchritt(-1); router.setParams({ ereignis: undefined, nachbar: undefined, viertel: undefined, haus: undefined }); }), [navigation]);
   useEffect(() => { if (neu) g.bau(); }, [neu]); // eslint-disable-line react-hooks/exhaustive-deps
   // Das gewählte oder gerade gebaute Gebäude soll nie hinter dem Blatt liegen.
   const ziel = neu?.id ?? wahl?.gebaeude, vWahl = wahl?.viertel;
   useEffect(() => {
     const k = VIERTEL.findIndex((v) => (ziel ? v.gebaeude.some((x) => x.id === ziel) : v.id === vWahl));
+    if (vWahl === MARKTPLATZ) return zeige(reihenmitte(MARKT)[1] + 40, true);
     if (k < 0) return;
     const x = VIERTEL[k].gebaeude.find((y) => y.id === ziel);
     zeige(x ? ortVon(k, x).fuss + 14 : mitte(k)[1] + 30, true);
@@ -86,12 +89,12 @@ export default function StadtSeite() {
   }, [neu, setFrisch, setWahl]);
 
   const flamme = flammeAm(stand.flamme, heute());
-  const aktuell = VIERTEL.find((v) => v.id === (wahl?.viertel ?? naechstes(stand).viertel.id))!;
+  const aktuell = VIERTEL.find((v) => v.id === wahl?.viertel) ?? naechstes(stand).viertel, markt = wahl?.viertel === MARKTPLATZ, kopfzeile = markt ? 'Marktplatz' : aktuell.name;
   const steht = aktuell.gebaeude.filter((x) => (stand.stufen[x.id] ?? 0) > 0).length;
-  const unter = steht === aktuell.gebaeude.length ? 'Alle gebaut' : `${steht} von ${aktuell.gebaeude.length}${width < 360 ? '' : ' gebaut'}`;
+  const unter = markt ? 'Mitten in deiner Stadt' : steht === aktuell.gebaeude.length ? 'Alle gebaut' : `${steht} von ${aktuell.gebaeude.length}${width < 360 ? '' : ' gebaut'}`;
 
   return (
-    <View style={{ flex: 1, backgroundColor: himmel.wiese }}>
+    <View onLayout={(e) => setHoehe(e.nativeEvent.layout.height)} style={{ flex: 1, backgroundColor: himmel.wiese }}>
       <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
@@ -102,10 +105,9 @@ export default function StadtSeite() {
       <Himmel deko={stand.deko} hoehe={kopf + 52} oben={r.top} nacht={nacht} />
       <View style={{ position: 'absolute', top: r.top + 14, left: 0, right: 0, alignItems: 'center' }} pointerEvents="box-none">
         <View style={st.kopf} pointerEvents="box-none">
-          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : aktuell.name.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{aktuell.name}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
+          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : kopfzeile.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{kopfzeile}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
             {flamme.reihe > 0 && <Tipp onPress={() => router.push('/flamme')} hitSlop={10} label={`Deine Flamme: ${flamme.reihe} ${flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 30 }}><Flamme reihe={flamme.reihe} groesse={26} gesicht={false} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { color: himmel.schrift }]}>{flamme.reihe}</Text></Tipp>}</View></View>
-          <Tipp onPress={() => router.push('/deko')} label={`${stand.groschen} ${MARKE.waehrung}. Deko ansehen`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{stand.groschen}</Text></Tipp>
-          <RundKnopf name="raster" label="Üben, Abzeichen und mehr" onPress={() => router.push('/mehr')} />
+          <Tipp onPress={() => router.navigate('/shop')} label={`${stand.groschen} ${MARKE.waehrung}. Zum Shop`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{stand.groschen}</Text></Tipp>
         </View>
       </View>
 
@@ -118,7 +120,7 @@ export default function StadtSeite() {
       <View style={st.unten} pointerEvents="box-none">
         <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={st.blatt}>
           {/* Lange Blätter lassen sich schieben, damit die Stadt immer zu sehen bleibt. */}
-          <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: Math.max(r.bottom, 16) + 6 }}>
+          <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: 18 }}>
           <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
             {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : <Blatt onNachbar={besuche} wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
           </Animated.View>
@@ -151,6 +153,7 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
   if (netz === 'neu_anmelden' && !wahl && !frisch) return (
     <Rahmen titel="Bitte melde dich neu an."><Text style={T.neben}>Alles, was du lernst, bleibt hier gespeichert und wird danach gesichert.</Text><Knopf text="Neu anmelden" onPress={() => router.push('/konto')} /><Knopf art="leise" text="Erst mal weiterlernen" onPress={() => { const x = SPIELBAR.find((y) => !(stufen[y.id] > 0)) ?? SPIELBAR[0]; lerne(x.lektion!, stufen[x.id] ? 'wiederholung' : 'lektion'); }} /></Rahmen>
   );
+  if (wahl?.viertel === MARKTPLATZ) return <Markt onZu={onZu} />;
   const v = VIERTEL.find((x) => x.id === wahl?.viertel);
   if (v && !wahl?.gebaeude) return (
     <Rahmen titel={v.name} onZu={onZu}>
@@ -188,16 +191,26 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
   const neuesDeko = frisch && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
   return (
     <Rahmen titel={frisch ? (stufe > 1 ? `${x.name} ist gewachsen.` : `${x.name} steht.`) : x.name} onZu={onZu}>
-      {/* Oben das Wichtigste, der Rest lässt sich hochschieben. */}
       {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : stufe === 2 ? WUCHS[x.form] : 'Noch mal gewachsen, mit Groschen auf dem Dach.'}</Text>}
+      {!frisch && <Text style={[T.neben, { marginTop: -8 }]}>{x.thema}</Text>}
       <Stufen stufe={stufe} haus={frisch ? undefined : x} />
-      {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zur Deko" onPress={() => router.push('/deko')} /></>}
+      {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
       {frisch && fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
       {!(neuesDeko && fragt) && <Knopf art={frisch && fragt ? 'leise' : 'voll'} text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
       {!frisch && fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
-      {!frisch && <View style={{ gap: 6 }}>{l.gelernt.map((t) => <View key={t} style={{ flexDirection: 'row', gap: 8 }}><Zeichen name="haken" groesse={22} farbe={F.gruenText} /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{t}</Text></View>)}</View>}
-      {!frisch && l.mission && !stand.missionen.includes(l.id) && <Mission l={l} />}
+    </Rahmen>
+  );
+}
+/** Der Marktplatz: Treffpunkt für alles, was quer durch die Viertel geht. */
+function Markt({ onZu }: { onZu: () => void }) {
+  useThema();
+  const { stand } = useStand(), staende = VIERTEL.filter((v) => v.gebaeude.some((g) => stand.stufen[g.id] > 0)).length;
+  return (
+    <Rahmen titel="Marktplatz" onZu={onZu}>
+      <Text style={[T.neben, { marginTop: -8 }]}>{staende === VIERTEL.length ? 'Alle Stände sind da. Hier trifft sich die ganze Stadt.' : 'Für jedes Viertel, in dem du baust, kommt ein Stand dazu.'}</Text>
+      {staende > 0 && <Knopf text={`Bunt gemischt üben, +${lohnMix(stand)}`} onPress={() => router.push('/lektion/mix')} />}
+      <Knopf art="leise" text="Geldmythen prüfen" onPress={() => router.push('/mythos')} />
     </Rahmen>
   );
 }
@@ -246,8 +259,10 @@ function Stufen({ stufe, haus }: { stufe: number; haus?: Gebaeude }) {
   const { height } = useWindowDimensions(), bild = haus && height >= 720;
   const plaene = useMemo(() => {
     if (!haus) return null;
-    const k = VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === haus.id)), o = ortVon(k, haus, 3), h = o.fuss - o.y + o.hoehe + 26;
-    return { box: [o.x - 42, o.fuss + 4 - h, 84, h] as const, bilder: [1, 2, 3].map((s) => zeichneGebaeude(k, haus, s)) };
+    const k = VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === haus.id)), o = ortVon(k, haus, 3), bilder = [1, 2, 3].map((s) => zeichneGebaeude(k, haus, s));
+    // Auch Masten, Uhren und Kräne auf dem Dach sollen ganz zu sehen sein.
+    const oben = Math.min(...bilder[2].flatMap((f) => [...f.d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((x) => Number(x[2])))) - 6;
+    return { box: [o.x - 44, oben, 88, o.fuss + 6 - oben] as const, bilder };
   }, [haus]);
   return (
     <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Stufe ${stufe} von 3`}>

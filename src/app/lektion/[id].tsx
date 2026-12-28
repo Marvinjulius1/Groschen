@@ -7,7 +7,6 @@ import { MARKE } from '@/config/marke';
 import { lektion } from '@/content';
 import { ERFOLGE } from '@/state/erfolge';
 import { Abzeichen } from '@/ui/Abzeichen';
-import { Mission } from '@/ui/Mission';
 import type { Lektion } from '@/content/typen';
 import { mixPlan, nachAntwort, planAus, silben, startPlan, type Schritt } from '@/lesson/ablauf';
 import { LektionsBild } from '@/lesson/Bilder';
@@ -172,7 +171,6 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
             </View>
           ))}
           {l && modus === 'lektion' && <View style={{ backgroundColor: F.weiss, borderRadius: 28, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}
-          {l?.mission && modus === 'lektion' && <Mission l={l} />}
           <Text style={[T.klein, { textAlign: 'center' }]}>{MARKE.waehrung} gibt es nur in der App. Sie haben keinen echten Geldwert.</Text>
         </Animated.View>
       </ScrollView>

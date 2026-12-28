@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { MARKE } from '@/config/marke';
 import type { Farbname } from '@/content/typen';
+import { useKonto } from '@/konto/Konto';
 import { useStand, type Aussehen } from '@/state/stand';
 import { Knopf, Schalter, Tipp, Zeile, type Zeichenname } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
@@ -17,7 +18,7 @@ const SCHALTER: { name: 'ton' | 'haptik' | 'ruhig'; titel: string; text: string;
 const AUSSEHEN: [Aussehen, string][] = [['auto', 'Wie das Handy'], ['hell', 'Hell'], ['dunkel', 'Dunkel']];
 export default function Einstellungen() {
   useThema();
-  const { stand, tu } = useStand();
+  const { stand, tu } = useStand(), { ich } = useKonto();
   const [sicher, setSicher] = useState(false);
   return (
     <Seite titel="Einstellungen">
@@ -33,11 +34,18 @@ export default function Einstellungen() {
         </View>
         <Text style={T.klein}>Deine Stadt hat ihre eigene Uhr: Ab 8 Uhr ist es dort hell, ab 18 Uhr gehen die Laternen an.</Text>
       </View>
+      {stand.konto && <View style={{ marginTop: 26 }}>
+        <Text accessibilityRole="header" style={[T.titel, { marginBottom: 6 }]}>Dein Konto</Text>
+        {ich && <Zeile zeichen="person" farbe="gelb" titel="Avatar, Name und Lieblinge" text="Bis zu 3 Abzeichen kannst du oben anheften" onPress={() => router.push('/profil-bauen')} />}
+        {ich && <Zeile zeichen="schloss" farbe="blau" titel="Wer sieht was?" text={ich.oeffentlich ? 'Dein Profil ist öffentlich' : 'Dein Profil ist privat'} onPress={() => router.push('/sichtbarkeit')} />}
+        <Zeile zeichen="regler" farbe="gruen" titel="Konto verwalten" text="Daten, Blockierte, Abmelden, Löschen" onPress={() => router.push('/konto-verwalten')} />
+        {ich?.admin && <Zeile zeichen="blatt" farbe="koralle" titel="Meldungen bearbeiten" text="Nur für das Team" onPress={() => router.push('/meldungen')} />}
+      </View>}
       <View style={{ marginTop: 20 }}>
         <Zeile zeichen="blatt" farbe="gruen" titel="Quellen" text="Woher die Zahlen kommen und von wann" onPress={() => router.push('/quellen')} />
         <Zeile zeichen="stern" farbe="gelb" titel={MARKE.pro} text="Was später dazukommt" onPress={() => router.push('/pro')} />
         <Zeile zeichen="schloss" farbe="blau" titel="Regeln und Datenschutz" onPress={() => router.push('/regeln')} />
-        {stand.konto ? <Zeile zeichen="person" farbe="koralle" titel="Konto verwalten" onPress={() => router.push('/konto-verwalten')} /> : sicher ? <View style={{ gap: 12, backgroundColor: F.koralleHell, borderRadius: 28, padding: 18 }}>
+        {stand.konto ? null : sicher ? <View style={{ gap: 12, backgroundColor: F.koralleHell, borderRadius: 28, padding: 18 }}>
           <Text style={T.text}>Das löscht deine Stadt und deine {MARKE.waehrung} auf diesem Gerät.</Text>
           <Knopf text="Ja, neu anfangen" onPress={() => { tu({ t: 'neustart' }); router.dismissTo('/'); router.replace('/willkommen'); }} />
           <Knopf art="leise" text="Lieber behalten" onPress={() => setSicher(false)} />

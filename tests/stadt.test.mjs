@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
 import { hatBesonderes } from '@/city/besonders';
-import { beleuchtet, DREHT, GROSS, zeichneAuto, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, zeichneStrasse, wuchs } from '@/city/zeichnen';
+import { beleuchtet, DREHT, GROSS, zeichneAuto, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichneRad, zeichneStrasse, wuchs } from '@/city/zeichnen';
+import { wegVon } from '@/city/wege';
 import { bisWechsel, istNacht, jahreszeit } from '@/city/zeit';
 import { ergaenzt, START, weiter } from '@/state/regeln';
+import { aufDemWeg, sicht } from './sicht.mjs';
 
 const um = (h, m = 0, s = 0) => new Date(2026, 11, 27, h, m, s);
 test('Tag ist von 8:00 bis 17:59 Uhr', () => {
@@ -48,4 +50,17 @@ test('Aussehen: Standard ist wie das Handy, alte Stände und Neustart behalten d
   assert.equal(ergaenzt({ einstellungen: { ton: false } }).einstellungen.aussehen, 'auto');
   const s = weiter(START, { t: 'aussehen', wert: 'dunkel' });
   assert.equal(s.einstellungen.aussehen, 'dunkel'); assert.equal(weiter(s, { t: 'neustart' }).einstellungen.aussehen, 'dunkel');
+});
+test('niemand verschwindet hinter voll ausgebauten Häusern, auch nicht unterwegs', () => {
+  for (const [k, v] of VIERTEL.entries()) for (const g of v.gebaeude) {
+    const [start, ...ziele] = wegVon(k, g);
+    for (const ziel of ziele) for (let t = 0; t <= 1; t += 0.125) {
+      const x = start[0] + (ziel[0] - start[0]) * t, y = start[1] + (ziel[1] - start[1]) * t, s = sicht(k, x, y), wo = `${v.name}, ${g.name} bei ${x.toFixed(1)}/${y.toFixed(1)}`;
+      assert.ok(s.person > 0.85, `${wo}: Person verdeckt (${s.person})`); assert.equal(s.blase, 1, `${wo}: Sprechblase verdeckt`); assert.ok(aufDemWeg(k, x, y), `${wo}: läuft durch ein Haus`);
+    }
+  }
+});
+test('auf dem Marktplatz kommt je begonnenem Viertel ein Stand dazu', () => {
+  const n = (a) => zeichneMarkt(VIERTEL.map((_, i) => i < a)).length;
+  for (let i = 0; i < 6; i++) assert.ok(n(i + 1) > n(i));
 });

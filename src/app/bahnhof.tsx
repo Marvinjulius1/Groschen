@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Share, Text, View } from 'react-native';
+import { KONTEN_AN } from '@/config/konto';
 import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
 import { useKonto } from '@/konto/Konto';
@@ -10,6 +11,7 @@ import { besuche, Fehler, Feld, Klein, Laden, Person, Zustand } from '@/konto/Te
 import type { Neuigkeit, Reaktion } from '@/konto/typen';
 import { REAKTION, wasPassiert } from '@/konto/worte';
 import { ERFOLGE } from '@/state/erfolge';
+import { useStand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf, Tipp, Zeichen, Zeile } from '@/ui/Bausteine';
@@ -20,7 +22,18 @@ import { F, FARBE, T } from '@/ui/theme';
 
 const Titel = ({ text }: { text: string }) => { useThema(); return <Text accessibilityRole="header" style={[T.titel, { marginTop: 30, marginBottom: 6 }]}>{text}</Text>; };
 
-export default function Bahnhof() {
+export default function BahnhofSeite() {
+  useThema();
+  const { stand } = useStand();
+  if (KONTEN_AN && stand.konto) return <Bahnhof />;
+  return (
+    <Seite titel="Freunde">
+      {KONTEN_AN ? <Zustand mimik="froh" titel="Hol deine Freunde dazu." text="Mit einem Konto besuchst du ihre Städte und sie deine." knopf="Konto anlegen" onPress={() => router.push('/konto')} />
+        : <Zustand mimik="denkt" titel="Hier fahren bald Züge zu deinen Freunden." text="In dieser Testversion sind Konten noch ausgeschaltet. Sobald sie an sind, findest du hier deine Freunde." />}
+    </Seite>
+  );
+}
+function Bahnhof() {
   useThema();
   const { ich, abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion();
   const [code, setCode] = useState(false), [gewaehlt, setListe] = useState<'ich_folge' | 'follower'>();

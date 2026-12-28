@@ -27,6 +27,19 @@ export const Rad = memo(function Rad({ k, d, m, nacht, ruhig }: { k: number; d: 
   const stil = useAnimatedStyle(() => ({ transform: [{ rotate: `${t.get() * 360}deg` }] }));
   return <Ort x={x} y={y - hoch} b={2 * r} h={2 * r} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[-r, -r, 2 * r, 2 * r]} /></Ort>;
 });
+/** Wasser im Brunnen: Tropfen springen aus der oberen Schale, unten laufen Ringe. */
+export const Brunnenwasser = memo(function Brunnenwasser({ x, y, m, nacht }: { x: number; y: number; m: number; nacht: boolean }) {
+  return <>{[0, 1].map((i) => <Ring key={i} i={i} x={x} y={y - 6} m={m} />)}{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Tropfen key={i} i={i} x={x} y={y - 29} m={m} nacht={nacht} />)}</>;
+});
+function Tropfen({ i, x, y, m, nacht }: { i: number; x: number; y: number; m: number; nacht: boolean }) {
+  const t = useTakt(1150, i * 143), weit = Math.cos((i * 2.4) + 0.4) * 15;
+  const stil = useAnimatedStyle(() => { const p = t.get(); return { opacity: interpolate(p, [0, 0.08, 0.85, 1], [0, 1, 1, 0]), transform: [{ translateX: weit * p * m }, { translateY: (-26 * p + 48 * p * p) * m }] }; });
+  return <Ort x={x} y={y} b={3} h={3.6} m={m} stil={[{ borderRadius: 2 * m, backgroundColor: nacht ? '#A9C3FF' : '#ffffff' }, stil]} />;
+}
+function Ring({ i, x, y, m }: { i: number; x: number; y: number; m: number }) {
+  const t = useTakt(2600, i * 1300), stil = useAnimatedStyle(() => { const p = t.get(); return { opacity: 0.7 * (1 - p), transform: [{ scaleX: 0.3 + p * 0.7 }, { scaleY: (0.3 + p * 0.7) / 2 }] }; });
+  return <Ort x={x} y={y} b={44} h={44} m={m} stil={[{ borderRadius: 22 * m, borderWidth: 1.4 * m, borderColor: '#ffffff' }, stil]} />;
+}
 /** Dampf über einem Dach. */
 export const Rauch = memo(function Rauch({ x, y, m, nacht }: { x: number; y: number; m: number; nacht: boolean }) {
   return [0, 1, 2].map((i) => <Wolke key={i} i={i} x={x} y={y} m={m} nacht={nacht} />);
@@ -37,7 +50,7 @@ function Wolke({ i, x, y, m, nacht }: { i: number; x: number; y: number; m: numb
   return <Ort x={x} y={y} b={14} h={14} m={m} stil={[{ borderRadius: 7 * m, backgroundColor: nacht ? '#7486AD' : '#ffffff' }, stil]} />;
 }
 /** Wolkenschatten ziehen über die Stadt. */
-export const Wolkenschatten = memo(function Wolkenschatten({ m }: { m: number }) { return [[90, 70000, 0], [330, 88000, 26000], [540, 76000, 48000]].map(([y, d, w]) => <Schatten key={y} y={y} dauer={d} warte={w} m={m} />); });
+export const Wolkenschatten = memo(function Wolkenschatten({ m }: { m: number }) { return [[90, 70000, 0], [330, 88000, 26000], [600, 76000, 48000]].map(([y, d, w]) => <Schatten key={y} y={y} dauer={d} warte={w} m={m} />); });
 function Schatten({ y, dauer, warte, m }: { y: number; dauer: number; warte: number; m: number }) {
   const t = useTakt(dauer, warte), stil = useAnimatedStyle(() => ({ transform: [{ translateX: (-190 + t.get() * (WELT.b + 380)) * m }] }));
   return <Ort x={0} y={y} b={180} h={70} m={m} stil={stil}><Svg width="100%" height="100%" viewBox="0 0 180 70" aria-hidden><Path d="M30 50Q4 48 14 34Q24 22 44 28Q52 8 84 12Q108 6 120 24Q150 18 160 34Q170 50 140 52Z" fill="#0b3f5a" opacity={0.09} /></Svg></Ort>;
@@ -45,7 +58,7 @@ function Schatten({ y, dauer, warte, m }: { y: number; dauer: number; warte: num
 /** Drei Vögel ziehen ab und zu vorbei. */
 export const Voegel = memo(function Voegel({ m }: { m: number }) {
   const t = useTakt(26000, 2500), fl = useTakt(260, 0, true);
-  const flug = useAnimatedStyle(() => { const p = Math.min(1, t.get() * 1.9); return { opacity: p > 0 && p < 1 ? 1 : 0, transform: [{ translateX: (-60 + p * (WELT.b + 120)) * m }, { translateY: (420 - p * 330 + Math.sin(p * 9) * 9) * m }] }; });
+  const flug = useAnimatedStyle(() => { const p = Math.min(1, t.get() * 1.9); return { opacity: p > 0 && p < 1 ? 1 : 0, transform: [{ translateX: (-60 + p * (WELT.b + 120)) * m }, { translateY: (480 - p * 370 + Math.sin(p * 9) * 9) * m }] }; });
   const schlag = useAnimatedStyle(() => ({ transform: [{ scaleY: 0.35 + fl.get() * 0.65 }] }));
   return <Ort x={0} y={0} b={52} h={34} m={m} stil={flug}>{[[0, 12], [18, 0], [32, 16]].map(([x, y]) => <Animated.View key={x} style={[{ position: 'absolute', left: x * m, top: y * m, width: 16 * m, height: 9 * m }, schlag]}><Svg width="100%" height="100%" viewBox="0 0 16 9" aria-hidden><Path d="M1 2Q5 0 8 7Q11 0 15 2" stroke="#26323F" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg></Animated.View>)}</Ort>;
 });

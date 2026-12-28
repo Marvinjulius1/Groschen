@@ -17,15 +17,14 @@ import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
 
-export default function DekoSeite() {
+export default function Shop() {
   useThema();
   const { stand } = useStand();
   // Deko gibt es für Viertel, in denen schon ein Gebäude steht. Was jemand schon gekauft hat, bleibt immer zu sehen.
   const zeigt = VIERTEL.map((v) => ({ v, liste: DEKO.filter((d) => d.viertel === v.id && (dekoOffen(stand.stufen, d) || stand.deko.includes(d.id))) })).filter((x) => x.liste.length);
   const naechstes = VIERTEL.find((v) => !viertelBegonnen(stand.stufen, v.id));
   return (
-    <Seite titel="Deko für deine Stadt">
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}><MiniMuenze groesse={24} /><Text style={T.titel}>{tausend(stand.groschen)}</Text></View>
+    <Seite reiter titel="Shop" rechts={<View accessible accessibilityLabel={`${stand.groschen} ${MARKE.waehrung}`} style={{ minHeight: 44, borderRadius: 22, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: F.feld }}><MiniMuenze /><Text style={T.fett}>{tausend(stand.groschen)}</Text></View>}>
       <Text style={[T.neben, { marginBottom: 16 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
       <Tipp onPress={() => router.push('/outfits')} label={`Outfits für ${MARKE.figur}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.feld, borderRadius: 28, padding: 16, marginBottom: 12 }}>
         <View style={{ height: 66, justifyContent: 'flex-end' }}><Figur groesse={50} outfit={stand.outfit ?? OUTFITS[6].id} mimik="froh" schatten={false} /></View><View style={{ flex: 1 }}><Text style={T.fett}>Outfits für {MARKE.figur}</Text><Text style={T.klein}>Von Partyhut bis Raumhelm</Text></View><Zeichen name="weiter" groesse={20} />
@@ -34,7 +33,7 @@ export default function DekoSeite() {
         <Figur groesse={58} mimik="frech" schatten={false} />
         <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Steht dort dein erstes Gebäude, gibt es Deko für ${naechstes.name}.`}</Text></View>
       </View>}
-      {!zeigt.length && <Knopf text="Zur Stadt" onPress={() => router.dismissTo('/stadt')} style={{ marginTop: 16 }} />}
+      {!zeigt.length && <Knopf text="Zur Stadt" onPress={() => router.navigate('/stadt')} style={{ marginTop: 16 }} />}
       {zeigt.map(({ v, liste }) => (
         <View key={v.id} style={{ marginTop: 22 }}>
           <Text accessibilityRole="header" style={[T.titel, { marginBottom: 6 }]}>{v.name}</Text>
@@ -58,7 +57,7 @@ function SeltenZeile({ x }: { x: Selten }) {
       <View style={{ flex: 1 }}><Text style={T.fett}>{x.name}</Text><Text style={T.klein}>{x.text}</Text>
         {!da && !geht && <View accessible accessibilityLabel={`${stand.groschen} von ${x.preis} ${MARKE.waehrung} gespart`} style={{ height: 6, borderRadius: 3, backgroundColor: F.linie, marginTop: 8, overflow: 'hidden' }}><View style={{ height: 6, borderRadius: 3, width: `${Math.min(100, (stand.groschen / x.preis) * 100)}%`, backgroundColor: F.gruen }} /></View>}
       </View>
-      {da ? <Tipp onPress={() => router.dismissTo('/stadt')} label={`${x.name} am Himmel ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
+      {da ? <Tipp onPress={() => router.navigate('/stadt')} label={`${x.name} am Himmel ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
         : <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: x.id }); g.groschen(); }} label={`${x.name} für ${x.preis} ${MARKE.waehrung} kaufen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{tausend(x.preis)}</Text></Tipp>}
     </View>
   );
@@ -72,7 +71,7 @@ function Zeile({ d }: { d: Deko }) {
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
       <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: '#D6F5E1', alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
       <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
-      {da ? <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
+      {da ? <Tipp onPress={() => router.navigate({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
         : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{d.preis}</Text></Tipp>}
     </View>
   );

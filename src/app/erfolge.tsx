@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
-import { ERFOLGE } from '@/state/erfolge';
+import { ERFOLGE, NICHT_MEHR } from '@/state/erfolge';
 import { useStand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Seite } from '@/ui/Seite';
@@ -11,7 +11,7 @@ export default function Erfolge() {
   useThema();
   const { stand, tu } = useStand();
   useEffect(() => { tu({ t: 'erfolgeGesehen' }); }, [tu]);
-  const hat = ERFOLGE.filter((e) => e.id in stand.erfolge), offen = ERFOLGE.filter((e) => !(e.id in stand.erfolge));
+  const hat = ERFOLGE.filter((e) => e.id in stand.erfolge), offen = ERFOLGE.filter((e) => !(e.id in stand.erfolge) && !NICHT_MEHR.includes(e.id));
   return (
     <Seite titel="Deine Abzeichen">
       <Text style={[T.neben, { marginBottom: 18 }]}>{hat.length ? 'Du bekommst sie für das, was du kannst. Einmal verdient, bleiben sie.' : 'Hier landet alles, was du kannst. Das erste gibt es nach deiner ersten Lektion.'}</Text>

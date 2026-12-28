@@ -35,7 +35,7 @@
     {"id": "bank-platz-gruen", "name": "Grüner Platz", "art": "platz", "farbe": "gruen", "preis": 35, "viertel": "bank", "ort": [0, 0], "pro": false},
     {"id": "dachgarten-kredit", "name": "Dachgarten im Kreditbüro", "art": "dachgarten", "farbe": "gelb", "preis": 50, "viertel": "bank", "ort": [0, 0], "pro": false, "haus": "kreditbuero"},
     {"id": "bank-denkmal-gelb", "name": "Denkmal für einen Groschen", "art": "denkmal", "farbe": "gelb", "preis": 80, "viertel": "bank", "ort": [2.27, 2.27], "pro": false},
-    {"id": "windrad", "name": "Windrad", "art": "windrad", "farbe": "blau", "preis": 110, "viertel": "bank", "ort": [-4.5, 7.9], "pro": false},
+    {"id": "windrad", "name": "Windrad", "art": "windrad", "farbe": "blau", "preis": 110, "viertel": "bank", "ort": [7.9, -4.5], "pro": false},
     {"id": "boerse-baum-rosa", "name": "Japanische Kirsche", "art": "baum", "farbe": "rosa", "preis": 20, "viertel": "boerse", "ort": [2.4, 0.1], "pro": false},
     {"id": "boerse-laterne-gelb", "name": "Laterne am Kai", "art": "laterne", "farbe": "gelb", "preis": 25, "viertel": "boerse", "ort": [1.4, 3.0], "pro": false},
     {"id": "boerse-platz-rosa", "name": "Rosa Platz am Börsensaal", "art": "platz", "farbe": "rosa", "preis": 40, "viertel": "boerse", "ort": [0, 0], "pro": false},
@@ -43,14 +43,14 @@
     {"id": "boerse-fahrraeder", "name": "Leihräder", "art": "fahrraeder", "farbe": "gelb", "preis": 40, "viertel": "boerse", "ort": [0.2, 2.3], "pro": false},
     {"id": "solar-rechenzentrum", "name": "Sonnenstrom fürs Rechenzentrum", "art": "solar", "farbe": "blau", "preis": 45, "viertel": "boerse", "ort": [0, 0], "pro": false, "haus": "rechenzentrum"},
     {"id": "boerse-ballon-koralle", "name": "Heißluftballon", "art": "ballon", "farbe": "koralle", "preis": 90, "viertel": "boerse", "ort": [-0.9, 3.1], "pro": true},
-    {"id": "riesenrad", "name": "Riesenrad", "art": "riesenrad", "farbe": "koralle", "preis": 160, "viertel": "boerse", "ort": [7.9, -4.5], "pro": true},
+    {"id": "riesenrad", "name": "Riesenrad", "art": "riesenrad", "farbe": "koralle", "preis": 160, "viertel": "boerse", "ort": [-4.5, 7.9], "pro": true},
     {"id": "wirtschaft-bank-blau", "name": "Bank mit Aussicht", "art": "bank", "farbe": "blau", "preis": 25, "viertel": "wirtschaft", "ort": [2.4, 0.1], "pro": false},
     {"id": "wirtschaft-beet-gelb", "name": "Blumenmeer", "art": "beet", "farbe": "gelb", "preis": 25, "viertel": "wirtschaft", "ort": [0.1, 2.3], "pro": false},
     {"id": "fahne-rathaus", "name": "Rathausfahne", "art": "fahne", "farbe": "gruen", "preis": 30, "viertel": "wirtschaft", "ort": [0, 0], "pro": false, "haus": "rathaus"},
     {"id": "dachgarten-kontor", "name": "Dachgarten im Kontorhaus", "art": "dachgarten", "farbe": "rosa", "preis": 50, "viertel": "wirtschaft", "ort": [0, 0], "pro": false, "haus": "kontorhaus"},
-    {"id": "food-truck", "name": "Food-Truck", "art": "wagen", "farbe": "koralle", "preis": 55, "viertel": "wirtschaft", "ort": [-4.95, 7.95], "pro": false},
+    {"id": "food-truck", "name": "Food-Truck", "art": "wagen", "farbe": "koralle", "preis": 55, "viertel": "wirtschaft", "ort": [7.95, -4.95], "pro": false},
     {"id": "wirtschaft-brunnen-blau", "name": "Brunnen der Wirtschaft", "art": "brunnen", "farbe": "blau", "preis": 70, "viertel": "wirtschaft", "ort": [2.27, 2.27], "pro": true},
     {"id": "wirtschaft-ballon-gelb", "name": "Großer Ballon", "art": "ballon", "farbe": "gelb", "preis": 110, "viertel": "wirtschaft", "ort": [-0.9, 3.1], "pro": true},
-    {"id": "buehne", "name": "Konzertbühne", "art": "buehne", "farbe": "rosa", "preis": 150, "viertel": "wirtschaft", "ort": [-6.55, 5.85], "pro": true}
+    {"id": "buehne", "name": "Konzertbühne", "art": "buehne", "farbe": "rosa", "preis": 150, "viertel": "wirtschaft", "ort": [5.85, -6.55], "pro": true}
   ]
 }

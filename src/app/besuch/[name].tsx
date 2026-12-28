@@ -59,7 +59,7 @@ function Drin({ name }: { name: string }) {
         </View>
         {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
         <Fehler f={a.fehler} />
-        {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.replace('/profil')} />
+        {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.dismissTo('/profil')} />
           : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Anfragen' : 'Folgen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />
           : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Nicht mehr folgen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
         {p.folgt_mir === 'angefragt' && <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>{wer} möchte dich besuchen.</Text><Knopf text="Annehmen" onPress={() => tu(() => server.antworten(p.id, true))} /><Knopf art="leise" text="Ablehnen" onPress={() => tu(() => server.antworten(p.id, false))} /></View>}

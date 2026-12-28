@@ -17,7 +17,7 @@ import { useThema } from '@/ui/Thema';
 import { BREITE, F, schrift, stil, T } from '@/ui/theme';
 
 /** Die Karte ist immer 360 Punkte breit, das Bild am Ende dreimal so groß: 1080 Bildpunkte, wie Instagram es mag. */
-const B = 360, FORMAT = { hoch: 640, quadrat: 360 } as const, M = B / WELT.b;
+const B = 360, FORMAT = { hoch: 640, quadrat: 360 } as const;
 type Format = keyof typeof FORMAT;
 
 export default function BildSeite() {
@@ -64,9 +64,10 @@ function Wahl({ label, teile, wert, onWahl }: { label: string; teile: [string, s
 function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>; deko: string[]; nacht: boolean; format: Format }) {
   const { boden, stadt } = useMemo(() => zeichneStadt(stufen, deko), [stufen, deko]), himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const steht = GEBAEUDE.filter((g) => stufen[g.id] > 0), leute = einwohner({ stufen }), h = FORMAT[format];
-  // Hochkant passt die ganze Stadt aufs Bild. Im Quadrat steht das Viertel in der Mitte, an dem zuletzt gebaut wurde.
+  const weit = format === 'hoch' ? 446 : WELT.b, M = B / weit, links = (WELT.b - weit) / 2;
+  // Hochkant passt die ganze Stadt aufs Bild, dafür etwas kleiner. Im Quadrat steht das Viertel in der Mitte, an dem zuletzt gebaut wurde.
   const letztes = steht.length ? VIERTEL.indexOf(steht[steht.length - 1].viertel) : 0;
-  const oben = format === 'hoch' ? WELT.h - h / M : Math.max(-40, Math.min(WELT.h - h / M, mitte(letztes)[1] - 215)), box = [0, oben, WELT.b, h / M] as const;
+  const oben = format === 'hoch' ? WELT.h - 34 - h / M : Math.max(-40, Math.min(WELT.h - h / M, mitte(letztes)[1] - 215)), box = [links, oben, weit, h / M] as const;
   const fest = { allowFontScaling: false } as const, schild = nacht ? '#1B2A5C' : '#ffffff';
   return (
     <View style={{ width: B, height: h, backgroundColor: himmel.wiese }}>
@@ -74,7 +75,7 @@ function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>
       <View style={st.voll}><Zeichnung flaechen={stadt} nacht={nacht} box={box} /></View>
       {DEKO.filter((d) => DREHT[d.art] && deko.includes(d.id)).map((d) => {
         const rad = DREHT[d.art]!, [x, y] = welt(mitte(VIERTEL.findIndex((v) => v.id === d.viertel)), ...d.ort);
-        return <View key={d.id} style={{ position: 'absolute', left: (x - rad.r) * M, top: (y - rad.hoch - rad.r - oben) * M, width: 2 * rad.r * M, height: 2 * rad.r * M }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} nacht={nacht} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>;
+        return <View key={d.id} style={{ position: 'absolute', left: (x - rad.r - links) * M, top: (y - rad.hoch - rad.r - oben) * M, width: 2 * rad.r * M, height: 2 * rad.r * M }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} nacht={nacht} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>;
       })}
       <View style={[st.titel, { backgroundColor: himmel.oben, overflow: 'hidden' }]}>
         <Seltenes deko={deko} nacht={nacht} breite={B} oben={-26} ruhig />
@@ -91,7 +92,7 @@ function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>
 const st = stil((F) => ({
   voll: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
   titel: { paddingTop: 20, paddingBottom: 16, paddingHorizontal: 22, borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
-  marke: { position: 'absolute', left: 16, bottom: 16, borderRadius: 32, paddingVertical: 9, paddingLeft: 12, paddingRight: 20, flexDirection: 'row', alignItems: 'center', gap: 11 },
+  marke: { position: 'absolute', right: 14, bottom: 16, borderRadius: 32, paddingVertical: 9, paddingLeft: 12, paddingRight: 20, flexDirection: 'row', alignItems: 'center', gap: 11 },
   wahl: { flexDirection: 'row', borderRadius: 26, backgroundColor: F.feld, padding: 4 },
   teil: { flex: 1, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 }));
