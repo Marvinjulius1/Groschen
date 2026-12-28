@@ -6,9 +6,16 @@ Ohne diese Schritte läuft Groschen wie bisher nur auf dem Gerät, ohne Konto un
 
 ## 1. Supabase (nötig)
 
+Stand 28.12.2026, Supabase-CLI 3.
+
 1. Auf [supabase.com](https://supabase.com) ein Konto anlegen und die Zwei-Faktor-Anmeldung einschalten.
 2. Neues Projekt `groschen-test` anlegen. Region: **Central EU (Frankfurt)**. Das Datenbank-Passwort kommt in deinen Passwortmanager.
-3. Im Projektordner anmelden und das Projekt verbinden. Die Projekt-ID steht in der Adresse des Dashboards. Das Passwort gibst du nur im Terminal ein.
+3. **Eigenen E-Mail-Versand eintragen.** Ohne ihn schickt Supabase nur 2 Mails pro Stunde und nur an Mitglieder deines Projekts. Neue Gratis-Projekte dürfen seit Juni 2026 außerdem die Mailvorlage nicht ändern, dann käme ein Link statt eines Codes ([Supabase](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier)). Zum Testen reicht ein eigenes Gmail-Konto mit App-Passwort. Im Dashboard unter **Authentication, Emails, SMTP Settings**:
+   - Host `smtp.gmail.com`, Port `465`
+   - Benutzer und Absender: die Gmail-Adresse, Name: `Groschen`
+   - Passwort: das App-Passwort. Es gehört nur in dieses Feld.
+   Empfänger sehen diese Adresse. Vor dem Start brauchst du eine eigene Domain und einen richtigen Versanddienst.
+4. Im Projektordner anmelden und das Projekt verbinden. Die Projekt-ID steht in der Adresse des Dashboards, sie ist nicht geheim.
 
 ```bash
 npx supabase login
@@ -18,25 +25,29 @@ npx supabase login
 npx supabase link --project-ref DEINE_PROJEKT_ID
 ```
 
-4. Datenbank anlegen. Der Befehl zeigt vorher, was er tut:
+5. Datenbank anlegen. Der erste Befehl zeigt nur, was passieren würde. Ohne `--remote` ginge es an die lokale Testdatenbank.
 
 ```bash
-npx supabase db push
+npx supabase db push --remote --dry-run
 ```
 
-5. Im Dashboard bei **Authentication** die E-Mail-Vorlagen „Magic Link“ und „Confirm signup“ öffnen. In beide den Inhalt von `supabase/vorlagen/code.html` einsetzen, Betreff: `Dein Code für Groschen: {{ .Token }}`. Ohne diesen Schritt kommt ein Link statt eines Codes.
-6. Bei den Einstellungen für die E-Mail-Anmeldung die Code-Länge auf **6** und die Gültigkeit auf **600 Sekunden** stellen.
-7. Unter **API Keys** die Projekt-Adresse und den **publishable key** kopieren. Der `secret key` bleibt, wo er ist.
-8. Im Projektordner eine Datei `.env.local` anlegen (Git ignoriert sie):
+```bash
+npx supabase db push --remote
+```
+
+6. Im Dashboard unter **Authentication, Emails** die Vorlagen „Magic Link“ und „Confirm signup“ öffnen. In beide den Inhalt von `supabase/vorlagen/code.html` einsetzen, Betreff: `Dein Code für Groschen: {{ .Token }}`.
+7. Bei den Einstellungen für die E-Mail-Anmeldung die Code-Länge auf **6** und die Gültigkeit auf **600 Sekunden** stellen.
+8. Unter **API Keys** die Projekt-Adresse und den **publishable key** kopieren. Der `secret key` bleibt, wo er ist.
+9. Im Projektordner eine Datei `.env.local` anlegen (Git ignoriert sie):
 
 ```
 EXPO_PUBLIC_SUPABASE_URL=https://DEINE_PROJEKT_ID.supabase.co
 EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-9. App neu starten: `npx expo start --clear`
+10. App neu bauen: `npx expo run:ios --device --configuration Release`
 
-Der eingebaute E-Mail-Versand schafft laut [Supabase](https://supabase.com/docs/guides/deployment/going-into-prod) nur 2 Mails pro Stunde. Zum Ausprobieren reicht das knapp, für echte Nutzer brauchst du einen eigenen Versand (SMTP).
+`npx supabase config push` ist für dieses Projekt nicht vorgesehen: `supabase/config.jsonc` enthält Werte für die lokale Testumgebung.
 
 ## 2. Schalter ohne App-Update
 
@@ -68,7 +79,7 @@ npm run katalog
 ```
 
 ```bash
-npx supabase db push
+npx supabase db push --remote
 ```
 
 `npm run inhalte` meldet, wenn du das vergessen hast.
