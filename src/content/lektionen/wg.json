@@ -161,43 +161,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Rundfunkbeitrag: Wie viel zahlt jede Person?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Beitrag im Monat",
-     "18,36 €"
-    ],
-    [
-     "Personen",
-     "3"
-    ]
+   "art": "auswahl",
+   "frage": "Wie regelt ihr den Rundfunkbeitrag in der WG?",
+   "antworten": [
+    {
+     "text": "Eine Person zahlt, alle geben etwas dazu",
+     "richtig": true,
+     "warum": "Es gibt nur einen Beitrag pro Wohnung. Anmelden muss ihn eine Person."
+    },
+    {
+     "text": "Jede Person zahlt den vollen Beitrag",
+     "warum": "Dann zahlt ihr viel zu viel. Er gilt für die ganze Wohnung."
+    },
+    {
+     "text": "WGs müssen nicht zahlen",
+     "warum": "Doch, aber nur einmal für alle zusammen."
+    }
    ],
-   "ergebnis": 6.12,
-   "einheit": "€",
-   "formel": "18.36/3",
-   "tipp": "Durch die Zahl der Personen teilen.",
-   "warum": "6,12 € pro Person. Der Beitrag gilt pro Wohnung, nicht pro Kopf.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Internet kostet 36 € im Monat, ihr seid zu viert. Dein Anteil?",
-    "antworten": [
-     {
-      "text": "9 €",
-      "richtig": true,
-      "warum": "36 € durch 4."
-     },
-     {
-      "text": "36 €",
-      "warum": "Dann surfen die anderen gratis. Dein Anteil sind 9 €."
-     },
-     {
-      "text": "12 €",
-      "warum": "Das wäre bei dreien. Zu viert sind es 9 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Doppelt gezahlt?",
+    "satz": "Ziehst du in eine WG, die schon Rundfunkbeitrag zahlt, meldest du deinen eigenen ___.",
+    "woerter": [
+     "ab",
+     "an",
+     "doppelt"
+    ],
+    "richtig": "ab",
+    "warum": "Dafür brauchst du die Beitragsnummer der WG."
    }
   },
   {
@@ -342,43 +334,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Miete nach Fläche: Was zahlst du?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis pro m²",
-     "22 €"
-    ],
-    [
-     "Dein Zimmer",
-     "15 m²"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Zimmer ist viel kleiner als die anderen. Was ist eine faire Lösung?",
+   "antworten": [
+    {
+     "text": "Miete nach Zimmergröße teilen",
+     "richtig": true,
+     "warum": "Küche und Bad nutzen alle, die teilt ihr gleich. Beim Zimmer zählt die Größe."
+    },
+    {
+     "text": "Alle zahlen gleich, Pech gehabt",
+     "warum": "Das könnt ihr so machen. Fair fühlt es sich aber selten an."
+    },
+    {
+     "text": "Wer zuletzt kommt, zahlt alles",
+     "warum": "Lustig, aber nicht fair. Nach Größe teilen passt besser."
+    }
    ],
-   "ergebnis": 330,
-   "einheit": "€",
-   "formel": "22*15",
-   "tipp": "Quadratmeter mal Preis.",
-   "warum": "22 mal 15 sind 330 €. Küche und Bad teilt ihr extra oder rechnet sie mit ein.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "24 € pro m², dein Zimmer hat 20 m². Was zahlst du?",
-    "antworten": [
-     {
-      "text": "480 €",
-      "richtig": true,
-      "warum": "24 mal 20."
-     },
-     {
-      "text": "44 €",
-      "warum": "Hier wurde addiert. Es sind 480 €."
-     },
-     {
-      "text": "240 €",
-      "warum": "Das wären 10 m². Es sind 480 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Gemeinsame Räume",
+    "satz": "Küche und Bad nutzen alle. Diese Kosten teilt ihr am besten ___.",
+    "woerter": [
+     "gleichmäßig",
+     "gar nicht",
+     "per Würfel"
+    ],
+    "richtig": "gleichmäßig",
+    "warum": "Beim eigenen Zimmer zählt dagegen die Größe."
    }
   },
   {
@@ -491,47 +475,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Einer zieht aus. Was kostet es euch pro Kopf mehr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Miete",
-     "1.140 €"
-    ],
-    [
-     "Vorher",
-     "3 Personen"
-    ],
-    [
-     "Jetzt",
-     "2 Personen"
-    ]
+   "art": "auswahl",
+   "frage": "Alle stehen im Vertrag, jemand zieht aus und niemand kommt nach. Was gilt für die Miete?",
+   "antworten": [
+    {
+     "text": "Sie bleibt voll fällig",
+     "richtig": true,
+     "warum": "Der Vermietung ist egal, wie viele ihr seid. Sucht also früh jemand Neues."
+    },
+    {
+     "text": "Sie sinkt automatisch",
+     "warum": "Leider nein. Der Vertrag gilt weiter für die ganze Wohnung."
+    },
+    {
+     "text": "Der Staat zahlt den Anteil",
+     "warum": "Automatisch zahlt da niemand. Fällig ist weiter die ganze Miete."
+    }
    ],
-   "ergebnis": 190,
-   "einheit": "€",
-   "formel": "1140/2-1140/3",
-   "tipp": "Rechne beide Anteile aus und zieh sie ab.",
-   "warum": "Vorher 380 €, jetzt 570 €. Das sind 190 € mehr pro Kopf, bis jemand Neues kommt.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "900 € Miete, erst zu dritt, dann zu zweit. Wie viel mehr zahlt jede Person?",
-    "antworten": [
-     {
-      "text": "150 €",
-      "richtig": true,
-      "warum": "Erst 300 €, dann 450 €."
-     },
-     {
-      "text": "450 €",
-      "warum": "Das ist der neue Anteil. Mehr sind es 150 €."
-     },
-     {
-      "text": "300 €",
-      "warum": "Das war der alte Anteil. Mehr sind es 150 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Früh suchen",
+    "satz": "Zieht jemand aus, bleibt bei einem gemeinsamen Vertrag die ganze ___ fällig.",
+    "woerter": [
+     "Miete",
+     "Kaution",
+     "Party"
+    ],
+    "richtig": "Miete",
+    "warum": "Darum sucht ihr am besten früh jemand Neues."
    }
   },
   {

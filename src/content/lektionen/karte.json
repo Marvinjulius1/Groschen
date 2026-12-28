@@ -250,47 +250,35 @@
   },
   {
    "id": "f5",
-   "art": "rechnung",
-   "frage": "Die Kreditkartenrechnung kommt. Wie hoch ist sie?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Sneaker",
-     "79,00 €"
-    ],
-    [
-     "Pizza",
-     "14,50 €"
-    ],
-    [
-     "Konzert",
-     "46,00 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du hast mit Kreditkarte gezahlt. Auf dem Konto fehlt noch nichts. Warum?",
+   "antworten": [
+    {
+     "text": "Die Käufe werden erst gesammelt",
+     "richtig": true,
+     "warum": "Einmal im Monat geht alles zusammen ab. Bis dahin sieht dein Konto voller aus, als es ist."
+    },
+    {
+     "text": "Der Kauf war gratis",
+     "warum": "Leider nein. Die Rechnung kommt nur später."
+    },
+    {
+     "text": "Die Karte ist kaputt",
+     "warum": "Nein, so arbeitet eine Kreditkarte. Die Käufe werden gesammelt."
+    }
    ],
-   "ergebnis": 139.5,
-   "einheit": "€",
-   "formel": "79+14.5+46",
-   "tipp": "Alles zusammenzählen.",
-   "warum": "79 € plus 14,50 € plus 46 € sind 139,50 €. Drei Käufe, eine Rechnung.",
    "nochmal": {
     "id": "f5b",
-    "art": "auswahl",
-    "frage": "35 €, 18 € und 22 € mit Kreditkarte. Was wird fällig?",
-    "antworten": [
-     {
-      "text": "75 €",
-      "richtig": true,
-      "warum": "35 plus 18 plus 22 sind 75 €. Kleine Käufe summieren sich."
-     },
-     {
-      "text": "35 €",
-      "warum": "Das ist nur der größte Kauf. Fällig wird alles zusammen: 75 €."
-     },
-     {
-      "text": "57 €",
-      "warum": "Da fehlt ein Kauf. Zusammen sind es 75 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Alles auf einmal",
+    "satz": "Käufe mit der Kreditkarte werden meistens einmal im ___ abgebucht.",
+    "woerter": [
+     "Monat",
+     "Jahrzehnt",
+     "Laden"
+    ],
+    "richtig": "Monat",
+    "warum": "Darum lohnt es sich, zwischendurch in die App zu schauen."
    }
   },
   {
@@ -403,43 +391,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Was bleibt nach der Kreditkartenrechnung?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kontostand",
-     "400,00 €"
-    ],
-    [
-     "Kreditkarte",
-     "− 180,00 €"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Konto sieht voll aus, die Kreditkartenrechnung kommt noch. Was machst du?",
+   "antworten": [
+    {
+     "text": "Das Geld dafür schon jetzt liegen lassen",
+     "richtig": true,
+     "warum": "Es gehört dir eigentlich nicht mehr. So wird die Abbuchung keine Überraschung."
+    },
+    {
+     "text": "Alles ausgeben",
+     "warum": "Dann rutscht dein Konto ins Minus, wenn die Rechnung kommt."
+    },
+    {
+     "text": "Die Karte wegwerfen",
+     "warum": "Die Rechnung kommt trotzdem. Lass das Geld dafür liegen."
+    }
    ],
-   "ergebnis": 220,
-   "einheit": "€",
-   "formel": "400-180",
-   "tipp": "Zieh die Rechnung schon im Kopf ab.",
-   "warum": "400 € minus 180 € sind 220 €. Nur die kannst du noch ausgeben.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "250 € auf dem Konto, 90 € offene Kreditkartenrechnung. Was ist wirklich frei?",
-    "antworten": [
-     {
-      "text": "160 €",
-      "richtig": true,
-      "warum": "250 € minus 90 € sind 160 €."
-     },
-     {
-      "text": "250 €",
-      "warum": "Die Rechnung kommt noch. Frei sind nur 160 €."
-     },
-     {
-      "text": "340 €",
-      "warum": "Hier wurde addiert. Frei sind 160 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Schon ausgegeben",
+    "satz": "Was du mit Kreditkarte gezahlt hast, ist schon ___, auch wenn es noch auf dem Konto liegt.",
+    "woerter": [
+     "ausgegeben",
+     "gespart",
+     "verzinst"
+    ],
+    "richtig": "ausgegeben",
+    "warum": "Lass es liegen, bis die Rechnung kommt."
    }
   },
   {
@@ -479,43 +459,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Teilzahlung: Was kostet ein Monat Zinsen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Offener Rest",
-     "600,00 €"
-    ],
-    [
-     "Zinsen im Jahr",
-     "18 %"
-    ]
+   "art": "auswahl",
+   "frage": "Welche Einstellung ist bei der Kreditkarte am günstigsten?",
+   "antworten": [
+    {
+     "text": "Immer alles auf einmal abbuchen",
+     "richtig": true,
+     "warum": "Dann bleibt nichts offen und es fallen keine Zinsen an. Schau nach, manche Karten starten mit Teilzahlung."
+    },
+    {
+     "text": "Kleine Raten",
+     "warum": "Auf den Rest kommen meistens hohe Zinsen."
+    },
+    {
+     "text": "Nur zahlen, wenn ich Lust habe",
+     "warum": "Dann kommen Zinsen und Mahnungen dazu."
+    }
    ],
-   "ergebnis": 9,
-   "einheit": "€",
-   "formel": "600*0.18/12",
-   "tipp": "18 % im Jahr sind 1,5 % im Monat.",
-   "warum": "1,5 % von 600 € sind 9 €. Jeden Monat, bis alles bezahlt ist. Der Zinssatz ist ein Beispiel.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "1.000 € bleiben offen, 18 % Zinsen im Jahr. Was kostet ein Monat?",
-    "antworten": [
-     {
-      "text": "15 €",
-      "richtig": true,
-      "warum": "18 % geteilt durch 12 sind 1,5 % im Monat. Das sind 15 €."
-     },
-     {
-      "text": "180 €",
-      "warum": "Das wäre ein ganzes Jahr. Pro Monat sind es 15 €."
-     },
-     {
-      "text": "1,50 €",
-      "warum": "Ein Komma verrutscht. 1,5 % von 1.000 € sind 15 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Der Rest wird teuer",
+    "satz": "Bei Teilzahlung zahlst du auf den offenen Rest ___.",
+    "woerter": [
+     "Zinsen",
+     "Miete",
+     "Porto"
+    ],
+    "richtig": "Zinsen",
+    "warum": "Wer alles auf einmal zahlt, spart sie sich."
    }
   },
   {

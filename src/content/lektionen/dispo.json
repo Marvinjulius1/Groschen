@@ -120,43 +120,35 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Was kostet der Dispo in einem Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Im Minus",
-     "500 €"
-    ],
-    [
-     "Zinssatz",
-     "11 %"
-    ]
+   "art": "auswahl",
+   "frage": "Wann kostet dich der Dispo Geld?",
+   "antworten": [
+    {
+     "text": "An jedem Tag im Minus",
+     "richtig": true,
+     "warum": "Zinsen fallen nur an, solange dein Konto im Minus ist. Dafür jeden einzelnen Tag."
+    },
+    {
+     "text": "Erst nach einem Jahr",
+     "warum": "Der Zinssatz gilt fürs Jahr, gezählt wird aber jeder Tag."
+    },
+    {
+     "text": "Schon, wenn ich ihn nur habe",
+     "warum": "Meistens kostet er nur, wenn du ihn nutzt."
+    }
    ],
-   "ergebnis": 55,
-   "einheit": "€",
-   "formel": "500*0.11",
-   "tipp": "10 % sind 50 €.",
-   "warum": "11 % von 500 € sind 55 €. Nur dafür, dass es im Minus ist.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "Ein ganzes Jahr mit 1.000 € im Dispo zu 12 %. Kosten?",
-    "antworten": [
-     {
-      "text": "120 €",
-      "richtig": true,
-      "warum": "12 % von 1.000 € sind 120 €."
-     },
-     {
-      "text": "12 €",
-      "warum": "Das wäre 1,2 %. Richtig sind 120 €."
-     },
-     {
-      "text": "1.120 €",
-      "warum": "Das ist die Schuld mit Zinsen. Die Kosten sind 120 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Die Uhr läuft",
+    "satz": "Dispozinsen fallen für jeden ___ im Minus an.",
+    "woerter": [
+     "Tag",
+     "Vertrag",
+     "Einkauf"
+    ],
+    "richtig": "Tag",
+    "warum": "Darum hilft es, das Minus so schnell wie möglich auszugleichen."
    }
   },
   {
@@ -227,47 +219,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Wie viel ist gerade offen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Hose",
-     "49 €"
-    ],
-    [
-     "Kopfhörer",
-     "89 €"
-    ],
-    [
-     "Geschenk",
-     "35 €"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Konto ist im Plus, aber zwei Käufe auf Rechnung sind noch offen. Was stimmt?",
+   "antworten": [
+    {
+     "text": "Ein Teil vom Geld ist schon weg",
+     "richtig": true,
+     "warum": "Es liegt zwar noch da, gehört aber schon den Shops."
+    },
+    {
+     "text": "Alles darf ich ausgeben",
+     "warum": "Dann fehlt das Geld, wenn die Rechnungen kommen."
+    },
+    {
+     "text": "Die Rechnungen zahlt der Dispo",
+     "warum": "Das wäre teuer. Leg das Geld lieber gleich zur Seite."
+    }
    ],
-   "ergebnis": 173,
-   "einheit": "€",
-   "formel": "49+89+35",
-   "tipp": "Alle offenen Käufe zusammenzählen.",
-   "warum": "Zusammen sind es 173 €, obwohl der Kontostand noch entspannt aussieht.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Kontostand 210 €, offene Käufe 60 € und 75 €. Was ist wirklich frei?",
-    "antworten": [
-     {
-      "text": "75 €",
-      "richtig": true,
-      "warum": "210 € minus 135 € sind 75 €."
-     },
-     {
-      "text": "210 €",
-      "warum": "Die offenen Käufe kommen noch. Frei sind 75 €."
-     },
-     {
-      "text": "135 €",
-      "warum": "Das ist die Summe der Käufe. Frei sind 75 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Schon verplant",
+    "satz": "Geld für offene Rechnungen liegt auf deinem Konto, ist aber schon ___.",
+    "woerter": [
+     "verplant",
+     "verzinst",
+     "gewonnen"
+    ],
+    "richtig": "verplant",
+    "warum": "Am besten zahlst du sofort. Dann stimmt die Zahl auf dem Konto wieder."
    }
   },
   {
@@ -346,47 +326,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "300 € im Minus für einen Monat. Was kostet das bei 12 % im Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Im Minus",
-     "300 €"
-    ],
-    [
-     "Zinssatz",
-     "12 % im Jahr"
-    ],
-    [
-     "Zeit",
-     "1 Monat"
-    ]
+   "art": "auswahl",
+   "frage": "Warum bemerken viele die Dispozinsen erst spät?",
+   "antworten": [
+    {
+     "text": "Sie werden oft erst am Quartalsende abgebucht",
+     "richtig": true,
+     "warum": "Viele Banken rechnen alle drei Monate ab. Bis dahin sieht man die Kosten kaum."
+    },
+    {
+     "text": "Die Bank hält sie geheim",
+     "warum": "Geheim nicht. Sie stehen nur oft erst auf der Abrechnung am Quartalsende."
+    },
+    {
+     "text": "Sie kommen per Post",
+     "warum": "Sie werden einfach abgebucht, oft erst am Quartalsende."
+    }
    ],
-   "ergebnis": 3,
-   "einheit": "€",
-   "formel": "300*0.12/12",
-   "tipp": "12 % im Jahr sind 1 % im Monat.",
-   "warum": "1 % von 300 € sind 3 €. Ein Monat ist also nicht schlimm. Ein Dauerzustand schon.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "600 € Dispo zu 12 % im Jahr, zwei Monate lang. Kosten?",
-    "antworten": [
-     {
-      "text": "12 €",
-      "richtig": true,
-      "warum": "1 % pro Monat sind 6 €, mal zwei."
-     },
-     {
-      "text": "72 €",
-      "warum": "Das wäre ein ganzes Jahr. Zwei Monate kosten 12 €."
-     },
-     {
-      "text": "6 €",
-      "warum": "Das ist ein Monat. Zwei kosten 12 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Die späte Überraschung",
+    "satz": "Viele Banken buchen Dispozinsen erst zum ___ ab.",
+    "woerter": [
+     "Quartalsende",
+     "Schulabschluss",
+     "Wochenmarkt"
+    ],
+    "richtig": "Quartalsende",
+    "warum": "Schau dann einmal in deine Umsätze. Dort stehen sie oft als Abschluss."
    }
   },
   {
@@ -499,47 +467,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Umschulden: Wie viel sparst du im Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Schuld",
-     "2.000 €"
-    ],
-    [
-     "Dispo",
-     "11 %"
-    ],
-    [
-     "Ratenkredit",
-     "6 %"
-    ]
+   "art": "auswahl",
+   "frage": "Du hast den Dispo mit einem günstigeren Kredit abgelöst. Was ist jetzt wichtig?",
+   "antworten": [
+    {
+     "text": "Den Dispo nicht wieder nutzen",
+     "richtig": true,
+     "warum": "Sonst hast du zwei Schulden statt einer. Manche lassen den Dispo gleich kleiner stellen."
+    },
+    {
+     "text": "Den Dispo erhöhen",
+     "warum": "Das lädt zum nächsten Minus ein. Kleiner stellen hilft mehr."
+    },
+    {
+     "text": "Nichts, die Schulden sind weg",
+     "warum": "Sie sind nur umgezogen. Jetzt zahlst du sie in Raten zurück."
+    }
    ],
-   "ergebnis": 100,
-   "einheit": "€",
-   "formel": "2000*(0.11-0.06)",
-   "tipp": "Rechne mit dem Unterschied von 5 %.",
-   "warum": "11 % sind 220 €, 6 % sind 120 €. Du sparst im ersten Jahr rund 100 €, vereinfacht gerechnet.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "1.000 € Schuld, 12 % gegen 7 % getauscht. Ersparnis im Jahr, vereinfacht?",
-    "antworten": [
-     {
-      "text": "50 €",
-      "richtig": true,
-      "warum": "5 % von 1.000 € sind 50 €."
-     },
-     {
-      "text": "120 €",
-      "warum": "Das ist der alte Zins. Gespart werden 50 €."
-     },
-     {
-      "text": "5 €",
-      "warum": "5 ist hier Prozent. In Euro sind es 50 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Mit Plan raus",
+    "satz": "Ein Ratenkredit hat ein festes ___, der Dispo nicht.",
+    "woerter": [
+     "Ende",
+     "Passwort",
+     "Wetter"
+    ],
+    "richtig": "Ende",
+    "warum": "Du weißt vom ersten Tag an, wann du fertig bist."
    }
   },
   {

@@ -132,43 +132,35 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "5 % auf 105 €: Wie hoch sind die Zinsen im zweiten Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Guthaben",
-     "105,00 €"
-    ],
-    [
-     "Zinssatz",
-     "5 %"
-    ]
+   "art": "auswahl",
+   "frage": "Du lässt alles liegen. Warum gibt es im zweiten Jahr mehr Zinsen als im ersten?",
+   "antworten": [
+    {
+     "text": "Die ersten Zinsen verdienen jetzt mit",
+     "richtig": true,
+     "warum": "Dein Betrag ist gewachsen. Darauf gibt es wieder Zinsen, ganz ohne dass du etwas tust."
+    },
+    {
+     "text": "Die Bank belohnt Treue",
+     "warum": "Mit Treue hat das nichts zu tun. Dein Betrag ist einfach größer geworden."
+    },
+    {
+     "text": "Der Zinssatz steigt jedes Jahr",
+     "warum": "Der kann gleich bleiben. Es wächst der Betrag, auf den es Zinsen gibt."
+    }
    ],
-   "ergebnis": 5.25,
-   "einheit": "€",
-   "formel": "105*0.05",
-   "tipp": "5 % sind ein Zwanzigstel.",
-   "warum": "105 € geteilt durch 20 sind 5,25 €. Im ersten Jahr waren es noch 5,00 €.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "200 € zu 10 %. Was hast du nach zwei Jahren?",
-    "antworten": [
-     {
-      "text": "242 €",
-      "richtig": true,
-      "warum": "Nach einem Jahr 220 €, davon noch mal 10 %."
-     },
-     {
-      "text": "240 €",
-      "warum": "Fast. Im zweiten Jahr gibt es 10 % auf 220 €, also 242 €."
-     },
-     {
-      "text": "220 €",
-      "warum": "Das ist nach einem Jahr. Nach zwei sind es 242 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Runde zwei",
+    "satz": "Im zweiten Jahr bekommst du auch Zinsen auf die ___ vom ersten Jahr.",
+    "woerter": [
+     "Zinsen",
+     "Steuern",
+     "Gebühren"
+    ],
+    "richtig": "Zinsen",
+    "warum": "Deshalb heißt es Zinseszins."
    }
   },
   {
@@ -238,43 +230,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Die 72er-Regel: Nach wie vielen Jahren verdoppelt sich Geld bei 6 %?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Regel",
-     "72 geteilt durch Zinssatz"
-    ],
-    [
-     "Zinssatz",
-     "6 %"
-    ]
+   "art": "auswahl",
+   "frage": "Wozu ist die 72er-Regel gut?",
+   "antworten": [
+    {
+     "text": "Sie schätzt, wann sich Geld verdoppelt",
+     "richtig": true,
+     "warum": "72 geteilt durch den Zinssatz ergibt ungefähr die Jahre. Bei Schulden gilt das leider auch."
+    },
+    {
+     "text": "Sie sagt, wann ich in Rente gehe",
+     "warum": "Das steht im Gesetz. Die Regel schätzt, wann sich Geld verdoppelt."
+    },
+    {
+     "text": "Sie nennt den besten Zinssatz",
+     "warum": "Einen besten Zinssatz kennt sie nicht. Sie schätzt nur die Zeit bis zum Doppelten."
+    }
    ],
-   "ergebnis": 12,
-   "einheit": "Jahre",
-   "formel": "72/6",
-   "tipp": "72 durch 6.",
-   "warum": "72 geteilt durch 6 sind 12. Nach ungefähr 12 Jahren hat es sich verdoppelt.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Wie lange dauert die Verdopplung bei 3 %?",
-    "antworten": [
-     {
-      "text": "Etwa 24 Jahre",
-      "richtig": true,
-      "warum": "72 geteilt durch 3 sind 24."
-     },
-     {
-      "text": "Etwa 3 Jahre",
-      "warum": "So schnell geht es nicht. 72 geteilt durch 3 sind 24."
-     },
-     {
-      "text": "Etwa 33 Jahre",
-      "warum": "Ohne Zinseszins ja. Mit ihm sind es rund 24 Jahre."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Schneller doppelt",
+    "satz": "Je höher der Zins, desto ___ verdoppelt sich Geld.",
+    "woerter": [
+     "schneller",
+     "langsamer",
+     "seltener"
+    ],
+    "richtig": "schneller",
+    "warum": "Nur bringt ein hoher Zins meistens auch ein höheres Risiko mit."
    }
   },
   {
@@ -354,66 +338,54 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "1.000 € zu 4 %. Was hast du nach zwei Jahren?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Start",
-     "1.000 €"
-    ],
-    [
-     "Zinssatz",
-     "4 %"
-    ],
-    [
-     "Zeit",
-     "2 Jahre"
-    ]
+   "art": "auswahl",
+   "frage": "Wie sieht die Kurve beim Zinseszins aus?",
+   "antworten": [
+    {
+     "text": "Erst flach, dann immer steiler",
+     "richtig": true,
+     "warum": "Am Anfang passiert kaum etwas. Später wächst jedes Jahr mehr dazu als im Jahr davor."
+    },
+    {
+     "text": "Wie eine gerade Linie",
+     "warum": "So wäre es, wenn du die Zinsen jedes Jahr abhebst."
+    },
+    {
+     "text": "Erst steil, dann flach",
+     "warum": "Genau andersherum. Der große Schub kommt am Ende."
+    }
    ],
-   "ergebnis": 1081.6,
-   "einheit": "€",
-   "formel": "1000*1.04*1.04",
-   "tipp": "Erst 4 % auf 1.000 €, dann 4 % auf das Ergebnis.",
-   "warum": "Nach einem Jahr 1.040 €. 4 % davon sind 41,60 €. Zusammen 1.081,60 €.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "100 € zu 10 % für zwei Jahre. Was hast du?",
-    "antworten": [
-     {
-      "text": "121 €",
-      "richtig": true,
-      "warum": "Erst 110 €, dann noch mal 11 € dazu."
-     },
-     {
-      "text": "120 €",
-      "warum": "Da fehlt der Zinseszins von 1 €. Es sind 121 €."
-     },
-     {
-      "text": "110 €",
-      "warum": "Das ist nach einem Jahr. Nach zwei sind es 121 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Geduld",
+    "satz": "Beim Zinseszins ist die Kurve am Anfang fast ___.",
+    "woerter": [
+     "flach",
+     "senkrecht",
+     "rund"
+    ],
+    "richtig": "flach",
+    "warum": "Steil wird sie erst nach vielen Jahren."
    }
   },
   {
    "id": "w2",
    "art": "auswahl",
-   "frage": "Eine Schuld von 1.000 € zu 12 % bleibt einfach liegen. Was gilt nach 6 Jahren ungefähr?",
+   "frage": "Du zahlst eine Schuld lange nicht zurück. Was passiert?",
    "antworten": [
     {
-     "text": "Sie hat sich fast verdoppelt",
+     "text": "Sie wächst immer weiter",
      "richtig": true,
-     "warum": "72 geteilt durch 12 sind 6."
+     "warum": "Zu den Zinsen kommen oft noch Mahnkosten. Darum lohnt es sich, früh zu reden."
     },
     {
-     "text": "Sie ist gleich",
-     "warum": "Leider nicht. Bei 12 % verdoppelt sie sich in etwa 6 Jahren."
+     "text": "Sie bleibt gleich",
+     "warum": "Leider nicht. Zinsen und Kosten kommen ständig dazu."
     },
     {
-     "text": "Sie ist weg",
-     "warum": "Schulden verschwinden nicht von allein. Sie hat sich fast verdoppelt."
+     "text": "Sie wird irgendwann vergessen",
+     "warum": "Darauf solltest du nicht hoffen. Meistens wird sie nur größer."
     }
    ],
    "nochmal": {
@@ -500,43 +472,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Wie viel davon ist reiner Zinseszins?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Mit Zinseszins",
-     "1.628,89 €"
-    ],
-    [
-     "Ohne Zinseszins",
-     "− 1.500,00 €"
-    ]
+   "art": "auswahl",
+   "frage": "Warum schaden hohe jährliche Kosten auf lange Sicht so sehr?",
+   "antworten": [
+    {
+     "text": "Was abgeht, kann nicht mitwachsen",
+     "richtig": true,
+     "warum": "Dir fehlt nicht nur das Geld, sondern auch alles, was daraus geworden wäre."
+    },
+    {
+     "text": "Sie steigen jedes Jahr von selbst",
+     "warum": "Der Prozentsatz bleibt oft gleich. Es fehlt aber das Wachstum auf das, was abgeht."
+    },
+    {
+     "text": "Tun sie nicht",
+     "warum": "Doch. Über viele Jahre fehlt dir auch das Wachstum auf dieses Geld."
+    }
    ],
-   "ergebnis": 128.89,
-   "einheit": "€",
-   "formel": "1628.89-1500",
-   "tipp": "Zieh das eine vom anderen ab.",
-   "warum": "1.000 € wachsen bei 5 % in 10 Jahren auf 1.628,89 €. Ohne Zinseszins wären es 1.500 €. 128,89 € kommen also nur vom Zinseszins.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Nach 40 Jahren zu 5 %: aus 1.000 € werden etwa 7.040 €. Ohne Zinseszins wären es 3.000 €. Was lernst du?",
-    "antworten": [
-     {
-      "text": "Der Effekt wird erst spät riesig",
-      "richtig": true,
-      "warum": "Nach 10 Jahren waren es nur rund 129 €, nach 40 Jahren über 4.000 €."
-     },
-     {
-      "text": "Der Effekt ist immer gleich",
-      "warum": "Nach 10 Jahren rund 129 €, nach 40 über 4.000 €. Er wächst mit."
-     },
-     {
-      "text": "5 % sind verboten",
-      "warum": "Verboten nicht. Aber garantiert sind sie auch nicht."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Gebremst",
+    "satz": "Hohe Kosten fressen über die Jahre einen Teil vom ___.",
+    "woerter": [
+     "Zinseszins",
+     "Grundgesetz",
+     "Gehalt"
+    ],
+    "richtig": "Zinseszins",
+    "warum": "Darum lohnt sich der Blick auf die laufenden Kosten."
    }
   },
   {

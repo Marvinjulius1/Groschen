@@ -207,43 +207,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "2,75 % Einlagenzins: Was bekommt eine Bank für 1 Million Euro im Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Geparkt",
-     "1.000.000 €"
-    ],
-    [
-     "Zinssatz",
-     "2,75 %"
-    ]
+   "art": "auswahl",
+   "frage": "Was ist der Einlagenzins der EZB?",
+   "antworten": [
+    {
+     "text": "Zins für Banken, die dort Geld parken",
+     "richtig": true,
+     "warum": "Er ist das wichtigste Werkzeug der EZB. Viele andere Zinsen richten sich danach."
+    },
+    {
+     "text": "Der Zins auf deinem Sparkonto",
+     "warum": "Den legt deine Bank fest. Sie schaut dabei aber auf den Zins der EZB."
+    },
+    {
+     "text": "Eine Gebühr für Bargeld",
+     "warum": "Mit Bargeld hat er nichts zu tun. Banken bekommen ihn für geparktes Geld."
+    }
    ],
-   "ergebnis": 27500,
-   "einheit": "€",
-   "formel": "1000000*0.0275",
-   "tipp": "1 % sind 10.000 €.",
-   "warum": "2,75 mal 10.000 € sind 27.500 €. Darum verleiht sie nicht gern für weniger.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Der Zins steigt von 2,50 % auf 2,75 %. Um wie viel?",
-    "antworten": [
-     {
-      "text": "0,25 Prozentpunkte",
-      "richtig": true,
-      "warum": "Bei Prozentsätzen spricht man vom Unterschied in Prozentpunkten."
-     },
-     {
-      "text": "25 %",
-      "warum": "Viel zu viel. Es sind 0,25 Prozentpunkte."
-     },
-     {
-      "text": "0,25 Euro",
-      "warum": "Hier geht es um Prozentpunkte, nicht um Euro."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Vorbild für alle",
+    "satz": "Am Zins der EZB orientieren sich auch die ___ in deiner Stadt.",
+    "woerter": [
+     "Banken",
+     "Bäckereien",
+     "Schulen"
+    ],
+    "richtig": "Banken",
+    "warum": "Darum ändern sich Tagesgeld und Kredite oft kurz danach."
    }
   },
   {
@@ -389,43 +381,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Realzins: Einlagenzins minus Inflation",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Einlagenzins",
-     "2,75 %"
-    ],
-    [
-     "Inflation in Deutschland im November 2026",
-     "− 2,6 %"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Konto bringt mehr Zinsen, als die Preise steigen. Was heißt das?",
+   "antworten": [
+    {
+     "text": "Mein Geld gewinnt an Kaufkraft",
+     "richtig": true,
+     "warum": "Du kannst dir danach wirklich etwas mehr leisten. Der Realzins ist positiv."
+    },
+    {
+     "text": "Die Inflation ist vorbei",
+     "warum": "Preise steigen weiter, nur langsamer als dein Erspartes wächst."
+    },
+    {
+     "text": "Mein Geld verliert an Wert",
+     "warum": "Das wäre andersherum: wenn die Preise schneller steigen als deine Zinsen."
+    }
    ],
-   "ergebnis": 0.15,
-   "einheit": "%",
-   "formel": "2.75-2.6",
-   "tipp": "Zieh die Inflation ab.",
-   "warum": "2,75 minus 2,6 sind 0,15 %. Real bleibt also fast nichts übrig.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "Zins 2 %, Inflation 2 %. Wie hoch ist der Realzins?",
-    "antworten": [
-     {
-      "text": "0 %",
-      "richtig": true,
-      "warum": "Das Geld wächst genau so schnell wie die Preise."
-     },
-     {
-      "text": "4 %",
-      "warum": "Man zieht ab, statt zu addieren: 0 %."
-     },
-     {
-      "text": "2 %",
-      "warum": "Das ist der Zins vor Abzug der Inflation. Real sind es 0 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Was wirklich bleibt",
+    "satz": "Zinsen nach Abzug der Inflation nennt man ___.",
+    "woerter": [
+     "Realzins",
+     "Leitzins",
+     "Dispozins"
+    ],
+    "richtig": "Realzins",
+    "warum": "Er zeigt, ob du dir später mehr oder weniger leisten kannst."
    }
   },
   {

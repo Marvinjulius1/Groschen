@@ -259,47 +259,35 @@
   },
   {
    "id": "f6",
-   "art": "rechnung",
-   "frage": "Was kosten drei kleine Versicherungen im Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Handy",
-     "9 € im Monat"
-    ],
-    [
-     "Brille",
-     "4 € im Monat"
-    ],
-    [
-     "Fahrrad",
-     "7 € im Monat"
-    ]
+   "art": "auswahl",
+   "frage": "Du zahlst eine Versicherung monatlich statt einmal im Jahr. Was passiert oft?",
+   "antworten": [
+    {
+     "text": "Sie wird insgesamt teurer",
+     "richtig": true,
+     "warum": "Viele verlangen dafür einen Aufschlag. Einmal im Jahr zahlen ist oft günstiger."
+    },
+    {
+     "text": "Sie wird günstiger",
+     "warum": "Umgekehrt. Für die kleinen Raten gibt es oft einen Aufschlag."
+    },
+    {
+     "text": "Der Schutz wird kleiner",
+     "warum": "Der Schutz bleibt gleich. Nur der Preis steigt oft."
+    }
    ],
-   "ergebnis": 240,
-   "einheit": "€",
-   "formel": "(9+4+7)*12",
-   "tipp": "Erst addieren, dann mal 12.",
-   "warum": "20 € im Monat mal 12 sind 240 € im Jahr. Überleg, welche davon du wirklich brauchst.",
    "nochmal": {
     "id": "f6b",
-    "art": "auswahl",
-    "frage": "12 € im Monat für eine Versicherung. Kosten in 3 Jahren?",
-    "antworten": [
-     {
-      "text": "432 €",
-      "richtig": true,
-      "warum": "12 € mal 36 Monate sind 432 €."
-     },
-     {
-      "text": "144 €",
-      "warum": "Das ist ein Jahr. In drei Jahren sind es 432 €."
-     },
-     {
-      "text": "36 €",
-      "warum": "Das sind die Monate. Richtig sind 432 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Klein, aber teurer",
+    "satz": "Für monatliche Zahlung verlangen viele Versicherungen einen ___.",
+    "woerter": [
+     "Aufschlag",
+     "Ausweis",
+     "Handschlag"
+    ],
+    "richtig": "Aufschlag",
+    "warum": "Frag nach dem Preis bei jährlicher Zahlung."
    }
   }
  ],
@@ -339,43 +327,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Schaden 800 €, Selbstbeteiligung 150 €. Was zahlt die Versicherung?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Schaden",
-     "800 €"
-    ],
-    [
-     "Selbstbeteiligung",
-     "− 150 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du wählst eine höhere Selbstbeteiligung. Was passiert meistens?",
+   "antworten": [
+    {
+     "text": "Der Beitrag sinkt",
+     "richtig": true,
+     "warum": "Du übernimmst kleine Schäden selbst. Dafür wird die Versicherung günstiger."
+    },
+    {
+     "text": "Der Beitrag steigt",
+     "warum": "Umgekehrt: Zahlst du im Schadenfall mehr selbst, wird der Beitrag günstiger."
+    },
+    {
+     "text": "Ich bin nicht mehr versichert",
+     "warum": "Doch. Du zahlst nur einen größeren Teil selbst."
+    }
    ],
-   "ergebnis": 650,
-   "einheit": "€",
-   "formel": "800-150",
-   "tipp": "Zieh deinen Teil ab.",
-   "warum": "800 € minus 150 € sind 650 €.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "Schaden 120 €, Selbstbeteiligung 150 €. Was zahlt die Versicherung?",
-    "antworten": [
-     {
-      "text": "Nichts",
-      "richtig": true,
-      "warum": "Der Schaden ist kleiner als dein eigener Teil."
-     },
-     {
-      "text": "30 €",
-      "warum": "So wird nicht gerechnet. Der Schaden liegt unter deinem Teil, also zahlt sie nichts."
-     },
-     {
-      "text": "120 €",
-      "warum": "Erst ab 150 € springt sie ein. Hier zahlt sie nichts."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Dein eigener Teil",
+    "satz": "Kleine Schäden unter der Selbstbeteiligung zahlst du ___.",
+    "woerter": [
+     "selbst",
+     "nie",
+     "doppelt"
+    ],
+    "richtig": "selbst",
+    "warum": "Die Versicherung springt erst ein, wenn es teurer wird."
    }
   },
   {
@@ -488,43 +468,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Was ist ein Arbeitsleben wert?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Netto im Monat",
-     "2.000 €"
-    ],
-    [
-     "Zeit",
-     "40 Jahre"
-    ]
+   "art": "auswahl",
+   "frage": "Der Antrag fragt nach deiner Gesundheit. Wie antwortest du?",
+   "antworten": [
+    {
+     "text": "Ehrlich und vollständig",
+     "richtig": true,
+     "warum": "Verschweigst du etwas, kann die Versicherung später die Zahlung verweigern."
+    },
+    {
+     "text": "Ich lasse Kleinigkeiten weg",
+     "warum": "Genau das kann später teuer werden. Gib alles an, wonach gefragt wird."
+    },
+    {
+     "text": "Ich schreibe nur, was gut klingt",
+     "warum": "Dann stehst du im Ernstfall vielleicht ohne Geld da."
+    }
    ],
-   "ergebnis": 960000,
-   "einheit": "€",
-   "formel": "2000*12*40",
-   "tipp": "Erst mal 12, dann mal 40.",
-   "warum": "24.000 € im Jahr mal 40 sind 960.000 €. Darum ist deine Arbeitskraft so wertvoll.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "1.500 € im Monat, 40 Jahre lang. Wie viel ist das?",
-    "antworten": [
-     {
-      "text": "720.000 €",
-      "richtig": true,
-      "warum": "18.000 € im Jahr mal 40."
-     },
-     {
-      "text": "60.000 €",
-      "warum": "Das sind 1.500 € mal 40 Monate. Richtig sind 720.000 €."
-     },
-     {
-      "text": "72.000 €",
-      "warum": "Das wären 4 Jahre. In 40 Jahren sind es 720.000 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Lieber ehrlich",
+    "satz": "Falsche Angaben im Antrag können dich später den ___ kosten.",
+    "woerter": [
+     "Schutz",
+     "Führerschein",
+     "Schlaf"
+    ],
+    "richtig": "Schutz",
+    "warum": "Frag bei Unsicherheit in deiner Arztpraxis nach, was in der Akte steht."
    }
   }
  ],

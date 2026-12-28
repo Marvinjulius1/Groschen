@@ -3,7 +3,7 @@ import test from 'node:test';
 import { fertigSpruch, spruch, SPRUECHE as S } from '@/lesson/sprueche';
 
 test('Sprüche wiederholen sich erst, wenn alle dran waren', () => {
-  for (const lage of ['richtig', 'gerechnet', 'falsch', 'nochmalRichtig']) {
+  for (const lage of ['richtig', 'falsch', 'nochmalRichtig']) {
     const n = S[lage].length, gesagt = Array.from({ length: n }, (_, i) => spruch(lage, i, 'x'));
     assert.equal(new Set(gesagt).size, n);
     assert.equal(spruch(lage, n, 'x'), gesagt[0]);

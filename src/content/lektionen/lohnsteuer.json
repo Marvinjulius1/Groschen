@@ -133,43 +133,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viel vom Einkommen wird besteuert?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Zu versteuern",
-     "15.000 €"
-    ],
-    [
-     "Grundfreibetrag",
-     "12.348 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du verdienst im Jahr weniger als den Grundfreibetrag. Was heißt das?",
+   "antworten": [
+    {
+     "text": "Keine Einkommensteuer für mich",
+     "richtig": true,
+     "warum": "Bis zu dieser Grenze bleibt alles steuerfrei. Sozialbeiträge gehen in der Ausbildung trotzdem ab."
+    },
+    {
+     "text": "Ich zahle den vollen Satz",
+     "warum": "Umgekehrt: Bis zur Grenze zahlst du gar keine Einkommensteuer."
+    },
+    {
+     "text": "Ich muss nachzahlen",
+     "warum": "Wer darunter bleibt, zahlt keine Einkommensteuer."
+    }
    ],
-   "ergebnis": 2652,
-   "einheit": "€",
-   "formel": "15000-12348",
-   "tipp": "Zieh den Freibetrag ab.",
-   "warum": "15.000 € minus 12.348 € sind 2.652 €. Nur darauf fällt Steuer an.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Du hast 11.000 € zu versteuern, der Grundfreibetrag ist 12.348 €. Wie viel Einkommensteuer?",
-    "antworten": [
-     {
-      "text": "0 €",
-      "richtig": true,
-      "warum": "Du liegst unter dem Freibetrag."
-     },
-     {
-      "text": "1.348 €",
-      "warum": "Das ist nur der Abstand zur Grenze. Du liegst darunter und zahlst 0 €."
-     },
-     {
-      "text": "11.000 €",
-      "warum": "So viel nimmt niemand. Unter dem Freibetrag sind es 0 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Nur der Rest",
+    "satz": "Verdienst du mehr, zahlst du Steuer nur auf den Teil ___ dem Grundfreibetrag.",
+    "woerter": [
+     "über",
+     "unter",
+     "neben"
+    ],
+    "richtig": "über",
+    "warum": "Der Teil darunter bleibt immer frei, auch für Leute mit viel Geld."
    }
   },
   {
@@ -347,43 +339,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Wie viel kommt zurück?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Lohnsteuer gezahlt",
-     "310 €"
-    ],
-    [
-     "Steuer laut Bescheid",
-     "− 95 €"
-    ]
+   "art": "auswahl",
+   "frage": "Der Betrieb hat mehr Lohnsteuer abgezogen, als du schuldest. Was passiert?",
+   "antworten": [
+    {
+     "text": "Das Finanzamt zahlt es zurück",
+     "richtig": true,
+     "warum": "Dafür gibst du meistens eine Steuererklärung ab. Von allein kommt das Geld oft nicht."
+    },
+    {
+     "text": "Pech, das Geld ist weg",
+     "warum": "Nein, du kannst es dir mit der Steuererklärung zurückholen."
+    },
+    {
+     "text": "Der Betrieb behält es",
+     "warum": "Der hat es längst überwiesen. Zurück gibt es das Geld vom Finanzamt."
+    }
    ],
-   "ergebnis": 215,
-   "einheit": "€",
-   "formel": "310-95",
-   "tipp": "Gezahlt minus geschuldet.",
-   "warum": "310 € minus 95 € sind 215 €. Die überweist dir das Finanzamt.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "180 € Lohnsteuer gezahlt, laut Bescheid schuldest du 0 €. Was passiert?",
-    "antworten": [
-     {
-      "text": "Ich bekomme 180 € zurück",
-      "richtig": true,
-      "warum": "Du hattest zu viel angezahlt."
-     },
-     {
-      "text": "Ich zahle noch 180 €",
-      "warum": "Andersrum. Du hattest zu viel gezahlt und bekommst alles zurück."
-     },
-     {
-      "text": "Nichts",
-      "warum": "Doch, 180 € kommen zurück. Dafür musst du aber die Erklärung abgeben."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Geld zurück",
+    "satz": "Zu viel gezahlte Steuer bekommst du als ___ wieder.",
+    "woerter": [
+     "Erstattung",
+     "Nachzahlung",
+     "Kaution"
+    ],
+    "richtig": "Erstattung",
+    "warum": "Meistens musst du dafür eine Steuererklärung abgeben."
    }
   },
   {
@@ -463,47 +447,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Der letzte Euro: Was bleibt von 100 € Plus?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Plus brutto",
-     "100 €"
-    ],
-    [
-     "Sozialabgaben",
-     "− 21 €"
-    ],
-    [
-     "Steuer auf das Plus",
-     "− 16 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was sagt dein Grenzsteuersatz?",
+   "antworten": [
+    {
+     "text": "Wie viel vom nächsten Euro abgeht",
+     "richtig": true,
+     "warum": "Er gilt nur für das, was dazukommt. Auf dein ganzes Einkommen zahlst du im Schnitt weniger."
+    },
+    {
+     "text": "Wie viel ich insgesamt zahle",
+     "warum": "Das ist der Durchschnittssteuersatz, und der ist niedriger."
+    },
+    {
+     "text": "Ab wann ich auswandern muss",
+     "warum": "Keine Sorge. Er gilt nur für den nächsten Euro."
+    }
    ],
-   "ergebnis": 63,
-   "einheit": "€",
-   "formel": "100-21-16",
-   "tipp": "Zieh beides vom Plus ab.",
-   "warum": "Von 100 € bleiben in diesem Beispiel 63 €. Weniger als 100, aber immer ein Plus.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Der Satz auf den obersten Teil heißt Grenzsteuersatz. Was sagt er?",
-    "antworten": [
-     {
-      "text": "Wie viel vom nächsten Euro an Steuer weggeht",
-      "richtig": true,
-      "warum": "Der Durchschnitt über alles ist immer niedriger."
-     },
-     {
-      "text": "Wie viel vom ganzen Gehalt weggeht",
-      "warum": "Das ist der Durchschnittssteuersatz. Der Grenzsteuersatz gilt nur für den nächsten Euro."
-     },
-     {
-      "text": "Wie viel Zoll ich zahle",
-      "warum": "Klingt so, ist aber falsch. Es geht um den nächsten verdienten Euro."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Mehr Einkommen, höherer Satz",
+    "satz": "Steigt der Steuersatz mit dem Einkommen, nennt man das ___.",
+    "woerter": [
+     "Progression",
+     "Inflation",
+     "Pfändung"
+    ],
+    "richtig": "Progression",
+    "warum": "So zahlen Leute mit viel Einkommen auch anteilig mehr."
    }
   },
   {

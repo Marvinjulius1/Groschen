@@ -162,47 +162,35 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Wie hoch ist der Gewinn?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Umsatz",
-     "100.000 €"
-    ],
-    [
-     "Einkauf",
-     "− 60.000 €"
-    ],
-    [
-     "Miete und Löhne",
-     "− 32.000 €"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Shop verkauft richtig viel und macht trotzdem Verlust. Wie geht das?",
+   "antworten": [
+    {
+     "text": "Die Kosten sind höher als der Umsatz",
+     "richtig": true,
+     "warum": "Miete, Ware und Löhne fressen mehr, als reinkommt. Viel Umsatz allein hilft dann nicht."
+    },
+    {
+     "text": "Das geht nicht",
+     "warum": "Doch, das passiert oft. Es reicht, wenn die Kosten höher sind."
+    },
+    {
+     "text": "Der Umsatz ist falsch gezählt",
+     "warum": "Er kann genau stimmen. Entscheidend sind die Kosten."
+    }
    ],
-   "ergebnis": 8000,
-   "einheit": "€",
-   "formel": "100000-60000-32000",
-   "tipp": "Umsatz minus alle Kosten.",
-   "warum": "100.000 € minus 92.000 € sind 8.000 €.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "Umsatz 50.000 €, Kosten 53.000 €. Was ist das?",
-    "antworten": [
-     {
-      "text": "3.000 € Verlust",
-      "richtig": true,
-      "warum": "Trotz guter Verkäufe ging mehr raus als rein."
-     },
-     {
-      "text": "3.000 € Gewinn",
-      "warum": "Die Kosten sind höher. Es ist ein Verlust."
-     },
-     {
-      "text": "50.000 € Gewinn",
-      "warum": "Das ist der Umsatz. Nach Kosten bleiben 3.000 € Verlust."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Wenn Kosten gewinnen",
+    "satz": "Sind die Kosten höher als der Umsatz, macht die Firma ___.",
+    "woerter": [
+     "Verlust",
+     "Gewinn",
+     "Pause"
+    ],
+    "richtig": "Verlust",
+    "warum": "Auch bekannte Firmen schreiben so manchmal jahrelang Verluste."
    }
   },
   {
@@ -280,43 +268,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Wie hoch ist das Eigenkapital?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Vermögen",
-     "50.000 €"
-    ],
-    [
-     "Schulden",
-     "− 30.000 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was ist das Eigenkapital einer Firma?",
+   "antworten": [
+    {
+     "text": "Was ihr nach allen Schulden gehört",
+     "richtig": true,
+     "warum": "Vermögen minus Schulden. Dieser Teil gehört wirklich den Leuten, denen die Firma gehört."
+    },
+    {
+     "text": "Alles Geld auf dem Konto",
+     "warum": "Das Konto ist Vermögen und steht links. Es kann auch geliehenes Geld sein."
+    },
+    {
+     "text": "Der Kredit der Bank",
+     "warum": "Das ist Fremdkapital. Es muss zurückgezahlt werden."
+    }
    ],
-   "ergebnis": 20000,
-   "einheit": "€",
-   "formel": "50000-30000",
-   "tipp": "Vermögen minus Schulden.",
-   "warum": "Es bleiben 20.000 €. So viel würde nach Abzug der Schulden den Eigentümern gehören.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Vermögen 80.000 €, Eigenkapital 30.000 €. Wie hoch sind die Schulden?",
-    "antworten": [
-     {
-      "text": "50.000 €",
-      "richtig": true,
-      "warum": "Beide Seiten müssen gleich groß sein."
-     },
-     {
-      "text": "110.000 €",
-      "warum": "Hier wurde addiert. Es sind 50.000 €."
-     },
-     {
-      "text": "30.000 €",
-      "warum": "Das ist das Eigenkapital. Schulden sind 50.000 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Eigen oder fremd?",
+    "satz": "Geld, das eine Firma zurückzahlen muss, heißt ___.",
+    "woerter": [
+     "Fremdkapital",
+     "Eigenkapital",
+     "Umsatz"
+    ],
+    "richtig": "Fremdkapital",
+    "warum": "Eigenkapital muss sie dagegen nicht zurückzahlen."
    }
   },
   {
@@ -388,43 +368,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Eigenkapitalquote: Wie hoch ist sie?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Eigenkapital",
-     "20.000 €"
-    ],
-    [
-     "Vermögen",
-     "50.000 €"
-    ]
+   "art": "auswahl",
+   "frage": "Warum schaut die Bank vor einem Kredit auf das Eigenkapital?",
+   "antworten": [
+    {
+     "text": "Es fängt Verluste auf",
+     "richtig": true,
+     "warum": "Hat eine Firma viel eigenes Geld, wirft sie ein schlechtes Jahr nicht gleich um."
+    },
+    {
+     "text": "Es zeigt, wie beliebt sie ist",
+     "warum": "Beliebtheit steht in keiner Bilanz. Es geht um den Puffer bei Verlusten."
+    },
+    {
+     "text": "Sie will es behalten",
+     "warum": "Nein. Sie will wissen, ob die Firma auch ein schlechtes Jahr übersteht."
+    }
    ],
-   "ergebnis": 40,
-   "einheit": "%",
-   "formel": "20000/50000*100",
-   "tipp": "Eigenkapital geteilt durch Vermögen, mal 100.",
-   "warum": "20 geteilt durch 50 sind 0,4, also 40 %. Mehr eigenes Geld heißt mehr Puffer in schlechten Zeiten.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Firma A: 10 % Eigenkapital. Firma B: 50 %. Wer übersteht einen Verlust leichter?",
-    "antworten": [
-     {
-      "text": "Firma B",
-      "richtig": true,
-      "warum": "Sie hat mehr Puffer, bevor es an die Schulden geht."
-     },
-     {
-      "text": "Firma A",
-      "warum": "Sie hat kaum Puffer. B steht stabiler da."
-     },
-     {
-      "text": "Beide gleich",
-      "warum": "Nein. B hat viel mehr Puffer."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Gut gepolstert",
+    "satz": "Viel Eigenkapital wirkt bei Verlusten wie ein ___.",
+    "woerter": [
+     "Puffer",
+     "Magnet",
+     "Rabatt"
+    ],
+    "richtig": "Puffer",
+    "warum": "Ohne Puffer kann schon ein schlechtes Jahr das Ende sein."
    }
   },
   {
@@ -537,43 +509,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Umsatzrendite: Wie viel Prozent bleiben hängen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gewinn",
-     "8.000 €"
-    ],
-    [
-     "Umsatz",
-     "100.000 €"
-    ]
+   "art": "auswahl",
+   "frage": "Zwei Shops haben denselben Umsatz. Bei Shop A bleibt viel mehr Gewinn. Was heißt das?",
+   "antworten": [
+    {
+     "text": "A arbeitet profitabler",
+     "richtig": true,
+     "warum": "A behält von jedem verkauften Euro mehr. Das nennt man Umsatzrendite."
+    },
+    {
+     "text": "Beide sind gleich gut",
+     "warum": "Der Umsatz ist gleich, aber A behält mehr davon."
+    },
+    {
+     "text": "A hat mehr Kunden",
+     "warum": "Das weißt du nicht. Sicher ist nur, dass bei A mehr hängen bleibt."
+    }
    ],
-   "ergebnis": 8,
-   "einheit": "%",
-   "formel": "8000/100000*100",
-   "tipp": "Gewinn geteilt durch Umsatz, mal 100.",
-   "warum": "Von jedem verkauften Euro bleiben 8 Cent.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Shop A: 5.000 € Gewinn bei 50.000 € Umsatz. Shop B: 6.000 € bei 120.000 €. Wer arbeitet profitabler?",
-    "antworten": [
-     {
-      "text": "Shop A",
-      "richtig": true,
-      "warum": "10 % gegen 5 %. B verdient mehr, aber pro Euro weniger."
-     },
-     {
-      "text": "Shop B",
-      "warum": "Der Gewinn ist höher, aber nur 5 % vom Umsatz. A schafft 10 %."
-     },
-     {
-      "text": "Beide gleich",
-      "warum": "A schafft 10 %, B nur 5 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Was hängen bleibt",
+    "satz": "Wie viel vom Umsatz als Gewinn übrig bleibt, zeigt die ___.",
+    "woerter": [
+     "Umsatzrendite",
+     "Inventur",
+     "Probezeit"
+    ],
+    "richtig": "Umsatzrendite",
+    "warum": "Damit kannst du auch große und kleine Firmen vergleichen."
    }
   },
   {

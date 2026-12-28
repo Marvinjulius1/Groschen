@@ -18,7 +18,7 @@ export default function Nachbarn() {
   }).sort((a, b) => Number(!!b.offen) - Number(!!a.offen));
   const da = leute.filter((x) => x.da), rest = leute.filter((x) => !x.da);
   return (
-    <Seite titel="Deine Nachbarn">
+    <Seite titel="Bewohner">
       <Text style={[T.neben, { marginBottom: 14 }]}>{da.length ? 'Alle erfunden, aber mit echten Fragen. Du hilfst ihnen mit dem, was du gelernt hast.' : 'Noch ist es ruhig hier. Mit deinem ersten Gebäude zieht jemand ein.'}</Text>
       {da.map(({ b, offen, fertig, naechste }) => {
         const ziel = offen ?? fertig.at(-1)!;

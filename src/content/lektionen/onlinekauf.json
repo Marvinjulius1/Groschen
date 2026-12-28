@@ -283,47 +283,35 @@
   },
   {
    "id": "f6",
-   "art": "rechnung",
-   "frage": "Was kostet dich der „Schnapper“ wirklich?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis",
-     "49 €"
-    ],
-    [
-     "Versand",
-     "9,90 €"
-    ],
-    [
-     "Zoll und Gebühr",
-     "17 €"
-    ]
+   "art": "auswahl",
+   "frage": "Superpreis im Shop. Welche Zahl zählt wirklich?",
+   "antworten": [
+    {
+     "text": "Der Preis im letzten Schritt",
+     "richtig": true,
+     "warum": "Erst dort sind Versand und Gebühren drin. Vergleich immer diese Zahl."
+    },
+    {
+     "text": "Der durchgestrichene Preis",
+     "warum": "Der soll nur zeigen, wie viel du angeblich sparst."
+    },
+    {
+     "text": "Der Preis in der Werbung",
+     "warum": "Da fehlt oft der Versand. Schau auf die letzte Seite vor dem Kauf."
+    }
    ],
-   "ergebnis": 75.9,
-   "einheit": "€",
-   "formel": "49+9.9+17",
-   "tipp": "Alles zusammenzählen.",
-   "warum": "75,90 €. Bei Shops außerhalb der EU können solche Kosten dazukommen.",
    "nochmal": {
     "id": "f6b",
-    "art": "auswahl",
-    "frage": "Handyhülle 12 €, Versand 5,90 €. Was zahlst du?",
-    "antworten": [
-     {
-      "text": "17,90 €",
-      "richtig": true,
-      "warum": "Versand gehört zum Preis dazu."
-     },
-     {
-      "text": "12 €",
-      "warum": "Da fehlt der Versand. Es sind 17,90 €."
-     },
-     {
-      "text": "6,10 €",
-      "warum": "Hier wurde abgezogen. Es sind 17,90 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Die letzte Seite",
+    "satz": "Den echten Preis siehst du erst mit ___ und Gebühren.",
+    "woerter": [
+     "Versand",
+     "Werbung",
+     "Sternchen"
+    ],
+    "richtig": "Versand",
+    "warum": "Vergleich Shops immer mit dieser Zahl."
    }
   }
  ],
@@ -503,43 +491,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Drei Raten statt sofort zahlen: Was kostet dich das extra?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis",
-     "120 €"
-    ],
-    [
-     "Raten",
-     "3 mal 43 €"
-    ]
+   "art": "auswahl",
+   "frage": "„Bezahl bequem in drei Raten.“ Was prüfst du?",
+   "antworten": [
+    {
+     "text": "Ob es zusammen mehr kostet",
+     "richtig": true,
+     "warum": "Oft kommen Zinsen oder Gebühren dazu. Bequem ist nicht immer günstig."
+    },
+    {
+     "text": "Ob die Rate klein aussieht",
+     "warum": "Das soll sie ja. Wichtig ist die Summe aller Raten."
+    },
+    {
+     "text": "Nichts, Raten sind gratis",
+     "warum": "Manchmal, aber nicht immer. Vergleich mit dem Sofortpreis."
+    }
    ],
-   "ergebnis": 9,
-   "einheit": "€",
-   "formel": "3*43-120",
-   "tipp": "Erst alle Raten zusammenrechnen.",
-   "warum": "3 mal 43 € sind 129 €. Du zahlst 9 € mehr für dieselben Schuhe.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Sofort 200 € oder 6 Raten zu 36 €. Was ist teurer?",
-    "antworten": [
-     {
-      "text": "Die Raten, um 16 €",
-      "richtig": true,
-      "warum": "6 mal 36 € sind 216 €."
-     },
-     {
-      "text": "Sofort zahlen",
-      "warum": "6 mal 36 € sind 216 €. Die Raten kosten mehr."
-     },
-     {
-      "text": "Beides gleich",
-      "warum": "216 € gegen 200 €. Die Raten kosten mehr."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Raten durchschauen",
+    "satz": "Raten vergleichst du mit dem ___.",
+    "woerter": [
+     "Sofortpreis",
+     "Versandkarton",
+     "Wetterbericht"
+    ],
+    "richtig": "Sofortpreis",
+    "warum": "Kosten alle Raten zusammen mehr, zahlst du für den Aufschub."
    }
   }
  ],

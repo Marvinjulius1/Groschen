@@ -65,5 +65,4 @@ export function gemischt<T>(liste: T[], schluessel: string): T[] {
 }
 /** Trennstellen für lange Wörter, damit sie auf schmalen Bildschirmen sauber umbrechen. */
 export const silben = (t: string) => t.replace(/(\p{L}{4,})(versicherung|abrechnung|beitrag|beiträge)/gu, '$1\u00ad$2');
-export const alsZahl = (t: string) => Number(t.replace(/\./g, '').replace(',', '.'));
 export const alsEuro = (n: number) => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');

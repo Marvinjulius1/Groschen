@@ -32,7 +32,8 @@ export default function Besuch() {
       {stand.konto && gueltig ? <Drin key={name} name={name} /> : (
         <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>
           {!gueltig ? <Zustand mimik="denkt" titel="Diese Stadt gibt es nicht." knopf="Zurück" onPress={zurueck} />
-            : <Zustand mimik="froh" titel={`@${name} lädt dich ein.`} text={Object.keys(stand.stufen).length ? 'Mit einem kostenlosen Konto könnt ihr euch besuchen.' : 'Spiel erst mal deine erste Lektion, ganz ohne Konto. Die Einladung heben wir für dich auf.'} knopf={Object.keys(stand.stufen).length ? 'Konto anlegen' : 'Los geht’s'} onPress={() => router.replace(Object.keys(stand.stufen).length ? '/konto' : '/')} />}
+            : <><Zustand mimik="froh" titel={`@${name} lädt dich ein.`} text="Mit einem kostenlosen Konto könnt ihr euch besuchen. Die Einladung heben wir für dich auf." knopf="Konto anlegen" onPress={() => router.push('/konto')} />
+              {!Object.keys(stand.stufen).length && <Knopf art="leise" text="Erst mal spielen" onPress={() => router.replace('/')} />}</>}
         </View>
       )}
       <View style={{ position: 'absolute', top: Math.max(r.top, 14), left: 14 }}><RundKnopf name="zu" label="Schließen" onPress={zurueck} /></View>
@@ -55,13 +56,13 @@ function Drin({ name }: { name: string }) {
       <View style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <Avatar a={p.avatar} groesse={92} />
-          <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text>{p.anzeige && <Text style={T.neben}>@{p.username}</Text>}<Zahlen follower={p.follower} gefolgt={p.gefolgt} /></View>
+          <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text>{p.anzeige && <Text style={T.neben}>@{p.username}</Text>}<Zahlen follower={p.follower} /></View>
         </View>
         {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
         <Fehler f={a.fehler} />
         {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.dismissTo('/profil')} />
-          : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Anfragen' : 'Folgen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />
-          : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Nicht mehr folgen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
+          : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Als Nachbar anfragen' : 'Als Nachbar hinzufügen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />
+          : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Aus der Nachbarschaft entfernen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
         {p.folgt_mir === 'angefragt' && <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>{wer} möchte dich besuchen.</Text><Knopf text="Annehmen" onPress={() => tu(() => server.antworten(p.id, true))} /><Knopf art="leise" text="Ablehnen" onPress={() => tu(() => server.antworten(p.id, false))} /></View>}
         {p.privat && p.beziehung !== 'bestaetigt' && !p.ich && <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}><Zeichen name="schloss" /><Text style={[T.neben, { flex: 1 }]}>{p.beziehung === 'angefragt' ? 'Deine Anfrage ist unterwegs. Nach der Bestätigung siehst du die Stadt.' : 'Dieses Profil ist privat. Die Stadt siehst du nach der Bestätigung.'}</Text></View>}
         {p.stufen && <Viertelleiste stufen={p.stufen} />}
@@ -91,7 +92,7 @@ function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Prom
       <Text style={T.neben}>Blockieren wirkt sofort: Ihr seht euch gegenseitig nicht mehr. {wer} bekommt keine Nachricht darüber.</Text>
       <Knopf text={`${wer} blockieren`} onPress={async () => { if (await tu(() => server.blockieren(p.id))) zurueck(); }} />
       <Knopf art="leise" text="Profil melden" onPress={() => setTeil('melden')} />
-      {p.folgt_mir === 'bestaetigt' && <Knopf art="leise" text="Als Follower entfernen" onPress={() => tu(() => server.followerEntfernen(p.id))} />}
+      {p.folgt_mir === 'bestaetigt' && <Knopf art="leise" text="Darf mich nicht mehr besuchen" onPress={() => tu(() => server.followerEntfernen(p.id))} />}
     </View>
   );
 }

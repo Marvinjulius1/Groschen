@@ -8,7 +8,6 @@ const { werte } = lies('werte.json');
 const w = Object.fromEntries(werte.map((x) => [x.id, x]));
 for (const x of werte) pruefe(x.quelle && x.url && x.gueltig && ['geprueft', 'PRÜFEN'].includes(x.status), `Wert ${x.id}: Quelle, Stand oder Status fehlt`);
 
-const zahl = (t) => Number(t.replace('−', '-').replace(/[^\d,-]/g, '').replace(',', '.'));
 function frage(f, wo) {
   const p = `${wo}/${f.id}`;
   pruefe(f.frage, `${p}: frage fehlt`);
@@ -20,13 +19,7 @@ function frage(f, wo) {
     if (f.art === 'luecke') pruefe(f.satz.includes('___') && f.woerter.includes(f.richtig) && new Set(f.woerter).size === f.woerter.length, `${p}: Lücke oder richtiges Wort fehlt`);
     else if (f.art === 'zuordnen') pruefe(f.paare.length > 1 && new Set(f.paare.map((x) => x[1])).size === f.paare.length, `${p}: Paare nicht eindeutig`);
     else if (f.art === 'sortieren') pruefe(new Set(f.reihenfolge).size === f.reihenfolge.length && f.reihenfolge.length > 1, `${p}: Reihenfolge nicht eindeutig`);
-    else if (f.art === 'rechnung') {
-      const z = f.zeilen.map((r) => r[1]);
-      pruefe(!f.formel || /^[\d.+\-*/() ]+$/.test(f.formel.replaceAll('floor', '')), `${p}: formel enthält unerlaubte Zeichen`);
-      const erwartet = f.formel ? Function('floor', `return ${f.formel}`)(Math.floor) : z.some((t) => t.includes('%')) ? (zahl(z[0]) * zahl(z.find((t) => t.includes('%')))) / 100
-        : f.zeilen[1][0] === 'Netto' ? zahl(z[0]) - zahl(z[1]) : z.reduce((s, t) => s + zahl(t), 0);
-      pruefe(cent(erwartet) === cent(f.ergebnis), `${p}: Ergebnis ${f.ergebnis}, gerechnet ${erwartet}`);
-    } else pruefe(false, `${p}: unbekannte art ${f.art}`);
+    else pruefe(false, `${p}: unbekannte art ${f.art}`);
   }
 }
 const FARBEN = ['gruen', 'blau', 'gelb', 'koralle', 'rosa'];

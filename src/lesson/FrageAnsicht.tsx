@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Text, View } from 'react-native';
-import type { AuswahlFrage, EinzelFrage, LueckeFrage, RechnungFrage, SortierenFrage, ZuordnenFrage } from '@/content/typen';
-import { Knopf, Tipp, Zeichen } from '@/ui/Bausteine';
+import type { AuswahlFrage, EinzelFrage, LueckeFrage, SortierenFrage, ZuordnenFrage } from '@/content/typen';
+import { Knopf, Tipp } from '@/ui/Bausteine';
 import { useThema } from '@/ui/Thema';
 import { F, schrift, T, stil } from '@/ui/theme';
-import { alsEuro, alsZahl, gemischt, silben } from './ablauf';
+import { gemischt, silben } from './ablauf';
 
 export interface Antwort { richtig: boolean; meine: string; warum: string; loesung?: string }
 interface P<Q> { frage: Q; schluessel: string; gesperrt: boolean; onAntwort: (a: Antwort) => void }
@@ -17,7 +17,6 @@ export function FrageAnsicht(p: P<EinzelFrage>) {
     case 'zuordnen': return <Zuordnen {...p} frage={q} />;
     case 'sortieren': return <Sortieren {...p} frage={q} />;
     case 'luecke': return <Luecke {...p} frage={q} />;
-    case 'rechnung': return <Rechnung {...p} frage={q} />;
   }
 }
 function Feld({ text, onPress, an, farbe, disabled, vorn, label }: { text: string; onPress: () => void; an?: boolean; farbe?: string; disabled?: boolean; vorn?: string; label?: string }) {
@@ -114,45 +113,8 @@ function Sortieren({ frage, schluessel, gesperrt, onAntwort }: P<SortierenFrage>
     </View>
   );
 }
-function Rechnung({ frage, gesperrt, onAntwort }: P<RechnungFrage>) {
-  useThema();
-  const [t, setT] = useState('');
-  const [tipp, setTipp] = useState(false);
-  const druck = (z: string) => setT((alt) => {
-    if (z === 'x') return alt.slice(0, -1);
-    if (z === ',') return alt.includes(',') ? alt : (alt || '0') + ',';
-    if (alt.includes(',') ? alt.split(',')[1].length >= 2 : alt.length >= 6) return alt;
-    return alt === '0' ? z : alt + z;
-  });
-  const gruppiert = t.split(',').map((x, i) => (i ? x : x.replace(/\B(?=(\d{3})+(?!\d))/g, '.'))).join(',');
-  return (
-    <View style={{ gap: 14 }}>
-      <View style={{ backgroundColor: F.feld, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 10 }}>
-        {frage.zeilen.map(([n, w]) => (
-          <View key={n} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingVertical: 5 }}>
-            <Text style={[T.neben, { flexShrink: 1 }]}>{n}</Text><Text style={[T.fett, { fontVariant: ['tabular-nums'] }]}>{w}</Text>
-          </View>
-        ))}
-      </View>
-      <View style={st.anzeige} accessible accessibilityLabel={`Deine Eingabe: ${t || 'leer'} ${frage.einheit}`}>
-        <Text maxFontSizeMultiplier={1.2} style={[T.gross, { flex: 1, color: t ? F.tinte : F.grau }]}>{gruppiert || '0'}</Text><Text style={T.gross}>{frage.einheit}</Text>
-      </View>
-      {tipp ? <Text style={T.neben}>{frage.tipp}</Text> : <Tipp onPress={() => setTipp(true)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[T.fett, { fontSize: 17, color: F.blauText }]}>Tipp zeigen</Text></Tipp>}
-      <View style={{ gap: 8 }}>
-        {[['1', '2', '3', 'x'], ['4', '5', '6', ','], ['7', '8', '9', '0']].map((r) => (
-          <View key={r[0]} style={{ flexDirection: 'row', gap: 8 }}>
-            {r.map((z) => <View key={z} style={{ flex: 1 }}><Tipp disabled={gesperrt} onPress={() => druck(z)} label={z === 'x' ? 'Löschen' : z === ',' ? 'Komma' : z} style={st.taste}>{z === 'x' ? <Zeichen name="loeschen" /> : <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 23, color: F.tinte }]}>{z}</Text>}</Tipp></View>)}
-          </View>
-        ))}
-      </View>
-      <Knopf text="Prüfen" disabled={!t || gesperrt} onPress={() => onAntwort({ richtig: Math.abs(alsZahl(t) - frage.ergebnis) < 0.005, meine: `Deine Antwort: ${frage.einheit === '€' ? alsEuro(alsZahl(t)) : gruppiert} ${frage.einheit}`, warum: frage.warum })} />
-    </View>
-  );
-}
 const st = stil((F) => ({
   feld: { minHeight: 68, borderRadius: 24, borderWidth: 2.5, paddingHorizontal: 20, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   nummer: { width: 32, height: 32, borderRadius: 16, backgroundColor: F.weiss, alignItems: 'center', justifyContent: 'center' },
   paar: { minHeight: 64, borderRadius: 20, borderWidth: 2.5, paddingHorizontal: 14, paddingVertical: 12, justifyContent: 'center' },
-  anzeige: { flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 3, borderColor: F.tinte, paddingVertical: 6, paddingHorizontal: 4 },
-  taste: { height: 50, borderRadius: 18, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
 }));

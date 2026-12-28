@@ -183,43 +183,35 @@
   },
   {
    "id": "f3",
-   "art": "rechnung",
-   "frage": "Minus 70 %: Was bleibt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Eingesetzt",
-     "300 €"
-    ],
-    [
-     "Verlust",
-     "70 %"
-    ]
+   "art": "auswahl",
+   "frage": "Warum schwanken viele Coins so extrem?",
+   "antworten": [
+    {
+     "text": "Der Preis hängt fast nur an der Stimmung",
+     "richtig": true,
+     "warum": "Es gibt keine Firma, die Gewinn macht und den Wert stützt. Dreht die Laune, dreht der Kurs."
+    },
+    {
+     "text": "Die Bank ändert den Kurs",
+     "warum": "Eine Bank steckt nicht dahinter. Es zählt fast nur, wer kaufen will."
+    },
+    {
+     "text": "Der Strom schwankt",
+     "warum": "Mit dem Stromnetz hat der Kurs nichts zu tun, mit der Stimmung schon."
+    }
    ],
-   "ergebnis": 90,
-   "einheit": "€",
-   "formel": "300*0.3",
-   "tipp": "Es bleiben 30 %.",
-   "warum": "30 % von 300 € sind 90 €. Solche Einbrüche gab es bei Kryptowerten schon mehrmals.",
    "nochmal": {
     "id": "f3b",
-    "art": "auswahl",
-    "frage": "500 € fallen um 80 %. Was ist noch da?",
-    "antworten": [
-     {
-      "text": "100 €",
-      "richtig": true,
-      "warum": "20 % von 500 €."
-     },
-     {
-      "text": "400 €",
-      "warum": "Das ist der Verlust. Übrig sind 100 €."
-     },
-     {
-      "text": "420 €",
-      "warum": "80 sind Prozent, nicht Euro. Übrig sind 100 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Achterbahn",
+    "satz": "Für Geld, das du bald brauchst, sind starke ___ gefährlich.",
+    "woerter": [
+     "Schwankungen",
+     "Passwörter",
+     "Computer"
+    ],
+    "richtig": "Schwankungen",
+    "warum": "Der Kurs kann genau dann im Keller sein, wenn du verkaufen musst."
    }
   },
   {
@@ -404,47 +396,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Erst plus 100 %, dann minus 50 %. Was hast du?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Start",
-     "200 €"
-    ],
-    [
-     "Erst",
-     "+ 100 %"
-    ],
-    [
-     "Dann",
-     "− 50 %"
-    ]
+   "art": "auswahl",
+   "frage": "Wie prüfst du, ob ein Krypto-Anbieter in Deutschland erlaubt ist?",
+   "antworten": [
+    {
+     "text": "In der Datenbank der BaFin",
+     "richtig": true,
+     "warum": "Dort stehen zugelassene Firmen. Über den Wert der Coins sagt das aber nichts."
+    },
+    {
+     "text": "An den Followern",
+     "warum": "Follower kann man kaufen. Eine Erlaubnis findest du bei der BaFin."
+    },
+    {
+     "text": "Am schönen Logo",
+     "warum": "Ein Logo ist schnell gemacht. Schau bei der BaFin nach."
+    }
    ],
-   "ergebnis": 200,
-   "einheit": "€",
-   "formel": "200*2*0.5",
-   "tipp": "Schritt für Schritt rechnen.",
-   "warum": "Erst 400 €, dann wieder 200 €. Nach „plus 100, minus 50“ ist nichts gewonnen.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "100 € steigen um 50 % und fallen dann um 50 %. Was hast du?",
-    "antworten": [
-     {
-      "text": "75 €",
-      "richtig": true,
-      "warum": "Erst 150 €, dann die Hälfte."
-     },
-     {
-      "text": "100 €",
-      "warum": "Das klingt logisch, ist aber falsch. Es sind 75 €."
-     },
-     {
-      "text": "150 €",
-      "warum": "Das ist nach dem Plus. Danach sind es 75 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Nicht jeder darf",
+    "satz": "Krypto-Anbieter brauchen in der EU eine ___.",
+    "woerter": [
+     "Erlaubnis",
+     "Filiale",
+     "Blockchain-Prüfung"
+    ],
+    "richtig": "Erlaubnis",
+    "warum": "Sie schützt vor manchen Betrügern, aber nicht vor fallenden Kursen."
    }
   },
   {

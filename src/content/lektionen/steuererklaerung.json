@@ -133,43 +133,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viel bekommst du in diesem Beispiel zurück?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Lohnsteuer gezahlt",
-     "640 €"
-    ],
-    [
-     "Wirklich fällig",
-     "− 215 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du hast erst im September angefangen zu arbeiten. Warum gibt es oft Geld zurück?",
+   "antworten": [
+    {
+     "text": "Abgezogen wurde, als liefe das Gehalt das ganze Jahr",
+     "richtig": true,
+     "warum": "Der Betrieb schätzt nach dem Monat. Übers ganze Jahr gesehen war das zu viel."
+    },
+    {
+     "text": "Neue bekommen ein Geschenk",
+     "warum": "Ein Geschenk ist es nicht. Es ist dein eigenes Geld, das zu viel abging."
+    },
+    {
+     "text": "Der Betrieb hat sich vertan",
+     "warum": "Er hat richtig gerechnet, aber nur mit einem einzelnen Monat."
+    }
    ],
-   "ergebnis": 425,
-   "einheit": "€",
-   "formel": "640-215",
-   "tipp": "Gezahlt minus fällig.",
-   "warum": "640 € minus 215 € sind 425 €. So einfach ist die Idee dahinter.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Gezahlt 300 €, fällig 300 €. Was gibt es zurück?",
-    "antworten": [
-     {
-      "text": "Nichts",
-      "richtig": true,
-      "warum": "Dann hat alles genau gepasst."
-     },
-     {
-      "text": "300 €",
-      "warum": "Die waren ja fällig. Es gibt nichts zurück."
-     },
-     {
-      "text": "600 €",
-      "warum": "Leider nein. Es gibt nichts zurück."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zu viel gezahlt",
+    "satz": "Zurück bekommst du, was im Jahr zu ___ abgezogen wurde.",
+    "woerter": [
+     "viel",
+     "spät",
+     "leise"
+    ],
+    "richtig": "viel",
+    "warum": "Wurde gar keine Lohnsteuer abgezogen, gibt es meistens auch nichts zurück."
    }
   },
   {
@@ -314,43 +306,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Jobkosten über der Pauschale: Wie viel zählt extra?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Fahrten und Laptop",
-     "1.500 €"
-    ],
-    [
-     "Pauschale",
-     "− 1.230 €"
-    ]
+   "art": "auswahl",
+   "frage": "Wann lohnt es sich, Jobkosten einzeln einzutragen?",
+   "antworten": [
+    {
+     "text": "Wenn sie über der Pauschale liegen",
+     "richtig": true,
+     "warum": "Darunter bekommst du die Pauschale sowieso. Erst darüber zählt jeder Beleg."
+    },
+    {
+     "text": "Immer",
+     "warum": "Unter der Pauschale ändert es nichts. Die bekommst du automatisch."
+    },
+    {
+     "text": "Nie",
+     "warum": "Doch. Mit langem Arbeitsweg kommst du oft über die Pauschale."
+    }
    ],
-   "ergebnis": 270,
-   "einheit": "€",
-   "formel": "1500-1230",
-   "tipp": "Zieh die Pauschale ab.",
-   "warum": "270 € senken zusätzlich dein zu versteuerndes Einkommen. Zurück kommt davon nur ein Teil.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Kosten 1.400 €, Pauschale 1.230 €. Was zählt zusätzlich?",
-    "antworten": [
-     {
-      "text": "170 €",
-      "richtig": true,
-      "warum": "Nur der Teil über der Pauschale bringt mehr."
-     },
-     {
-      "text": "1.400 €",
-      "warum": "Die Pauschale steckt schon drin. Zusätzlich zählen 170 €."
-     },
-     {
-      "text": "2.630 €",
-      "warum": "Hier wurde addiert. Zusätzlich zählen 170 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Belege oder Pauschale?",
+    "satz": "Belege bringen dir erst etwas, wenn deine Kosten über der ___ liegen.",
+    "woerter": [
+     "Pauschale",
+     "Kaltmiete",
+     "Haustür"
+    ],
+    "richtig": "Pauschale",
+    "warum": "Ein weiter Arbeitsweg reicht dafür manchmal schon."
    }
   },
   {
@@ -463,43 +447,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Ungefähre Ersparnis: Was bringen 400 € Extrakosten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Zählt zusätzlich",
-     "400 €"
-    ],
-    [
-     "Steuersatz auf den letzten Euro",
-     "25 %"
-    ]
+   "art": "auswahl",
+   "frage": "Zwei Leute setzen genau dieselben Kosten ab. Warum spart eine Person mehr?",
+   "antworten": [
+    {
+     "text": "Ihr Steuersatz ist höher",
+     "richtig": true,
+     "warum": "Wer mehr Steuern auf den letzten Euro zahlt, spart dort auch mehr."
+    },
+    {
+     "text": "Sie kennt jemanden beim Finanzamt",
+     "warum": "Das hilft nicht. Es liegt am Steuersatz."
+    },
+    {
+     "text": "Sie hat schöner geschrieben",
+     "warum": "Leider zählt Handschrift nicht. Es liegt am Steuersatz."
+    }
    ],
-   "ergebnis": 100,
-   "einheit": "€",
-   "formel": "400*0.25",
-   "tipp": "Ein Viertel von 400 €.",
-   "warum": "Rund 100 €. Der Rest bleibt deine Ausgabe.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "1.000 € Extrakosten, 30 % Steuersatz auf den letzten Euro. Ersparnis?",
-    "antworten": [
-     {
-      "text": "300 €",
-      "richtig": true,
-      "warum": "30 % von 1.000 €."
-     },
-     {
-      "text": "1.000 €",
-      "warum": "Du bekommst nicht alles zurück. Es sind 300 €."
-     },
-     {
-      "text": "30 €",
-      "warum": "Da fehlt eine Null. Es sind 300 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Wer spart mehr?",
+    "satz": "Je höher dein ___, desto mehr bringt dir das Absetzen.",
+    "woerter": [
+     "Steuersatz",
+     "Stockwerk",
+     "Kontostand"
+    ],
+    "richtig": "Steuersatz",
+    "warum": "Den vollen Betrag bekommst du aber nie zurück."
    }
   },
   {

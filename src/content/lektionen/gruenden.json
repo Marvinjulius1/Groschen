@@ -118,88 +118,68 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Was bleibt pro Shirt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis",
-     "25 €"
-    ],
-    [
-     "Shirt und Druck",
-     "− 11 €"
-    ],
-    [
-     "Versand",
-     "− 4 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du verkaufst ein Shirt für 25 €. Warum sind das nicht 25 € Gewinn?",
+   "antworten": [
+    {
+     "text": "Material, Druck und Versand gehen ab",
+     "richtig": true,
+     "warum": "Und vom Rest zahlst du noch Website, Werbung und Steuern. Umsatz ist nicht Gewinn."
+    },
+    {
+     "text": "Doch, das ist mein Gewinn",
+     "warum": "Das ist dein Umsatz. Die Kosten für das Shirt gehen noch ab."
+    },
+    {
+     "text": "Der Kunde bekommt etwas zurück",
+     "warum": "Nein, aber du musst das Shirt und den Versand bezahlen."
+    }
    ],
-   "ergebnis": 10,
-   "einheit": "€",
-   "formel": "25-11-4",
-   "tipp": "Preis minus beide Kosten.",
-   "warum": "10 € pro Shirt. Das heißt Deckungsbeitrag.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "Verkauf für 30 €, Material 12 €, Versand 5 €. Was bleibt pro Stück?",
-    "antworten": [
-     {
-      "text": "13 €",
-      "richtig": true,
-      "warum": "30 € minus 17 €."
-     },
-     {
-      "text": "18 €",
-      "warum": "Da fehlt der Versand. Es bleiben 13 €."
-     },
-     {
-      "text": "47 €",
-      "warum": "Hier wurde addiert. Es bleiben 13 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Was pro Stück bleibt",
+    "satz": "Preis minus Kosten pro Stück heißt ___.",
+    "woerter": [
+     "Deckungsbeitrag",
+     "Startkapital",
+     "Trinkgeld"
+    ],
+    "richtig": "Deckungsbeitrag",
+    "warum": "Er hilft, die festen Kosten zu decken. Daher der Name."
    }
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viele Shirts, bis die Druckpresse bezahlt ist?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Druckpresse",
-     "350 €"
-    ],
-    [
-     "Bleibt pro Shirt",
-     "10 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was bedeutet „Break-even“?",
+   "antworten": [
+    {
+     "text": "Ab hier sind alle Kosten gedeckt",
+     "richtig": true,
+     "warum": "Vorher machst du Verlust, danach Gewinn. Diesen Punkt solltest du vor dem Start kennen."
+    },
+    {
+     "text": "Eine Pause im Verkauf",
+     "warum": "Klingt nach Pause, ist aber der Punkt, an dem alle Kosten gedeckt sind."
+    },
+    {
+     "text": "Der Tag der Gründung",
+     "warum": "Da fangen die Kosten erst an. Gedeckt sind sie beim Break-even."
+    }
    ],
-   "ergebnis": 35,
-   "einheit": "Stück",
-   "formel": "350/10",
-   "tipp": "Presse geteilt durch Beitrag pro Stück.",
-   "warum": "Nach 35 Shirts ist sie bezahlt. Erst danach beginnt der Gewinn.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Startkosten 200 €, 8 € bleiben pro Stück. Ab wann ist es bezahlt?",
-    "antworten": [
-     {
-      "text": "Nach 25 Stück",
-      "richtig": true,
-      "warum": "200 geteilt durch 8."
-     },
-     {
-      "text": "Nach 8 Stück",
-      "warum": "Dann sind erst 64 € da. Es braucht 25."
-     },
-     {
-      "text": "Nach 200 Stück",
-      "warum": "Da hast du schon viel verdient. Es sind 25."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Vor dem Punkt",
+    "satz": "Vor dem Break-even macht deine Firma noch ___.",
+    "woerter": [
+     "Verlust",
+     "Gewinn",
+     "Urlaub"
+    ],
+    "richtig": "Verlust",
+    "warum": "Das ist am Anfang normal. Du solltest nur wissen, wie lange du durchhältst."
    }
   },
   {
@@ -344,47 +324,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Dein echter Stundenlohn?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Bleibt pro Shirt",
-     "10 €"
-    ],
-    [
-     "Shirts",
-     "6"
-    ],
-    [
-     "Arbeitszeit",
-     "5 Stunden"
-    ]
+   "art": "auswahl",
+   "frage": "Was vergessen viele, wenn sie ihren Gewinn ansehen?",
+   "antworten": [
+    {
+     "text": "Ihre eigene Arbeitszeit",
+     "richtig": true,
+     "warum": "Bleibt nach vielen Stunden kaum etwas übrig, ist es eher ein teures Hobby."
+    },
+    {
+     "text": "Die Farbe vom Logo",
+     "warum": "Die kostet höchstens Nerven. Deine Zeit ist viel mehr wert."
+    },
+    {
+     "text": "Die Zahl der Follower",
+     "warum": "Follower zahlen keine Miete. Wichtig ist, wie viel Zeit du reinsteckst."
+    }
    ],
-   "ergebnis": 12,
-   "einheit": "€",
-   "formel": "10*6/5",
-   "tipp": "Alles, was bleibt, geteilt durch Stunden.",
-   "warum": "60 € geteilt durch 5 Stunden sind 12 €. Rechne deine Zeit immer mit.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "200 € übrig nach 16 Stunden Arbeit. Stundenlohn?",
-    "antworten": [
-     {
-      "text": "12,50 €",
-      "richtig": true,
-      "warum": "200 geteilt durch 16."
-     },
-     {
-      "text": "20 €",
-      "warum": "Das wären 10 Stunden. Es sind 12,50 €."
-     },
-     {
-      "text": "184 €",
-      "warum": "Hier wurde abgezogen. Es sind 12,50 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zeit ist auch Geld",
+    "satz": "Ob sich deine Idee lohnt, siehst du erst, wenn du deine ___ mitzählst.",
+    "woerter": [
+     "Zeit",
+     "Follower",
+     "Kartons"
+    ],
+    "richtig": "Zeit",
+    "warum": "Am Anfang ist wenig okay. Auf Dauer sollte es sich lohnen."
    }
   },
   {
@@ -497,47 +465,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Preis runter: Wie viele Shirts brauchst du jetzt für 300 €?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Neuer Preis",
-     "21 €"
-    ],
-    [
-     "Kosten pro Shirt",
-     "15 €"
-    ],
-    [
-     "Ziel",
-     "300 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du gibst Rabatt auf dein Shirt. Wen trifft das?",
+   "antworten": [
+    {
+     "text": "Meinen Anteil pro Shirt",
+     "richtig": true,
+     "warum": "Druck und Versand kosten weiter gleich viel. Der Rabatt geht komplett von deinem Rest ab."
+    },
+    {
+     "text": "Die Druckerei",
+     "warum": "Die will weiter den vollen Preis. Der Rabatt geht von deinem Rest ab."
+    },
+    {
+     "text": "Niemanden, ich verkaufe ja mehr",
+     "warum": "Vielleicht. Aber du musst viel mehr verkaufen, um gleich viel zu behalten."
+    }
    ],
-   "ergebnis": 50,
-   "einheit": "Stück",
-   "formel": "300/(21-15)",
-   "tipp": "Erst ausrechnen, was pro Shirt bleibt.",
-   "warum": "Es bleiben 6 € pro Shirt. 300 geteilt durch 6 sind 50. Beim alten Preis von 25 € waren es nur 30.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Preis 25 €, Kosten 15 €. Du senkst den Preis um 20 %. Was passiert mit dem Rest pro Stück?",
-    "antworten": [
-     {
-      "text": "Er halbiert sich von 10 € auf 5 €",
-      "richtig": true,
-      "warum": "20 % weniger Preis kosten hier 50 % vom Ertrag."
-     },
-     {
-      "text": "Er sinkt um 20 %",
-      "warum": "Der Preis sinkt um 20 %, dein Rest aber um die Hälfte."
-     },
-     {
-      "text": "Er bleibt gleich",
-      "warum": "Die Kosten bleiben gleich. Dein Rest sinkt auf 5 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Nicht nur billig",
+    "satz": "Gegen große Shops gewinnst du selten mit dem Preis, eher mit etwas ___.",
+    "woerter": [
+     "Eigenem",
+     "Geliehenem",
+     "Kopiertem"
+    ],
+    "richtig": "Eigenem",
+    "warum": "Eigenes Design oder gute Beratung kann nicht jeder nachmachen."
    }
   },
   {

@@ -9,7 +9,7 @@
  "gelernt": [
   "Kaltmiete plus Nebenkosten ergibt die Warmmiete.",
   "Strom, Internet und Rundfunkbeitrag kommen meist noch dazu.",
-  "Rechne vor der Besichtigung aus, was wirklich passt."
+  "Kenn dein Budget, bevor du dir Wohnungen ansiehst."
  ],
  "begriffe": [
   {
@@ -179,43 +179,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Was kostet die Wohnung warm?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kaltmiete",
-     "420 €"
-    ],
-    [
-     "Nebenkosten",
-     "110 €"
-    ]
+   "art": "auswahl",
+   "frage": "Zwei Wohnungen, gleiche Kaltmiete. Warum ist eine trotzdem teurer?",
+   "antworten": [
+    {
+     "text": "Die Nebenkosten sind höher",
+     "richtig": true,
+     "warum": "Eine alte Heizung oder ein Aufzug kosten jeden Monat mit. Darum fragst du immer nach der Warmmiete."
+    },
+    {
+     "text": "Sie hat die schönere Tür",
+     "warum": "Die zahlt höchstens das Auge. Teurer machen sie die Nebenkosten."
+    },
+    {
+     "text": "Geht nicht, Miete ist Miete",
+     "warum": "Doch. Zur Kaltmiete kommen Nebenkosten, und die sind überall anders."
+    }
    ],
-   "ergebnis": 530,
-   "einheit": "€",
-   "formel": "420+110",
-   "tipp": "Beides zusammenzählen.",
-   "warum": "420 € plus 110 € sind 530 € warm.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "380 € kalt und 95 € Nebenkosten. Warmmiete?",
-    "antworten": [
-     {
-      "text": "475 €",
-      "richtig": true,
-      "warum": "380 € plus 95 € sind 475 €."
-     },
-     {
-      "text": "285 €",
-      "warum": "Hier wurde abgezogen. Nebenkosten kommen obendrauf: 475 €."
-     },
-     {
-      "text": "380 €",
-      "warum": "Das ist nur kalt. Warm sind es 475 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Dicke Wände, kleine Rechnung",
+    "satz": "Ein schlecht gedämmtes Haus hat oft hohe ___.",
+    "woerter": [
+     "Heizkosten",
+     "Decken",
+     "Zinsen"
+    ],
+    "richtig": "Heizkosten",
+    "warum": "Frag bei der Besichtigung nach der letzten Abrechnung."
    }
   },
   {
@@ -293,47 +285,35 @@
   },
   {
    "id": "f5",
-   "art": "rechnung",
-   "frage": "Was kostet Wohnen im Monat wirklich?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Warmmiete",
-     "530 €"
-    ],
-    [
-     "Strom",
-     "40 €"
-    ],
-    [
-     "Internet",
-     "30 €"
-    ]
+   "art": "auswahl",
+   "frage": "Welche Kosten vergessen viele vor dem Auszug?",
+   "antworten": [
+    {
+     "text": "Strom, Internet und Rundfunkbeitrag",
+     "richtig": true,
+     "warum": "Die stecken meistens nicht in der Warmmiete. Du zahlst sie extra."
+    },
+    {
+     "text": "Die Kaltmiete",
+     "warum": "Die steht groß in der Anzeige. Vergessen wird eher, was nicht dabeisteht."
+    },
+    {
+     "text": "Die Müllabfuhr",
+     "warum": "Die steckt meistens schon in den Nebenkosten."
+    }
    ],
-   "ergebnis": 600,
-   "einheit": "€",
-   "formel": "530+40+30",
-   "tipp": "Zähl alles zusammen.",
-   "warum": "530 € plus 40 € plus 30 € sind 600 €. Dazu kommt noch der Rundfunkbeitrag.",
    "nochmal": {
     "id": "f5b",
-    "art": "auswahl",
-    "frage": "450 € warm, 35 € Strom, 25 € Internet. Summe?",
-    "antworten": [
-     {
-      "text": "510 €",
-      "richtig": true,
-      "warum": "Alles zusammen sind 510 €."
-     },
-     {
-      "text": "450 €",
-      "warum": "Das ist nur die Miete. Mit Strom und Internet sind es 510 €."
-     },
-     {
-      "text": "390 €",
-      "warum": "Hier wurde abgezogen. Zusammen sind es 510 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Nicht vergessen",
+    "satz": "Zur Warmmiete kommen meistens noch Internet, Rundfunkbeitrag und ___.",
+    "woerter": [
+     "Strom",
+     "Müllabfuhr",
+     "Kaltmiete"
+    ],
+    "richtig": "Strom",
+    "warum": "Den Stromvertrag schließt du in der Regel selbst ab."
    }
   },
   {
@@ -372,43 +352,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Ein Drittel vom Netto: Wie viel Miete passt nach der Faustregel?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Netto",
-     "1.500 €"
-    ],
-    [
-     "Anteil",
-     "ein Drittel"
-    ]
+   "art": "auswahl",
+   "frage": "Warum gibt es die Faustregel „höchstens ein Drittel vom Netto für die Miete“?",
+   "antworten": [
+    {
+     "text": "Damit genug zum Leben bleibt",
+     "richtig": true,
+     "warum": "Essen, Handy, Fahrkarte und Sparen brauchen auch Platz. Die Regel ist aber nur ein grober Richtwert."
+    },
+    {
+     "text": "Weil es im Gesetz steht",
+     "warum": "Ein Gesetz ist es nicht. Viele Vermietungen schauen aber darauf."
+    },
+    {
+     "text": "Damit die Vermietung mehr verdient",
+     "warum": "Umgekehrt, sie schützt dein Budget."
+    }
    ],
-   "ergebnis": 500,
-   "einheit": "€",
-   "formel": "1500/3",
-   "tipp": "Teile durch 3.",
-   "warum": "1.500 € geteilt durch 3 sind 500 €. Das ist eine Orientierung, kein Gesetz.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Netto 1.200 €. Was sagt die Drittel-Regel?",
-    "antworten": [
-     {
-      "text": "Etwa 400 €",
-      "richtig": true,
-      "warum": "1.200 € geteilt durch 3 sind 400 €."
-     },
-     {
-      "text": "Etwa 600 €",
-      "warum": "Das wäre die Hälfte. Ein Drittel sind 400 €."
-     },
-     {
-      "text": "Etwa 120 €",
-      "warum": "Das wäre ein Zehntel. Ein Drittel sind 400 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Eine Faustregel",
+    "satz": "Für die Miete gilt grob: höchstens ein ___ vom Netto.",
+    "woerter": [
+     "Drittel",
+     "Zehntel",
+     "Fünfzigstel"
+    ],
+    "richtig": "Drittel",
+    "warum": "In teuren Städten klappt das oft nicht. Dann hilft eine WG."
    }
   },
   {
@@ -487,77 +459,69 @@
   {
    "id": "w4",
    "art": "auswahl",
-   "frage": "Zwei Wohnungen: A 400 € kalt plus 160 €. B 440 € kalt plus 90 €. Welche ist im Monat günstiger?",
+   "frage": "Was verrät dir der Energieausweis?",
    "antworten": [
     {
-     "text": "B",
+     "text": "Wie viel Energie das Haus braucht",
      "richtig": true,
-     "warum": "A kostet 560 € warm, B nur 530 €."
+     "warum": "Grün ist gut, Rot heißt oft: teuer heizen. So ahnst du deine Nebenkosten vorher."
     },
     {
-     "text": "A",
-     "warum": "Kalt ja. Warm kostet A 560 €, B nur 530 €."
+     "text": "Wie viel Strom mein Handy braucht",
+     "warum": "Es geht um das Haus: Wie viel Energie braucht es fürs Heizen?"
     },
     {
-     "text": "Beide gleich",
-     "warum": "A 560 €, B 530 €. B ist 30 € günstiger."
+     "text": "Wem das Haus gehört",
+     "warum": "Das steht im Grundbuch. Der Ausweis zeigt den Energiebedarf."
     }
    ],
    "nochmal": {
     "id": "w4b",
     "art": "luecke",
-    "frage": "Vergleichen",
-    "satz": "Zwei Wohnungen vergleichst du am besten nach der ___.",
+    "frage": "Zeig mal",
+    "satz": "Den Energieausweis muss dir die Vermietung spätestens bei der ___ zeigen.",
     "woerter": [
-     "Warmmiete",
-     "Kaltmiete",
-     "Hausnummer"
+     "Besichtigung",
+     "Kündigung",
+     "Einweihungsparty"
     ],
-    "richtig": "Warmmiete",
-    "warum": "Die Kaltmiete allein kann täuschen."
+    "richtig": "Besichtigung",
+    "warum": "Ohne Nachfrage passiert das nicht immer. Frag also ruhig danach."
    }
   }
  ],
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Preis pro Quadratmeter, kalt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kaltmiete",
-     "420 €"
-    ],
-    [
-     "Größe",
-     "35 m²"
-    ]
+   "art": "auswahl",
+   "frage": "Wozu ist ein Mietspiegel gut?",
+   "antworten": [
+    {
+     "text": "Er zeigt übliche Mieten in der Stadt",
+     "richtig": true,
+     "warum": "So erkennst du, ob ein Angebot normal oder überteuert ist. Viele Städte stellen ihn ins Netz."
+    },
+    {
+     "text": "Er zeigt, wie groß das Bad ist",
+     "warum": "Mit dem Badspiegel hat er nichts zu tun. Er zeigt übliche Mieten."
+    },
+    {
+     "text": "Er legt meine Miete fest",
+     "warum": "Festlegen nicht. Er zeigt, was für ähnliche Wohnungen üblich ist."
+    }
    ],
-   "ergebnis": 12,
-   "einheit": "€",
-   "formel": "420/35",
-   "tipp": "Miete geteilt durch Fläche.",
-   "warum": "420 geteilt durch 35 sind 12 € pro Quadratmeter. So vergleichst du verschieden große Wohnungen.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "480 € kalt für 40 m². Preis pro Quadratmeter?",
-    "antworten": [
-     {
-      "text": "12 €",
-      "richtig": true,
-      "warum": "480 geteilt durch 40 sind 12 €."
-     },
-     {
-      "text": "40 €",
-      "warum": "Das ist die Fläche. 480 geteilt durch 40 sind 12 €."
-     },
-     {
-      "text": "8 €",
-      "warum": "Knapp verrechnet. Es sind 12 € pro Quadratmeter."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Normal oder überteuert?",
+    "satz": "Ob eine Miete ortsüblich ist, siehst du im ___.",
+    "woerter": [
+     "Mietspiegel",
+     "Handelsregister",
+     "Kontoauszug"
+    ],
+    "richtig": "Mietspiegel",
+    "warum": "Auch bei einer Mieterhöhung lohnt sich ein Blick hinein."
    }
   },
   {

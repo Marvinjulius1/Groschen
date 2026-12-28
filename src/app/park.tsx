@@ -27,7 +27,7 @@ export default function Park() {
       <Fehler f={a.fehler} />
       <View style={{ gap: 18, marginTop: 6 }}>
         {d.ziele.map((z) => <Karte key={z.id} z={z} tu={tu} />)}
-        {!laufend && (d.follower.length === 0 ? <Zustand mimik="froh" titel="Für einen Park braucht es zwei." text="Sobald dir jemand folgt, könnt ihr zusammen loslegen." /> : <View style={{ gap: 10 }}>
+        {!laufend && (d.follower.length === 0 ? <Zustand mimik="froh" titel="Für einen Park braucht es zwei." text="Sobald dich jemand als Nachbar hinzufügt, könnt ihr zusammen loslegen." /> : <View style={{ gap: 10 }}>
           <Text accessibilityRole="header" style={T.titel}>Neuer Park</Text><Text style={T.neben}>Wen möchtest du fragen? Bis zu 4.</Text>
           {d.follower.map((p) => <Wahl key={p.id} titel={p.anzeige ?? p.username} text={`@${p.username}`} an={mit.includes(p.id)} disabled={!mit.includes(p.id) && mit.length >= 4} onPress={() => setMit(mit.includes(p.id) ? mit.filter((x) => x !== p.id) : [...mit, p.id])} />)}
           <Knopf text="Einladen und loslegen" disabled={!mit.length || a.laeuft} onPress={() => tu(async () => { await server.zielStarten(mit); setMit([]); })} />

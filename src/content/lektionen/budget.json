@@ -208,100 +208,87 @@
   },
   {
    "id": "f3",
-   "art": "rechnung",
-   "frage": "Was ist frei?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Geld im Monat",
-     "300 €"
-    ],
-    [
-     "Fixkosten",
-     "− 80 €"
-    ],
-    [
-     "Sparen",
-     "− 40 €"
-    ]
+   "art": "auswahl",
+   "frage": "Welches Geld ist wirklich frei?",
+   "antworten": [
+    {
+     "text": "Was nach Fixkosten und Sparen bleibt",
+     "richtig": true,
+     "warum": "Nur damit kannst du machen, was du willst. Der Rest hat schon eine Aufgabe."
+    },
+    {
+     "text": "Alles, was auf dem Konto ist",
+     "warum": "Ein Teil gehört schon der Miete, dem Handy und deinem Sparziel."
+    },
+    {
+     "text": "Mein ganzes Gehalt",
+     "warum": "Schön wär's. Fixkosten und Sparen gehen vorher ab."
+    }
    ],
-   "ergebnis": 180,
-   "einheit": "€",
-   "formel": "300-80-40",
-   "tipp": "Zieh beides ab.",
-   "warum": "300 € minus 80 € minus 40 € sind 180 €.",
    "nochmal": {
     "id": "f3b",
-    "art": "auswahl",
-    "frage": "500 € im Monat, 210 € Fixkosten, 50 € Sparen. Was ist frei?",
-    "antworten": [
-     {
-      "text": "240 €",
-      "richtig": true,
-      "warum": "500 € minus 210 € minus 50 € sind 240 €."
-     },
-     {
-      "text": "290 €",
-      "warum": "Da fehlt das Sparen. Frei sind 240 €."
-     },
-     {
-      "text": "260 €",
-      "warum": "Das sind Fixkosten plus Sparen. Frei sind 240 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Frei heißt frei",
+    "satz": "Wirklich frei ist dein Geld erst nach Fixkosten und ___.",
+    "woerter": [
+     "Sparen",
+     "Frühstück",
+     "Werbung"
+    ],
+    "richtig": "Sparen",
+    "warum": "Dann musst du beim Ausgeben auch kein schlechtes Gefühl haben."
    }
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Und pro Woche?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Frei im Monat",
-     "180 €"
-    ],
-    [
-     "Wochen",
-     "4"
-    ]
+   "art": "auswahl",
+   "frage": "Warum teilst du dein freies Geld auf Wochen auf?",
+   "antworten": [
+    {
+     "text": "Damit es bis zum Monatsende reicht",
+     "richtig": true,
+     "warum": "Eine Woche überblickst du leicht. Ein ganzer Monat fühlt sich am Anfang endlos reich an."
+    },
+    {
+     "text": "Weil die Bank das verlangt",
+     "warum": "Der Bank ist das egal. Es hilft dir, den Überblick zu behalten."
+    },
+    {
+     "text": "Damit ich mehr ausgeben kann",
+     "warum": "Mehr wird es nicht. Aber es verteilt sich besser."
+    }
    ],
-   "ergebnis": 45,
-   "einheit": "€",
-   "formel": "180/4",
-   "tipp": "Teile durch 4.",
-   "warum": "180 € geteilt durch 4 sind 45 € pro Woche.",
    "nochmal": {
     "id": "f4b",
     "art": "luecke",
-    "frage": "Wochenbudget",
-    "satz": "120 € frei im Monat sind ___ pro Woche.",
+    "frage": "Woche für Woche",
+    "satz": "Ein Monat ist lang. Deshalb teilst du dein freies Geld auf ___ auf.",
     "woerter": [
-     "30 €",
-     "12 €",
-     "60 €"
+     "Wochen",
+     "Freunde",
+     "Geldbeutel"
     ],
-    "richtig": "30 €",
-    "warum": "120 € geteilt durch 4 Wochen."
+    "richtig": "Wochen",
+    "warum": "Eine Woche überblickst du viel leichter."
    }
   },
   {
    "id": "f5",
    "art": "auswahl",
-   "frage": "Jeden Tag ein Getränk für 3 €. Was macht das an 20 Tagen im Monat?",
+   "frage": "Warum unterschätzt man kleine Ausgaben so leicht?",
    "antworten": [
     {
-     "text": "60 €",
+     "text": "Jede einzelne fällt kaum auf",
      "richtig": true,
-     "warum": "3 € mal 20 sind 60 €. Klein ist nur der einzelne Preis."
+     "warum": "Ein Getränk hier, ein Snack da. Erst alle zusammen tun weh."
     },
     {
-     "text": "3 €",
-     "warum": "Das ist ein Tag. An 20 Tagen sind es 60 €."
+     "text": "Sie stehen nicht auf dem Konto",
+     "warum": "Doch, jede Kartenzahlung steht dort. Man achtet nur nicht darauf."
     },
     {
-     "text": "23 €",
-     "warum": "Hier wurde addiert. 3 € mal 20 sind 60 €."
+     "text": "Kleine Beträge zählen nicht",
+     "warum": "Sie zählen genauso. Zusammen ist es oft mehr als ein großer Kauf."
     }
    ],
    "nochmal": {
@@ -375,55 +362,47 @@
     "id": "w1b",
     "art": "luecke",
     "frage": "Jahreskosten zähmen",
-    "satz": "120 € im Jahr sind ___ im Monat.",
+    "satz": "Kosten, die einmal im Jahr kommen, verteilst du am besten auf alle ___.",
     "woerter": [
-     "10 €",
-     "12 €",
-     "20 €"
+     "Monate",
+     "Freunde",
+     "Konten"
     ],
-    "richtig": "10 €",
-    "warum": "Leg den Betrag auf ein Extrakonto oder in einen eigenen Topf."
+    "richtig": "Monate",
+    "warum": "So liegt das Geld schon bereit, wenn die Rechnung kommt."
    }
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Drei Wochen sind rum. Was bleibt für Woche vier?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Frei im Monat",
-     "200 €"
-    ],
-    [
-     "Schon weg",
-     "− 164 €"
-    ]
+   "art": "auswahl",
+   "frage": "Halber Monat rum, freies Geld fast weg. Wo setzt du an?",
+   "antworten": [
+    {
+     "text": "Bei flexiblen Ausgaben",
+     "richtig": true,
+     "warum": "Essen gehen und Shoppen kannst du sofort bremsen. Verträge nicht."
+    },
+    {
+     "text": "Miete später zahlen",
+     "warum": "Das gibt schnell Ärger. Bremse lieber, was du sofort ändern kannst."
+    },
+    {
+     "text": "Den Dispo nutzen",
+     "warum": "Der kostet Zinsen, und nächsten Monat fehlt das Geld wieder."
+    }
    ],
-   "ergebnis": 36,
-   "einheit": "€",
-   "formel": "200-164",
-   "tipp": "Zieh ab, was weg ist.",
-   "warum": "200 € minus 164 € sind 36 €. Kein Drama, jetzt weißt du Bescheid.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "160 € frei, 115 € ausgegeben. Was bleibt?",
-    "antworten": [
-     {
-      "text": "45 €",
-      "richtig": true,
-      "warum": "160 € minus 115 € sind 45 €."
-     },
-     {
-      "text": "55 €",
-      "warum": "Knapp verrechnet. Es bleiben 45 €."
-     },
-     {
-      "text": "275 €",
-      "warum": "Hier wurde addiert. Es bleiben 45 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Schnell gebremst",
+    "satz": "Wird es knapp, sparst du zuerst bei ___ Ausgaben.",
+    "woerter": [
+     "flexiblen",
+     "festen",
+     "geplanten"
+    ],
+    "richtig": "flexiblen",
+    "warum": "Feste Ausgaben ändern sich erst nach einer Kündigung."
    }
   },
   {
@@ -503,43 +482,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Wie viel Prozent deines Geldes sind Fixkosten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Geld im Monat",
-     "800 €"
-    ],
-    [
-     "Fixkosten",
-     "280 €"
-    ]
+   "art": "auswahl",
+   "frage": "Warum sind hohe Fixkosten riskant?",
+   "antworten": [
+    {
+     "text": "Man wird sie nicht schnell los",
+     "richtig": true,
+     "warum": "Fällt Geld weg, laufen Verträge weiter. Wer wenig fest gebunden ist, bleibt beweglich."
+    },
+    {
+     "text": "Sie sind verboten",
+     "warum": "Verboten nicht, nur unbeweglich. Verträge laufen weiter, auch wenn Geld fehlt."
+    },
+    {
+     "text": "Sie steigen jeden Monat",
+     "warum": "Meistens bleiben sie gleich. Das Problem ist, dass man sie nicht schnell loswird."
+    }
    ],
-   "ergebnis": 35,
-   "einheit": "%",
-   "formel": "280/800*100",
-   "tipp": "Fixkosten geteilt durch Einnahmen, mal 100.",
-   "warum": "280 geteilt durch 800 sind 0,35. Das sind 35 %.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "600 € Einnahmen, 150 € Fixkosten. Anteil?",
-    "antworten": [
-     {
-      "text": "25 %",
-      "richtig": true,
-      "warum": "150 ist ein Viertel von 600."
-     },
-     {
-      "text": "40 %",
-      "warum": "40 % wären 240 €. 150 € sind 25 %."
-     },
-     {
-      "text": "15 %",
-      "warum": "15 % wären 90 €. 150 € sind 25 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Fest gebunden",
+    "satz": "Fixkosten wirst du oft erst nach einer ___ los.",
+    "woerter": [
+     "Kündigungsfrist",
+     "Gehaltserhöhung",
+     "Überweisung"
+    ],
+    "richtig": "Kündigungsfrist",
+    "warum": "Darum lohnt es sich, vor jedem neuen Vertrag kurz nachzudenken."
    }
   },
   {

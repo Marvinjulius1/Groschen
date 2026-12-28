@@ -30,6 +30,7 @@ export interface Stand {
   v: 1; begruesst: boolean; groschen: number; stufen: Record<string, number>; deko: string[];
   /** Fragen, die beim letzten ersten Versuch noch nicht saßen: "lektion/frage". Der Übungsmix nimmt sie zuerst. */
   wackler: string[];
+  /** rechnungen: aus der Zeit mit Rechenaufgaben, zählt nicht mehr weiter. */
   zaehler: { rechnungen: number; gerettet: number; mixe: number };
   /** Abzeichen mit Datum. Einmal verdient, bleiben sie für immer. */
   erfolge: Record<string, string>; erfolgeNeu: string[];
@@ -48,7 +49,7 @@ export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, d
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus }
-  | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string } | { t: 'antwort'; frage: string; richtig: boolean; rechnung: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
+  | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { t: 'outfit'; id: string | null }
   | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
@@ -122,8 +123,8 @@ function schritt(s: Stand, a: Aktion): Stand {
     }
     case 'antwort': {
       const wackelte = s.wackler.includes(a.frage);
-      const zaehler = !a.richtig ? s.zaehler : { ...s.zaehler, rechnungen: s.zaehler.rechnungen + (a.rechnung ? 1 : 0), gerettet: s.zaehler.gerettet + (wackelte ? 1 : 0) };
-      const offen = s.konto ? { rechnungen: s.offen.rechnungen + zaehler.rechnungen - s.zaehler.rechnungen, gerettet: s.offen.gerettet + zaehler.gerettet - s.zaehler.gerettet } : s.offen;
+      const zaehler = !a.richtig ? s.zaehler : { ...s.zaehler, gerettet: s.zaehler.gerettet + (wackelte ? 1 : 0) };
+      const offen = s.konto ? { ...s.offen, gerettet: s.offen.gerettet + zaehler.gerettet - s.zaehler.gerettet } : s.offen;
       return { ...s, zaehler, offen, wackler: a.richtig ? (wackelte ? s.wackler.filter((x) => x !== a.frage) : s.wackler) : wackelte ? s.wackler : [...s.wackler, a.frage] };
     }
     case 'angefangen': return { ...s, angefangen: a.stelle };

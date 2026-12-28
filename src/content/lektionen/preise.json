@@ -252,43 +252,35 @@
   },
   {
    "id": "f5",
-   "art": "rechnung",
-   "frage": "Pizza wird 10 % teurer. Was verdient der Laden jetzt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Früher",
-     "100 Pizzen zu 10 €"
-    ],
-    [
-     "Jetzt",
-     "80 Pizzen zu 11 €"
-    ]
+   "art": "auswahl",
+   "frage": "Die Pizzeria erhöht die Preise und verdient plötzlich weniger. Warum?",
+   "antworten": [
+    {
+     "text": "Es kommen weniger Leute",
+     "richtig": true,
+     "warum": "Pro Pizza bleibt mehr, aber viele gehen woandershin. Teurer heißt nicht immer mehr Gewinn."
+    },
+    {
+     "text": "Höhere Preise sind verboten",
+     "warum": "Verboten sind sie nicht. Aber Gäste können woanders essen."
+    },
+    {
+     "text": "Die Pizzen sind kleiner",
+     "warum": "Davon steht hier nichts. Teurer heißt oft: weniger Gäste."
+    }
    ],
-   "ergebnis": 880,
-   "einheit": "€",
-   "formel": "80*11",
-   "tipp": "Neue Menge mal neuer Preis.",
-   "warum": "80 mal 11 € sind 880 €. Vorher waren es 1.000 €. Teurer heißt nicht immer mehr Einnahmen.",
    "nochmal": {
     "id": "f5b",
-    "art": "auswahl",
-    "frage": "Vorher 50 Eis zu 2 €, jetzt 45 Eis zu 2,40 €. Was nimmt der Laden ein?",
-    "antworten": [
-     {
-      "text": "108 € statt 100 €",
-      "richtig": true,
-      "warum": "Hier hat sich die Erhöhung gelohnt."
-     },
-     {
-      "text": "90 € statt 100 €",
-      "warum": "Das wäre ohne neuen Preis. Es sind 108 €."
-     },
-     {
-      "text": "120 € statt 100 €",
-      "warum": "Das wären noch 50 Eis. Es sind 108 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zu teuer?",
+    "satz": "Steigt der Preis, sinkt bei vielen Dingen die ___.",
+    "woerter": [
+     "Nachfrage",
+     "Qualität",
+     "Steuer"
+    ],
+    "richtig": "Nachfrage",
+    "warum": "Wie stark, hängt davon ab, ob es eine Alternative gibt."
    }
   },
   {
@@ -401,43 +393,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Gewinn pro Stück: Was bleibt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Verkaufspreis",
-     "25 €"
-    ],
-    [
-     "Kosten",
-     "− 17 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was steckt neben dem Stoff noch im Preis von einem T-Shirt?",
+   "antworten": [
+    {
+     "text": "Löhne, Transport, Miete und Steuern",
+     "richtig": true,
+     "warum": "Dazu kommen Werbung und etwas Gewinn. Der Stoff ist oft nur ein kleiner Teil."
+    },
+    {
+     "text": "Nur der Gewinn vom Laden",
+     "warum": "Der ist auch drin. Aber vorher müssen viele andere bezahlt werden."
+    },
+    {
+     "text": "Nichts weiter",
+     "warum": "Jemand muss es nähen, bringen und verkaufen. Das kostet alles."
+    }
    ],
-   "ergebnis": 8,
-   "einheit": "€",
-   "formel": "25-17",
-   "tipp": "Preis minus Kosten.",
-   "warum": "8 € pro Stück. Davon müssen noch Miete und Werbung bezahlt werden.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "Ein T-Shirt kostet in der Herstellung 6 € und wird für 20 € verkauft. Was bleibt pro Stück?",
-    "antworten": [
-     {
-      "text": "14 €",
-      "richtig": true,
-      "warum": "Davon gehen noch Laden, Personal und Steuern ab."
-     },
-     {
-      "text": "26 €",
-      "warum": "Hier wurde addiert. Es bleiben 14 €."
-     },
-     {
-      "text": "20 €",
-      "warum": "Das ist der Preis. Nach den Kosten bleiben 14 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Mehr als der Stoff",
+    "satz": "Bei bekannten Logos zahlst du oft vor allem für die ___.",
+    "woerter": [
+     "Marke",
+     "Waschmaschine",
+     "Umkleide"
+    ],
+    "richtig": "Marke",
+    "warum": "Besser muss das Shirt deshalb nicht sein."
    }
   },
   {
@@ -510,47 +494,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Ab wie vielen Bechern deckt dein Limo-Stand die Kosten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Fixe Kosten",
-     "60 €"
-    ],
-    [
-     "Preis pro Becher",
-     "2 €"
-    ],
-    [
-     "Zutaten pro Becher",
-     "0,50 €"
-    ]
+   "art": "auswahl",
+   "frage": "Warum kann eine große Fabrik Limo billiger herstellen als dein Stand?",
+   "antworten": [
+    {
+     "text": "Feste Kosten verteilen sich auf viele Flaschen",
+     "richtig": true,
+     "warum": "Eine Maschine kostet einmal. Auf Millionen Flaschen verteilt, fällt sie kaum auf."
+    },
+    {
+     "text": "Große Firmen zahlen keine Miete",
+     "warum": "Doch, sogar viel. Sie verteilt sich nur auf mehr Flaschen."
+    },
+    {
+     "text": "Sie machen keinen Gewinn",
+     "warum": "Meistens schon. Pro Flasche sind ihre Kosten nur kleiner."
+    }
    ],
-   "ergebnis": 40,
-   "einheit": "Stück",
-   "formel": "60/(2-0.5)",
-   "tipp": "Fixe Kosten geteilt durch das, was pro Becher bleibt.",
-   "warum": "Pro Becher bleiben 1,50 €. 60 geteilt durch 1,50 sind 40 Becher. Ab dem 41. machst du Gewinn.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Fixe Kosten 100 €, pro Stück bleiben 5 €. Wann bist du bei null?",
-    "antworten": [
-     {
-      "text": "Nach 20 Stück",
-      "richtig": true,
-      "warum": "100 geteilt durch 5."
-     },
-     {
-      "text": "Nach 5 Stück",
-      "warum": "Dann sind erst 25 € gedeckt. Es braucht 20 Stück."
-     },
-     {
-      "text": "Nach 100 Stück",
-      "warum": "Da hast du schon 400 € Gewinn. Bei null bist du nach 20."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Masse macht's",
+    "satz": "Je mehr eine Fabrik herstellt, desto ___ sind meistens die Kosten pro Stück.",
+    "woerter": [
+     "niedriger",
+     "höher",
+     "bunter"
+    ],
+    "richtig": "niedriger",
+    "warum": "Darum haben es kleine Läden beim Preis schwer. Sie punkten mit anderem."
    }
   }
  ],

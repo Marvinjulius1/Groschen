@@ -231,20 +231,20 @@
    "nochmal": {
     "id": "f3b",
     "art": "auswahl",
-    "frage": "Dein Anteil an der Rentenversicherung ist 111,60 €. Was zahlt dein Betrieb dazu?",
+    "frage": "Dein Beitrag zur Rentenversicherung geht vom Gehalt ab. Zahlt sonst noch jemand?",
     "antworten": [
      {
-      "text": "Nichts",
-      "warum": "Doch, der Betrieb zahlt mit. Bei der Rentenversicherung noch einmal genauso viel wie du."
-     },
-     {
-      "text": "Noch einmal 111,60 €",
+      "text": "Ja, mein Betrieb noch mal so viel",
       "richtig": true,
-      "warum": "Bei der Rentenversicherung zahlt ihr je die Hälfte. Für deine Rente kommen also 223,20 € zusammen."
+      "warum": "Ihr teilt euch den Beitrag halb und halb. Auf dem Konto siehst du davon nichts."
      },
      {
-      "text": "Genau 10 €",
-      "warum": "Einen festen Betrag gibt es nicht. Bei der Rentenversicherung zahlt der Betrieb genauso viel wie du."
+      "text": "Nein, nur ich",
+      "warum": "Dein Betrieb legt meistens noch einmal genauso viel dazu."
+     },
+     {
+      "text": "Ja, meine Eltern",
+      "warum": "Die sind raus. Die andere Hälfte zahlt dein Betrieb."
      }
     ]
    }
@@ -283,43 +283,35 @@
   },
   {
    "id": "f5",
-   "art": "rechnung",
-   "frage": "Was kommt an?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto",
-     "1.000,00 €"
-    ],
-    [
-     "Abzüge",
-     "− 211,50 €"
-    ]
+   "art": "auswahl",
+   "frage": "Jemand sagt: „Die Abzüge sind rausgeworfenes Geld.“ Was stimmt?",
+   "antworten": [
+    {
+     "text": "Damit bin ich abgesichert",
+     "richtig": true,
+     "warum": "Wirst du krank, verlierst den Job oder wirst alt, bekommst du Hilfe. Dafür sind die Beiträge da."
+    },
+    {
+     "text": "Stimmt, davon habe ich nichts",
+     "warum": "Doch: Arztbesuche, Geld bei Jobverlust und später Rente hängen daran."
+    },
+    {
+     "text": "Der Betrieb behält das Geld",
+     "warum": "Nein, er überweist es weiter. Und legt meistens noch einmal so viel dazu."
+    }
    ],
-   "ergebnis": 788.5,
-   "einheit": "€",
-   "tipp": "Brutto minus Abzüge gleich Netto.",
-   "warum": "1.000 € minus 211,50 € sind 788,50 €. Das ist dein Netto.",
    "nochmal": {
     "id": "f5b",
-    "art": "auswahl",
-    "frage": "Brutto 1.100 €, Abzüge 232,65 €. Wie hoch ist das Netto?",
-    "beispiel": true,
-    "antworten": [
-     {
-      "text": "867,35 €",
-      "richtig": true,
-      "warum": "1.100 € minus 232,65 € sind 867,35 €."
-     },
-     {
-      "text": "1.332,65 €",
-      "warum": "Hier wurde addiert. Abzüge gehen weg: 1.100 € minus 232,65 € sind 867,35 €."
-     },
-     {
-      "text": "1.100 €",
-      "warum": "Das ist noch das Brutto. Minus 232,65 € bleiben 867,35 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Wofür das alles?",
+    "satz": "Für deine Beiträge bekommst du ___, zum Beispiel wenn du krank wirst.",
+    "woerter": [
+     "Schutz",
+     "Rabatt",
+     "Trinkgeld"
+    ],
+    "richtig": "Schutz",
+    "warum": "Alle zahlen ein, damit im Ernstfall Geld da ist."
    }
   },
   {
@@ -436,43 +428,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Wie hoch sind die Abzüge?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto",
-     "1.200,00 €"
-    ],
-    [
-     "Netto",
-     "946,20 €"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Netto ist kleiner als letzten Monat. Was machst du?",
+   "antworten": [
+    {
+     "text": "Mit der letzten Abrechnung vergleichen",
+     "richtig": true,
+     "warum": "So siehst du sofort, welche Zeile sich geändert hat. Dann kannst du gezielt nachfragen."
+    },
+    {
+     "text": "Nichts, wird schon stimmen",
+     "warum": "Fehler passieren. Ein kurzer Vergleich mit dem Vormonat reicht oft."
+    },
+    {
+     "text": "Bei der Bank beschweren",
+     "warum": "Die Bank bekommt nur das fertige Netto. Fragen beantwortet dein Betrieb."
+    }
    ],
-   "ergebnis": 253.8,
-   "einheit": "€",
-   "tipp": "Wie weit liegen Brutto und Netto auseinander?",
-   "warum": "1.200 € minus 946,20 € sind 253,80 €. So hoch sind die Abzüge.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "Brutto 1.000 €, Netto 788,50 €. Wie hoch sind die Abzüge?",
-    "beispiel": true,
-    "antworten": [
-     {
-      "text": "211,50 €",
-      "richtig": true,
-      "warum": "1.000 € minus 788,50 € sind 211,50 €."
-     },
-     {
-      "text": "788,50 €",
-      "warum": "Das ist das Netto. Die Abzüge sind der Unterschied zum Brutto: 211,50 €."
-     },
-     {
-      "text": "1.788,50 €",
-      "warum": "Hier wurde addiert. Der Unterschied ist 211,50 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Frag nach",
+    "satz": "Verstehst du eine Zeile auf der Abrechnung nicht, fragst du deinen ___.",
+    "woerter": [
+     "Betrieb",
+     "Vermieter",
+     "Handyanbieter"
+    ],
+    "richtig": "Betrieb",
+    "warum": "Dort wird sie gemacht. Nachfragen ist völlig normal."
    }
   },
   {
@@ -536,43 +520,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Dein Anteil an der Rentenversicherung?",
-   "beispiel": true,
-   "zeilen": [
+   "art": "zuordnen",
+   "frage": "Wer macht was mit deinem Gehalt?",
+   "paare": [
     [
-     "Brutto",
-     "1.300,00 €"
+     "Betrieb",
+     "Rechnet alles aus und überweist"
     ],
     [
-     "Dein Anteil",
-     "9,3 %"
+     "Krankenkasse",
+     "Nimmt die Sozialbeiträge an"
+    ],
+    [
+     "Finanzamt",
+     "Bekommt die Lohnsteuer"
     ]
    ],
-   "ergebnis": 120.9,
-   "einheit": "€",
-   "tipp": "1 % von 1.300 € sind 13 €. Dann mal 9,3.",
-   "warum": "13 € mal 9,3 sind 120,90 €. Dein Betrieb zahlt noch einmal so viel dazu.",
+   "warum": "Die Krankenkasse sammelt alle Sozialbeiträge ein und leitet sie an Rente, Pflege und Arbeitslosenversicherung weiter.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "9,3 % von 1.000 €: Wie viel ist das?",
-    "beispiel": true,
-    "antworten": [
-     {
-      "text": "93 €",
-      "richtig": true,
-      "warum": "1 % von 1.000 € sind 10 €. Mal 9,3 sind 93 €."
-     },
-     {
-      "text": "9,30 €",
-      "warum": "Das wären 9,3 % von 100 €. Bei 1.000 € sind es 93 €."
-     },
-     {
-      "text": "930 €",
-      "warum": "Das wären 93 %. 9,3 % sind 93 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Wohin mit der Steuer?",
+    "satz": "Die Lohnsteuer überweist dein Betrieb ans ___.",
+    "woerter": [
+     "Finanzamt",
+     "Rathaus",
+     "Gericht"
+    ],
+    "richtig": "Finanzamt",
+    "warum": "Du selbst musst dafür jeden Monat nichts tun."
    }
   },
   {
@@ -610,59 +586,35 @@
   },
   {
    "id": "p3",
-   "art": "rechnung",
-   "frage": "Rechne die ganze Abrechnung.",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto",
-     "1.300,00 €"
-    ],
-    [
-     "Krankenversicherung",
-     "− 113,75 €"
-    ],
-    [
-     "Pflegeversicherung",
-     "− 23,40 €"
-    ],
-    [
-     "Rentenversicherung",
-     "− 120,90 €"
-    ],
-    [
-     "Arbeitslosenvers.",
-     "− 16,90 €"
-    ],
-    [
-     "Lohnsteuer",
-     "0,00 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du bekommst mehr Gehalt. Was passiert mit deinen Sozialbeiträgen?",
+   "antworten": [
+    {
+     "text": "Sie steigen mit",
+     "richtig": true,
+     "warum": "Sie sind ein Prozentsatz vom Brutto. Erst bei sehr hohen Gehältern ist Schluss, dort gibt es eine Obergrenze."
+    },
+    {
+     "text": "Sie bleiben gleich",
+     "warum": "Feste Beträge sind es nicht. Sie sind ein Prozentsatz vom Brutto."
+    },
+    {
+     "text": "Sie fallen weg",
+     "warum": "Nein, wer mehr verdient, zahlt auch mehr ein."
+    }
    ],
-   "ergebnis": 1025.05,
-   "einheit": "€",
-   "tipp": "Zähl erst alle Abzüge zusammen. Es sind 274,95 €.",
-   "warum": "Die Abzüge sind zusammen 274,95 €. 1.300 € minus 274,95 € sind 1.025,05 € netto.",
    "nochmal": {
     "id": "p3b",
-    "art": "auswahl",
-    "frage": "Brutto 1.300 €, Abzüge zusammen 274,95 €. Netto?",
-    "beispiel": true,
-    "antworten": [
-     {
-      "text": "1.574,95 €",
-      "warum": "Hier wurde addiert. Richtig sind 1.025,05 €."
-     },
-     {
-      "text": "1.025,05 €",
-      "richtig": true,
-      "warum": "1.300 € minus 274,95 € sind 1.025,05 €."
-     },
-     {
-      "text": "974,95 €",
-      "warum": "Knapp verrechnet. 1.300 € minus 274,95 € sind 1.025,05 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Prozent vom Brutto",
+    "satz": "Sozialbeiträge sind ein fester ___ vom Brutto.",
+    "woerter": [
+     "Prozentsatz",
+     "Geldschein",
+     "Feiertag"
+    ],
+    "richtig": "Prozentsatz",
+    "warum": "Darum zahlen Leute mit mehr Gehalt auch mehr Euro ein."
    }
   }
  ],

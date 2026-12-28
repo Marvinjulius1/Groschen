@@ -19,8 +19,7 @@ export interface AuswahlFrage extends FrageBasis { art: 'auswahl'; antworten: { 
 export interface ZuordnenFrage extends FrageBasis { art: 'zuordnen'; paare: [string, string][]; warum: string }
 export interface SortierenFrage extends FrageBasis { art: 'sortieren'; reihenfolge: string[]; warum: string }
 export interface LueckeFrage extends FrageBasis { art: 'luecke'; satz: string; woerter: string[]; richtig: string; warum: string }
-export interface RechnungFrage extends FrageBasis { art: 'rechnung'; zeilen: [string, string][]; ergebnis: number; einheit: string; tipp: string; warum: string; /** Rechenweg für die automatische Prüfung, z. B. "600/12" */ formel?: string }
-export type EinzelFrage = AuswahlFrage | ZuordnenFrage | SortierenFrage | LueckeFrage | RechnungFrage;
+export type EinzelFrage = AuswahlFrage | ZuordnenFrage | SortierenFrage | LueckeFrage;
 /** Jede Frage bringt eine zweite Form mit. Sie kommt am Ende dran, wenn die erste nicht saß. */
 export type Frage = EinzelFrage & { nochmal: EinzelFrage };
 

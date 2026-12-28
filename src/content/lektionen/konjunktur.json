@@ -227,43 +227,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Das BIP wächst. Um wie viel Prozent?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Letztes Jahr",
-     "4.000 Mrd. €"
-    ],
-    [
-     "Dieses Jahr",
-     "4.060 Mrd. €"
-    ]
+   "art": "auswahl",
+   "frage": "In den Nachrichten heißt es: „Das BIP ist gewachsen.“ Was bedeutet das?",
+   "antworten": [
+    {
+     "text": "Es wurde mehr hergestellt und geleistet",
+     "richtig": true,
+     "warum": "Mehr Autos, mehr Haarschnitte, mehr Software. Alles zusammen ist mehr wert als vorher."
+    },
+    {
+     "text": "Die Bevölkerung ist gewachsen",
+     "warum": "Das BIP zählt keine Menschen, sondern den Wert von Waren und Leistungen."
+    },
+    {
+     "text": "Alle verdienen jetzt mehr",
+     "warum": "Das kann sein, muss aber nicht. Wie es verteilt ist, zeigt das BIP nicht."
+    }
    ],
-   "ergebnis": 1.5,
-   "einheit": "%",
-   "formel": "60/4000*100",
-   "tipp": "Unterschied geteilt durch den alten Wert, mal 100.",
-   "warum": "60 geteilt durch 4.000 sind 0,015, also 1,5 %. Die Zahlen sind ein Beispiel.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Von 200 auf 196 Milliarden. Wie nennt man das?",
-    "antworten": [
-     {
-      "text": "2 % Rückgang",
-      "richtig": true,
-      "warum": "4 von 200 sind 2 %."
-     },
-     {
-      "text": "4 % Rückgang",
-      "warum": "4 sind hier Milliarden, nicht Prozent. Es sind 2 %."
-     },
-     {
-      "text": "2 % Wachstum",
-      "warum": "Die Zahl ist kleiner geworden. Es sind 2 % Rückgang."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Es geht aufwärts",
+    "satz": "Steigt das BIP, spricht man von ___.",
+    "woerter": [
+     "Wirtschaftswachstum",
+     "Rezession",
+     "Kurzarbeit"
+    ],
+    "richtig": "Wirtschaftswachstum",
+    "warum": "In einer Rezession schrumpft es dagegen."
    }
   },
   {
@@ -409,43 +401,35 @@
   },
   {
    "id": "w3",
-   "art": "rechnung",
-   "frage": "Arbeitslosenquote: Wie hoch ist sie?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Arbeitslos",
-     "3 von 50 Personen"
-    ],
-    [
-     "Gesucht",
-     "Anteil in Prozent"
-    ]
+   "art": "auswahl",
+   "frage": "Wen zählt die Arbeitslosenquote als arbeitslos?",
+   "antworten": [
+    {
+     "text": "Wer keinen Job hat und einen sucht",
+     "richtig": true,
+     "warum": "Wer zur Schule geht oder in Rente ist, zählt nicht mit."
+    },
+    {
+     "text": "Alle, die nicht arbeiten",
+     "warum": "Dann wären auch Babys arbeitslos. Es zählt nur, wer einen Job sucht."
+    },
+    {
+     "text": "Alle in Kurzarbeit",
+     "warum": "Die haben ja noch ihren Job. Genau das ist der Sinn von Kurzarbeit."
+    }
    ],
-   "ergebnis": 6,
-   "einheit": "%",
-   "formel": "3/50*100",
-   "tipp": "3 geteilt durch 50, mal 100.",
-   "warum": "3 geteilt durch 50 sind 0,06, also 6 %.",
    "nochmal": {
     "id": "w3b",
-    "art": "auswahl",
-    "frage": "In einer Stadt sind 5.000 von 100.000 Erwerbspersonen arbeitslos. Quote?",
-    "antworten": [
-     {
-      "text": "5 %",
-      "richtig": true,
-      "warum": "5.000 von 100.000 sind 5 %."
-     },
-     {
-      "text": "50 %",
-      "warum": "Das wäre die Hälfte. Es sind 5 %."
-     },
-     {
-      "text": "0,5 %",
-      "warum": "Das wären 500 Personen. Es sind 5 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Wer zählt mit?",
+    "satz": "Als arbeitslos zählt nur, wer einen Job ___.",
+    "woerter": [
+     "sucht",
+     "hat",
+     "hasst"
+    ],
+    "richtig": "sucht",
+    "warum": "Wer in Rente ist oder zur Schule geht, zählt nicht dazu."
    }
   },
   {
@@ -518,43 +502,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "BIP pro Kopf: Wie viel ist das?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "BIP",
-     "4.200 Mrd. €"
-    ],
-    [
-     "Menschen",
-     "84 Mio."
-    ]
+   "art": "auswahl",
+   "frage": "Warum schaut man oft auf das BIP pro Kopf?",
+   "antworten": [
+    {
+     "text": "So kann man Länder besser vergleichen",
+     "richtig": true,
+     "warum": "Ein großes Land hat fast immer ein großes BIP. Pro Kopf siehst du, wie viel auf jeden Menschen kommt."
+    },
+    {
+     "text": "Es zeigt, was jeder verdient",
+     "warum": "Es ist nur ein Durchschnitt. Verteilt ist es sehr ungleich."
+    },
+    {
+     "text": "Es ist leichter zu messen",
+     "warum": "Man braucht sogar eine Zahl mehr: die Einwohner. Dafür lassen sich Länder vergleichen."
+    }
    ],
-   "ergebnis": 50000,
-   "einheit": "€",
-   "formel": "4200000/84",
-   "tipp": "Rechne beides in Millionen: 4.200.000 geteilt durch 84.",
-   "warum": "50.000 € pro Kopf. Das ist ein Durchschnitt und sagt nichts darüber, wie es verteilt ist.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Land A hat ein doppelt so hohes BIP wie Land B, aber viermal so viele Menschen. Wo ist es pro Kopf höher?",
-    "antworten": [
-     {
-      "text": "In Land B",
-      "richtig": true,
-      "warum": "A hat pro Kopf nur halb so viel."
-     },
-     {
-      "text": "In Land A",
-      "warum": "Insgesamt ja. Pro Kopf liegt B vorn."
-     },
-     {
-      "text": "Gleich",
-      "warum": "2 geteilt durch 4 ist nur die Hälfte. B liegt vorn."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Fair vergleichen",
+    "satz": "Um große und kleine Länder zu vergleichen, nimmt man das BIP pro ___.",
+    "woerter": [
+     "Kopf",
+     "Bank",
+     "Fabrik"
+    ],
+    "richtig": "Kopf",
+    "warum": "Wie das Geld im Land verteilt ist, verrät aber auch diese Zahl nicht."
    }
   }
  ],

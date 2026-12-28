@@ -8,7 +8,7 @@
   "widerruf"
  ],
  "gelernt": [
-  "Rechne immer den Gesamtpreis aus, nicht nur den ersten Monat.",
+  "Es zählt immer der Gesamtpreis, nicht der erste Monat.",
   "Online kannst du viele Verträge 14 Tage lang widerrufen.",
   "Unter 18 brauchst du für Abos das Okay deiner Eltern."
  ],
@@ -159,47 +159,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Was kostet der Vertrag im ersten Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "3 Monate zu 5 €",
-     "15 €"
-    ],
-    [
-     "9 Monate zu 20 €",
-     "180 €"
-    ],
-    [
-     "Anschluss",
-     "30 €"
-    ]
+   "art": "auswahl",
+   "frage": "Handy für 1 €, dazu ein teurer Tarif. Wie bezahlst du das Handy wirklich?",
+   "antworten": [
+    {
+     "text": "Über den Monatspreis",
+     "richtig": true,
+     "warum": "Der Preis fürs Handy steckt in jeder Monatsrate. Geschenkt ist es nicht."
+    },
+    {
+     "text": "Mit dem einen Euro",
+     "warum": "Der Euro ist nur der Lockpreis. Den Rest zahlst du jeden Monat mit."
+    },
+    {
+     "text": "Gar nicht, das ist Werbung",
+     "warum": "Werbung schon, aber bezahlen musst du trotzdem. Jeden Monat ein Stück."
+    }
    ],
-   "ergebnis": 225,
-   "einheit": "€",
-   "formel": "15+180+30",
-   "tipp": "Alle drei Zeilen zusammenzählen.",
-   "warum": "15 € plus 180 € plus 30 € sind 225 €. Das sind fast 19 € im Monat, nicht 5 €.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "12 Monate zu 15 € und 20 € Anschlussgebühr. Gesamtpreis?",
-    "antworten": [
-     {
-      "text": "200 €",
-      "richtig": true,
-      "warum": "12 mal 15 € sind 180 €. Plus 20 € sind 200 €."
-     },
-     {
-      "text": "180 €",
-      "warum": "Da fehlt die Anschlussgebühr. Es sind 200 €."
-     },
-     {
-      "text": "35 €",
-      "warum": "Das ist nur der erste Monat mit Gebühr. Im Jahr sind es 200 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Nichts geschenkt",
+    "satz": "Das Handy für 1 € bezahlst du über den ___.",
+    "woerter": [
+     "Monatspreis",
+     "Klingelton",
+     "Personalausweis"
+    ],
+    "richtig": "Monatspreis",
+    "warum": "Darum ist der Tarif mit Handy teurer als derselbe ohne."
    }
   },
   {
@@ -344,47 +332,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Drei kleine Abos. Was kosten sie im Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Musik",
-     "11 € im Monat"
-    ],
-    [
-     "Serien",
-     "9 € im Monat"
-    ],
-    [
-     "Gaming",
-     "5 € im Monat"
-    ]
+   "art": "auswahl",
+   "frage": "Wie findest du Abos, die du längst vergessen hast?",
+   "antworten": [
+    {
+     "text": "In den Umsätzen vom letzten Jahr",
+     "richtig": true,
+     "warum": "Alles, was regelmäßig abgebucht wird, taucht dort auf. Auch Abos, die nur einmal im Jahr kommen."
+    },
+    {
+     "text": "Abwarten, bis eine Mail kommt",
+     "warum": "Viele Abos verlängern sich ganz still. Schau lieber selbst in deine Umsätze."
+    },
+    {
+     "text": "Apps vom Handy löschen",
+     "warum": "Die App ist dann weg, das Abo läuft weiter. Schau in deine Umsätze."
+    }
    ],
-   "ergebnis": 300,
-   "einheit": "€",
-   "formel": "(11+9+5)*12",
-   "tipp": "Erst alle drei addieren, dann mal 12.",
-   "warum": "Zusammen sind es 25 € im Monat. Mal 12 sind das 300 € im Jahr.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Ein Abo für 8 € im Monat. Was kostet es im Jahr?",
-    "antworten": [
-     {
-      "text": "96 €",
-      "richtig": true,
-      "warum": "8 € mal 12 sind 96 €."
-     },
-     {
-      "text": "80 €",
-      "warum": "Ein Jahr hat 12 Monate, nicht 10. Es sind 96 €."
-     },
-     {
-      "text": "8 €",
-      "warum": "Das ist ein Monat. Im Jahr sind es 96 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Weg damit",
+    "satz": "Ein Abo endet erst, wenn du es ___.",
+    "woerter": [
+     "kündigst",
+     "vergisst",
+     "löschst"
+    ],
+    "richtig": "kündigst",
+    "warum": "Die App vom Handy zu löschen reicht nicht."
    }
   },
   {
@@ -497,45 +473,40 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Handy mit Vertrag oder einzeln? Was kostet der Vertrag mehr?",
-   "beispiel": true,
-   "zeilen": [
+   "art": "zuordnen",
+   "frage": "Neues Handy: Welcher Weg hat welche Folge?",
+   "paare": [
     [
-     "Vertrag",
-     "24 Monate zu 40 €"
+     "Handy im Vertrag",
+     "Du zahlst es über Monate ab"
     ],
     [
-     "Handy einzeln",
-     "480 €"
+     "Handy einzeln, Tarif extra",
+     "Du kannst den Tarif leicht wechseln"
     ],
     [
-     "Tarif einzeln",
-     "24 Monate zu 10 €"
+     "Altes Handy behalten",
+     "Du zahlst nur den Tarif"
     ]
    ],
-   "ergebnis": 240,
-   "einheit": "€",
-   "formel": "24*40-(480+24*10)",
-   "tipp": "Rechne beide Wege komplett aus.",
-   "warum": "Vertrag: 960 €. Einzeln: 480 € plus 240 € sind 720 €. Der Vertrag kostet 240 € mehr.",
+   "warum": "Kein Weg ist immer der beste. Wichtig ist, dass du weißt, was du kaufst.",
    "nochmal": {
     "id": "p1b",
     "art": "auswahl",
-    "frage": "Vertrag: 24 mal 30 €. Einzeln: Handy 400 €, Tarif 24 mal 10 €. Was ist günstiger?",
+    "frage": "Nach 24 Monaten läuft dein Handyvertrag weiter. Was prüfst du?",
     "antworten": [
      {
-      "text": "Einzeln, um 80 €",
+      "text": "Ob ich noch fürs Handy mitzahle",
       "richtig": true,
-      "warum": "Vertrag 720 €, einzeln 640 €."
+      "warum": "Oft bleibt der hohe Preis, obwohl das Handy längst bezahlt ist. Dann lohnt sich ein Wechsel."
      },
      {
-      "text": "Der Vertrag",
-      "warum": "Der kostet 720 €. Einzeln sind es 640 €."
+      "text": "Nichts, läuft ja",
+      "warum": "Genau darauf hoffen Anbieter. Oft zahlst du ein längst bezahltes Handy weiter."
      },
      {
-      "text": "Beides gleich",
-      "warum": "720 € gegen 640 €. Einzeln ist 80 € günstiger."
+      "text": "Ob das Handy noch hübsch ist",
+      "warum": "Das darfst du auch. Wichtiger ist, ob der Preis noch passt."
      }
     ]
    }

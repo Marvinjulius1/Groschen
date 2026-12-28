@@ -31,4 +31,5 @@ export function Abzeichenwand({ ids, oben }: { ids: string[]; oben: string[] }) 
     </View>
   );
 }
-export const Zahlen = ({ follower, gefolgt }: { follower?: number; gefolgt?: number }) => { useThema(); return follower === undefined ? null : <Text style={T.neben}><Text style={{ color: F.tinte }}>{follower}</Text> Follower, folgt <Text style={{ color: F.tinte }}>{gefolgt}</Text></Text>; };
+/** Fehlt die Zahl, ist sie nicht freigegeben. */
+export const Zahlen = ({ follower }: { follower?: number }) => { useThema(); return follower === undefined ? null : <Text style={T.neben}>{follower === 1 ? 'Von einer Person hinzugefügt' : `Von ${follower} Leuten hinzugefügt`}</Text>; };

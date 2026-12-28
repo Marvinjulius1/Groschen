@@ -108,43 +108,35 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Wie hoch darf die Kaution höchstens sein?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kaltmiete",
-     "450 €"
-    ],
-    [
-     "Höchstens",
-     "3 Monatsmieten"
-    ]
+   "art": "auswahl",
+   "frage": "Die Vermietung verlangt fünf Kaltmieten als Kaution. Was gilt?",
+   "antworten": [
+    {
+     "text": "Das ist zu viel",
+     "richtig": true,
+     "warum": "Mehr als drei Kaltmieten sind nicht erlaubt. Das steht im Gesetz."
+    },
+    {
+     "text": "In Ordnung, wenn ich unterschreibe",
+     "warum": "Auch dann nicht. Mehr als drei Kaltmieten sind verboten."
+    },
+    {
+     "text": "Nur in Großstädten erlaubt",
+     "warum": "Die Grenze gilt überall in Deutschland."
+    }
    ],
-   "ergebnis": 1350,
-   "einheit": "€",
-   "formel": "450*3",
-   "tipp": "Kaltmiete mal 3.",
-   "warum": "3 mal 450 € sind 1.350 €. Nebenkosten zählen dabei nicht mit.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "Kaltmiete 400 €, Nebenkosten 100 €. Was ist die höchste erlaubte Kaution?",
-    "antworten": [
-     {
-      "text": "1.200 €",
-      "richtig": true,
-      "warum": "3 mal die Kaltmiete. Nebenkosten bleiben außen vor."
-     },
-     {
-      "text": "1.500 €",
-      "warum": "Da sind die Nebenkosten mit drin. Es zählt nur die Kaltmiete: 1.200 €."
-     },
-     {
-      "text": "400 €",
-      "warum": "Das ist eine Kaltmiete. Erlaubt sind bis zu drei: 1.200 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Obergrenze",
+    "satz": "Die Kaution darf höchstens drei ___ betragen.",
+    "woerter": [
+     "Kaltmieten",
+     "Warmmieten",
+     "Jahresmieten"
+    ],
+    "richtig": "Kaltmieten",
+    "warum": "Nebenkosten zählen dabei nicht mit."
    }
   },
   {
@@ -355,43 +347,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Was kommt nach dem Auszug zurück?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kaution",
-     "1.200 €"
-    ],
-    [
-     "Reparatur Fensterbank",
-     "− 150 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du bist ausgezogen. Wann kommt die Kaution zurück?",
+   "antworten": [
+    {
+     "text": "Oft erst nach ein paar Monaten",
+     "richtig": true,
+     "warum": "Die Vermietung darf erst prüfen, ob noch etwas offen ist. Bis zu sechs Monate gelten oft als normal."
+    },
+    {
+     "text": "Immer am selben Tag",
+     "warum": "Sofort klappt es selten. Die Vermietung darf erst prüfen."
+    },
+    {
+     "text": "Gar nicht",
+     "warum": "Doch, es ist dein Geld. Abziehen darf sie nur, was wirklich offen ist."
+    }
    ],
-   "ergebnis": 1050,
-   "einheit": "€",
-   "formel": "1200-150",
-   "tipp": "Zieh den Schaden ab.",
-   "warum": "1.200 € minus 150 € sind 1.050 €. Lass dir die Rechnung für die Reparatur zeigen.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "900 € Kaution, 60 € offene Nebenkosten. Was kommt zurück?",
-    "antworten": [
-     {
-      "text": "840 €",
-      "richtig": true,
-      "warum": "900 € minus 60 € sind 840 €."
-     },
-     {
-      "text": "960 €",
-      "warum": "Hier wurde addiert. Zurück kommen 840 €."
-     },
-     {
-      "text": "0 €",
-      "warum": "So viel darf niemand einfach behalten. Zurück kommen 840 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Was abgezogen wird",
+    "satz": "Für normale ___ darf die Vermietung nichts von der Kaution abziehen.",
+    "woerter": [
+     "Abnutzung",
+     "Mietschulden",
+     "Brandlöcher"
+    ],
+    "richtig": "Abnutzung",
+    "warum": "Leichte Spuren vom Wohnen sind mit der Miete bezahlt."
    }
   },
   {
@@ -504,47 +488,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Start in die Wohnung: Was brauchst du im ersten Monat?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Warmmiete",
-     "530 €"
-    ],
-    [
-     "Erste Rate Kaution",
-     "420 €"
-    ],
-    [
-     "Möbel und Umzug",
-     "350 €"
-    ]
+   "art": "auswahl",
+   "frage": "Der Umzug steht an. Was kommt neben der ersten Miete auf dich zu?",
+   "antworten": [
+    {
+     "text": "Kaution, Transport und Möbel",
+     "richtig": true,
+     "warum": "Im ersten Monat kommt vieles zusammen. Ein Polster hilft, die Kaution darfst du in Raten zahlen."
+    },
+    {
+     "text": "Nichts weiter",
+     "warum": "Leider doch. Kaution, Transport und Möbel kommen fast immer dazu."
+    },
+    {
+     "text": "Eine Maklerrechnung, immer",
+     "warum": "Den Makler zahlt bei Mietwohnungen meistens, wer ihn bestellt hat. Oft ist das die Vermietung."
+    }
    ],
-   "ergebnis": 1300,
-   "einheit": "€",
-   "formel": "530+420+350",
-   "tipp": "Alle drei zusammenzählen.",
-   "warum": "530 € plus 420 € plus 350 € sind 1.300 €. So groß sollte dein Startpolster mindestens sein.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Warm 480 €, erste Kautionsrate 380 €, Umzug 200 €. Startkosten?",
-    "antworten": [
-     {
-      "text": "1.060 €",
-      "richtig": true,
-      "warum": "Alles zusammen sind 1.060 €."
-     },
-     {
-      "text": "860 €",
-      "warum": "Da fehlt der Umzug. Es sind 1.060 €."
-     },
-     {
-      "text": "480 €",
-      "warum": "Das ist nur die Miete. Es sind 1.060 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Der teure erste Monat",
+    "satz": "Für Kaution, Transport und Möbel sparst du am besten ___ dem Umzug.",
+    "woerter": [
+     "vor",
+     "nach",
+     "neben"
+    ],
+    "richtig": "vor",
+    "warum": "So startest du nicht gleich mit Schulden in die neue Wohnung."
    }
   }
  ],

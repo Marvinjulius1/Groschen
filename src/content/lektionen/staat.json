@@ -153,43 +153,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viel Steuer steckt drin?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis ohne Steuer",
-     "10 €"
-    ],
-    [
-     "Mehrwertsteuer",
-     "19 %"
-    ]
+   "art": "auswahl",
+   "frage": "Auf Kopfhörer zahlst du mehr Mehrwertsteuer als auf Brot. Warum?",
+   "antworten": [
+    {
+     "text": "Für viele Lebensmittel gilt ein niedrigerer Satz",
+     "richtig": true,
+     "warum": "So sollen Dinge, die alle brauchen, günstiger bleiben. Für Bücher gilt das auch."
+    },
+    {
+     "text": "Brot ist steuerfrei",
+     "warum": "Ganz frei ist es nicht. Es gilt nur der niedrigere Satz."
+    },
+    {
+     "text": "Kopfhörer sind Luxus und kosten Strafe",
+     "warum": "Eine Strafe ist es nicht. Für sie gilt einfach der normale Satz."
+    }
    ],
-   "ergebnis": 1.9,
-   "einheit": "€",
-   "formel": "10*0.19",
-   "tipp": "1 % von 10 € sind 0,10 €.",
-   "warum": "19 mal 10 Cent sind 1,90 €. An der Kasse zahlst du 11,90 €.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Ein Brot kostet ohne Steuer 4 €, dazu 7 %. Wie viel Steuer ist das?",
-    "antworten": [
-     {
-      "text": "0,28 €",
-      "richtig": true,
-      "warum": "7 mal 4 Cent."
-     },
-     {
-      "text": "7 €",
-      "warum": "Das wäre ein teures Brot. Es sind 0,28 €."
-     },
-     {
-      "text": "0,76 €",
-      "warum": "Das wären 19 %. Bei 7 % sind es 0,28 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zwei Sätze",
+    "satz": "Für Brot und Bücher gilt der ___ Steuersatz.",
+    "woerter": [
+     "ermäßigte",
+     "doppelte",
+     "geheime"
+    ],
+    "richtig": "ermäßigte",
+    "warum": "19 % ist der normale Satz, 7 % der ermäßigte."
    }
   },
   {
@@ -334,43 +326,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Welcher Anteil geht an Arbeit und Soziales?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Soziales",
-     "203 Mrd. €"
-    ],
-    [
-     "Alles",
-     "580 Mrd. € (leichter gerechnet)"
-    ]
+   "art": "auswahl",
+   "frage": "Warum zahlt der Bund so viel Geld an die Rentenkasse?",
+   "antworten": [
+    {
+     "text": "Die Beiträge allein reichen nicht",
+     "richtig": true,
+     "warum": "Es gibt immer mehr Ältere. Außerdem zahlt die Kasse Dinge, für die niemand Beiträge gezahlt hat."
+    },
+    {
+     "text": "Weil er Geld übrig hat",
+     "warum": "Übrig hat er nichts. Ohne Zuschuss würde es in der Rentenkasse aber fehlen."
+    },
+    {
+     "text": "Damit niemand mehr Beiträge zahlt",
+     "warum": "Beiträge zahlen alle weiter. Der Zuschuss kommt dazu."
+    }
    ],
-   "ergebnis": 35,
-   "einheit": "%",
-   "formel": "203/580*100",
-   "tipp": "Teil durch Ganzes, mal 100.",
-   "warum": "203 geteilt durch 580 sind 0,35, also 35 %. Mit den echten 561 Milliarden sind es rund 36 %.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Eine Stadt gibt 20 von 80 Millionen für Kitas aus. Wie viel Prozent?",
-    "antworten": [
-     {
-      "text": "25 %",
-      "richtig": true,
-      "warum": "Ein Viertel."
-     },
-     {
-      "text": "20 %",
-      "warum": "20 sind die Millionen. Es ist ein Viertel, also 25 %."
-     },
-     {
-      "text": "40 %",
-      "warum": "Das wären 32 Millionen. Es sind 25 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Extra Geld für die Rente",
+    "satz": "Der Bund zahlt der Rentenkasse jedes Jahr einen ___.",
+    "woerter": [
+     "Zuschuss",
+     "Lottogewinn",
+     "Mietpreis"
+    ],
+    "richtig": "Zuschuss",
+    "warum": "Er kommt aus Steuern, also auch aus deinen Einkäufen."
    }
   },
   {
@@ -483,43 +467,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Im Preis steckt die Steuer schon: Wie viel ist es?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Preis an der Kasse",
-     "119 €"
-    ],
-    [
-     "Mehrwertsteuer",
-     "19 %"
-    ]
+   "art": "auswahl",
+   "frage": "Du kaufst Kopfhörer. Wer bringt die Mehrwertsteuer zum Finanzamt?",
+   "antworten": [
+    {
+     "text": "Der Laden",
+     "richtig": true,
+     "warum": "Du zahlst sie an der Kasse mit. Der Laden sammelt sie nur ein und gibt sie weiter."
+    },
+    {
+     "text": "Ich, mit der Steuererklärung",
+     "warum": "Nein, das macht der Laden für dich."
+    },
+    {
+     "text": "Die Bank",
+     "warum": "Die überträgt nur die Zahlung. Weiter gibt sie der Laden."
+    }
    ],
-   "ergebnis": 19,
-   "einheit": "€",
-   "formel": "119-119/1.19",
-   "tipp": "Teil den Preis durch 1,19. Das ist der Preis ohne Steuer.",
-   "warum": "119 geteilt durch 1,19 sind 100. Die Steuer sind also 19 €, nicht 19 % von 119 €.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "An der Kasse 107 €, darin 7 % Steuer. Wie viel Steuer ist das?",
-    "antworten": [
-     {
-      "text": "7 €",
-      "richtig": true,
-      "warum": "Ohne Steuer sind es 100 €."
-     },
-     {
-      "text": "7,49 €",
-      "warum": "Das sind 7 % vom Kassenpreis. Gerechnet wird vom Preis ohne Steuer: 7 €."
-     },
-     {
-      "text": "100 €",
-      "warum": "Das ist der Preis ohne Steuer. Die Steuer sind 7 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Schon drin",
+    "satz": "Auf dem Preisschild im Laden ist die Mehrwertsteuer schon ___.",
+    "woerter": [
+     "enthalten",
+     "verboten",
+     "verschenkt"
+    ],
+    "richtig": "enthalten",
+    "warum": "An der Kasse kommt nichts mehr dazu."
    }
   },
   {

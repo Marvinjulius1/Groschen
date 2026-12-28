@@ -299,47 +299,35 @@
   },
   {
    "id": "f6",
-   "art": "rechnung",
-   "frage": "Wie viel fließt für dich in die Rentenversicherung?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto",
-     "1.000 €"
-    ],
-    [
-     "Dein Anteil",
-     "9,3 %"
-    ],
-    [
-     "Anteil Betrieb",
-     "9,3 %"
-    ]
+   "art": "auswahl",
+   "frage": "Wer zahlt in deine Rentenversicherung ein?",
+   "antworten": [
+    {
+     "text": "Mein Betrieb und ich",
+     "richtig": true,
+     "warum": "Ihr teilt euch den Beitrag. Auf der Abrechnung siehst du oft nur deine Hälfte."
+    },
+    {
+     "text": "Nur ich",
+     "warum": "Dein Betrieb legt noch einmal so viel dazu."
+    },
+    {
+     "text": "Nur der Staat",
+     "warum": "Der gibt einen Zuschuss. Den Beitrag teilen sich Betrieb und Beschäftigte."
+    }
    ],
-   "ergebnis": 186,
-   "einheit": "€",
-   "formel": "1000*0.186",
-   "tipp": "Beide Anteile zusammen sind 18,6 %.",
-   "warum": "18,6 % von 1.000 € sind 186 €. Die Hälfte davon zahlt dein Betrieb.",
    "nochmal": {
     "id": "f6b",
-    "art": "auswahl",
-    "frage": "Dein Anteil an der Rentenversicherung ist 93 €. Was kommt insgesamt an?",
-    "antworten": [
-     {
-      "text": "186 €",
-      "richtig": true,
-      "warum": "Dein Betrieb legt noch einmal genauso viel dazu."
-     },
-     {
-      "text": "93 €",
-      "warum": "Das ist nur dein Teil. Der Betrieb zahlt auch 93 €."
-     },
-     {
-      "text": "100 €",
-      "warum": "Der Betrieb zahlt genauso viel wie du. Zusammen 186 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Geteilt",
+    "satz": "Den Beitrag zur Rente teilst du dir mit deinem ___.",
+    "woerter": [
+     "Betrieb",
+     "Nachbarn",
+     "Vermieter"
+    ],
+    "richtig": "Betrieb",
+    "warum": "Darum kommt für dich mehr an, als du selbst zahlst."
    }
   }
  ],
@@ -487,51 +475,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Alle Abzüge zusammen: Wie viel Prozent sind es bei dir?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Krankenversicherung",
-     "8,75 %"
-    ],
-    [
-     "Pflege",
-     "1,8 %"
-    ],
-    [
-     "Rente",
-     "9,3 %"
-    ],
-    [
-     "Arbeitslosen",
-     "1,3 %"
-    ]
+   "art": "auswahl",
+   "frage": "Du wirst 23 und hast keine Kinder. Was ändert sich auf deiner Abrechnung?",
+   "antworten": [
+    {
+     "text": "Die Pflegeversicherung wird etwas teurer",
+     "richtig": true,
+     "warum": "Kinderlose zahlen dann einen Zuschlag. Den trägst du allein, ohne Hälfte vom Betrieb."
+    },
+    {
+     "text": "Die Rente fällt weg",
+     "warum": "Nein. Nur bei der Pflegeversicherung kommt ein Zuschlag dazu."
+    },
+    {
+     "text": "Gar nichts",
+     "warum": "Doch, für Kinderlose kommt bei der Pflegeversicherung ein Zuschlag dazu."
+    }
    ],
-   "ergebnis": 21.15,
-   "einheit": "%",
-   "formel": "8.75+1.8+9.3+1.3",
-   "tipp": "Addiere die vier Sätze.",
-   "warum": "Zusammen sind es 21,15 % vom Brutto. Gut ein Fünftel. Beim Zusatzbeitrag ist der Durchschnitt angenommen.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "21,15 % von 1.000 € Brutto. Wie viel geht ab?",
-    "antworten": [
-     {
-      "text": "211,50 €",
-      "richtig": true,
-      "warum": "1 % sind 10 €. Mal 21,15 sind 211,50 €."
-     },
-     {
-      "text": "21,15 €",
-      "warum": "Das wären 21,15 % von 100 €. Richtig sind 211,50 €."
-     },
-     {
-      "text": "788,50 €",
-      "warum": "Das ist, was übrig bleibt. Ab gehen 211,50 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Post zum Geburtstag",
+    "satz": "Wer ab 23 keine Kinder hat, zahlt bei der Pflegeversicherung einen ___.",
+    "woerter": [
+     "Zuschlag",
+     "Rabatt",
+     "Einkauf"
+    ],
+    "richtig": "Zuschlag",
+    "warum": "Nicht erschrecken, wenn dein Netto dann ein paar Euro kleiner ist."
    }
   },
   {

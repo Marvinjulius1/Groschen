@@ -193,43 +193,35 @@
   },
   {
    "id": "f3",
-   "art": "rechnung",
-   "frage": "Mindesturlaub: Wie viele Tage sind es bei 5 Arbeitstagen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Urlaub",
-     "4 Wochen"
-    ],
-    [
-     "Arbeitstage pro Woche",
-     "5"
-    ]
+   "art": "auswahl",
+   "frage": "Im Vertrag steht weniger Urlaub, als das Gesetz vorsieht. Was gilt?",
+   "antworten": [
+    {
+     "text": "Das Gesetz",
+     "richtig": true,
+     "warum": "Das Minimum darf kein Vertrag unterbieten. Mehr Urlaub ist natürlich erlaubt."
+    },
+    {
+     "text": "Der Vertrag, ich habe unterschrieben",
+     "warum": "Auch mit Unterschrift gilt mindestens das Gesetz."
+    },
+    {
+     "text": "Was der Chef gerade sagt",
+     "warum": "Weder Chef noch Vertrag dürfen das Minimum unterbieten."
+    }
    ],
-   "ergebnis": 20,
-   "einheit": "Tage",
-   "formel": "4*5",
-   "tipp": "Wochen mal Tage pro Woche.",
-   "warum": "4 mal 5 sind 20 Tage. Viele Betriebe geben mehr.",
    "nochmal": {
     "id": "f3b",
-    "art": "auswahl",
-    "frage": "Du arbeitest 3 Tage pro Woche. Wie viel Mindesturlaub hast du?",
-    "antworten": [
-     {
-      "text": "12 Tage",
-      "richtig": true,
-      "warum": "4 Wochen mal 3 Tage. Frei hast du trotzdem 4 Wochen."
-     },
-     {
-      "text": "20 Tage",
-      "warum": "Das gilt bei 5 Tagen pro Woche. Bei 3 Tagen sind es 12."
-     },
-     {
-      "text": "0 Tage",
-      "warum": "Auch in Teilzeit gibt es Urlaub: hier 12 Tage."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Untergrenze",
+    "satz": "Weniger Urlaub als im ___ darf kein Vertrag festlegen.",
+    "woerter": [
+     "Gesetz",
+     "Kalender",
+     "Vorjahr"
+    ],
+    "richtig": "Gesetz",
+    "warum": "Mehr geht immer. Viele Betriebe geben freiwillig mehr."
    }
   },
   {
@@ -367,43 +359,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Stundenlohn: Was verdienst du im Monat brutto?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Stunden im Monat",
-     "60"
-    ],
-    [
-     "Lohn pro Stunde",
-     "15 €"
-    ]
+   "art": "auswahl",
+   "frage": "Im Vertrag steht nur dein Stundenlohn. Was fehlt noch?",
+   "antworten": [
+    {
+     "text": "Die vereinbarten Stunden",
+     "richtig": true,
+     "warum": "Sonst kannst du nicht planen, was du im Monat verdienst."
+    },
+    {
+     "text": "Die Farbe der Arbeitskleidung",
+     "warum": "Schön zu wissen. Wichtiger ist, wie viele Stunden du bekommst."
+    },
+    {
+     "text": "Nichts, der Lohn reicht",
+     "warum": "Ohne Stunden weißt du nicht, was am Monatsende rauskommt."
+    }
    ],
-   "ergebnis": 900,
-   "einheit": "€",
-   "formel": "60*15",
-   "tipp": "Stunden mal Lohn.",
-   "warum": "60 mal 15 € sind 900 € brutto.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "40 Stunden im Monat zu 16 €. Brutto?",
-    "antworten": [
-     {
-      "text": "640 €",
-      "richtig": true,
-      "warum": "40 mal 16 € sind 640 €."
-     },
-     {
-      "text": "560 €",
-      "warum": "Knapp daneben. 40 mal 16 € sind 640 €."
-     },
-     {
-      "text": "56 €",
-      "warum": "Hier wurde addiert. Richtig sind 640 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Lohn und Zeit",
+    "satz": "Neben dem Lohn muss im Vertrag auch die ___ stehen.",
+    "woerter": [
+     "Arbeitszeit",
+     "Lieblingspizza",
+     "Schuhgröße"
+    ],
+    "richtig": "Arbeitszeit",
+    "warum": "Sonst weißt du nie, mit wie viel Geld du planen kannst."
    }
   },
   {
@@ -516,43 +500,42 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Mehr Gehalt oder mehr Urlaub? Was ist ein Arbeitstag wert?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto im Monat",
-     "2.100 €"
-    ],
-    [
-     "Arbeitstage im Monat",
-     "21"
-    ]
+   "art": "auswahl",
+   "frage": "Zwei Jobs, gleiches Gehalt. Was vergleichst du noch?",
+   "antworten": [
+    {
+     "text": "Urlaub, Arbeitszeit und Extras",
+     "richtig": true,
+     "warum": "Weniger Stunden für dasselbe Geld ist wie eine kleine Gehaltserhöhung."
+    },
+    {
+     "text": "Nichts, gleich ist gleich",
+     "warum": "Das Gehalt schon. Bei Urlaub und Stunden kann viel Unterschied liegen."
+    },
+    {
+     "text": "Die Größe vom Parkplatz",
+     "warum": "Vielleicht am Rande. Urlaub und Stunden wiegen schwerer."
+    }
    ],
-   "ergebnis": 100,
-   "einheit": "€",
-   "formel": "2100/21",
-   "tipp": "Monatsgehalt geteilt durch Arbeitstage.",
-   "warum": "Ein Tag ist hier 100 € brutto wert. Fünf Tage mehr Urlaub sind also rund 500 €.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Job A zahlt 50 € mehr im Monat. Job B gibt 6 Tage mehr Urlaub, ein Tag ist 100 € wert. Was ist rechnerisch gleich?",
-    "antworten": [
-     {
-      "text": "Beides ist 600 € im Jahr wert",
-      "richtig": true,
-      "warum": "12 mal 50 € sind 600 €. 6 mal 100 € auch. Jetzt entscheidet, was dir wichtiger ist."
-     },
-     {
-      "text": "Job A ist viel besser",
-      "warum": "12 mal 50 € sind 600 €. 6 Tage Urlaub sind auch 600 €."
-     },
-     {
-      "text": "Job B ist wertlos",
-      "warum": "Urlaub hat einen Wert: 6 mal 100 € sind 600 €."
-     }
-    ]
+    "art": "zuordnen",
+    "frage": "Extra im Vertrag: Was bringt es dir?",
+    "paare": [
+     [
+      "Mehr Urlaub",
+      "Mehr freie Zeit"
+     ],
+     [
+      "Jobticket",
+      "Weniger Fahrtkosten"
+     ],
+     [
+      "Zuschuss zur Betriebsrente",
+      "Mehr Geld im Alter"
+     ]
+    ],
+    "warum": "Extras sind Teil vom Lohn. Zähl sie mit, wenn du Angebote vergleichst."
    }
   }
  ],

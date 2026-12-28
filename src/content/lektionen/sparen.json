@@ -9,7 +9,7 @@
  "gelernt": [
   "Erst sparen, dann ausgeben.",
   "Ein Notgroschen fängt Überraschungen ab.",
-  "Ein Ziel durch Monate geteilt gibt deine Sparrate."
+  "Ein gutes Ziel hat einen Betrag und ein Datum."
  ],
  "begriffe": [
   {
@@ -160,43 +160,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Sparziel: Was brauchst du pro Monat?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Ziel",
-     "600 €"
-    ],
-    [
-     "Zeit",
-     "12 Monate"
-    ]
+   "art": "auswahl",
+   "frage": "Welches Sparziel schaffst du am ehesten?",
+   "antworten": [
+    {
+     "text": "Führerschein bis nächsten Sommer",
+     "richtig": true,
+     "warum": "Ein klares Ziel mit Datum hält dich dran. Du siehst jeden Monat, wie es näher kommt."
+    },
+    {
+     "text": "Irgendwann mal mehr Geld haben",
+     "warum": "Das ist ein Wunsch, kein Ziel. Es fehlen Betrag und Datum."
+    },
+    {
+     "text": "So viel sparen wie möglich",
+     "warum": "Klingt gut, hält aber selten. Ein klares Ziel hilft mehr."
+    }
    ],
-   "ergebnis": 50,
-   "einheit": "€",
-   "formel": "600/12",
-   "tipp": "Ziel geteilt durch Monate.",
-   "warum": "600 € geteilt durch 12 sind 50 € im Monat.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Du willst in 10 Monaten 400 € haben. Wie viel legst du im Monat weg?",
-    "antworten": [
-     {
-      "text": "40 €",
-      "richtig": true,
-      "warum": "400 € geteilt durch 10 sind 40 €."
-     },
-     {
-      "text": "4 €",
-      "warum": "Damit hättest du nach 10 Monaten 40 €. Es braucht 40 € im Monat."
-     },
-     {
-      "text": "100 €",
-      "warum": "Damit wärst du schon nach 4 Monaten fertig. 40 € reichen."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Ein gutes Ziel",
+    "satz": "Ein gutes Sparziel hat einen Betrag und ein ___.",
+    "woerter": [
+     "Datum",
+     "Maskottchen",
+     "Passwort"
+    ],
+    "richtig": "Datum",
+    "warum": "Dann weißt du, wie viel du jeden Monat brauchst."
    }
   },
   {
@@ -320,57 +312,49 @@
     "id": "f6b",
     "art": "luecke",
     "frage": "Klein anfangen",
-    "satz": "10 € im Monat sind nach einem Jahr ___.",
+    "satz": "Am Anfang zählt beim Sparen vor allem die ___.",
     "woerter": [
-     "120 €",
-     "12 €",
-     "1.000 €"
+     "Gewohnheit",
+     "Uhrzeit",
+     "Filiale"
     ],
-    "richtig": "120 €",
-    "warum": "Die Gewohnheit ist am Anfang wichtiger als der Betrag."
+    "richtig": "Gewohnheit",
+    "warum": "Erhöhen kannst du später. Erst mal muss es laufen."
    }
   }
  ],
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Wie viel hast du nach 8 Monaten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Sparrate",
-     "35 € im Monat"
-    ],
-    [
-     "Zeit",
-     "8 Monate"
-    ]
+   "art": "auswahl",
+   "frage": "Warum gehört Erspartes auf ein eigenes Konto?",
+   "antworten": [
+    {
+     "text": "Damit ich es nicht aus Versehen ausgebe",
+     "richtig": true,
+     "warum": "Auf dem Girokonto sieht alles nach freiem Geld aus. Getrennt bleibt es liegen."
+    },
+    {
+     "text": "Weil es sonst verfällt",
+     "warum": "Verfallen kann es nicht. Es wird nur schneller ausgegeben."
+    },
+    {
+     "text": "Weil die Bank das verlangt",
+     "warum": "Verlangt wird das nicht. Es macht Sparen nur viel leichter."
+    }
    ],
-   "ergebnis": 280,
-   "einheit": "€",
-   "formel": "35*8",
-   "tipp": "Sparrate mal Monate.",
-   "warum": "35 € mal 8 sind 280 €.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "25 € im Monat, ein halbes Jahr lang. Wie viel ist das?",
-    "antworten": [
-     {
-      "text": "150 €",
-      "richtig": true,
-      "warum": "25 € mal 6 Monate sind 150 €."
-     },
-     {
-      "text": "300 €",
-      "warum": "Das wäre ein ganzes Jahr. Ein halbes sind 150 €."
-     },
-     {
-      "text": "125 €",
-      "warum": "Da fehlt ein Monat. 25 € mal 6 sind 150 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Getrennt hält besser",
+    "satz": "Erspartes trennst du am besten vom ___.",
+    "woerter": [
+     "Girokonto",
+     "Personalausweis",
+     "Notgroschen"
+    ],
+    "richtig": "Girokonto",
+    "warum": "Ein Tagesgeldkonto reicht. Du kommst trotzdem schnell dran."
    }
   },
   {
@@ -474,47 +458,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Du willst 900 € in 9 Monaten. 180 € hast du schon. Was brauchst du monatlich?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Ziel",
-     "900 €"
-    ],
-    [
-     "Schon da",
-     "180 €"
-    ],
-    [
-     "Zeit",
-     "9 Monate"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Sparziel klappt so nicht. Was ist der beste Ausweg?",
+   "antworten": [
+    {
+     "text": "Mehr Zeit nehmen oder kleiner planen",
+     "richtig": true,
+     "warum": "Ziele darf man anpassen. Hauptsache, du bleibst dran."
+    },
+    {
+     "text": "Ganz aufhören",
+     "warum": "Dann ist es sicher vorbei. Mit mehr Zeit klappt es noch."
+    },
+    {
+     "text": "Den Rest auf Kredit kaufen",
+     "warum": "Dann zahlst du Zinsen für etwas, das warten kann."
+    }
    ],
-   "ergebnis": 80,
-   "einheit": "€",
-   "formel": "(900-180)/9",
-   "tipp": "Zieh erst ab, was du schon hast.",
-   "warum": "900 € minus 180 € sind 720 €. Geteilt durch 9 sind das 80 €.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Ziel 500 €, schon gespart 140 €, 6 Monate Zeit. Sparrate?",
-    "antworten": [
-     {
-      "text": "60 €",
-      "richtig": true,
-      "warum": "Es fehlen 360 €. Geteilt durch 6 sind das 60 €."
-     },
-     {
-      "text": "83,33 €",
-      "warum": "Das wäre ohne die 140 €, die du schon hast. Richtig sind 60 €."
-     },
-     {
-      "text": "36 €",
-      "warum": "360 € geteilt durch 6 sind 60 €, nicht 36 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Einmal ausgesetzt",
+    "satz": "Einen Monat nichts gespart? Dann machst du einfach ___.",
+    "woerter": [
+     "weiter",
+     "Schluss",
+     "Schulden"
+    ],
+    "richtig": "weiter",
+    "warum": "Ein Monat Pause ändert fast nichts."
    }
   },
   {

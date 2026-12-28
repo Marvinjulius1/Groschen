@@ -99,10 +99,9 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const p = await person(), zufall = (() => { let x = 7; return (n) => (x = (x * 48271) % 2147483647) % n; })();
     let s = START; const ereignisse = [];
     for (const v of VIERTEL.slice(0, 3)) for (const g of v.gebaeude) for (const modus of ['lektion', 'wiederholung', 'profi'].slice(0, 1 + zufall(3))) {
-      const r = zufall(4), w = zufall(2);
-      for (let i = 0; i < r; i++) s = weiter(s, { t: 'antwort', frage: `x/${i}`, richtig: true, rechnung: true });
-      for (let i = 0; i < w; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'x/w', richtig, rechnung: false });
-      s = weiter(s, { t: 'geschafft', lektion: g.lektion, modus }); ereignisse.push(ereignis('geschafft', { lektion: g.lektion, modus, rechnungen: r, gerettet: w }));
+      const w = zufall(2);
+      for (let i = 0; i < w; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'x/w', richtig });
+      s = weiter(s, { t: 'geschafft', lektion: g.lektion, modus }); ereignisse.push(ereignis('geschafft', { lektion: g.lektion, modus, rechnungen: 0, gerettet: w }));
     }
     for (const m of MYTHEN.slice(0, 16)) { s = weiter(s, { t: 'mythos', id: m.id, antwort: true }); ereignisse.push(ereignis('mythos', { ref: m.id })); }
     for (const g of VIERTEL[0].gebaeude.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: g.lektion });

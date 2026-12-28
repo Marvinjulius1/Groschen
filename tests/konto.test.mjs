@@ -34,9 +34,9 @@ test('freiwillige Einladung nur nach dem ersten Gebäude und dem ersten Viertel'
 });
 test('ohne Konto bleibt die Warteliste leer, mit Konto kommt jede Änderung genau einmal drauf', () => {
   assert.deepEqual(mach(START, fertig('konto'), { t: 'mix' }).warteliste, []);
-  const s = mach(konto(), { t: 'antwort', frage: 'a/1', richtig: true, rechnung: true }, fertig('konto'), { t: 'mythos', id: 'm1', antwort: true }, { t: 'mythos', id: 'm1', antwort: true }, { t: 'mix' });
+  const s = mach(konto(), { t: 'antwort', frage: 'a/1', richtig: false }, { t: 'antwort', frage: 'a/1', richtig: true }, fertig('konto'), { t: 'mythos', id: 'm1', antwort: true }, { t: 'mythos', id: 'm1', antwort: true }, { t: 'mix' });
   assert.deepEqual(s.warteliste.map((e) => e.t), ['geschafft', 'mythos', 'mix']);
-  assert.equal(s.warteliste[0].rechnungen, 1); assert.equal(s.warteliste[2].rechnungen, 0);
+  assert.equal(s.warteliste[0].gerettet, 1); assert.equal(s.warteliste[2].gerettet, 0);
   assert.equal(new Set(s.warteliste.map((e) => e.id)).size, 3);
 });
 test('beim Abgleich verschwindet nichts, was während der Anfrage dazukam', () => {

@@ -205,11 +205,12 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
 /** Der Marktplatz: Treffpunkt für alles, was quer durch die Viertel geht. */
 function Markt({ onZu }: { onZu: () => void }) {
   useThema();
-  const { stand } = useStand(), staende = VIERTEL.filter((v) => v.gebaeude.some((g) => stand.stufen[g.id] > 0)).length;
+  const { stand } = useStand(), fragen = offeneSzenen(stand).length, staende = VIERTEL.filter((v) => v.gebaeude.some((g) => stand.stufen[g.id] > 0)).length;
   return (
     <Rahmen titel="Marktplatz" onZu={onZu}>
       <Text style={[T.neben, { marginTop: -8 }]}>{staende === VIERTEL.length ? 'Alle Stände sind da. Hier trifft sich die ganze Stadt.' : 'Für jedes Viertel, in dem du baust, kommt ein Stand dazu.'}</Text>
       {staende > 0 && <Knopf text={`Bunt gemischt üben, +${lohnMix(stand)}`} onPress={() => router.push('/lektion/mix')} />}
+      <Knopf art="leise" text={fragen ? `Bewohner, ${fragen} ${fragen === 1 ? 'hat eine Frage' : 'haben Fragen'}` : 'Wer wohnt hier?'} onPress={() => router.push('/nachbarn')} />
       <Knopf art="leise" text="Geldmythen prüfen" onPress={() => router.push('/mythos')} />
     </Rahmen>
   );

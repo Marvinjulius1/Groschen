@@ -115,84 +115,68 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Was kostet der Kredit insgesamt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Rate",
-     "79 € im Monat"
-    ],
-    [
-     "Laufzeit",
-     "60 Monate"
-    ]
+   "art": "auswahl",
+   "frage": "Du leihst dir Geld fürs Auto. Was zahlst du am Ende zurück?",
+   "antworten": [
+    {
+     "text": "Das Geliehene plus Zinsen",
+     "richtig": true,
+     "warum": "Dieser Aufschlag ist der Preis fürs Leihen. Er steht als Gesamtbetrag im Vertrag."
+    },
+    {
+     "text": "Genau das Geliehene",
+     "warum": "Nur, wenn der Kredit wirklich nichts kostet. Meistens kommen Zinsen dazu."
+    },
+    {
+     "text": "Nur die Zinsen",
+     "warum": "Schön wär's. Das Geliehene musst du auch zurückzahlen."
+    }
    ],
-   "ergebnis": 4740,
-   "einheit": "€",
-   "formel": "79*60",
-   "tipp": "Rate mal Monate.",
-   "warum": "79 € mal 60 sind 4.740 €. Für ein Auto, das 4.000 € kostet.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "100 € Rate, 36 Monate. Was zahlst du insgesamt?",
-    "antworten": [
-     {
-      "text": "3.600 €",
-      "richtig": true,
-      "warum": "100 € mal 36 sind 3.600 €."
-     },
-     {
-      "text": "136 €",
-      "warum": "Hier wurde addiert. Richtig sind 3.600 €."
-     },
-     {
-      "text": "1.200 €",
-      "warum": "Das ist ein Jahr. In 36 Monaten sind es 3.600 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Die ehrliche Zahl",
+    "satz": "Was du insgesamt zurückzahlst, steht im Vertrag als ___.",
+    "woerter": [
+     "Gesamtbetrag",
+     "Kontonummer",
+     "Startguthaben"
+    ],
+    "richtig": "Gesamtbetrag",
+    "warum": "Vergleich ihn mit dem Geliehenen. Dann siehst du, was der Kredit kostet."
    }
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Und wie viel davon sind Zinsen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gesamt gezahlt",
-     "4.740 €"
-    ],
-    [
-     "Geliehen",
-     "− 4.000 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du zahlst nebenbei etwas extra auf deinen Kredit. Was bringt das?",
+   "antworten": [
+    {
+     "text": "Weniger Zinsen",
+     "richtig": true,
+     "warum": "Deine Schuld sinkt schneller. Frag vorher, ob die Bank dafür etwas verlangt."
+    },
+    {
+     "text": "Eine höhere Rate",
+     "warum": "Die Rate steigt dadurch nicht. Du bist früher fertig und zahlst weniger Zinsen."
+    },
+    {
+     "text": "Mehr Schulden",
+     "warum": "Umgekehrt: Die Schuld wird kleiner."
+    }
    ],
-   "ergebnis": 740,
-   "einheit": "€",
-   "formel": "4740-4000",
-   "tipp": "Gezahlt minus geliehen.",
-   "warum": "740 € kostet es dich, das Geld früher zu haben.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Du leihst 2.000 € und zahlst insgesamt 2.180 €. Wie hoch sind die Zinskosten?",
-    "antworten": [
-     {
-      "text": "180 €",
-      "richtig": true,
-      "warum": "Gezahlt minus geliehen."
-     },
-     {
-      "text": "2.180 €",
-      "warum": "Das ist alles zusammen. Die Zinsen sind 180 €."
-     },
-     {
-      "text": "90 €",
-      "warum": "Das ist die Hälfte. Es sind 180 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Extra gezahlt",
+    "satz": "Eine Zahlung zusätzlich zur Rate heißt ___.",
+    "woerter": [
+     "Sondertilgung",
+     "Anzahlung",
+     "Mahngebühr"
+    ],
+    "richtig": "Sondertilgung",
+    "warum": "Sie macht die Schuld kleiner und spart Zinsen."
    }
   },
   {
@@ -337,47 +321,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Passt die Rate? Was bleibt frei?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Netto",
-     "1.400 €"
-    ],
-    [
-     "Fixkosten",
-     "− 900 €"
-    ],
-    [
-     "Neue Rate",
-     "− 180 €"
-    ]
+   "art": "auswahl",
+   "frage": "Woran merkst du, dass eine Rate zu dir passt?",
+   "antworten": [
+    {
+     "text": "Sie klappt auch in einem schlechten Monat",
+     "richtig": true,
+     "warum": "Plane ein, dass mal etwas kaputtgeht. Bleibt dann nichts übrig, ist die Rate zu hoch."
+    },
+    {
+     "text": "Die Bank sagt Ja",
+     "warum": "Die Bank prüft nur grob. Dein Leben kennst du besser."
+    },
+    {
+     "text": "Sie ist genauso hoch wie die von Freunden",
+     "warum": "Deren Budget ist ein anderes. Es zählt, was bei dir übrig bleibt."
+    }
    ],
-   "ergebnis": 320,
-   "einheit": "€",
-   "formel": "1400-900-180",
-   "tipp": "Zieh beides ab.",
-   "warum": "Es bleiben 320 € für Essen, Freizeit und Sparen. Das ist knapp. Rechne auch mit einem schlechten Monat.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "Frei sind 400 € im Monat, davon gehen 250 € Kreditrate ab. Was bleibt?",
-    "antworten": [
-     {
-      "text": "150 €",
-      "richtig": true,
-      "warum": "400 € minus 250 € sind 150 €. Für einen Monat sehr knapp."
-     },
-     {
-      "text": "650 €",
-      "warum": "Hier wurde addiert. Es bleiben 150 €."
-     },
-     {
-      "text": "250 €",
-      "warum": "Das ist die Rate. Es bleiben 150 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Luft lassen",
+    "satz": "Eine Rate passt nur, wenn sie auch in einem ___ Monat klappt.",
+    "woerter": [
+     "schlechten",
+     "sonnigen",
+     "kurzen"
+    ],
+    "richtig": "schlechten",
+    "warum": "Kaputte Waschmaschine, weniger Schichten: So etwas passiert."
    }
   },
   {
@@ -490,43 +462,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Der erste Monat: Wie viel von der Rate sind Zinsen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Offene Schuld",
-     "6.000 €"
-    ],
-    [
-     "Zinssatz",
-     "6 % im Jahr"
-    ]
+   "art": "auswahl",
+   "frage": "Zum Kredit bietet die Bank eine Restschuldversicherung an. Was weißt du darüber?",
+   "antworten": [
+    {
+     "text": "Meistens freiwillig und oft teuer",
+     "richtig": true,
+     "warum": "Du darfst Nein sagen. Lies genau, wann sie überhaupt zahlt."
+    },
+    {
+     "text": "Ohne sie gibt es nie einen Kredit",
+     "warum": "Meistens ist sie freiwillig. Sie macht den Kredit nur teurer."
+    },
+    {
+     "text": "Sie zahlt meine Raten immer",
+     "warum": "Nur in bestimmten Fällen, zum Beispiel bei Tod. Es gibt viele Ausnahmen."
+    }
    ],
-   "ergebnis": 30,
-   "einheit": "€",
-   "formel": "6000*0.06/12",
-   "tipp": "Erst fürs Jahr, dann durch 12.",
-   "warum": "6 % von 6.000 € sind 360 € im Jahr, also 30 € im ersten Monat. Mit jeder Tilgung wird es weniger.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "3.000 € Schuld zu 8 % im Jahr. Zinsen im ersten Monat?",
-    "antworten": [
-     {
-      "text": "20 €",
-      "richtig": true,
-      "warum": "240 € im Jahr geteilt durch 12."
-     },
-     {
-      "text": "240 €",
-      "warum": "Das ist das ganze Jahr. Im Monat sind es 20 €."
-     },
-     {
-      "text": "24 €",
-      "warum": "Das wäre durch 10 geteilt. Ein Jahr hat 12 Monate: 20 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Extra im Kleingedruckten",
+    "satz": "Eine Restschuldversicherung macht deinen Kredit meistens ___.",
+    "woerter": [
+     "teurer",
+     "kürzer",
+     "steuerfrei"
+    ],
+    "richtig": "teurer",
+    "warum": "Frag nach dem Preis mit und ohne. Dann siehst du den Unterschied."
    }
   },
   {

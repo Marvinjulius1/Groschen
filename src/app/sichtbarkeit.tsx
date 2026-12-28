@@ -10,7 +10,7 @@ import { Seite, zurueck } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { T } from '@/ui/theme';
 
-const WER: Record<Sicht, string> = { alle: 'Alle', follower: 'Follower', niemand: 'Niemand' };
+const WER: Record<Sicht, string> = { alle: 'Alle', follower: 'Nachbarn', niemand: 'Niemand' };
 const WAS = { stadt: ['Deine Stadt', 'Gebäude, Viertel und Deko'], erfolge: ['Deine Abzeichen', 'Alle verdienten und angehefteten'], aktivitaet: ['Neuigkeiten', 'Wenn du etwas gebaut oder ein Abzeichen geholt hast'] } as const;
 export default function Sichtbarkeit() {
   useThema(); const { ich } = useKonto(); return ich ? <Regler ich={ich} /> : <Seite titel="Wer sieht was?"><Text style={T.neben}>Moment …</Text></Seite>; }
@@ -21,8 +21,8 @@ function Regler({ ich }: { ich: MeinKonto }) {
   return (
     <Seite titel="Wer sieht was?" unten={<><Fehler f={a.fehler} /><Knopf text={a.laeuft ? 'Moment …' : 'Speichern'} disabled={a.laeuft} onPress={async () => { if (await a.los(async () => setzeIch(await server.sichtbarkeit(offen, sicht)))) zurueck(); }} /></>}>
       <View style={{ gap: 14 }}>
-        <Wahl titel="Privat, ich bestätige Follower" text="Fremde sehen nur deinen Avatar und deinen Nutzernamen." an={!offen} onPress={privat} />
-        <Wahl titel="Öffentlich" text="Alle mit Konto können dir folgen und sehen, was du unten freigibst." an={offen} onPress={() => setOffen(true)} />
+        <Wahl titel="Privat, ich bestätige Nachbarn" text="Fremde sehen nur deinen Avatar und deinen Nutzernamen." an={!offen} onPress={privat} />
+        <Wahl titel="Öffentlich" text="Alle mit Konto können dich hinzufügen und sehen, was du unten freigibst." an={offen} onPress={() => setOffen(true)} />
         {(Object.keys(WAS) as (keyof typeof WAS)[]).map((k) => (
           <View key={k} style={{ gap: 8, marginTop: 14 }}><Text style={T.fett}>{WAS[k][0]}</Text><Text style={[T.klein, { marginTop: -6 }]}>{WAS[k][1]}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{(offen ? ['alle', 'follower', 'niemand'] as const : ['follower', 'niemand'] as const).map((w) => <Klein key={w} text={WER[w]} label={`${WAS[k][0]}: ${WER[w]}`} an={sicht[k] === w} onPress={() => setSicht({ ...sicht, [k]: w })} />)}</View></View>

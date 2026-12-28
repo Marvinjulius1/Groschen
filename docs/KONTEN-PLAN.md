@@ -2,6 +2,9 @@
 
 Stand: 27. Dezember 2026. **Gebaut und mit einer lokalen Testdatenbank geprüft.** Einrichten: [EINRICHTEN.md](EINRICHTEN.md). Noch offen: Mitteilungen aufs Handy, Apple- und Google-Anmeldung im echten Einsatz, Webseite zum Löschen des Kontos.
 
+
+**Stand 28.12.2026:** In der App heißen Follower jetzt „Nachbarn“. Man sucht sie im Profil über den genauen Nutzernamen, sieht dort Anfragen und besucht ihre Städte. Ein Konto kann man schon vor der ersten Lektion anlegen, Pflicht wird es wie bisher erst danach. An den Zugriffsregeln hat sich nichts geändert.
+
 ## Drei Entscheidungen
 
 1. **Kontopflicht: nach der ersten Lektion. So hast du entschieden.** Die erste Lektion ist frei, danach braucht es ein Konto. Das Risiko bleibt: Apple schreibt, dass Apps ohne wesentliche Konto-Funktionen auch ohne Anmeldung laufen müssen ([Regel 5.1.1](https://developer.apple.com/app-store/review/guidelines/)). Lernen allein braucht kein Konto, das kann zur Ablehnung führen. Der Schalter `kontopflicht` lässt sich ohne App-Update auf `aus` stellen.

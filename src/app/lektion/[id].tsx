@@ -63,12 +63,12 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
   const weiter = () => { setAntwort(null); setBlatt(0); setI(i + 1); rolle.current?.scrollTo({ y: 0, animated: false }); };
   const beantwortet = (a: Antwort) => {
     if (antwort) return;
-    const lage: Lage = !a.richtig ? 'falsch' : s.typ === 'frage' && s.nochmal ? 'nochmalRichtig' : s.typ === 'frage' && s.frage.art === 'rechnung' ? 'gerechnet' : 'richtig';
+    const lage: Lage = !a.richtig ? 'falsch' : s.typ === 'frage' && s.nochmal ? 'nochmalRichtig' : 'richtig';
     const n = gesagt.current[lage] ?? 0;
     gesagt.current[lage] = n + 1;
     setAntwort({ ...a, spruch: spruch(lage, n, start) });
     setPlan(nachAntwort(plan, s, a.richtig));
-    if (s.typ === 'frage' && !s.nochmal) tu({ t: 'antwort', frage: `${s.lektion}/${s.ganz.id}`, richtig: a.richtig, rechnung: s.frage.art === 'rechnung' });
+    if (s.typ === 'frage' && !s.nochmal) tu({ t: 'antwort', frage: `${s.lektion}/${s.ganz.id}`, richtig: a.richtig });
     // Klang und Haptik kommen genau dann, wenn die Figur auf dem Blatt landet.
     const klang = a.richtig ? g.groschen : g.kante;
     if (ruhig) klang(); else setTimeout(klang, LOS + (a.richtig ? 430 : 330));

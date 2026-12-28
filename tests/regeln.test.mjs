@@ -5,7 +5,7 @@ import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/a
 import { ereignisHeute } from '@/lesson/ereignis';
 import { SZENEN } from '@/lesson/nachbarn';
 import { mythosHeute } from '@/lesson/mythos';
-import { ERFOLGE } from '@/state/erfolge';
+import { ERFOLGE, NICHT_MEHR } from '@/state/erfolge';
 import { belohnung, dekoOffen, einwohner, ergaenzt, heute, kiUebrig, lohnMix, START, viertelFertig, weiter } from '@/state/regeln';
 
 const mach = (...a) => a.reduce(weiter, START);
@@ -74,11 +74,10 @@ test('Abzeichen: kommen automatisch, bleiben, werden nicht doppelt gemeldet', ()
 test('alle Abzeichen sind erreichbar', () => {
   let s = START;
   for (const l of LEKTIONEN) for (const m of ['lektion', 'wiederholung', 'profi']) s = weiter(s, fertig(l.id, m));
-  for (const l of LEKTIONEN.slice(0, 5)) s = weiter(s, { t: 'mission', lektion: l.id });
   for (const m of MYTHEN) s = weiter(s, { t: 'mythos', id: m.id, antwort: true });
-  for (let i = 0; i < 25; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'konto/x', richtig, rechnung: true });
+  for (let i = 0; i < 25; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'konto/x', richtig });
   for (const x of SZENEN.slice(0, 10)) s = weiter(s, { t: 'ereignis', id: x.id });
-  assert.deepEqual(ERFOLGE.filter((e) => !(e.id in s.erfolge)).map((e) => e.id), []);
+  assert.deepEqual(ERFOLGE.filter((e) => !(e.id in s.erfolge) && !NICHT_MEHR.includes(e.id)).map((e) => e.id), []);
   assert.equal(einwohner(s), LEKTIONEN.length * 60);
 });
 test('alter Spielstand wird ergänzt, Abzeichen werden still nachgetragen', () => {

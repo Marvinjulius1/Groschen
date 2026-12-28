@@ -138,43 +138,35 @@
  "fragen": [
   {
    "id": "f1",
-   "art": "rechnung",
-   "frage": "Nachzahlung oder Geld zurück? Wie viel fehlt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Echte Kosten",
-     "1.500 €"
-    ],
-    [
-     "Vorausgezahlt",
-     "− 1.320 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du sollst viel mehr nachzahlen als letztes Jahr. Was machst du zuerst?",
+   "antworten": [
+    {
+     "text": "Beide Abrechnungen vergleichen",
+     "richtig": true,
+     "warum": "So siehst du, welche Zeile gestiegen ist. Genau danach fragst du dann."
+    },
+    {
+     "text": "Sofort zahlen und ärgern",
+     "warum": "Erst prüfen. Viele Abrechnungen enthalten Fehler."
+    },
+    {
+     "text": "Wegwerfen",
+     "warum": "Dann kommen Mahnungen. Vergleichen und nachfragen hilft mehr."
+    }
    ],
-   "ergebnis": 180,
-   "einheit": "€",
-   "formel": "1500-1320",
-   "tipp": "Kosten minus Vorauszahlung.",
-   "warum": "1.500 € minus 1.320 € sind 180 €. So viel zahlst du nach.",
    "nochmal": {
     "id": "f1b",
-    "art": "auswahl",
-    "frage": "Du hast 1.200 € vorausgezahlt, die Kosten waren 1.080 €. Was passiert?",
-    "antworten": [
-     {
-      "text": "Ich bekomme 120 € zurück",
-      "richtig": true,
-      "warum": "Du hast mehr gezahlt als verbraucht."
-     },
-     {
-      "text": "Ich zahle 120 € nach",
-      "warum": "Andersrum. Du hast zu viel gezahlt und bekommst 120 € zurück."
-     },
-     {
-      "text": "Nichts",
-      "warum": "Doch, 120 € gehen an dich zurück."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zwei Gründe",
+    "satz": "Nachzahlen musst du, wenn du mehr verbrauchst oder die ___ steigen.",
+    "woerter": [
+     "Preise",
+     "Stockwerke",
+     "Temperaturen im Sommer"
+    ],
+    "richtig": "Preise",
+    "warum": "Ein Blick auf die Abrechnung vom Vorjahr zeigt, was es war."
    }
   },
   {
@@ -352,43 +344,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Du musstest 180 € nachzahlen. Wie viel mehr Abschlag pro Monat wäre passend gewesen?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Nachzahlung",
-     "180 €"
-    ],
-    [
-     "Monate",
-     "12"
-    ]
+   "art": "auswahl",
+   "frage": "Nach einer hohen Nachzahlung steigt oft dein Abschlag. Was ist gut daran?",
+   "antworten": [
+    {
+     "text": "Nächstes Mal fehlt weniger auf einmal",
+     "richtig": true,
+     "warum": "Du zahlst nicht mehr als nötig, nur gleichmäßiger verteilt."
+    },
+    {
+     "text": "Nichts, das ist eine Strafe",
+     "warum": "Es ist nur eine bessere Schätzung. Zahlst du zu viel, bekommst du es zurück."
+    },
+    {
+     "text": "Ich spare Heizkosten",
+     "warum": "Der Verbrauch bleibt gleich. Es verteilt sich nur besser."
+    }
    ],
-   "ergebnis": 15,
-   "einheit": "€",
-   "formel": "180/12",
-   "tipp": "Teile durch 12.",
-   "warum": "180 € geteilt durch 12 sind 15 € im Monat. Oft wird der Abschlag genau so angepasst.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "240 € Nachzahlung. Welcher monatliche Aufschlag passt?",
-    "antworten": [
-     {
-      "text": "20 €",
-      "richtig": true,
-      "warum": "240 € geteilt durch 12 sind 20 €."
-     },
-     {
-      "text": "24 €",
-      "warum": "Das wäre durch 10 geteilt. Ein Jahr hat 12 Monate: 20 €."
-     },
-     {
-      "text": "240 €",
-      "warum": "Das wäre jeden Monat der ganze Betrag. Richtig sind 20 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Neu geschätzt",
+    "satz": "Nach der Abrechnung darf der monatliche Abschlag ___ werden.",
+    "woerter": [
+     "angepasst",
+     "verlost",
+     "vererbt"
+    ],
+    "richtig": "angepasst",
+    "warum": "Nach oben oder unten, je nachdem, wie gut die Schätzung war."
    }
   },
   {
@@ -501,43 +485,42 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Dein Anteil an den Müllkosten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kosten im Haus",
-     "1.200 €"
-    ],
-    [
-     "Dein Anteil",
-     "40 von 400 m²"
-    ]
+   "art": "auswahl",
+   "frage": "Welche Kosten hängen zum großen Teil von deinem eigenen Verbrauch ab?",
+   "antworten": [
+    {
+     "text": "Heizung und Warmwasser",
+     "richtig": true,
+     "warum": "Das ist so vorgeschrieben. Wer sparsam heizt, soll das auch merken."
+    },
+    {
+     "text": "Der Hausmeister",
+     "warum": "Der wird meistens nach Wohnfläche verteilt."
+    },
+    {
+     "text": "Die Grundsteuer",
+     "warum": "Die hängt am Haus, nicht an deinem Verbrauch."
+    }
    ],
-   "ergebnis": 120,
-   "einheit": "€",
-   "formel": "1200*40/400",
-   "tipp": "40 von 400 sind ein Zehntel.",
-   "warum": "Ein Zehntel von 1.200 € sind 120 €. So kannst du jeden Posten nachrechnen.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Hauskosten 2.000 €, du hast 50 von 500 m². Dein Anteil?",
-    "antworten": [
-     {
-      "text": "200 €",
-      "richtig": true,
-      "warum": "50 von 500 sind ein Zehntel."
-     },
-     {
-      "text": "400 €",
-      "warum": "Das wäre ein Fünftel. Ein Zehntel sind 200 €."
-     },
-     {
-      "text": "50 €",
-      "warum": "Das ist die Fläche. Dein Anteil sind 200 €."
-     }
-    ]
+    "art": "zuordnen",
+    "frage": "Wonach wird das oft verteilt?",
+    "paare": [
+     [
+      "Heizung",
+      "Zum großen Teil nach Verbrauch"
+     ],
+     [
+      "Hausmeister",
+      "Nach Wohnfläche"
+     ],
+     [
+      "Reparaturen",
+      "Gar nicht, zahlt die Vermietung"
+     ]
+    ],
+    "warum": "Steht im Vertrag nichts anderes, zählt bei vielen Kosten die Wohnfläche."
    }
   },
   {

@@ -25,9 +25,8 @@ Dafür brauchst du keinen Code, nur JSON-Dateien.
 | `zuordnen` | `paare`, `warum` |
 | `sortieren` | `reihenfolge` in richtiger Folge, `warum` |
 | `luecke` | `satz` mit `___`, `woerter`, `richtig`, `warum` |
-| `rechnung` | `zeilen`, `ergebnis`, `einheit`, `tipp`, `warum`, optional `formel` |
 
-`formel` ist nur für die Prüfung da: `npm run inhalte` rechnet damit nach, zum Beispiel `"3*43-120"`.
+Groschen vermittelt Wissen, keine Rechentechnik. Frag nach Bedeutung, Folgen und dem nächsten Schritt im Alltag. Zahlen sind erlaubt, wenn man sie kennen sollte, zum Beispiel Fristen. Ausrechnen muss niemand etwas.
 
 ## Bilder auf Karten
 

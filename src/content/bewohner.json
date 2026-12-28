@@ -166,25 +166,25 @@
    "kapitel": [
     {
      "haus": "markthalle",
-     "titel": "Wo ist mein Geld hin?",
-     "text": "Ich bekomme 1.500 €. Miete, Handy und Versicherung kosten 1.050 €. 200 € will ich fürs Café sparen. Was bleibt mir?",
-     "frage": "Wie viel ist frei?",
+     "titel": "Was zuerst?",
+     "text": "Ich will endlich Geld fürs Café zurücklegen und schreibe einen Plan für den Monat. Miete, Sparen, Klamotten, Konzert. Womit fange ich an?",
+     "frage": "Was trägt Aylin zuerst ein?",
      "antworten": [
       {
-       "text": "250 €",
+       "text": "Miete und andere feste Kosten",
        "richtig": true,
-       "warum": "1.500 € minus 1.050 € minus 200 € ergibt 250 €. Das ist ihr Geld für den Monat."
+       "warum": "Die kommen jeden Monat, egal was ist. Danach das Sparen, dann der Rest."
       },
       {
-       "text": "450 €",
-       "warum": "Da fehlt noch das Sparen. Die 200 € gehen auch noch weg."
+       "text": "Klamotten und Konzert",
+       "warum": "Dann reicht es am Ende vielleicht nicht für die Miete."
       },
       {
-       "text": "300 €",
-       "warum": "Knapp daneben. Rechne 1.500 minus 1.050 minus 200."
+       "text": "Nichts, so ein Plan bringt nichts",
+       "warum": "Doch. Ohne Plan verschwindet Geld, ohne dass man es merkt."
       }
      ],
-     "ende": "250 € frei und trotzdem jeden Monat Geld fürs Café. Der Plan hängt jetzt am Kühlschrank."
+     "ende": "Erst fest, dann sparen, dann Spaß. Der Plan hängt jetzt am Kühlschrank."
     },
     {
      "haus": "kreditbuero",
@@ -243,22 +243,22 @@
    "kapitel": [
     {
      "haus": "sparturm",
-     "titel": "2.400 Euro in einem Jahr",
-     "text": "In zwölf Monaten will ich den Führerschein machen. Ich rechne mit 2.400 €. Wie viel muss ich im Monat zurücklegen?",
-     "frage": "Was rechnest du aus?",
+     "titel": "Führerschein in einem Jahr",
+     "text": "In einem Jahr will ich den Führerschein machen. Ich spare immer, was am Monatsende übrig ist. Meistens ist das leider nichts.",
+     "frage": "Was rätst du Jonas?",
      "antworten": [
       {
-       "text": "200 €",
+       "text": "Gleich nach dem Gehalt automatisch sparen",
        "richtig": true,
-       "warum": "2.400 € geteilt durch 12 Monate ergibt 200 € im Monat."
+       "warum": "Was sofort weg ist, gibt er nicht aus. Ein Dauerauftrag denkt für ihn mit."
       },
       {
-       "text": "240 €",
-       "warum": "Das wären zehn Monate. Er hat aber zwölf."
+       "text": "Im letzten Monat alles auf einmal sparen",
+       "warum": "So viel hat er dann kaum übrig. Viele kleine Schritte sind leichter."
       },
       {
-       "text": "100 €",
-       "warum": "Dann hätte er nach einem Jahr erst die Hälfte."
+       "text": "Weiter warten, was übrig bleibt",
+       "warum": "Das klappt ja gerade nicht. Erst sparen, dann ausgeben."
       }
      ],
      "ende": "Dauerauftrag steht. Immer am Tag nach dem Gehalt, dann vermiss ich es nicht."
@@ -442,21 +442,21 @@
     {
      "haus": "kontorhaus",
      "titel": "Sind wir reich?",
-     "text": "Unsere Firma hat dieses Jahr 90.000 € eingenommen! Die Ausgaben waren 80.000 €. Mein Kollege will schon feiern: 90.000 € Gewinn!",
-     "frage": "Wie hoch ist der Gewinn?",
+     "text": "Unsere Firma hat dieses Jahr 90.000 € eingenommen! Mein Kollege will schon feiern und ruft: „90.000 € Gewinn!“ Irgendwas stimmt da nicht.",
+     "frage": "Was sagst du dem Kollegen?",
      "antworten": [
       {
-       "text": "10.000 €",
+       "text": "Das ist erst der Umsatz",
        "richtig": true,
-       "warum": "Einnahmen minus Ausgaben. Davon gehen später noch Steuern ab."
+       "warum": "Gewinn ist, was nach allen Ausgaben übrig bleibt. Und davon gehen noch Steuern ab."
       },
       {
-       "text": "90.000 €",
-       "warum": "Das ist der Umsatz. Gewinn ist erst, was nach den Ausgaben bleibt."
+       "text": "Stimmt, eingenommen ist verdient",
+       "warum": "Miete, Ware und Löhne müssen noch bezahlt werden. Erst der Rest ist Gewinn."
       },
       {
-       "text": "170.000 €",
-       "warum": "Einnahmen und Ausgaben zählt man nicht zusammen, man zieht ab."
+       "text": "Gewinn gibt es nur an der Börse",
+       "warum": "Jede Firma kann Gewinn machen: Einnahmen minus Ausgaben."
       }
      ],
      "ende": "Wir feiern trotzdem. Aber mit Pizza statt Yacht."
@@ -750,21 +750,21 @@
     {
      "haus": "wetterwarte",
      "titel": "Halb weg, halb zurück",
-     "text": "Meine Aktie ist von 100 € auf 50 € gefallen. Das sind 50 % Minus. Wenn sie jetzt 50 % steigt, bin ich wieder bei 100 €, oder?",
-     "frage": "Wo landet Nele?",
+     "text": "Meine Aktie ist um 50 % gefallen. Aber wenn sie jetzt um 50 % steigt, ist alles wieder gut, oder?",
+     "frage": "Was sagst du Nele?",
      "antworten": [
       {
-       "text": "Bei 75 €",
+       "text": "Nein, sie müsste sich verdoppeln",
        "richtig": true,
-       "warum": "50 % von 50 € sind nur 25 €. Für 100 € müsste sich der Kurs verdoppeln."
+       "warum": "Das Plus kommt nur noch auf den kleineren Rest. Darum wiegt ein Minus so schwer."
       },
       {
-       "text": "Bei 100 €",
-       "warum": "Die 50 % rechnen sich jetzt von 50 €, nicht mehr von 100 €."
+       "text": "Ja, das gleicht sich aus",
+       "warum": "Klingt logisch, stimmt aber nicht. Das Plus wirkt nur auf das, was noch da ist."
       },
       {
-       "text": "Bei 150 €",
-       "warum": "Dafür müsste sich der Kurs verdreifachen."
+       "text": "Ja, Aktien kommen immer zurück",
+       "warum": "Eine einzelne Aktie kann auch unten bleiben. Garantiert ist nichts."
       }
      ],
      "ende": "Runter geht schneller als rauf. Das schreib ich mir auf."
@@ -783,24 +783,24 @@
     {
      "haus": "zentrale",
      "titel": "Mein erster Kunde",
-     "text": "Ein Kunde legt 500 € zu 2 % im Jahr an. Er fragt, wie viel Zinsen er nach einem Jahr bekommt. Ich bin so aufgeregt!",
-     "frage": "Was antwortet Thu?",
+     "text": "Ein Kunde will 500 € anlegen. Vielleicht braucht er das Geld aber schon bald. Er fragt: Tagesgeld oder Festgeld? Ich bin so aufgeregt!",
+     "frage": "Was erklärt Thu?",
      "antworten": [
       {
-       "text": "10 €",
+       "text": "Beim Tagesgeld kommt er jederzeit dran",
        "richtig": true,
-       "warum": "2 % von 500 € sind 10 €."
+       "warum": "Festgeld ist bis zum Ende gebunden. Dafür steht dort der Zins fest."
       },
       {
-       "text": "20 €",
-       "warum": "Das wären 4 %. Rechne 500 geteilt durch 100, mal 2."
+       "text": "Festgeld kann er jeden Tag abheben",
+       "warum": "Genau das geht nicht. Festgeld liegt bis zum Ende der Laufzeit fest."
       },
       {
-       "text": "2 €",
-       "warum": "2 % heißt 2 € pro 100 €. Hier sind es fünfmal 100 €."
+       "text": "Beides ist genau dasselbe",
+       "warum": "Der Unterschied ist wichtig: Tagesgeld ist frei, Festgeld gebunden."
       }
      ],
-     "ende": "Richtig gerechnet! Er kommt wieder, hat er gesagt."
+     "ende": "Er hat es sofort verstanden. Und er kommt wieder, hat er gesagt!"
     },
     {
      "haus": "anleihehaus",

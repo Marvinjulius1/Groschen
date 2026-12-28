@@ -179,43 +179,35 @@
   },
   {
    "id": "f3",
-   "art": "rechnung",
-   "frage": "Wie groß ist die Lücke?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Bedarf im Alter",
-     "1.900 €"
-    ],
-    [
-     "Gesetzliche Rente",
-     "− 1.350 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was ist die Rentenlücke?",
+   "antworten": [
+    {
+     "text": "Was im Alter zum Leben fehlt",
+     "richtig": true,
+     "warum": "Die gesetzliche Rente ist meistens kleiner als dein letztes Netto. Den Unterschied musst du anders decken."
+    },
+    {
+     "text": "Jahre ohne Arbeit",
+     "warum": "Solche Zeiten können sie vergrößern. Gemeint ist aber das Geld, das im Alter fehlt."
+    },
+    {
+     "text": "Ein Fehler der Rentenkasse",
+     "warum": "Ein Fehler ist es nicht. Die Rente war nie als voller Ersatz fürs Gehalt gedacht."
+    }
    ],
-   "ergebnis": 550,
-   "einheit": "€",
-   "formel": "1900-1350",
-   "tipp": "Bedarf minus Rente.",
-   "warum": "550 € im Monat fehlen in diesem Beispiel. Das ist die Rentenlücke.",
    "nochmal": {
     "id": "f3b",
-    "art": "auswahl",
-    "frage": "Du brauchst 2.000 €, die Rente bringt 1.500 €. Wie groß ist die Lücke?",
-    "antworten": [
-     {
-      "text": "500 €",
-      "richtig": true,
-      "warum": "So viel müsste aus anderen Quellen kommen."
-     },
-     {
-      "text": "3.500 €",
-      "warum": "Hier wurde addiert. Es sind 500 €."
-     },
-     {
-      "text": "0 €",
-      "warum": "Es fehlen noch 500 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Was fehlt",
+    "satz": "Das Geld zwischen deiner Rente und dem, was du brauchst, heißt ___.",
+    "woerter": [
+     "Rentenlücke",
+     "Freibetrag",
+     "Warmmiete"
+    ],
+    "richtig": "Rentenlücke",
+    "warum": "Wer sie früh kennt, kann in kleinen Schritten vorsorgen."
    }
   },
   {
@@ -353,43 +345,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Was zahlst du für die Rente?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Brutto",
-     "2.800 €"
-    ],
-    [
-     "Rentenversicherung",
-     "9,3 %"
-    ]
+   "art": "auswahl",
+   "frage": "Wo siehst du, wie viel Rente du bisher gesammelt hast?",
+   "antworten": [
+    {
+     "text": "In der Renteninformation",
+     "richtig": true,
+     "warum": "Die kommt jedes Jahr per Post, sobald du 27 bist und fünf Jahre eingezahlt hast."
+    },
+    {
+     "text": "Auf dem Kontoauszug",
+     "warum": "Dort steht nur dein eigenes Geld. Ansprüche nennt die Rentenversicherung."
+    },
+    {
+     "text": "Bei der Schufa",
+     "warum": "Die weiß davon nichts. Zuständig ist die Rentenversicherung."
+    }
    ],
-   "ergebnis": 260.4,
-   "einheit": "€",
-   "formel": "2800*0.093",
-   "tipp": "1 % sind 28 €.",
-   "warum": "9,3 mal 28 € sind 260,40 €. Dein Betrieb zahlt noch mal genauso viel.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "Brutto 2.000 €, Rentenbeitrag 9,3 %. Dein Anteil?",
-    "antworten": [
-     {
-      "text": "186 €",
-      "richtig": true,
-      "warum": "9,3 mal 20 €."
-     },
-     {
-      "text": "93 €",
-      "warum": "Das wäre bei 1.000 €. Es sind 186 €."
-     },
-     {
-      "text": "372 €",
-      "warum": "Das ist mit dem Anteil vom Betrieb. Deiner sind 186 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Post für dich",
+    "satz": "Die jährliche Renteninformation schickt dir die ___.",
+    "woerter": [
+     "Rentenversicherung",
+     "Schufa",
+     "Krankenkasse"
+    ],
+    "richtig": "Rentenversicherung",
+    "warum": "Heb sie auf und prüf, ob alle Jobs und die Ausbildung drinstehen."
    }
   },
   {
@@ -469,43 +453,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Eigener Anteil an der Vorsorge: Wie viel Prozent vom Netto?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Netto",
-     "1.750 €"
-    ],
-    [
-     "Sparen fürs Alter",
-     "70 €"
-    ]
+   "art": "auswahl",
+   "frage": "Wie viel legst du am Anfang fürs Alter zurück?",
+   "antworten": [
+    {
+     "text": "So viel, wie ich durchhalte",
+     "richtig": true,
+     "warum": "Klein und regelmäßig schlägt groß und einmalig. Erhöhen kannst du später."
+    },
+    {
+     "text": "Alles, was übrig ist",
+     "warum": "Dann fehlt dir das Geld im Notfall. Der Notgroschen kommt zuerst."
+    },
+    {
+     "text": "Nichts, das hat Zeit bis 50",
+     "warum": "Dann fehlen dir viele Jahre, in denen Geld wachsen kann."
+    }
    ],
-   "ergebnis": 4,
-   "einheit": "%",
-   "formel": "70/1750*100",
-   "tipp": "Sparbetrag geteilt durch Netto, mal 100.",
-   "warum": "70 geteilt durch 1.750 sind 0,04, also 4 %. Es gibt keine Zahl, die für alle passt.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "60 € von 2.000 € netto. Wie viel Prozent?",
-    "antworten": [
-     {
-      "text": "3 %",
-      "richtig": true,
-      "warum": "60 geteilt durch 2.000."
-     },
-     {
-      "text": "30 %",
-      "warum": "Das wären 600 €. Es sind 3 %."
-     },
-     {
-      "text": "6 %",
-      "warum": "Das wären 120 €. Es sind 3 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Der beste Moment",
+    "satz": "Mehr vorsorgen fällt leicht, wenn gerade dein ___ steigt.",
+    "woerter": [
+     "Gehalt",
+     "Dispo",
+     "Puls"
+    ],
+    "richtig": "Gehalt",
+    "warum": "An das Plus hast du dich noch nicht gewöhnt."
    }
   },
   {

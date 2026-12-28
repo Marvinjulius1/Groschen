@@ -263,47 +263,35 @@
   },
   {
    "id": "f5",
-   "art": "rechnung",
-   "frage": "Was bleibt auf dem Konto?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kontostand",
-     "85,00 €"
-    ],
-    [
-     "Handy",
-     "− 15,00 €"
-    ],
-    [
-     "Kino",
-     "− 12,50 €"
-    ]
+   "art": "auswahl",
+   "frage": "In der App steht „verfügbar“ mehr Geld, als du hast. Warum?",
+   "antworten": [
+    {
+     "text": "Der Dispo ist mitgezählt",
+     "richtig": true,
+     "warum": "Viele Banken rechnen ihn dazu. Dir gehört aber nur, was beim Kontostand steht."
+    },
+    {
+     "text": "Die Bank schenkt mir etwas",
+     "warum": "Leider nein. Oft ist der Dispo mitgezählt, und der ist geliehen."
+    },
+    {
+     "text": "Die App ist kaputt",
+     "warum": "Meistens nicht. „Verfügbar“ enthält oft den Dispo."
+    }
    ],
-   "ergebnis": 57.5,
-   "einheit": "€",
-   "formel": "85-15-12.5",
-   "tipp": "Zieh erst 15 € ab, dann 12,50 €.",
-   "warum": "85 € minus 15 € sind 70 €. Minus 12,50 € bleiben 57,50 €.",
    "nochmal": {
     "id": "f5b",
-    "art": "auswahl",
-    "frage": "60 € auf dem Konto, 24,50 € gehen ab. Was bleibt?",
-    "antworten": [
-     {
-      "text": "35,50 €",
-      "richtig": true,
-      "warum": "60 € minus 24,50 € sind 35,50 €."
-     },
-     {
-      "text": "84,50 €",
-      "warum": "Hier wurde addiert. 60 € minus 24,50 € sind 35,50 €."
-     },
-     {
-      "text": "36,50 €",
-      "warum": "Knapp. 60 € minus 24,50 € sind 35,50 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zwei Zahlen",
+    "satz": "Was dir wirklich gehört, zeigt der ___.",
+    "woerter": [
+     "Kontostand",
+     "Dispo",
+     "Werbebanner"
+    ],
+    "richtig": "Kontostand",
+    "warum": "Beim verfügbaren Betrag ist der Dispo oft schon mit drin."
    }
   },
   {
@@ -449,47 +437,35 @@
   },
   {
    "id": "w4",
-   "art": "rechnung",
-   "frage": "Reicht es? Was bleibt übrig?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Kontostand",
-     "120,00 €"
-    ],
-    [
-     "Lastschrift Handy",
-     "− 20,00 €"
-    ],
-    [
-     "Lastschrift Gym",
-     "− 25,00 €"
-    ]
+   "art": "auswahl",
+   "frage": "Morgen wird die Handyrechnung abgebucht. Was prüfst du heute?",
+   "antworten": [
+    {
+     "text": "Ob genug Geld auf dem Konto ist",
+     "richtig": true,
+     "warum": "Dann platzt die Lastschrift nicht, und du sparst dir Ärger und Gebühren."
+    },
+    {
+     "text": "Ob das Handy geladen ist",
+     "warum": "Schadet nie. Für die Abbuchung zählt aber dein Kontostand."
+    },
+    {
+     "text": "Ob die Bank offen hat",
+     "warum": "Abgebucht wird auch ohne Schalter. Wichtig ist, dass genug Geld da ist."
+    }
    ],
-   "ergebnis": 75,
-   "einheit": "€",
-   "formel": "120-20-25",
-   "tipp": "Erst beide Abbuchungen zusammenzählen.",
-   "warum": "20 € plus 25 € sind 45 €. 120 € minus 45 € sind 75 €.",
    "nochmal": {
     "id": "w4b",
-    "art": "auswahl",
-    "frage": "100 € Kontostand, Abbuchungen von 30 € und 25 €. Rest?",
-    "antworten": [
-     {
-      "text": "45 €",
-      "richtig": true,
-      "warum": "30 € plus 25 € sind 55 €. 100 € minus 55 € sind 45 €."
-     },
-     {
-      "text": "55 €",
-      "warum": "Das ist die Summe der Abbuchungen. Übrig bleiben 45 €."
-     },
-     {
-      "text": "70 €",
-      "warum": "Da fehlt die zweite Abbuchung. Es bleiben 45 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Gutes Timing",
+    "satz": "Feste Abbuchungen legst du am besten kurz ___ den Geldeingang.",
+    "woerter": [
+     "nach",
+     "vor",
+     "neben"
+    ],
+    "richtig": "nach",
+    "warum": "Dann ist genug da, und du siehst gleich, was übrig bleibt."
    }
   }
  ],

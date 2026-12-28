@@ -168,43 +168,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Was kostet der Einkauf in einem Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Einkauf heute",
-     "50 €"
-    ],
-    [
-     "Inflation",
-     "4 %"
-    ]
+   "art": "auswahl",
+   "frage": "Die Chipstüte kostet gleich viel, es ist aber weniger drin. Was ist das?",
+   "antworten": [
+    {
+     "text": "Eine versteckte Preiserhöhung",
+     "richtig": true,
+     "warum": "Pro Gramm zahlst du jetzt mehr. Schau am Regal auf den Grundpreis, da fällt es auf."
+    },
+    {
+     "text": "Ein Druckfehler",
+     "warum": "Das ist meistens Absicht. Pro Gramm wird es teurer."
+    },
+    {
+     "text": "Ein Rabatt",
+     "warum": "Umgekehrt: Du bekommst weniger für dasselbe Geld."
+    }
    ],
-   "ergebnis": 52,
-   "einheit": "€",
-   "formel": "50*1.04",
-   "tipp": "4 % von 50 € dazurechnen.",
-   "warum": "4 % von 50 € sind 2 €. Also 52 €.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "Eine Kinokarte kostet 12 €. Die Preise steigen um 5 %. Neuer Preis?",
-    "antworten": [
-     {
-      "text": "12,60 €",
-      "richtig": true,
-      "warum": "5 % von 12 € sind 60 Cent."
-     },
-     {
-      "text": "17 €",
-      "warum": "Hier wurden 5 € addiert. 5 % sind nur 60 Cent."
-     },
-     {
-      "text": "12,05 €",
-      "warum": "Das sind 5 Cent. 5 % sind 60 Cent."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Weniger drin",
+    "satz": "Kleinere Packung zum gleichen Preis nennt man ___.",
+    "woerter": [
+     "Shrinkflation",
+     "Zinspause",
+     "Kurzarbeit"
+    ],
+    "richtig": "Shrinkflation",
+    "warum": "Vom englischen Wort für schrumpfen. Der Grundpreis am Regal verrät sie."
    }
   },
   {
@@ -241,43 +233,35 @@
   },
   {
    "id": "f4",
-   "art": "rechnung",
-   "frage": "Echter Gewinn: Wie hoch ist der Realzins?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Zinsen",
-     "3 %"
-    ],
-    [
-     "Inflation",
-     "2 %"
-    ]
+   "art": "auswahl",
+   "frage": "3 % Zinsen klingen gut. Was musst du noch wissen?",
+   "antworten": [
+    {
+     "text": "Wie hoch die Inflation ist",
+     "richtig": true,
+     "warum": "Steigen die Preise genauso schnell, hast du am Ende nichts gewonnen."
+    },
+    {
+     "text": "Wie alt die Bank ist",
+     "warum": "Das ändert nichts. Wichtig ist, wie schnell die Preise steigen."
+    },
+    {
+     "text": "Nichts, 3 % sind immer gut",
+     "warum": "Bei höherer Inflation kannst du dir trotzdem weniger leisten."
+    }
    ],
-   "ergebnis": 1,
-   "einheit": "%",
-   "formel": "3-2",
-   "tipp": "Zinsen minus Inflation.",
-   "warum": "3 % minus 2 % sind 1 %. So viel mehr kannst du dir wirklich kaufen.",
    "nochmal": {
     "id": "f4b",
-    "art": "auswahl",
-    "frage": "Zinsen 1,5 %, Inflation 2,5 %. Was heißt das?",
-    "antworten": [
-     {
-      "text": "Real minus 1 %",
-      "richtig": true,
-      "warum": "Du hast mehr Euro, kannst aber etwas weniger kaufen."
-     },
-     {
-      "text": "Real plus 4 %",
-      "warum": "Inflation wird abgezogen, nicht addiert: minus 1 %."
-     },
-     {
-      "text": "Real plus 1 %",
-      "warum": "Vorzeichen vertauscht. 1,5 minus 2,5 sind minus 1."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zins ohne Inflation",
+    "satz": "Was nach der Inflation von deinen Zinsen übrig bleibt, heißt ___.",
+    "woerter": [
+     "Realzins",
+     "Festzins",
+     "Kredit"
+    ],
+    "richtig": "Realzins",
+    "warum": "Nur er zeigt, ob du dir später mehr leisten kannst."
    }
   },
   {
@@ -357,43 +341,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "100 € im Schrank, 3 % Inflation. Was sind sie nach einem Jahr ungefähr noch wert?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Bargeld",
-     "100 €"
-    ],
-    [
-     "Verlust",
-     "− 3 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was ist eine Lohn-Preis-Spirale?",
+   "antworten": [
+    {
+     "text": "Löhne und Preise treiben sich gegenseitig hoch",
+     "richtig": true,
+     "warum": "Alles wird teurer, Leute wollen mehr Lohn. Firmen haben höhere Kosten und erhöhen wieder die Preise."
+    },
+    {
+     "text": "Ein Tarif für Azubis",
+     "warum": "Nein, sie beschreibt, wie sich Löhne und Preise gegenseitig hochtreiben."
+    },
+    {
+     "text": "Ein Rabatt nach Gehalt",
+     "warum": "Nein. Gemeint ist, dass Löhne und Preise abwechselnd steigen."
+    }
    ],
-   "ergebnis": 97,
-   "einheit": "€",
-   "formel": "100-3",
-   "tipp": "Zieh 3 % ab.",
-   "warum": "Rund 97 €, gemessen an dem, was du dafür bekommst. Der Schein sieht aus wie vorher.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "200 € bar, 5 % Inflation. Kaufkraft nach einem Jahr ungefähr?",
-    "antworten": [
-     {
-      "text": "190 €",
-      "richtig": true,
-      "warum": "5 % von 200 € sind 10 €."
-     },
-     {
-      "text": "210 €",
-      "warum": "Bargeld wächst nicht. Die Kaufkraft sinkt auf etwa 190 €."
-     },
-     {
-      "text": "195 €",
-      "warum": "5 ist hier Prozent, nicht Euro. Es sind etwa 190 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Es dreht sich",
+    "satz": "Steigen Löhne und Preise immer abwechselnd, spricht man von einer ___.",
+    "woerter": [
+     "Spirale",
+     "Bilanz",
+     "Kaution"
+    ],
+    "richtig": "Spirale",
+    "warum": "Die EZB versucht, so etwas früh zu bremsen."
    }
   },
   {
@@ -506,47 +482,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Zinseszins rückwärts: 1.000 € bei 2 % Inflation. Was kostet derselbe Einkauf nach 2 Jahren?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Einkauf heute",
-     "1.000 €"
-    ],
-    [
-     "Inflation",
-     "2 %"
-    ],
-    [
-     "Zeit",
-     "2 Jahre"
-    ]
+   "art": "auswahl",
+   "frage": "Ist die Inflation für alle gleich hoch?",
+   "antworten": [
+    {
+     "text": "Nein, es kommt auf meine Einkäufe an",
+     "richtig": true,
+     "warum": "Die Statistik zeigt einen Durchschnitt. Wer viel Auto fährt, spürt teures Benzin stärker."
+    },
+    {
+     "text": "Ja, das ist ein Gesetz",
+     "warum": "Die Zahl ist nur ein Durchschnitt. Jeder Einkauf sieht anders aus."
+    },
+    {
+     "text": "Nein, es kommt auf meine Bank an",
+     "warum": "Mit der Bank hat das nichts zu tun, sondern mit dem, was du kaufst."
+    }
    ],
-   "ergebnis": 1040.4,
-   "einheit": "€",
-   "formel": "1000*1.02*1.02",
-   "tipp": "Zweimal 2 % aufschlagen.",
-   "warum": "Nach einem Jahr 1.020 €, nach zwei Jahren 1.040,40 €. Auch Inflation hat Zinseszins.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Die Preise steigen jedes Jahr um 3 %. Nach wie vielen Jahren verdoppeln sie sich etwa?",
-    "antworten": [
-     {
-      "text": "24 Jahre",
-      "richtig": true,
-      "warum": "72 geteilt durch 3. Die 72er-Regel gilt auch hier."
-     },
-     {
-      "text": "97 Jahre",
-      "warum": "So lange dauert es nicht. 72 geteilt durch 3 sind 24."
-     },
-     {
-      "text": "6 Jahre",
-      "warum": "Dafür bräuchte es 12 %. Bei 3 % sind es etwa 24 Jahre."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Deine eigene Inflation",
+    "satz": "Wer viel heizt und Auto fährt, spürt steigende ___ besonders.",
+    "woerter": [
+     "Energiepreise",
+     "Aktienkurse",
+     "Sparzinsen"
+    ],
+    "richtig": "Energiepreise",
+    "warum": "Darum passt die Zahl aus den Nachrichten selten genau zu dir."
    }
   },
   {

@@ -31,6 +31,8 @@ export default function Konto() {
   const [avatar, setAvatar] = useState<AvatarBau>({ farbe: 'gelb', gesicht: 'froh', hut: 'ohne', grund: 'blau' });
   const [oeffentlich, setOeffentlich] = useState(false), [aktivitaet, setAktivitaet] = useState(false), [alt, setAlt] = useState(false), [regeln, setRegeln] = useState(false);
 
+  // Ein Konto geht auch schon vor der ersten Lektion. Dann gibt es noch keine Stadt zu sichern.
+  const leer = !Object.values(stand.stufen).some((x) => x > 0);
   const zurStadt = () => { if (!stand.begruesst) tu({ t: 'begruesst' }); router.dismissTo('/stadt'); };
   const gehe = (s: Schritt) => { setFehler(undefined); setSchritt(s); };
   const angemeldet = async (trotzdem = false) => { if (await verbinde(trotzdem)) zurStadt(); else gehe('name'); };
@@ -65,14 +67,14 @@ export default function Konto() {
         {schritt === 'code' && <Knopf text={laeuft ? 'Moment …' : 'Weiter'} disabled={laeuft || code.length !== 6} onPress={() => pruefeCode(code)} />}
         {schritt === 'name' && <Knopf text={laeuft ? 'Moment …' : 'Weiter'} disabled={laeuft || name.length < 3} onPress={pruefeName} />}
         {schritt === 'avatar' && <Knopf text="Weiter" onPress={() => gehe('sichtbar')} />}
-        {schritt === 'sichtbar' && <Knopf text={laeuft ? 'Moment …' : 'Stadt sichern'} disabled={laeuft || !alt || !regeln} onPress={anlegen} />}
+        {schritt === 'sichtbar' && <Knopf text={laeuft ? 'Moment …' : leer ? 'Konto anlegen' : 'Stadt sichern'} disabled={laeuft || !alt || !regeln} onPress={anlegen} />}
         {schritt === 'freunde' && <><Knopf text="Link teilen" onPress={() => { Share.share({ message: `Besuch meine Stadt in Groschen: ${einladungslink(name)}` }).catch(() => {}); }} />
           {einladung && einladung !== name ? <Knopf art="leise" text={`@${einladung} besuchen`} onPress={() => { const e = einladung; merkeEinladung(null); zurStadt(); besuche(e); }} /> : <Knopf art="leise" text="Zur Stadt" onPress={zurStadt} />}</>}
       </View>}>
 
       {schritt === 'email' && <>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}><BewegteFigur auftritt="da" groesse={84} mimik="froh" /><Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>{stand.hatteKonto || schonda ? 'Willkommen zurück.' : 'Sichere deine Stadt und finde deine Freunde.'}</Text></View>
-        <Text style={T.neben}>{schonda ? 'Melde dich mit derselben Adresse an wie beim letzten Mal.' : 'Ohne Passwort. Du bekommst einen Code per E-Mail. Was du schon gebaut hast, nimmst du mit.'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}><BewegteFigur auftritt="da" groesse={84} mimik="froh" /><Text accessibilityRole="header" style={[T.titel, { flex: 1 }]}>{stand.hatteKonto || schonda ? 'Willkommen zurück.' : leer ? 'Leg dein Konto an.' : 'Sichere deine Stadt und finde deine Freunde.'}</Text></View>
+        <Text style={T.neben}>{schonda ? 'Melde dich mit derselben Adresse an wie beim letzten Mal.' : 'Ohne Passwort. Du bekommst einen Code per E-Mail. ' + (leer ? 'Deine erste Lektion geht auch ohne Konto.' : 'Was du schon gebaut hast, nimmst du mit.')}</Text>
         <Feld titel="E-Mail" value={email} onChangeText={setEmail} placeholder="du@beispiel.de" autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" autoCorrect={false} maxLength={200} onSubmitEditing={() => email.includes('@') && schicken()} returnKeyType="next" hinweis="Sieht niemand außer dir. Wir schicken keine Werbung." />
         {apple && <Knopf text="Mit Apple anmelden" onPress={() => mit(server.mitApple)} />}
         {google && <Knopf art="leise" text="Mit Google anmelden" onPress={() => mit(server.mitGoogle)} />}
@@ -91,9 +93,9 @@ export default function Konto() {
       {schritt === 'avatar' && <><Text accessibilityRole="header" style={T.gross}>Bau dir deine Münze.</Text><Baukasten a={avatar} onChange={setAvatar} /></>}
       {schritt === 'sichtbar' && <>
         <Text accessibilityRole="header" style={T.gross}>Wer darf dich besuchen?</Text>
-        <Wahl titel="Privat, ich bestätige Follower" text="Nur wen du annimmst, sieht deine Stadt und deine Abzeichen." an={!oeffentlich} onPress={() => setOeffentlich(false)} />
+        <Wahl titel="Privat, ich bestätige Nachbarn" text="Nur wen du annimmst, sieht deine Stadt und deine Abzeichen." an={!oeffentlich} onPress={() => setOeffentlich(false)} />
         <Wahl titel="Öffentlich" text="Alle mit Konto können deine Stadt und deine Abzeichen ansehen." an={oeffentlich} onPress={() => setOeffentlich(true)} />
-        <Schalter titel="Neues Gebautes teilen" text="Follower sehen, wenn du etwas gebaut hast" an={aktivitaet} onPress={() => setAktivitaet(!aktivitaet)} />
+        <Schalter titel="Neues Gebautes teilen" text="Nachbarn sehen, wenn du etwas gebaut hast" an={aktivitaet} onPress={() => setAktivitaet(!aktivitaet)} />
         <View style={{ gap: 6 }}>
           <Haken an={alt} onPress={() => setAlt(!alt)} label="Ich bin mindestens 16."><Text style={T.fett}>Ich bin mindestens 16.</Text><Text style={T.klein}>Dein Geburtsdatum speichern wir nicht.</Text></Haken>
           <Haken an={regeln} onPress={() => setRegeln(!regeln)} label="Ich bin mit den Regeln einverstanden."><Text style={T.fett}>Ich bin mit den Regeln einverstanden.</Text></Haken>
@@ -101,8 +103,8 @@ export default function Konto() {
         </View>
       </>}
       {schritt === 'freunde' && <>
-        <Text accessibilityRole="header" style={T.gross}>Deine Stadt ist sicher.</Text>
-        <Text style={T.neben}>Magst du jemanden einladen? Zeig den Code oder teile den Link. Geht auch jederzeit später am Bahnhof.</Text>
+        <Text accessibilityRole="header" style={T.gross}>{leer ? 'Willkommen in der Stadt.' : 'Deine Stadt ist sicher.'}</Text>
+        <Text style={T.neben}>Magst du jemanden einladen? Zeig den Code oder teile den Link. Geht auch jederzeit später im Profil.</Text>
         <View style={{ backgroundColor: F.gelb, borderRadius: 34, padding: 24, gap: 12, alignItems: 'center' }}><Qr text={einladungslink(name)} groesse={180} label={`QR-Code zu deiner Stadt, ${name}`} /><Text style={[T.titel, { color: F.schwarz }]}>@{name}</Text></View>
       </>}
     </Rahmen>

@@ -168,47 +168,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viel Zinsen gibt es insgesamt?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Anleihe",
-     "1.000 €"
-    ],
-    [
-     "Kupon",
-     "3 % im Jahr"
-    ],
-    [
-     "Laufzeit",
-     "5 Jahre"
-    ]
+   "art": "auswahl",
+   "frage": "Was ist der Kupon einer Anleihe?",
+   "antworten": [
+    {
+     "text": "Ihr fester Zins",
+     "richtig": true,
+     "warum": "Er steht von Anfang an fest und wird meistens einmal im Jahr gezahlt."
+    },
+    {
+     "text": "Ein Rabattcode",
+     "warum": "Klingt so, ist aber der feste Zins. Früher schnitt man dafür wirklich Kupons ab."
+    },
+    {
+     "text": "Die Gebühr der Bank",
+     "warum": "Nein, der Kupon ist Geld für dich: der feste Zins."
+    }
    ],
-   "ergebnis": 150,
-   "einheit": "€",
-   "formel": "1000*0.03*5",
-   "tipp": "Erst ein Jahr, dann mal 5.",
-   "warum": "30 € im Jahr mal 5 sind 150 €. Am Ende kommen die 1.000 € dazu.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "2.000 € Anleihe, 2 % Kupon, 3 Jahre. Zinsen insgesamt?",
-    "antworten": [
-     {
-      "text": "120 €",
-      "richtig": true,
-      "warum": "40 € im Jahr mal 3."
-     },
-     {
-      "text": "40 €",
-      "warum": "Das ist ein Jahr. In drei sind es 120 €."
-     },
-     {
-      "text": "2.120 €",
-      "warum": "Das ist mit Rückzahlung. Die Zinsen sind 120 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Fachwort",
+    "satz": "Der feste Zins einer Anleihe heißt ___.",
+    "woerter": [
+     "Kupon",
+     "Dividende",
+     "Kaution"
+    ],
+    "richtig": "Kupon",
+    "warum": "Dividende gibt es bei Aktien, und die ist nicht fest."
    }
   },
   {
@@ -386,43 +374,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Kurs gefallen: Wie viel zahlst du?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Anleihe über",
-     "1.000 €"
-    ],
-    [
-     "Kurs",
-     "95 %"
-    ]
+   "art": "auswahl",
+   "frage": "Eine Anleihe steht bei einem Kurs von 95 %. Was heißt das?",
+   "antworten": [
+    {
+     "text": "Ich bekomme sie mit Abschlag",
+     "richtig": true,
+     "warum": "Du zahlst weniger als den Betrag, der am Ende zurückkommen soll."
+    },
+    {
+     "text": "Ich bekomme 95 % Zinsen",
+     "warum": "Der Kurs ist der Preis, nicht der Zins. Unter 100 % kaufst du mit Abschlag."
+    },
+    {
+     "text": "Sie ist zu 95 % sicher",
+     "warum": "Über die Sicherheit sagt der Kurs direkt nichts. Er ist der Preis."
+    }
    ],
-   "ergebnis": 950,
-   "einheit": "€",
-   "formel": "1000*0.95",
-   "tipp": "Anleihekurse stehen in Prozent.",
-   "warum": "95 % von 1.000 € sind 950 €. Am Ende gibt es bei Zahlung trotzdem 1.000 €.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "Kurs 102 %, Anleihe über 500 €. Was kostet sie?",
-    "antworten": [
-     {
-      "text": "510 €",
-      "richtig": true,
-      "warum": "102 % von 500 € sind 510 €."
-     },
-     {
-      "text": "602 €",
-      "warum": "Hier wurde addiert. 102 % von 500 € sind 510 €."
-     },
-     {
-      "text": "490 €",
-      "warum": "Das wären 98 %. 102 % sind 510 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Über oder unter 100",
+    "satz": "Kostet eine Anleihe weniger als 100 %, kaufst du sie mit ___.",
+    "woerter": [
+     "Abschlag",
+     "Aufschlag",
+     "Garantie"
+    ],
+    "richtig": "Abschlag",
+    "warum": "Über 100 % wäre es ein Aufschlag."
    }
   },
   {
@@ -502,47 +482,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Du kaufst für 950 €, bekommst 30 € Zinsen und nach einem Jahr 1.000 €. Dein Plus?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Zinsen",
-     "30 €"
-    ],
-    [
-     "Rückzahlung",
-     "1.000 €"
-    ],
-    [
-     "Kaufpreis",
-     "− 950 €"
-    ]
+   "art": "auswahl",
+   "frage": "Du kaufst eine Anleihe mit Abschlag und behältst sie bis zum Ende. Woher kommt dein Gewinn?",
+   "antworten": [
+    {
+     "text": "Aus den Zinsen und dem Abschlag",
+     "richtig": true,
+     "warum": "Du bekommst Zinsen und am Ende den vollen Betrag. Alles, wenn der Schuldner zahlen kann."
+    },
+    {
+     "text": "Nur aus den Zinsen",
+     "warum": "Dazu kommt noch der Abschlag. Zurück gibt es ja den vollen Betrag."
+    },
+    {
+     "text": "Aus der Dividende",
+     "warum": "Die gibt es bei Aktien. Hier sind es Zinsen und Abschlag."
+    }
    ],
-   "ergebnis": 80,
-   "einheit": "€",
-   "formel": "30+1000-950",
-   "tipp": "Alles, was reinkommt, minus Kaufpreis.",
-   "warum": "1.030 € minus 950 € sind 80 €. Das sind rund 8,4 % auf deinen Einsatz.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Gekauft für 980 €, 20 € Zinsen, nach einem Jahr 1.000 € zurück. Dein Plus?",
-    "antworten": [
-     {
-      "text": "40 €",
-      "richtig": true,
-      "warum": "1.020 € minus 980 €."
-     },
-     {
-      "text": "20 €",
-      "warum": "Da fehlt der Kursgewinn von 20 €. Es sind 40 €."
-     },
-     {
-      "text": "1.020 €",
-      "warum": "Das ist alles, was reinkommt. Das Plus sind 40 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Früher raus",
+    "satz": "Verkaufst du vor dem Ende, bekommst du den aktuellen ___.",
+    "woerter": [
+     "Kurs",
+     "Kupon",
+     "Kredit"
+    ],
+    "richtig": "Kurs",
+    "warum": "Er kann höher oder niedriger sein als das, was du bezahlt hast."
    }
   },
   {

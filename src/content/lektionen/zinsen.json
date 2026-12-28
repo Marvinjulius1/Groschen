@@ -9,7 +9,7 @@
  "gelernt": [
   "Zinsen sind der Preis dafür, dass jemand Geld nutzen darf.",
   "Banken leihen teurer aus, als sie fürs Sparen zahlen.",
-  "Prozent im Jahr mal Betrag ergibt den Zins."
+  "Ein Zinssatz gilt fast immer für ein ganzes Jahr."
  ],
  "begriffe": [
   {
@@ -110,13 +110,13 @@
    }
   },
   {
-   "titel": "So rechnest du.",
-   "text": "Betrag mal Prozent, geteilt durch 100. Das gilt für ein ganzes Jahr.",
+   "titel": "Prozent heißt: pro Jahr.",
+   "text": "Der Prozentsatz gilt fast immer fürs ganze Jahr. Holst du dein Geld früher, bekommst du nur einen Teil davon.",
    "figur": "froh",
    "bild": {
     "art": "zahl",
-    "wert": "1.000 € × 2 %",
-    "text": "ergibt 20 € Zinsen im Jahr.",
+    "wert": "3 %",
+    "text": "heißt: 3 € im Jahr für je 100 €.",
     "farbe": "gelb"
    }
   }
@@ -157,43 +157,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Wie viel Zinsen gibt es in einem Jahr?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gespart",
-     "1.000 €"
-    ],
-    [
-     "Zinssatz",
-     "3 %"
-    ]
+   "art": "auswahl",
+   "frage": "Zwei Banken werben mit Tagesgeld. Was vergleichst du?",
+   "antworten": [
+    {
+     "text": "Zins, Dauer und Sicherheit",
+     "richtig": true,
+     "warum": "Wie lange gilt der Zins? Und ist dein Geld durch die Einlagensicherung geschützt?"
+    },
+    {
+     "text": "Nur die größte Zahl",
+     "warum": "Die gilt oft nur für ein paar Monate. Schau auch auf Dauer und Sicherheit."
+    },
+    {
+     "text": "Die Farbe der Karte",
+     "warum": "Beim Tagesgeld gibt es oft gar keine. Es zählen Zins, Dauer und Sicherheit."
+    }
    ],
-   "ergebnis": 30,
-   "einheit": "€",
-   "formel": "1000*0.03",
-   "tipp": "1 % von 1.000 € sind 10 €.",
-   "warum": "3 mal 10 € sind 30 €.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "500 € zu 2 % für ein Jahr. Wie viel Zinsen?",
-    "antworten": [
-     {
-      "text": "10 €",
-      "richtig": true,
-      "warum": "1 % sind 5 €. Mal 2 sind 10 €."
-     },
-     {
-      "text": "100 €",
-      "warum": "Das wären 20 %. Richtig sind 10 €."
-     },
-     {
-      "text": "2 €",
-      "warum": "Das ist der Prozentsatz. In Euro sind es 10 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Falls die Bank pleitegeht",
+    "satz": "Dein Erspartes schützt in der EU die gesetzliche ___.",
+    "woerter": [
+     "Einlagensicherung",
+     "Haftpflicht",
+     "Schuldenbremse"
+    ],
+    "richtig": "Einlagensicherung",
+    "warum": "Sie gilt bis 100.000 € pro Person und Bank."
    }
   },
   {
@@ -338,47 +330,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Halbes Jahr: Wie viel Zinsen sind das?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gespart",
-     "2.000 €"
-    ],
-    [
-     "Zinssatz",
-     "2 % im Jahr"
-    ],
-    [
-     "Zeit",
-     "6 Monate"
-    ]
+   "art": "auswahl",
+   "frage": "Du lässt dein Geld nur ein halbes Jahr liegen. Bekommst du den vollen Jahreszins?",
+   "antworten": [
+    {
+     "text": "Nein, nur einen Teil",
+     "richtig": true,
+     "warum": "Zinssätze gelten fürs ganze Jahr. Gehst du früher, zählt nur die Zeit bis dahin."
+    },
+    {
+     "text": "Ja, versprochen ist versprochen",
+     "warum": "Versprochen ist der Zins pro Jahr. Für ein halbes gibt es nur etwa die Hälfte."
+    },
+    {
+     "text": "Nein, gar nichts",
+     "warum": "Beim Tagesgeld bekommst du die Zinsen für jeden Tag."
+    }
    ],
-   "ergebnis": 20,
-   "einheit": "€",
-   "formel": "2000*0.02/2",
-   "tipp": "Erst fürs ganze Jahr, dann halbieren.",
-   "warum": "Im ganzen Jahr sind es 40 €. In sechs Monaten also 20 €.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "1.200 € zu 3 % für 4 Monate. Wie viel Zinsen?",
-    "antworten": [
-     {
-      "text": "12 €",
-      "richtig": true,
-      "warum": "Im Jahr 36 €. Vier Monate sind ein Drittel: 12 €."
-     },
-     {
-      "text": "36 €",
-      "warum": "Das ist das ganze Jahr. Für 4 Monate sind es 12 €."
-     },
-     {
-      "text": "9 €",
-      "warum": "Das wären 3 Monate. Für 4 Monate sind es 12 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Zeit zählt",
+    "satz": "Je ___ dein Geld liegt, desto mehr Zinsen kommen zusammen.",
+    "woerter": [
+     "länger",
+     "näher",
+     "leiser"
+    ],
+    "richtig": "länger",
+    "warum": "Darum steht hinter dem Zinssatz oft „p. a.“. Das heißt pro Jahr."
    }
   },
   {
@@ -417,20 +397,20 @@
   {
    "id": "w3",
    "art": "auswahl",
-   "frage": "„5 % Zinsen!*“ und unten: „*für 3 Monate, bis 1.000 €“. Wie viel bringt das ungefähr?",
+   "frage": "„5 % Zinsen!*“ und unten: „*für 3 Monate, bis 1.000 €“. Was heißt das?",
    "antworten": [
     {
-     "text": "Etwa 12,50 €",
+     "text": "Gilt nur kurz und für wenig Geld",
      "richtig": true,
-     "warum": "5 % von 1.000 € sind 50 € im Jahr. Für drei Monate ein Viertel davon."
+     "warum": "Danach gibt es meistens viel weniger. Das Sternchen ist oft wichtiger als die große Zahl."
     },
     {
-     "text": "50 €",
-     "warum": "Das wäre ein ganzes Jahr. Für drei Monate sind es etwa 12,50 €."
+     "text": "5 % für immer",
+     "warum": "Nur für drei Monate. Lies immer, was am Sternchen steht."
     },
     {
-     "text": "500 €",
-     "warum": "Dafür bräuchtest du 10.000 € und ein Jahr. Hier sind es etwa 12,50 €."
+     "text": "Ich bekomme 1.000 € geschenkt",
+     "warum": "Nein, der Zins gilt nur bis zu diesem Betrag."
     }
    ],
    "nochmal": {
@@ -524,43 +504,42 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "Wie hoch war der Zinssatz?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gespart",
-     "800 €"
-    ],
-    [
-     "Zinsen nach einem Jahr",
-     "20 €"
-    ]
+   "art": "auswahl",
+   "frage": "Was bedeutet „variabler Zins“ beim Tagesgeld?",
+   "antworten": [
+    {
+     "text": "Die Bank kann ihn ändern",
+     "richtig": true,
+     "warum": "Er kann schon nächste Woche steigen oder sinken. Beim Festgeld steht er dagegen fest."
+    },
+    {
+     "text": "Ich darf ihn aussuchen",
+     "warum": "Schön wär's. Festlegen darf ihn die Bank."
+    },
+    {
+     "text": "Er steigt jedes Jahr",
+     "warum": "Er kann auch sinken. Variabel heißt nur: nicht fest."
+    }
    ],
-   "ergebnis": 2.5,
-   "einheit": "%",
-   "formel": "20/800*100",
-   "tipp": "Zinsen geteilt durch Betrag, mal 100.",
-   "warum": "20 geteilt durch 800 sind 0,025. Das sind 2,5 %.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Aus 400 € wurden in einem Jahr 412 €. Zinssatz?",
-    "antworten": [
-     {
-      "text": "3 %",
-      "richtig": true,
-      "warum": "12 € von 400 € sind 3 %."
-     },
-     {
-      "text": "12 %",
-      "warum": "12 ist der Betrag in Euro. In Prozent sind es 3 %."
-     },
-     {
-      "text": "4 %",
-      "warum": "4 % wären 16 €. Es sind 3 %."
-     }
-    ]
+    "art": "zuordnen",
+    "frage": "Fest oder flexibel?",
+    "paare": [
+     [
+      "Tagesgeld",
+      "Zins kann sich jederzeit ändern"
+     ],
+     [
+      "Festgeld",
+      "Zins steht bis zum Ende fest"
+     ],
+     [
+      "Girokonto",
+      "Meistens gar kein Zins"
+     ]
+    ],
+    "warum": "Für den festen Zins gibst du auf, jederzeit an dein Geld zu kommen."
    }
   }
  ],

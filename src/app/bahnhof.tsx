@@ -7,7 +7,8 @@ import { server } from '@/konto/dienst';
 import { useKonto } from '@/konto/Konto';
 import { useAktion, useLaden } from '@/konto/laden';
 import { einladungslink } from '@/konto/link';
-import { besuche, Fehler, Feld, Klein, Laden, Person, Zustand } from '@/konto/Teile';
+import { Suche } from '@/konto/Suche';
+import { besuche, Fehler, Klein, Laden, Person, Zustand } from '@/konto/Teile';
 import type { Neuigkeit, Reaktion } from '@/konto/typen';
 import { REAKTION, wasPassiert } from '@/konto/worte';
 import { ERFOLGE } from '@/state/erfolge';
@@ -47,7 +48,7 @@ function Bahnhof() {
       <Text style={[T.neben, { marginTop: -8, marginBottom: 16 }]}>Von hier fährst du in die Städte deiner Freunde.</Text>
       {fehler && <View style={{ marginBottom: 14 }}><Fehler f={fehler} /></View>}
       <Fehler f={a.fehler} />
-      <Suche />
+      <Suche onNeu={neu} />
 
       {d.anfragen.length > 0 && <>
         <Titel text={d.anfragen.length === 1 ? 'Jemand möchte dich besuchen' : `${d.anfragen.length} möchten dich besuchen`} />
@@ -64,11 +65,11 @@ function Bahnhof() {
         {d.reaktionen.map((x, i) => <Person key={i} p={x.von} unter={`${REAKTION[x.wie]} Zu: ${x.art === 'erfolg' ? ERFOLGE.find((e) => e.id === x.ref)?.name : gebaeude(x.ref)?.name}`} />)}
       </>}
 
-      <Titel text="Deine Leute" />
+      <Titel text="Deine Nachbarn" />
       {d.ich_folge.length + d.follower.length === 0 ? <Zustand mimik="frech" titel="Noch ist es ruhig am Gleis." text="Lade jemanden ein oder such oben nach einem Nutzernamen. Alleine lernen ist auch völlig okay." /> : <>
-        <View style={{ flexDirection: 'row', gap: 8, marginVertical: 6 }}><Klein text={`Du folgst ${d.ich_folge.length}`} an={liste === 'ich_folge'} onPress={() => setListe('ich_folge')} /><Klein text={`Dir folgen ${d.follower.length}`} an={liste === 'follower'} onPress={() => setListe('follower')} /></View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 6 }}><Klein text={`Von dir hinzugefügt: ${d.ich_folge.length}`} an={liste === 'ich_folge'} onPress={() => setListe('ich_folge')} /><Klein text={`Können dich besuchen: ${d.follower.length}`} an={liste === 'follower'} onPress={() => setListe('follower')} /></View>
         {leute.map((p) => <Person key={p.id} p={p} unter={'status' in p && p.status === 'angefragt' ? 'Anfrage ist unterwegs' : undefined} />)}
-        {leute.length === 0 && <Text style={[T.neben, { paddingVertical: 14 }]}>{liste === 'ich_folge' ? 'Du folgst noch niemandem.' : 'Dir folgt noch niemand.'}</Text>}
+        {leute.length === 0 && <Text style={[T.neben, { paddingVertical: 14 }]}>{liste === 'ich_folge' ? 'Du hast noch niemanden hinzugefügt.' : 'Noch hat dich niemand hinzugefügt.'}</Text>}
       </>}
 
       <View style={{ marginTop: 26, backgroundColor: F.blauHell, borderRadius: 30, padding: 20, gap: 12 }}>
@@ -80,21 +81,6 @@ function Bahnhof() {
       </View>
       <Zeile zeichen="baum" farbe="gruen" titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
     </Seite>
-  );
-}
-function Suche() {
-  useThema();
-  const [name, setName] = useState(''), [leer, setLeer] = useState(false), a = useAktion(), n = name.trim().replace(/^@/, '').toLowerCase();
-  const los = () => a.los(async () => { setLeer(false); if (await server.profil(n)) { setName(''); besuche(n); } else setLeer(true); });
-  return (
-    <View style={{ gap: 10 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
-        <View style={{ flex: 1 }}><Feld titel="Nutzername" value={name} onChangeText={(x) => { setName(x); setLeer(false); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" placeholder="Genauer Name" onSubmitEditing={() => n.length > 2 && los()} returnKeyType="search" /></View>
-        <Tipp label="Suchen" disabled={a.laeuft || n.length < 3} onPress={los} style={{ width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: n.length < 3 ? F.matt : F.blau }}><Zeichen name="suche" farbe={F.rein} /></Tipp>
-      </View>
-      {leer && <Text accessibilityLiveRegion="polite" style={T.neben}>Unter diesem Namen haben wir niemanden gefunden. Stimmt jeder Buchstabe?</Text>}
-      <Fehler f={a.fehler} />
-    </View>
   );
 }
 /** Eine Neuigkeit als Postkarte mit Briefmarke. */

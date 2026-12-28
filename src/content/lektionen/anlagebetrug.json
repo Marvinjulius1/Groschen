@@ -274,47 +274,35 @@
   },
   {
    "id": "f6",
-   "art": "rechnung",
-   "frage": "Schneeball: Jede Person muss 5 neue werben. Wie viele braucht die 4. Runde?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Runde 1",
-     "5 Personen"
-    ],
-    [
-     "Jede wirbt",
-     "5 neue"
-    ],
-    [
-     "Runden",
-     "4"
-    ]
+   "art": "auswahl",
+   "frage": "Warum bricht jedes Schneeballsystem irgendwann zusammen?",
+   "antworten": [
+    {
+     "text": "Weil neue Leute ausgehen",
+     "richtig": true,
+     "warum": "Ausgezahlt wird mit dem Geld der Neuen. Kommen keine mehr, ist die Kasse leer."
+    },
+    {
+     "text": "Weil die App zu langsam wird",
+     "warum": "Technik ist nicht das Problem. Es fehlen irgendwann neue Leute, die einzahlen."
+    },
+    {
+     "text": "Weil die Zinsen steigen",
+     "warum": "Mit Zinsen hat das nichts zu tun. Es lebt nur von neuen Leuten."
+    }
    ],
-   "ergebnis": 625,
-   "einheit": "Leute",
-   "formel": "5**4",
-   "tipp": "5 mal 5 mal 5 mal 5.",
-   "warum": "Schon 625 Menschen. Nach ein paar weiteren Runden reicht ganz Deutschland nicht mehr. Darum bricht es immer zusammen.",
    "nochmal": {
     "id": "f6b",
-    "art": "auswahl",
-    "frage": "Woran erkennst du ein Schneeballsystem?",
-    "antworten": [
-     {
-      "text": "Verdient wird vor allem mit neuen Leuten",
-      "richtig": true,
-      "warum": "Ein echtes Produkt spielt kaum eine Rolle."
-     },
-     {
-      "text": "Es gibt nur Verkauf im Winter",
-      "warum": "Der Name täuscht. Verdient wird mit neuen Leuten."
-     },
-     {
-      "text": "Es steht auf der Website",
-      "warum": "Das wäre ehrlich. Verdient wird mit neuen Leuten."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Geld im Kreis",
+    "satz": "Beim Schneeballsystem kommt das Geld vor allem von ___.",
+    "woerter": [
+     "neuen Leuten",
+     "guten Ideen",
+     "der BaFin"
+    ],
+    "richtig": "neuen Leuten",
+    "warum": "Bleiben sie aus, bricht alles zusammen. Die Letzten verlieren am meisten."
    }
   }
  ],
@@ -494,47 +482,35 @@
   },
   {
    "id": "p2",
-   "art": "rechnung",
-   "frage": "„10 % pro Monat“ klingt klein. Was wird aus 1.000 € nach 3 Monaten?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Start",
-     "1.000 €"
-    ],
-    [
-     "Plus pro Monat",
-     "10 %"
-    ],
-    [
-     "Monate",
-     "3"
-    ]
+   "art": "auswahl",
+   "frage": "„Nur 10 % im Monat“ klingt bescheiden. Warum ist es trotzdem ein Warnzeichen?",
+   "antworten": [
+    {
+     "text": "Aufs Jahr gesehen ist das riesig",
+     "richtig": true,
+     "warum": "Das schafft keine seriöse Anlage dauerhaft. Die kleine Zahl soll dich nur beruhigen."
+    },
+    {
+     "text": "10 % sind zu wenig",
+     "warum": "Es ist viel zu viel. Pro Monat merkt man das nur nicht sofort."
+    },
+    {
+     "text": "Seriöse Firmen nennen nie Zahlen",
+     "warum": "Doch, tun sie. Aber mit Risiken und meistens pro Jahr."
+    }
    ],
-   "ergebnis": 1331,
-   "einheit": "€",
-   "formel": "1000*1.1*1.1*1.1",
-   "tipp": "Dreimal mit 1,1 malnehmen.",
-   "warum": "1.331 € nach drei Monaten. In einem Jahr wären es über 3.100 €. Niemand schafft das dauerhaft und garantiert.",
    "nochmal": {
     "id": "p2b",
-    "art": "auswahl",
-    "frage": "Eine seriöse Zahl zum Vergleich: Wie nennt man 10 % im Monat aufs Jahr gerechnet, ungefähr?",
-    "antworten": [
-     {
-      "text": "Über 200 % im Jahr",
-      "richtig": true,
-      "warum": "Mit Zinseszins rund 214 %. Ein klares Alarmzeichen."
-     },
-     {
-      "text": "120 % im Jahr",
-      "warum": "Ohne Zinseszins. Mit ihm sind es über 200 %, und beides ist unseriös."
-     },
-     {
-      "text": "10 % im Jahr",
-      "warum": "Das wäre viel weniger. 10 % im Monat sind über 200 % im Jahr."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Trick mit der kleinen Zahl",
+    "satz": "Betrüger nennen den Gewinn gern pro ___, damit er harmlos klingt.",
+    "woerter": [
+     "Monat",
+     "Jahrhundert",
+     "Firma"
+    ],
+    "richtig": "Monat",
+    "warum": "Seriöse Angebote nennen Zahlen meistens pro Jahr."
    }
   }
  ],

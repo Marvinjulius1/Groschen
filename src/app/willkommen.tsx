@@ -38,6 +38,7 @@ export default function Willkommen() {
         <Text style={[T.text, { minHeight: 56, marginBottom: 14 }]}>{s.text}</Text>
         <Knopf text={s.knopf} onPress={weiter} />
         {i === 0 && KONTEN_AN && <Knopf art="leise" text="Ich habe schon ein Konto" onPress={() => router.push({ pathname: '/konto', params: { schonda: '1' } })} />}
+        {i === SEITEN.length - 1 && KONTEN_AN && <Knopf art="leise" text="Gleich ein Konto anlegen" onPress={() => router.push('/konto')} />}
         <View style={{ height: 24, flexDirection: 'row', gap: 7, justifyContent: 'center', alignItems: 'center' }} accessible accessibilityLabel={`Seite ${i + 1} von ${SEITEN.length}`}>
           {SEITEN.map((_, k) => <View key={k} style={{ width: k === i ? 22 : 7, height: 7, borderRadius: 4, backgroundColor: k === i ? F.tinte : F.matt }} />)}
         </View>

@@ -148,43 +148,35 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Was verdienst du im Monat?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Stunden im Monat",
-     "30"
-    ],
-    [
-     "Mindestlohn",
-     "14,60 €"
-    ]
+   "art": "auswahl",
+   "frage": "Der Mindestlohn steigt. Was passiert mit der Minijob-Grenze?",
+   "antworten": [
+    {
+     "text": "Sie steigt mit",
+     "richtig": true,
+     "warum": "Beide sind gekoppelt. So musst du nicht weniger Stunden arbeiten, nur weil der Lohn steigt."
+    },
+    {
+     "text": "Sie bleibt immer gleich",
+     "warum": "Das war früher so. Heute hängt sie am Mindestlohn."
+    },
+    {
+     "text": "Sie sinkt",
+     "warum": "Nein, sie steigt zusammen mit dem Mindestlohn."
+    }
    ],
-   "ergebnis": 438,
-   "einheit": "€",
-   "formel": "30*14.6",
-   "tipp": "Stunden mal Lohn.",
-   "warum": "30 mal 14,60 € sind 438 €. Das passt in einen Minijob.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "20 Stunden zum Mindestlohn von 14,60 €. Wie viel ist das?",
-    "antworten": [
-     {
-      "text": "292 €",
-      "richtig": true,
-      "warum": "20 mal 14,60 € sind 292 €."
-     },
-     {
-      "text": "146 €",
-      "warum": "Das wären 10 Stunden. Bei 20 sind es 292 €."
-     },
-     {
-      "text": "34,60 €",
-      "warum": "Hier wurde addiert. Richtig sind 292 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Gekoppelt",
+    "satz": "Die Minijob-Grenze hängt am ___.",
+    "woerter": [
+     "Mindestlohn",
+     "Kindergeld",
+     "Leitzins"
+    ],
+    "richtig": "Mindestlohn",
+    "warum": "Steigt der eine, steigt auch die andere."
    }
   },
   {
@@ -329,43 +321,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Was geht für die Rente ab?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Verdienst",
-     "500 €"
-    ],
-    [
-     "Beitrag",
-     "3,6 %"
-    ]
+   "art": "auswahl",
+   "frage": "Was zahlt der Betrieb für deinen Minijob?",
+   "antworten": [
+    {
+     "text": "Den Lohn und Abgaben obendrauf",
+     "richtig": true,
+     "warum": "Er zahlt pauschale Beiträge, zum Beispiel für Rente und Krankenversicherung. Dir wird dafür nichts abgezogen."
+    },
+    {
+     "text": "Nur den Lohn",
+     "warum": "Dazu kommen Abgaben. Die siehst du nur nicht, weil sie der Betrieb zahlt."
+    },
+    {
+     "text": "Gar nichts, das macht der Staat",
+     "warum": "Nein, Lohn und Abgaben zahlt der Betrieb."
+    }
    ],
-   "ergebnis": 18,
-   "einheit": "€",
-   "formel": "500*0.036",
-   "tipp": "1 % von 500 € sind 5 €.",
-   "warum": "5 € mal 3,6 sind 18 €. Dir bleiben 482 €.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "3,6 % von 300 €. Wie viel ist das?",
-    "antworten": [
-     {
-      "text": "10,80 €",
-      "richtig": true,
-      "warum": "1 % sind 3 €. Mal 3,6 sind 10,80 €."
-     },
-     {
-      "text": "36 €",
-      "warum": "Das wären 12 %. Richtig sind 10,80 €."
-     },
-     {
-      "text": "3,60 €",
-      "warum": "Das wären 3,6 % von 100 €. Bei 300 € sind es 10,80 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Richtig angemeldet",
+    "satz": "Einen Minijob meldet der Betrieb bei der ___ an.",
+    "woerter": [
+     "Minijob-Zentrale",
+     "Schufa",
+     "Verbraucherzentrale"
+    ],
+    "richtig": "Minijob-Zentrale",
+    "warum": "Ohne Anmeldung ist es Schwarzarbeit. Frag ruhig nach einer Bestätigung."
    }
   },
   {
@@ -478,43 +462,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Wie viele volle Stunden passen 2027 im Monat in einen Minijob?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Grenze",
-     "633 €"
-    ],
-    [
-     "Mindestlohn",
-     "14,60 €"
-    ]
+   "art": "auswahl",
+   "frage": "Bist du über einen Minijob krankenversichert?",
+   "antworten": [
+    {
+     "text": "Nein, das läuft anders",
+     "richtig": true,
+     "warum": "Viele sind über ihre Eltern mitversichert. Sonst brauchst du eine eigene Versicherung."
+    },
+    {
+     "text": "Ja, automatisch",
+     "warum": "Leider nicht. Der Betrieb zahlt zwar etwas, versichert bist du dadurch aber nicht."
+    },
+    {
+     "text": "Nur bei Schichten am Abend",
+     "warum": "Die Uhrzeit ist egal. Ein Minijob allein versichert dich nicht."
+    }
    ],
-   "ergebnis": 43,
-   "einheit": "Std",
-   "formel": "floor(633/14.6)",
-   "tipp": "633 geteilt durch 14,60 und abrunden.",
-   "warum": "633 geteilt durch 14,60 sind rund 43,4. Also 43 volle Stunden, etwa 10 pro Woche.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Dein Lohn steigt auf 16 €. Wie viele volle Stunden passen dann unter 633 €?",
-    "antworten": [
-     {
-      "text": "39",
-      "richtig": true,
-      "warum": "633 geteilt durch 16 sind rund 39,6."
-     },
-     {
-      "text": "43",
-      "warum": "Das gilt bei 14,60 €. Bei 16 € sind es nur 39."
-     },
-     {
-      "text": "45",
-      "warum": "Bei mehr Lohn passen weniger Stunden. Es sind 39."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Mit dabei",
+    "satz": "Sind deine Eltern gesetzlich versichert, bist du in der Schulzeit meistens kostenlos ___.",
+    "woerter": [
+     "mitversichert",
+     "steuerpflichtig",
+     "angestellt"
+    ],
+    "richtig": "mitversichert",
+    "warum": "Das heißt Familienversicherung. Frag die Krankenkasse, wie lange sie bei dir gilt."
    }
   },
   {

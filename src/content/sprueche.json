@@ -1,6 +1,5 @@
 {
   "richtig": ["Groschen gefallen.", "Klick. Verstanden.", "Genau so.", "Sitzt.", "Na also.", "Punktlandung.", "Kling. Richtig.", "Du hast es raus.", "Stark gedacht.", "Sauber."],
-  "gerechnet": ["Sauber gerechnet.", "Die Rechnung geht auf.", "Passt genau."],
   "falsch": ["Fast. Er wackelt noch.", "Noch nicht ganz.", "Der Groschen hängt noch.", "Guter Versuch.", "Da hakt es noch kurz.", "Schauen wir kurz hin."],
   "nochmalRichtig": ["Jetzt sitzt es.", "Da ist er gefallen.", "Diesmal klar."],
   "fertig": {

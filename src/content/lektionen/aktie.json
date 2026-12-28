@@ -200,43 +200,35 @@
   },
   {
    "id": "f3",
-   "art": "rechnung",
-   "frage": "Kurs gestiegen: Wie viel Plus ist das?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Gekauft für",
-     "50 €"
-    ],
-    [
-     "Jetzt wert",
-     "56 €"
-    ]
+   "art": "auswahl",
+   "frage": "Schlechte Nachrichten über deine Limo-Firma. Was passiert oft mit dem Kurs?",
+   "antworten": [
+    {
+     "text": "Er fällt, weil viele verkaufen wollen",
+     "richtig": true,
+     "warum": "Wollen mehr Leute raus als rein, sinkt der Preis. So einfach ist das Prinzip."
+    },
+    {
+     "text": "Nichts, der Kurs ist fest",
+     "warum": "Fest ist er nie. Er ändert sich mit jedem Kauf und Verkauf."
+    },
+    {
+     "text": "Die Firma senkt ihn selbst",
+     "warum": "Die Firma legt den Kurs nicht fest. Er entsteht durch Kaufen und Verkaufen."
+    }
    ],
-   "ergebnis": 12,
-   "einheit": "%",
-   "formel": "(56-50)/50*100",
-   "tipp": "Plus geteilt durch Kaufpreis, mal 100.",
-   "warum": "6 € von 50 € sind 12 %. Echt ist der Gewinn erst, wenn du verkaufst.",
    "nochmal": {
     "id": "f3b",
-    "art": "auswahl",
-    "frage": "Gekauft für 80 €, jetzt 72 €. Was ist das?",
-    "antworten": [
-     {
-      "text": "10 % Minus",
-      "richtig": true,
-      "warum": "8 € von 80 € sind 10 %."
-     },
-     {
-      "text": "8 % Minus",
-      "warum": "8 ist der Betrag in Euro. In Prozent sind es 10 %."
-     },
-     {
-      "text": "10 % Plus",
-      "warum": "Der Kurs ist gefallen. Es sind 10 % Minus."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Stimmung kippt",
+    "satz": "Wollen mehr Leute verkaufen als kaufen, ___ der Kurs.",
+    "woerter": [
+     "fällt",
+     "steigt",
+     "pausiert"
+    ],
+    "richtig": "fällt",
+    "warum": "Angebot und Nachfrage, wie auf dem Flohmarkt."
    }
   },
   {
@@ -348,43 +340,35 @@
  "wiederholung": [
   {
    "id": "w1",
-   "art": "rechnung",
-   "frage": "Deine Dividende: Wie viel kommt vor Steuern an?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Aktien",
-     "20 Stück"
-    ],
-    [
-     "Dividende pro Aktie",
-     "1,50 €"
-    ]
+   "art": "auswahl",
+   "frage": "Wer entscheidet über die Dividende?",
+   "antworten": [
+    {
+     "text": "Die Hauptversammlung",
+     "richtig": true,
+     "warum": "Dort treffen sich die Leute mit Aktien und stimmen über den Vorschlag der Firma ab."
+    },
+    {
+     "text": "Die Börse",
+     "warum": "Die Börse ist nur der Marktplatz. Abgestimmt wird auf der Hauptversammlung."
+    },
+    {
+     "text": "Der Staat",
+     "warum": "Der bekommt höchstens Steuern davon. Abgestimmt wird auf der Hauptversammlung."
+    }
    ],
-   "ergebnis": 30,
-   "einheit": "€",
-   "formel": "20*1.5",
-   "tipp": "Stück mal Betrag.",
-   "warum": "20 mal 1,50 € sind 30 €. Nächstes Jahr kann es mehr, weniger oder nichts sein.",
    "nochmal": {
     "id": "w1b",
-    "art": "auswahl",
-    "frage": "10 Aktien, 0,80 € Dividende pro Stück. Summe?",
-    "antworten": [
-     {
-      "text": "8 €",
-      "richtig": true,
-      "warum": "10 mal 0,80 € sind 8 €."
-     },
-     {
-      "text": "80 €",
-      "warum": "Ein Komma verrutscht. Es sind 8 €."
-     },
-     {
-      "text": "10,80 €",
-      "warum": "Hier wurde addiert. Es sind 8 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Mitreden",
+    "satz": "Wer eine normale Aktie hat, darf auf der Hauptversammlung ___.",
+    "woerter": [
+     "abstimmen",
+     "kassieren",
+     "übernachten"
+    ],
+    "richtig": "abstimmen",
+    "warum": "Eine Aktie heißt meistens auch: eine Stimme."
    }
   },
   {
@@ -497,43 +481,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Was ist die ganze Firma an der Börse wert?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Aktien",
-     "100.000 Stück"
-    ],
-    [
-     "Kurs",
-     "12 €"
-    ]
+   "art": "auswahl",
+   "frage": "Aktie A kostet 5 €, Aktie B 100 €. Welche Firma ist mehr wert?",
+   "antworten": [
+    {
+     "text": "Das kann ich so nicht sagen",
+     "richtig": true,
+     "warum": "Es kommt darauf an, wie viele Aktien es gibt. Firma A kann Milliarden Stück haben."
+    },
+    {
+     "text": "Firma B",
+     "warum": "Ein hoher Preis pro Stück sagt wenig. B hat vielleicht nur ganz wenige Aktien."
+    },
+    {
+     "text": "Firma A",
+     "warum": "Auch das weißt du nicht. Dir fehlt die Zahl der Aktien."
+    }
    ],
-   "ergebnis": 1200000,
-   "einheit": "€",
-   "formel": "100000*12",
-   "tipp": "Anzahl mal Kurs.",
-   "warum": "1,2 Millionen Euro. Das nennt sich Marktkapitalisierung.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Firma A: 1 Million Aktien zu 5 €. Firma B: 10.000 Aktien zu 100 €. Welche ist mehr wert?",
-    "antworten": [
-     {
-      "text": "Firma A",
-      "richtig": true,
-      "warum": "5 Millionen Euro gegen 1 Million. Ein hoher Kurs heißt nicht große Firma."
-     },
-     {
-      "text": "Firma B",
-      "warum": "Ihr Kurs ist höher, aber es gibt wenige Aktien. A ist 5 Millionen wert, B nur 1 Million."
-     },
-     {
-      "text": "Beide gleich",
-      "warum": "A: 5 Millionen. B: 1 Million."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Größe einer Firma",
+    "satz": "Der Wert aller Aktien einer Firma zusammen heißt ___.",
+    "woerter": [
+     "Börsenwert",
+     "Kupon",
+     "Freibetrag"
+    ],
+    "richtig": "Börsenwert",
+    "warum": "Er zeigt, wie groß eine Firma an der Börse ist. Der Kurs allein zeigt das nicht."
    }
   },
   {

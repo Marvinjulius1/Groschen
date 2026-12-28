@@ -8,7 +8,7 @@
  ],
  "gelernt": [
   "Sicher, ertragreich, jederzeit verfügbar: Alle drei zusammen gibt es nicht.",
-  "Nach 50 % Minus brauchst du 100 % Plus.",
+  "Ein großes Minus ist schwerer aufzuholen, als es klingt.",
   "Zeit und Streuung machen Risiko tragbarer."
  ],
  "begriffe": [
@@ -173,76 +173,68 @@
   },
   {
    "id": "f2",
-   "art": "rechnung",
-   "frage": "Minus 20 %: Was ist noch da?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Angelegt",
-     "1.000 €"
-    ],
-    [
-     "Verlust",
-     "20 %"
-    ]
+   "art": "auswahl",
+   "frage": "Dein Depot ist tief im Minus. Was ist oft der teuerste Fehler?",
+   "antworten": [
+    {
+     "text": "Aus Panik alles verkaufen",
+     "richtig": true,
+     "warum": "Damit machst du den Verlust fest. Viele verpassen dann auch noch die Erholung, falls sie kommt."
+    },
+    {
+     "text": "Ruhig bleiben und nachdenken",
+     "warum": "Das ist kein Fehler. Teuer wird es oft, wenn man aus Panik verkauft."
+    },
+    {
+     "text": "Kurz nicht hinschauen",
+     "warum": "Das schont die Nerven. Teurer ist ein Verkauf aus Panik."
+    }
    ],
-   "ergebnis": 800,
-   "einheit": "€",
-   "formel": "1000*0.8",
-   "tipp": "20 % sind ein Fünftel.",
-   "warum": "Ein Fünftel von 1.000 € sind 200 €. Es bleiben 800 €.",
    "nochmal": {
     "id": "f2b",
-    "art": "auswahl",
-    "frage": "500 € fallen um 30 %. Was bleibt?",
-    "antworten": [
-     {
-      "text": "350 €",
-      "richtig": true,
-      "warum": "30 % von 500 € sind 150 €."
-     },
-     {
-      "text": "470 €",
-      "warum": "30 sind hier Prozent, nicht Euro. Es bleiben 350 €."
-     },
-     {
-      "text": "150 €",
-      "warum": "Das ist der Verlust. Es bleiben 350 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Auf dem Papier",
+    "satz": "Aus einem Minus im Depot wird erst mit dem ___ ein echter Verlust.",
+    "woerter": [
+     "Verkauf",
+     "Wochenende",
+     "Kontoauszug"
+    ],
+    "richtig": "Verkauf",
+    "warum": "Eine Garantie, dass der Kurs zurückkommt, gibt es aber nicht."
    }
   },
   {
    "id": "f3",
    "art": "auswahl",
-   "frage": "Dein Depot fällt um 50 %. Wie viel Plus brauchst du, um wieder bei null zu sein?",
+   "frage": "Nach einem Minus von 50 % reicht ein Plus von 50 % nicht. Warum?",
    "antworten": [
     {
-     "text": "100 %",
+     "text": "Es ist weniger Geld da, das wachsen kann",
      "richtig": true,
-     "warum": "Aus 50 € müssen wieder 100 € werden. Das ist eine Verdopplung."
+     "warum": "Dein Plus kommt nur noch auf die Hälfte. Darum tun große Verluste so weh."
     },
     {
-     "text": "50 %",
-     "warum": "Dann hättest du aus 50 € nur 75 €. Es braucht 100 %."
+     "text": "Die Bank behält etwas",
+     "warum": "Daran liegt es nicht. Das Plus wirkt nur auf den kleineren Rest."
     },
     {
-     "text": "0 %",
-     "warum": "Schön wär's. Es braucht 100 %."
+     "text": "Doch, das reicht",
+     "warum": "Leider nein. Das Plus kommt nur noch auf die Hälfte."
     }
    ],
    "nochmal": {
     "id": "f3b",
     "art": "luecke",
-    "frage": "Die gemeine Mathematik",
-    "satz": "Nach 50 % Minus brauchst du ___ Plus.",
+    "frage": "Schwerer Rückweg",
+    "satz": "Um einen Verlust aufzuholen, brauchst du in Prozent ein ___ Plus.",
     "woerter": [
-     "100 %",
-     "50 %",
-     "10 %"
+     "größeres",
+     "kleineres",
+     "gleiches"
     ],
-    "richtig": "100 %",
-    "warum": "Darum sind große Verluste so schwer aufzuholen."
+    "richtig": "größeres",
+    "warum": "Je tiefer das Minus, desto weiter der Weg zurück."
    }
   },
   {
@@ -387,47 +379,35 @@
   },
   {
    "id": "w2",
-   "art": "rechnung",
-   "frage": "Erst minus 10 %, dann plus 10 %. Was hast du?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Start",
-     "100 €"
-    ],
-    [
-     "Erst",
-     "− 10 %"
-    ],
-    [
-     "Dann",
-     "+ 10 %"
-    ]
+   "art": "auswahl",
+   "frage": "Was bedeutet Volatilität?",
+   "antworten": [
+    {
+     "text": "Wie stark ein Kurs schwankt",
+     "richtig": true,
+     "warum": "Hoch heißt: große Sprünge nach oben und unten. Sie ist ein Maß für Unruhe."
+    },
+    {
+     "text": "Wie hoch der Gewinn wird",
+     "warum": "Den kennt niemand vorher. Volatilität misst nur die Schwankungen."
+    },
+    {
+     "text": "Wie alt eine Firma ist",
+     "warum": "Nein, sie misst, wie stark der Kurs schwankt."
+    }
    ],
-   "ergebnis": 99,
-   "einheit": "€",
-   "formel": "100*0.9*1.1",
-   "tipp": "Rechne die 10 % Plus auf den neuen Betrag.",
-   "warum": "Aus 100 € werden 90 €. 10 % davon sind 9 €. Also 99 €.",
    "nochmal": {
     "id": "w2b",
-    "art": "auswahl",
-    "frage": "200 € fallen um 50 % und steigen dann um 50 %. Was hast du?",
-    "antworten": [
-     {
-      "text": "150 €",
-      "richtig": true,
-      "warum": "Erst 100 €, dann plus 50 €."
-     },
-     {
-      "text": "200 €",
-      "warum": "Das wäre fair, ist aber falsch. 50 % von 100 € sind nur 50 €."
-     },
-     {
-      "text": "100 €",
-      "warum": "Das ist nach dem Minus. Danach sind es 150 €."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Unruhiger Kurs",
+    "satz": "Springt ein Kurs stark hin und her, ist seine ___ hoch.",
+    "woerter": [
+     "Volatilität",
+     "Dividende",
+     "Laufzeit"
+    ],
+    "richtig": "Volatilität",
+    "warum": "Bei Einzelaktien ist sie meistens höher als bei breiten Körben."
    }
   },
   {
@@ -507,47 +487,35 @@
  "profi": [
   {
    "id": "p1",
-   "art": "rechnung",
-   "frage": "Wie viel Plus brauchst du nach 20 % Minus?",
-   "beispiel": true,
-   "zeilen": [
-    [
-     "Start",
-     "100 €"
-    ],
-    [
-     "Nach dem Minus",
-     "80 €"
-    ],
-    [
-     "Es fehlen",
-     "20 €"
-    ]
+   "art": "auswahl",
+   "frage": "Wann überlegst du am besten, wie viel Verlust du aushältst?",
+   "antworten": [
+    {
+     "text": "Bevor ich etwas anlege",
+     "richtig": true,
+     "warum": "Mitten im Kurssturz entscheidet das Bauchgefühl. Mit ruhigem Kopf klappt es besser."
+    },
+    {
+     "text": "Mitten im Kurssturz",
+     "warum": "Dann regiert die Angst. Vorher denkst du klarer."
+    },
+    {
+     "text": "Nie, wird schon gut gehen",
+     "warum": "Hoffnung ist kein Plan. Überleg es dir vorher."
+    }
    ],
-   "ergebnis": 25,
-   "einheit": "%",
-   "formel": "20/80*100",
-   "tipp": "Rechne die 20 € auf den neuen Stand.",
-   "warum": "20 geteilt durch 80 sind 0,25. Du brauchst also 25 % Plus.",
    "nochmal": {
     "id": "p1b",
-    "art": "auswahl",
-    "frage": "Nach 60 % Minus sind von 100 € noch 40 € da. Welches Plus bringt dich zurück?",
-    "antworten": [
-     {
-      "text": "150 %",
-      "richtig": true,
-      "warum": "60 € von 40 € sind das Anderthalbfache."
-     },
-     {
-      "text": "60 %",
-      "warum": "Dann hättest du 64 €. Es braucht 150 %."
-     },
-     {
-      "text": "100 %",
-      "warum": "Dann hättest du 80 €. Es braucht 150 %."
-     }
-    ]
+    "art": "luecke",
+    "frage": "Plan gegen Panik",
+    "satz": "Deinen Plan machst du am besten ___ dem Kurssturz.",
+    "woerter": [
+     "vor",
+     "während",
+     "nach"
+    ],
+    "richtig": "vor",
+    "warum": "Mit ruhigem Kopf entscheidest du besser."
    }
   },
   {
