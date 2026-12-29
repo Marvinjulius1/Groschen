@@ -6,14 +6,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MARKE } from '@/config/marke';
 import { useKonto } from '@/konto/Konto';
 import { Tipp, Zeichen, type Zeichenname } from './Bausteine';
+import { Figur } from './Figur';
 import { useThema } from './Thema';
 import { BREITE, F, schrift, stil } from './theme';
 
+const OHNE: string[] = [];
 type Eigenschaften = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
-const BEREICHE: Record<string, { name: string; zeichen: Zeichenname }> = {
-  stadt: { name: 'Start', zeichen: 'haus' }, shop: { name: 'Shop', zeichen: 'tasche' }, fragen: { name: `Frag ${MARKE.figur}`, zeichen: 'sprech' }, profil: { name: 'Profil', zeichen: 'person' },
+const BEREICHE: Record<string, { name: string; zeichen?: Zeichenname }> = {
+  stadt: { name: 'Start', zeichen: 'haus' }, shop: { name: 'Shop', zeichen: 'tasche' }, fragen: { name: `Frag ${MARKE.figur}` }, profil: { name: 'Profil', zeichen: 'person' },
 };
-/** Die Leiste unten. */
+/** Die Leiste unten. Groschen selbst ist der Knopf zum Fragen. */
 export function Leiste({ state, emitter, navigateToTab }: Eigenschaften) {
   useThema();
   const r = useSafeAreaInsets(), { muss, ich } = useKonto(), tippt = useTippt();
@@ -33,7 +35,7 @@ export function Leiste({ state, emitter, navigateToTab }: Eigenschaften) {
           return (
             <View key={x.key} style={{ flex: x.name === 'fragen' ? 1.35 : 1 }}><Tipp role="tab" state={{ selected: an }} label={anfragen ? `${b.name}, ${anfragen} neue Anfragen` : b.name} onPress={gehe} style={st.knopf}>
               <View style={st.bild}>
-                <Zeichen name={b.zeichen} groesse={24} farbe={farbe} />
+                {b.zeichen ? <Zeichen name={b.zeichen} groesse={24} farbe={farbe} /> : <Figur groesse={30} mimik={an ? 'froh' : 'frech'} schatten={false} outfit={OHNE} />}
                 {anfragen > 0 && <View style={st.punkt} />}
               </View>
               <Text numberOfLines={1} maxFontSizeMultiplier={1.15} style={[schrift(an ? 600 : 500), { fontSize: 12, lineHeight: 16, color: farbe }]}>{b.name}</Text>
@@ -58,6 +60,6 @@ const st = stil((F) => ({
   leiste: { backgroundColor: F.weiss, borderTopWidth: 1, borderColor: F.linie, alignItems: 'center', paddingTop: 7 },
   reihe: { width: '100%', maxWidth: BREITE, flexDirection: 'row', paddingHorizontal: 8 },
   knopf: { minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  bild: { width: 58, height: 28, alignItems: 'center', justifyContent: 'center' },
+  bild: { width: 58, height: 32, alignItems: 'center', justifyContent: 'center' },
   punkt: { position: 'absolute', top: 0, right: 13, width: 11, height: 11, borderRadius: 6, borderWidth: 2, borderColor: F.weiss, backgroundColor: F.koralle },
 }));
