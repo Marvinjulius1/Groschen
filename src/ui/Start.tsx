@@ -7,7 +7,7 @@ import { F } from './theme';
 
 /**
  * Liegt beim Öffnen genau über dem Ladebild (assets/images/splash.png: gleiche Figur, gleiche Größe, gleiche Mitte).
- * Der Grund ist wie beim App-Icon immer blau: Das Ladebild kennt nur die Einstellung des Handys, nicht die der App. Hell und dunkel würden sonst blitzen.
+ * Der Grund ist immer blau: Das Ladebild kennt nur die Einstellung des Handys, nicht die der App. Hell und dunkel würden sonst blitzen.
  * Groschen zwinkert einmal, dann gibt das Blatt die App frei. Zusammen keine Sekunde, die App lädt darunter weiter.
  */
 export function Start({ onDa, onFrei, onWeg }: { onDa: () => void; onFrei: () => void; onWeg: () => void }) {

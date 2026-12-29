@@ -14,7 +14,7 @@
     "android": {
       "package": "app.groschen.prototyp",
       "adaptiveIcon": {
-        "backgroundColor": "#0A55F5",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-foreground.png",
         "monochromeImage": "./assets/images/android-monochrome.png"
       },
