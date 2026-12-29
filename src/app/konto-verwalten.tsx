@@ -38,7 +38,7 @@ export default function KontoVerwalten() {
       </Teil>
       <Fehler f={a.fehler} />
       <Teil titel="Konto löschen">
-        {!weg ? <Knopf art="leise" text="Konto löschen" onPress={() => setWeg(true)} /> : <View style={{ gap: 14, backgroundColor: F.koralleHell, borderRadius: 28, padding: 18 }}>
+        {!weg ? <Knopf art="leise" text="Konto löschen" onPress={() => setWeg(true)} /> : <View style={{ gap: 14, backgroundColor: F.koralleHell, borderRadius: 16, padding: 18 }}>
           <Text style={T.text}>Wir löschen dein Profil, deine Abzeichen, Nachbarn und alles andere sofort vom Server. Das lässt sich nicht rückgängig machen.</Text>
           <Haken an={behalten} onPress={() => setBehalten(!behalten)} label="Stadt auf diesem Gerät behalten"><Text style={T.fett}>Stadt auf diesem Gerät behalten</Text></Haken>
           <Knopf text={a.laeuft ? 'Moment …' : 'Ja, Konto löschen'} disabled={a.laeuft} onPress={async () => { if (await a.los(() => loeschen(behalten))) raus(); }} />

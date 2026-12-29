@@ -47,9 +47,9 @@ test('Nachbarn: Kapitel öffnen sich mit dem Gebäude und der Reihe nach, einmal
 });
 test('Outfits: kaufen, dann anziehen. Nichts anziehen, was einem nicht gehört', () => {
   const o = OUTFITS[0], reich = { ...START, groschen: o.preis };
-  assert.equal(weiter(reich, { t: 'outfit', id: o.id }).outfit, null);
-  const s = weiter(weiter(reich, { t: 'deko', id: o.id }), { t: 'outfit', id: o.id });
-  assert.deepEqual([s.groschen, s.deko, s.outfit], [0, [o.id], o.id]); assert.equal(weiter(s, { t: 'outfit', id: null }).outfit, null);
+  assert.deepEqual(weiter(reich, { t: 'anziehen', id: o.id }).traegt, []);
+  const s = weiter(weiter(reich, { t: 'deko', id: o.id }), { t: 'anziehen', id: o.id });
+  assert.deepEqual([s.groschen, s.deko, s.traegt, s.kleidOffen], [0, [o.id], [o.id], true]); assert.deepEqual(weiter(s, { t: 'ausziehen', id: o.id }).traegt, []);
   assert.equal(weiter({ ...START, groschen: 10 }, { t: 'deko', id: SELTENES[0].id }).groschen, 10);
   const ids = [...DEKO, ...OUTFITS, ...SELTENES].map((x) => x.id); assert.equal(new Set(ids).size, ids.length);
 });

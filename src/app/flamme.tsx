@@ -16,8 +16,8 @@ export default function FlammenSeite() {
   return (
     <Seite titel="Deine Flamme">
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Flamme reihe={jetzt.reihe} groesse={176} />
-        <Text style={[T.gross, { fontSize: 48, lineHeight: 56 }]}>{jetzt.reihe ? tage(jetzt.reihe) : 'Bereit'}</Text>
+        <Flamme reihe={jetzt.reihe} groesse={104} gesicht={false} />
+        <Text style={[T.gross, { fontSize: 36, lineHeight: 44 }]}>{jetzt.reihe ? tage(jetzt.reihe) : 'Bereit'}</Text>
         <Text style={[T.neben, { textAlign: 'center', maxWidth: 330 }]}>
           {jetzt.heute ? 'Heute hast du schon gelernt. Schön.' : jetzt.reihe ? 'Eine Lektion heute, und sie wächst weiter.' : f.tage ? 'Mit der nächsten Lektion brennt sie wieder.' : 'Mit deiner ersten Lektion geht sie an.'}
         </Text>
@@ -25,7 +25,7 @@ export default function FlammenSeite() {
       <View style={st.woche}>
         {woche(f, heute()).map((t) => (
           <View key={t.name} accessible accessibilityLabel={`${t.name}: ${t.an ? 'gelernt' : t.spaeter ? 'kommt noch' : t.heute ? 'heute' : 'Pause'}`} style={{ flex: 1, alignItems: 'center', gap: 7 }}>
-            <View style={[st.tag, t.an && { backgroundColor: F.gelb }, t.heute && !t.an && { borderWidth: 2.5, borderColor: F.tinte }]}>{t.an && <Zeichen name="haken" groesse={20} farbe={F.schwarz} />}</View>
+            <View style={[st.tag, t.an && { backgroundColor: F.tinte }, t.heute && !t.an && { borderWidth: 2, borderColor: F.tinte }]}>{t.an && <Zeichen name="haken" groesse={20} farbe={F.weiss} />}</View>
             <Text maxFontSizeMultiplier={1.2} style={[T.klein, t.heute && { color: F.tinte }]}>{t.name}</Text>
           </View>
         ))}
@@ -47,5 +47,5 @@ export default function FlammenSeite() {
 const st = stil((F) => ({
   woche: { flexDirection: 'row', marginTop: 26 },
   tag: { width: 36, height: 36, borderRadius: 18, backgroundColor: F.feld, alignItems: 'center', justifyContent: 'center' },
-  regel: { marginTop: 24, gap: 8, backgroundColor: F.feld, borderRadius: 28, padding: 20 },
+  regel: { marginTop: 24, gap: 8, backgroundColor: F.feld, borderRadius: 16, padding: 20 },
 }));

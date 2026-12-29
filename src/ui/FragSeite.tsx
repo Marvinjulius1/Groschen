@@ -40,11 +40,11 @@ export function FragSeite({ lektion, reiter }: { lektion?: string; reiter?: bool
       <View style={[st.kopf, { paddingTop: reiter ? r.top + 14 : oben }]}>
         {!reiter && <View style={{ marginLeft: -10 }}><RundKnopf name="zu" label="Zurück zur Lektion" onPress={zurueck} leer /></View>}
         <Text accessibilityRole="header" style={[reiter ? T.gross : T.titel, { flex: 1 }]}>Frag {MARKE.figur}</Text>
-        {fragDienst.quelle === 'demo' && <View style={st.demo}><Text style={[T.fett, { fontSize: 15, color: F.schwarz }]}>Demo</Text></View>}
+        {fragDienst.quelle === 'demo' && <View style={st.demo}><Text style={[T.fett, { fontSize: 14, color: F.grau }]}>Demo</Text></View>}
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 10, gap: 18 }} onContentSizeChange={() => { if (runden.length) rolle.current?.scrollToEnd({ animated: true }); }}>
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
-          <BewegteFigur auftritt="da" groesse={72} mimik={wartet ? 'denkt' : 'frech'} />
+          <BewegteFigur auftritt="da" groesse={52} mimik={wartet ? 'denkt' : 'frech'} />
           <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 25 }]}>{reiter ? 'Frag mich alles rund ums Geld.' : 'Frag alles zum Thema.'} In der Demo sind meine Antworten vorbereitet, noch keine echte KI.</Text>
         </View>
         {runden.map((x, i) => (
@@ -73,11 +73,11 @@ export function FragSeite({ lektion, reiter }: { lektion?: string; reiter?: bool
 }
 const st = stil((F) => ({
   kopf: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  demo: { backgroundColor: F.gelb, borderRadius: 16, paddingHorizontal: 13, height: 32, justifyContent: 'center' },
-  ich: { alignSelf: 'flex-end', maxWidth: '86%', backgroundColor: F.tinte, borderRadius: 24, borderBottomRightRadius: 8, paddingHorizontal: 17, paddingVertical: 12 },
-  er: { alignSelf: 'flex-start', maxWidth: '94%', backgroundColor: F.feld, borderRadius: 24, borderBottomLeftRadius: 8, padding: 17, gap: 12 },
+  demo: { backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 13, height: 32, justifyContent: 'center' },
+  ich: { alignSelf: 'flex-end', maxWidth: '86%', backgroundColor: F.tinte, borderRadius: 16, borderBottomRightRadius: 8, paddingHorizontal: 17, paddingVertical: 12 },
+  er: { alignSelf: 'flex-start', maxWidth: '94%', backgroundColor: F.feld, borderRadius: 16, borderBottomLeftRadius: 8, padding: 17, gap: 12 },
   beispiel: { backgroundColor: F.weiss, borderRadius: 16, padding: 14, gap: 3 },
-  vorschlag: { minHeight: 52, borderRadius: 22, borderWidth: 2, borderColor: F.linie, paddingHorizontal: 17, paddingVertical: 12, justifyContent: 'center' },
+  vorschlag: { minHeight: 52, borderRadius: 16, borderWidth: 1, borderColor: F.linie, paddingHorizontal: 16, paddingVertical: 12, justifyContent: 'center' },
   fuss: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingTop: 10, gap: 8 },
   eingabe: { flex: 1, minWidth: 0, height: 54, borderRadius: 27, backgroundColor: F.feld, paddingHorizontal: 20, fontSize: 18, color: F.tinte, ...schrift(500) },
   senden: { width: 54, height: 54, borderRadius: 27, backgroundColor: F.blau, alignItems: 'center', justifyContent: 'center' },

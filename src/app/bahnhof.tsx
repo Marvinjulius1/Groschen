@@ -52,7 +52,7 @@ function Bahnhof() {
 
       {d.anfragen.length > 0 && <>
         <Titel text={d.anfragen.length === 1 ? 'Jemand möchte dich besuchen' : `${d.anfragen.length} möchten dich besuchen`} />
-        {d.anfragen.map((p) => <View key={p.id} style={{ backgroundColor: F.gelbHell, borderRadius: 28, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 14, marginTop: 8 }}>
+        {d.anfragen.map((p) => <View key={p.id} style={{ backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 14, marginTop: 8 }}>
           <Person p={p} />
           <View style={{ flexDirection: 'row', gap: 8 }}><Klein voll text="Annehmen" label={`${p.username} annehmen`} onPress={() => antworte(p.id, true)} /><Klein text="Ablehnen" label={`${p.username} ablehnen`} onPress={() => antworte(p.id, false)} /></View>
         </View>)}
@@ -72,14 +72,14 @@ function Bahnhof() {
         {leute.length === 0 && <Text style={[T.neben, { paddingVertical: 14 }]}>{liste === 'ich_folge' ? 'Du hast noch niemanden hinzugefügt.' : 'Noch hat dich niemand hinzugefügt.'}</Text>}
       </>}
 
-      <View style={{ marginTop: 26, backgroundColor: F.blauHell, borderRadius: 30, padding: 20, gap: 12 }}>
+      <View style={{ marginTop: 26, backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 12 }}>
         <Text style={T.titel}>Jemanden einladen</Text>
         <Text style={T.neben}>Wer den Link öffnet, landet direkt vor deiner Stadt.</Text>
         {code && <Qr text={link} label={`QR-Code zu deiner Stadt, ${ich?.username}`} />}
         <Knopf text="Link teilen" onPress={() => { Share.share({ message: `Besuch meine Stadt in Groschen: ${link}` }).catch(() => setCode(true)); }} />
         <Tipp onPress={() => setCode(!code)} style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={T.fett}>{code ? 'QR-Code ausblenden' : 'QR-Code zeigen'}</Text></Tipp>
       </View>
-      <Zeile zeichen="baum" farbe="gruen" titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
+      <Zeile zeichen="baum" titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
     </Seite>
   );
 }
@@ -88,7 +88,7 @@ function Postkarte({ n, onReaktion }: { n: Neuigkeit; onReaktion: (w: Reaktion) 
   useThema();
   const e = n.art === 'erfolg' ? ERFOLGE.find((x) => x.id === n.ref) : undefined, g = gebaeude(n.ref);
   return (
-    <View style={{ borderWidth: 2, borderColor: F.linie, borderRadius: 28, padding: 16, gap: 12, marginTop: 10 }}>
+    <View style={{ borderWidth: 2, borderColor: F.linie, borderRadius: 16, padding: 16, gap: 12, marginTop: 10 }}>
       <Tipp onPress={() => besuche(n.von.username)} label={`${n.von.anzeige ?? n.von.username} ${wasPassiert(n)}. Besuchen`} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
         <Avatar a={n.von.avatar} groesse={48} />
         <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 24 }]}><Text style={T.fett}>{n.von.anzeige ?? n.von.username}</Text> {wasPassiert(n)}</Text>

@@ -24,7 +24,7 @@ function Balken({ teile }: Extract<Bild, { art: 'balken' }>) {
   useThema();
   return (
     <View style={{ gap: 18 }} accessible accessibilityLabel={teile.map((t) => `${t.name}: ${t.text}`).join(', ')}>
-      <View style={{ flexDirection: 'row', gap: 5, height: 76, borderRadius: 26, overflow: 'hidden' }}>
+      <View style={{ flexDirection: 'row', gap: 5, height: 76, borderRadius: 16, overflow: 'hidden' }}>
         {teile.map((t) => <View key={t.name} style={{ flexGrow: t.betrag, flexBasis: 0, minWidth: 14, borderRadius: 8, backgroundColor: FARBE[t.farbe] }} />)}
       </View>
       <View style={{ gap: 12, paddingHorizontal: 4 }}>
@@ -53,9 +53,9 @@ function Konto({ betrag, von }: { betrag: string; von: string }) {
   const minus = /^[−-]/.test(betrag);
   const ruhig = useRuhig();
   return (
-    <View style={{ backgroundColor: F.feld, borderRadius: 34, padding: 16, paddingTop: 26, gap: 18 }} accessible accessibilityLabel={`Konto: ${betrag} von ${von}`}>
+    <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 16, paddingTop: 26, gap: 18 }} accessible accessibilityLabel={`Konto: ${betrag} von ${von}`}>
       <View style={{ paddingHorizontal: 8 }}><Text style={T.neben}>Kontostand</Text><Text style={[T.gross, { fontSize: 44, lineHeight: 52 }]}>{betrag.replace(/^\+\s*/, '')}</Text></View>
-      <Animated.View entering={ruhig ? undefined : FadeInDown.delay(350).springify().damping(16)} style={{ backgroundColor: F.weiss, borderRadius: 22, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Animated.View entering={ruhig ? undefined : FadeInDown.delay(350).springify().damping(16)} style={{ backgroundColor: F.weiss, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: minus ? F.koralle : F.blau }} />
         <View style={{ flex: 1 }}><Text style={T.fett}>{von}</Text><Text style={T.klein}>{minus ? 'Mitteilung' : 'Gutschrift'}</Text></View>
         {!minus && <Text style={[T.fett, { color: F.gruenText }]}>{betrag.startsWith('+') ? betrag : `+${betrag}`}</Text>}
@@ -88,7 +88,7 @@ function Zahl({ wert, text, farbe }: Extract<Bild, { art: 'zahl' }>) {
   useThema();
   const { width } = useWindowDimensions(), gross = passend(wert, Math.min(width, BREITE) - 96, 54, 24);
   return (
-    <View style={{ backgroundColor: hell(farbe), borderRadius: 32, paddingHorizontal: 24, paddingVertical: 26, gap: 10 }} accessible accessibilityLabel={`${wert} ${text}`}>
+    <View style={{ backgroundColor: hell(farbe), borderRadius: 16, paddingHorizontal: 24, paddingVertical: 26, gap: 10 }} accessible accessibilityLabel={`${wert} ${text}`}>
       <Text maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: gross, lineHeight: gross * 1.2, letterSpacing: gross * -0.02 }]}>{wert}</Text>
       <Text style={[T.fett, { fontSize: 18, lineHeight: 26 }]}>{text}</Text>
     </View>
@@ -117,7 +117,7 @@ function Kette({ teile }: Extract<Bild, { art: 'kette' }>) {
   return (
     <View accessible accessibilityLabel={teile.join(', dann ')}>
       {teile.map((t, i) => (
-        <View key={t} style={{ marginLeft: i * 22, marginTop: i ? 6 : 0, alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: KETTE[i % 4], borderRadius: 26, borderTopLeftRadius: i ? 8 : 26, paddingHorizontal: 22, paddingVertical: 15 }}>
+        <View key={t} style={{ marginLeft: i * 22, marginTop: i ? 6 : 0, alignSelf: 'flex-start', maxWidth: '86%', backgroundColor: KETTE[i % 4], borderRadius: 16, borderTopLeftRadius: i ? 8 : 26, paddingHorizontal: 22, paddingVertical: 15 }}>
           <Text maxFontSizeMultiplier={1.25} style={[T.fett, { color: F.schwarz }]}>{t}</Text>
         </View>
       ))}
@@ -129,7 +129,7 @@ function Linie({ von, bis, linien }: Extract<Bild, { art: 'linie' }>) {
   const alle = linien.flatMap((l) => l.punkte), max = Math.max(...alle), min = Math.min(0, ...alle), b = 320, h = 150;
   const pfad = (p: number[]) => p.map((v, i) => `${i ? 'L' : 'M'}${(6 + (i * (b - 12)) / (p.length - 1)).toFixed(1)} ${(8 + (h - 16) * (1 - (v - min) / (max - min || 1))).toFixed(1)}`).join('');
   return (
-    <View style={{ backgroundColor: F.feld, borderRadius: 30, padding: 18, gap: 12 }} accessible accessibilityLabel={`Kurve von ${von} bis ${bis}: ${linien.map((l) => `${l.name} von ${l.punkte[0]} auf ${l.punkte[l.punkte.length - 1]}`).join(', ')}`}>
+    <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 18, gap: 12 }} accessible accessibilityLabel={`Kurve von ${von} bis ${bis}: ${linien.map((l) => `${l.name} von ${l.punkte[0]} auf ${l.punkte[l.punkte.length - 1]}`).join(', ')}`}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4 }}>
         {linien.map((l) => <View key={l.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><View style={{ width: 13, height: 13, borderRadius: 7, backgroundColor: FARBE[l.farbe] }} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 16 }]}>{l.name}</Text></View>)}
       </View>
@@ -142,6 +142,6 @@ function Linie({ von, bis, linien }: Extract<Bild, { art: 'linie' }>) {
   );
 }
 const st = stil((F) => ({
-  zettel: { backgroundColor: F.feld, borderRadius: 28, padding: 12, gap: 3 },
+  zettel: { backgroundColor: F.feld, borderRadius: 16, padding: 12, gap: 3 },
   zeile: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 16, minHeight: 46, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18 },
 }));

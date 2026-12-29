@@ -98,6 +98,6 @@ function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Prom
 }
 const st = stil((F) => ({
   breit: { width: '100%', maxWidth: BREITE, alignSelf: 'center', paddingHorizontal: 22 },
-  blatt: { backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, marginTop: -40, paddingTop: 24, gap: 20 },
-  haus: { backgroundColor: F.feld, borderRadius: 26, padding: 18, gap: 3 },
+  blatt: { backgroundColor: F.weiss, borderTopLeftRadius: 24, borderTopRightRadius: 24, marginTop: -40, paddingTop: 24, gap: 20 },
+  haus: { backgroundColor: F.feld, borderRadius: 16, padding: 18, gap: 3 },
 }));

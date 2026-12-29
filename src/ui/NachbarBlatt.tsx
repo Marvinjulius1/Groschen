@@ -39,6 +39,6 @@ export function NachbarBlatt({ x, onZu }: { x: Szene; onZu: () => void }) {
   );
 }
 const st = stil((F) => ({
-  antwort: { minHeight: 52, borderRadius: 24, backgroundColor: F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 10 },
-  sagt: { borderRadius: 24, backgroundColor: F.gelbHell, padding: 16, gap: 2 },
+  antwort: { minHeight: 52, borderRadius: 16, backgroundColor: F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 10 },
+  sagt: { borderRadius: 16, backgroundColor: F.feld, padding: 16, gap: 2 },
 }));

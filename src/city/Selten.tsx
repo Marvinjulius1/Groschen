@@ -71,13 +71,13 @@ export function Ufo({ nacht }: { nacht?: boolean }) {
   );
 }
 /** Kleines Bild für den Laden. */
-export function SeltenBild({ id }: { id: string }) {
+export function SeltenBild({ id, g }: { id: string; g: number }) {
   return (
-    <View aria-hidden style={{ width: 68, height: 68, borderRadius: 22, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: id === 'selten-nordlicht' ? '#0C1636' : '#BFE4FF' }}>
-      {id === 'selten-regenbogen' && <Regenbogen b={56} />}
-      {id === 'selten-nordlicht' && <Nordlicht breite={60} hoehe={66} ruhig />}
-      {id === 'selten-zeppelin' && <View style={{ width: 54, height: 30 }}><Zeppelin /></View>}
-      {id === 'selten-ufo' && <View style={{ width: 50, height: 42 }}><Ufo /></View>}
+    <View aria-hidden style={{ width: g, height: g, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: id === 'selten-nordlicht' ? '#0C1636' : '#BFE4FF' }}>
+      {id === 'selten-regenbogen' && <Regenbogen b={g * 0.8} />}
+      {id === 'selten-nordlicht' && <Nordlicht breite={g} hoehe={g} ruhig />}
+      {id === 'selten-zeppelin' && <View style={{ width: g * 0.78, height: g * 0.44 }}><Zeppelin /></View>}
+      {id === 'selten-ufo' && <View style={{ width: g * 0.7, height: g * 0.58 }}><Ufo /></View>}
     </View>
   );
 }

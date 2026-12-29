@@ -104,6 +104,7 @@ export const server = {
   namePruefen: (name: string) => ruf<'frei' | 'vergeben' | 'gesperrt' | 'form'>('name_pruefen', { name }),
   anlegen: (x: { name: string; anzeige: string; avatar: AvatarBau; oeffentlich: boolean; aktivitaet: boolean; mindestens_16: boolean; regeln: string }) => ruf<MeinKonto>('konto_anlegen', x),
   profilAendern: (anzeige: string, avatar: AvatarBau, angeheftet: string[]) => ruf<MeinKonto>('profil_aendern', { anzeige, avatar, angeheftet }),
+  zubehoer: (teile: string[]) => ruf<MeinKonto>('zubehoer_anlegen', { teile }),
   nameAendern: (name: string) => ruf<MeinKonto>('nutzername_aendern', { name }),
   sichtbarkeit: (oeffentlich: boolean, s: MeinKonto['sicht']) => ruf<MeinKonto>('sichtbarkeit_aendern', { oeffentlich, ...s } satisfies Record<string, boolean | Sicht>),
   daten: () => ruf<Record<string, unknown>>('meine_daten'),

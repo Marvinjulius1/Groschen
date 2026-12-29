@@ -84,20 +84,20 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
       <View style={[st.leiste, { paddingTop: r.top + 8 }]}>
         <View style={{ marginLeft: -10 }}><RundKnopf name="zu" label="Lektion verlassen" onPress={zurueck} leer /></View>
         <Fortschritt teil={(i + (antwort ? 1 : 0)) / plan.length} />
-        <FragKnopf winkt={antwort?.richtig === false} onPress={() => router.push({ pathname: '/frag', params: { lektion: thema.id } })} />
+        <FragKnopf onPress={() => router.push({ pathname: '/frag', params: { lektion: thema.id } })} />
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ padding: 22, paddingTop: 18, paddingBottom: antwort ? blatt + sitz : 24, flexGrow: 1 }}>
         <Animated.View key={s.schluessel} entering={ruhig ? undefined : FadeInRight.duration(240)} style={{ gap: 24 }}>
           <View style={{ gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               {/* Nach der Antwort springt die Figur von hier auf das Antwortblatt. */}
-              {klein && <View style={{ opacity: antwort ? 0 : 1 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 60 : 76} mimik={karte ? (s.karte.figur ?? 'neutral') : 'denkt'} /></View>}
+              {klein && <View style={{ opacity: antwort ? 0 : 1 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 52 : 60} mimik={karte ? (s.karte.figur ?? 'neutral') : 'denkt'} /></View>}
               <Text style={[T.neben, { flex: 1 }]}>{!karte && s.nochmal ? 'Noch mal, anders gefragt' : thema.titel}</Text>
             </View>
             <Text accessibilityRole="header" style={[T.gross, { fontSize: gross, lineHeight: Math.round(gross * 1.22), letterSpacing: gross * -0.015 }]} accessibilityLabel={titel}>{silben(titel)}</Text>
           </View>
           {karte && <Text style={T.text}>{s.karte.text}</Text>}
-          {karte && !bild && <View style={{ alignItems: 'center', paddingTop: hoch < 640 ? 0 : 34 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 120 : 210} mimik={s.karte.figur ?? 'neutral'} /></View>}
+          {karte && !bild && <View style={{ alignItems: 'center', paddingTop: hoch < 640 ? 0 : 34 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 104 : 150} mimik={s.karte.figur ?? 'neutral'} /></View>}
           {bild && <LektionsBild bild={bild} lektion={thema} />}
           {beispiel && <Tipp onPress={() => router.push({ pathname: '/quellen', params: { lektion: thema.id } })} style={{ minHeight: 32, justifyContent: 'center', marginTop: -12 }} hitSlop={8} label="Beispiel. Annahmen und Quellen ansehen"><Text style={T.klein}>Beispielrechnung. <Text style={{ textDecorationLine: 'underline' }}>Annahmen und Quellen</Text></Text></Tipp>}
           {!karte && <FrageAnsicht frage={s.frage} schluessel={s.schluessel} gesperrt={!!antwort} onAntwort={beantwortet} />}
@@ -107,9 +107,9 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
       {antwort && (
         <Animated.View entering={ruhig ? undefined : SlideInDown.duration(AUF)} onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} accessibilityLiveRegion="polite"
           style={[st.urteil, { backgroundColor: antwort.richtig ? F.gruenHell : F.koralleHell, paddingBottom: Math.max(r.bottom, 18) }]}>
-          <View style={[st.sitzt, { top: -sitz * 0.95 }]}><BewegteFigur auftritt={antwort.richtig ? 'faellt' : 'kante'} funken={antwort.richtig} warte={LOS} groesse={sitz} mimik={antwort.richtig ? 'froh' : 'denkt'} /></View>
+          <View style={[st.sitzt, { top: -sitz * 0.95 }]}><BewegteFigur auftritt={antwort.richtig ? 'faellt' : 'kante'} warte={LOS} groesse={sitz} mimik={antwort.richtig ? 'froh' : 'denkt'} /></View>
           <View style={{ gap: 4 }}>
-            <Text testID={antwort.richtig ? 'richtig' : 'falsch'} accessibilityRole="header" style={[T.titel, { fontSize: 27, lineHeight: 35 }]}>{antwort.spruch}</Text>
+            <Text testID={antwort.richtig ? 'richtig' : 'falsch'} accessibilityRole="header" style={[T.titel, { fontSize: 23, lineHeight: 30 }]}>{antwort.spruch}</Text>
             {!!antwort.meine && <Text style={T.neben}>{antwort.meine}</Text>}
           </View>
           <Text style={[T.text, { fontSize: 18, lineHeight: 26 }]}>{antwort.warum}</Text>
@@ -153,24 +153,24 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   useEffect(() => { sicht.value = withDelay(500, withTiming(1, { duration: 350 })); }, [sicht]);
   const stil = useAnimatedStyle(() => ({ opacity: sicht.value, transform: [{ translateY: (1 - sicht.value) * 16 }] }));
   return (
-    <View style={{ flex: 1, backgroundColor: F.gelbHell, alignItems: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>
       <ScrollView style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24, paddingTop: r.top + 24, gap: 20 }}>
-        <View style={{ alignItems: 'center' }}><BewegteFigur auftritt="faellt" hoehe={420} groesse={170} mimik="froh" funken /></View>
-        <Text accessibilityRole="header" style={[T.gross, { fontSize: 36, lineHeight: 44, textAlign: 'center' }]}>{titel}</Text>
+        <View style={{ alignItems: 'center' }}><BewegteFigur auftritt="faellt" hoehe={360} groesse={128} mimik="froh" funken /></View>
+        <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
           {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>
-              <Flamme reihe={stand.flamme.reihe} groesse={78} /><View style={{ flex: 1 }}><Text style={T.klein}>{stand.flamme.reihe === 1 ? (stand.flamme.tage === 1 ? 'Neu' : 'Neue Flamme') : 'Deine Flamme'}</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 28 }]}>{stand.flamme.reihe === 1 ? 'Deine Flamme brennt.' : `${stand.flamme.reihe} Lerntage`}</Text><Text style={[T.neben, { marginTop: 2 }]}>{WACHSTUM.includes(stand.flamme.reihe) ? 'Sie ist gerade gewachsen.' : 'Ein Tag Pause ist immer drin.'}</Text></View>
+              <Flamme reihe={stand.flamme.reihe} groesse={56} gesicht={false} /><View style={{ flex: 1 }}><Text style={T.klein}>{stand.flamme.reihe === 1 ? (stand.flamme.tage === 1 ? 'Neu' : 'Neue Flamme') : 'Deine Flamme'}</Text><Text style={T.titel}>{stand.flamme.reihe === 1 ? 'Deine Flamme brennt.' : `${stand.flamme.reihe} Lerntage`}</Text><Text style={[T.neben, { marginTop: 2 }]}>{WACHSTUM.includes(stand.flamme.reihe) ? 'Sie ist gerade gewachsen.' : 'Ein Tag Pause ist immer drin.'}</Text></View>
             </View>
           )}
           {abzeichen.map((e) => (
             <View key={e.id} style={st.neu} accessible accessibilityLabel={`Neues Abzeichen: ${e.name}. ${e.text}`}>
-              <Abzeichen e={e} groesse={84} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 26 }]}>{e.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>{e.text}</Text></View>
+              <Abzeichen e={e} groesse={68} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={T.titel}>{e.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>{e.text}</Text></View>
             </View>
           ))}
-          {l && modus === 'lektion' && <View style={{ backgroundColor: F.weiss, borderRadius: 28, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}
+          {l && modus === 'lektion' && <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}
           <Text style={[T.klein, { textAlign: 'center' }]}>{MARKE.waehrung} gibt es nur in der App. Sie haben keinen echten Geldwert.</Text>
         </Animated.View>
       </ScrollView>
@@ -179,11 +179,11 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   );
 }
 const st = stil((F) => ({
-  neu: { flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.weiss, borderRadius: 28, padding: 18 },
+  neu: { flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.feld, borderRadius: 16, padding: 18 },
   leiste: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 12 },
   fuss: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, paddingTop: 10 },
-  urteil: { position: 'absolute', bottom: 0, width: '100%', maxWidth: BREITE, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingHorizontal: 22, paddingTop: 26, gap: 14 },
-  loesung: { backgroundColor: F.weiss, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 13, marginTop: 4 },
+  urteil: { position: 'absolute', bottom: 0, width: '100%', maxWidth: BREITE, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 22, paddingTop: 26, gap: 14 },
+  loesung: { backgroundColor: F.weiss, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 13, marginTop: 4 },
   sitzt: { position: 'absolute', right: 26 },
-  lohn: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.weiss, borderRadius: 28, paddingHorizontal: 22, height: 56 },
+  lohn: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.feld, borderRadius: 28, paddingHorizontal: 22, height: 56 },
 }));

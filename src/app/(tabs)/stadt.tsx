@@ -51,7 +51,6 @@ export default function StadtSeite() {
   const szene = muss || neu || lauf ? undefined : SZENEN.find((x) => x.id === p.nachbar && (istOffen(stand, x) || x.id in stand.ereignisse));
   const besuche = (id?: string) => { setWahl(undefined); setFrisch(undefined); router.setParams({ nachbar: id, viertel: undefined, haus: undefined }); };
   const starte = (id?: string) => { setSchritt(-1); setWahl(undefined); setFrisch(undefined); router.setParams({ ereignis: id, viertel: undefined, haus: undefined }); };
-  const nachricht = muss || neu || lauf || szene || gewaehlt ? undefined : ereignisHeute(stand);
   const wahl: Auswahl | undefined = neu ? undefined : lauf ? (station && { viertel: gebaeude(station.haus)!.viertel.id, gebaeude: station.haus }) : szene ? { viertel: gebaeude(szene.kapitel.haus)!.viertel.id, gebaeude: szene.kapitel.haus } : gewaehlt;
   const [frisch, setFrisch] = useState<string>();
   const [blatt, setBlatt] = useState(200);
@@ -109,22 +108,16 @@ export default function StadtSeite() {
       <Himmel deko={stand.deko} hoehe={kopf + 52} oben={r.top} nacht={nacht} />
       <View style={{ position: 'absolute', top: r.top + 14, left: 0, right: 0, alignItems: 'center' }} pointerEvents="box-none">
         <View style={st.kopf} pointerEvents="box-none">
-          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : kopfzeile.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{kopfzeile}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
+          <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 20 : kopfzeile.length > 13 ? 23 : 26, lineHeight: 34, color: himmel.schrift }]}>{kopfzeile}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
             {flamme.reihe > 0 && <Tipp onPress={() => router.push('/flamme')} hitSlop={10} label={`Deine Flamme: ${flamme.reihe} ${flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 30 }}><Flamme reihe={flamme.reihe} groesse={26} gesicht={false} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { color: himmel.schrift }]}>{flamme.reihe}</Text></Tipp>}</View></View>
           <Tipp onPress={() => router.navigate('/shop')} label={`${stand.groschen} ${MARKE.waehrung}. Zum Shop`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{tausend(stand.groschen)}</Text></Tipp>
         </View>
       </View>
 
-      {nachricht && <Animated.View entering={ruhig ? undefined : FadeInDown.delay(500).duration(300)} style={{ position: 'absolute', top: kopf - 4, left: 20 }}>
-        <Tipp onPress={() => starte(nachricht.id)} label={`Stadtereignis: ${nachricht.titel}`} style={[st.nachricht, { backgroundColor: nacht ? '#1B2A5C' : '#ffffff' }]}>
-          <Zeichen name="zeitung" groesse={20} farbe={himmel.schrift} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 16, color: himmel.schrift }]}>{nachricht.titel}</Text><Zeichen name="weiter" groesse={15} farbe={himmel.neben} />
-        </Tipp>
-      </Animated.View>}
-
       <View style={st.unten} pointerEvents="box-none">
         <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={st.blatt}>
           {/* Lange Blätter lassen sich schieben, damit die Stadt immer zu sehen bleibt. */}
-          <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 34, borderTopRightRadius: 34, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: 18 }}>
+          <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: 18 }}>
           <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
             {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : <Blatt onNachbar={besuche} wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
           </Animated.View>
@@ -198,7 +191,7 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
       {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : stufe === 2 ? WUCHS[x.form] : 'Noch mal gewachsen, mit Groschen auf dem Dach.'}</Text>}
       {!frisch && <Text style={[T.neben, { marginTop: -8 }]}>{x.thema}</Text>}
       <Stufen stufe={stufe} haus={frisch ? undefined : x} />
-      {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop')} /></>}
+      {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop?bereich=deko')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
       {frisch && fragt && <Fragt x={fragt} onPress={() => onNachbar(fragt.id)} />}
       {!(neuesDeko && fragt) && <Knopf art={frisch && fragt ? 'leise' : 'voll'} text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
@@ -223,7 +216,7 @@ function Markt({ onZu }: { onZu: () => void }) {
 function Fragt({ x, onPress }: { x: Szene; onPress: () => void }) {
   useThema();
   return (
-    <Tipp onPress={onPress} label={`${x.wer.name} hat eine Frage: ${x.kapitel.titel}`} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: F.gelbHell, borderRadius: 32, paddingLeft: 8, paddingRight: 18, paddingVertical: 8 }}>
+    <Tipp onPress={onPress} label={`${x.wer.name} hat eine Frage: ${x.kapitel.titel}`} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: F.feld, borderRadius: 32, paddingLeft: 8, paddingRight: 18, paddingVertical: 8 }}>
       <Portrait b={x.wer} groesse={48} /><View style={{ flex: 1 }}><Text style={T.klein}>{x.wer.name} hat eine Frage</Text><Text numberOfLines={1} style={[T.fett, { fontSize: 17 }]}>{x.kapitel.titel}</Text></View><Zeichen name="weiter" groesse={20} />
     </Tipp>
   );
@@ -239,11 +232,17 @@ function Nebenbei() {
   const { stand } = useStand(), m = mythosHeute(stand.mythen);
   const wackelt = stand.wackler.length, fragt = offeneSzenen(stand)[0];
   if (fragt) return <Fragt x={fragt} onPress={() => router.setParams({ nachbar: fragt.id, viertel: undefined, haus: undefined })} />;
+  const neues = ereignisHeute(stand);
+  if (neues) return <Hinweis titel={neues.titel} text="Was bedeutet das für deine Stadt?" label={`Stadtereignis: ${neues.titel}`} onPress={() => router.setParams({ ereignis: neues.id, viertel: undefined, haus: undefined })} />;
   if (wackelt < 3 && !m) return null;
+  return wackelt >= 3 ? <Hinweis titel={`${wackelt} Fragen wackeln noch`} text={lohnMix(stand) ? `Auffrischen bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}` : 'Kurz auffrischen?'} onPress={() => router.push('/lektion/mix')} />
+    : <Hinweis titel="Stimmt das?" text={m!.satz} onPress={() => router.push('/mythos')} />;
+}
+function Hinweis({ titel, text, label, onPress }: { titel: string; text: string; label?: string; onPress: () => void }) {
+  useThema();
   return (
-    <Tipp onPress={() => router.push(wackelt >= 3 ? '/lektion/mix' : '/mythos')} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.gelbHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 10 }}>
-      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 17 }]}>{wackelt >= 3 ? `${wackelt} Fragen wackeln noch` : 'Stimmt das?'}</Text><Text numberOfLines={1} style={T.klein}>{wackelt >= 3 ? (lohnMix(stand) ? `Auffrischen bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}` : 'Kurz auffrischen?') : m!.satz}</Text></View>
-      <Zeichen name="weiter" groesse={20} />
+    <Tipp onPress={onPress} label={label} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10 }}>
+      <View style={{ flex: 1 }}><Text style={T.fett}>{titel}</Text><Text numberOfLines={1} style={T.klein}>{text}</Text></View><Zeichen name="weiter" groesse={18} farbe={F.grau} />
     </Tipp>
   );
 }
@@ -279,8 +278,7 @@ function Stufen({ stufe, haus }: { stufe: number; haus?: Gebaeude }) {
 }
 const st = stil((F) => ({
   kopf: { width: '100%', maxWidth: 620, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  kasse: { height: 44, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 13, borderRadius: 22, backgroundColor: F.feld },
+  kasse: { height: 44, flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 13, borderRadius: 14, backgroundColor: F.feld },
   unten: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
-  nachricht: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 9, borderRadius: 22, paddingLeft: 14, paddingRight: 11 },
-  blatt: { width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 34, borderTopRightRadius: 34, boxShadow: '0 -8px 30px rgba(12,60,36,0.12)' },
+  blatt: { width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 24, borderTopRightRadius: 24, boxShadow: '0 -8px 30px rgba(12,60,36,0.12)' },
 }));

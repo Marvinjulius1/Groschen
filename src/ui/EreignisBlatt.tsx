@@ -38,6 +38,6 @@ export function EreignisBlatt({ e, i, onWeiter, onZu }: { e: Ereignis; i: number
   );
 }
 const st = stil((F) => ({
-  antwort: { minHeight: 54, borderRadius: 24, backgroundColor: F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 10 },
-  merke: { borderRadius: 24, backgroundColor: F.gelbHell, padding: 16 },
+  antwort: { minHeight: 54, borderRadius: 16, backgroundColor: F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 10 },
+  merke: { borderRadius: 16, backgroundColor: F.feld, padding: 16 },
 }));

@@ -8,7 +8,7 @@ import { Avatar } from '@/ui/Avatar';
 import { Knopf, Tipp, Zeichen, type Zeichenname } from '@/ui/Bausteine';
 import { Figur, type Gesicht } from '@/ui/Figur';
 import type { KontoFehler } from './dienst';
-import { FARBEN, GESICHTER, HUETE, type AvatarBau, type Karte } from './typen';
+import { ANFANG, type AvatarBau, type Karte } from './typen';
 
 export const besuche = (name: string) => router.push({ pathname: '/besuch/[name]', params: { name } });
 
@@ -60,13 +60,13 @@ export function Person({ p, rechts, unter, onPress }: { p: Karte; rechts?: React
   );
 }
 export const Klein = ({ text, onPress, voll, label, an }: { text: string; onPress: () => void; voll?: boolean; label?: string; an?: boolean }) => { useThema(); return (
-  <Tipp onPress={onPress} label={label} state={an === undefined ? undefined : { selected: an }} style={[st.klein, voll && { backgroundColor: F.tinte }, an && { backgroundColor: F.gelb }]}><Text style={[T.fett, { fontSize: 16 }, voll && { color: F.weiss }, an && { color: F.schwarz }]}>{text}</Text></Tipp>
+  <Tipp onPress={onPress} label={label} state={an === undefined ? undefined : { selected: an }} style={[st.klein, voll && { backgroundColor: F.tinte }, an && { backgroundColor: F.tinte }]}><Text style={[T.fett, { fontSize: 15 }, (voll || an) && { color: F.weiss }]}>{text}</Text></Tipp>
 ); };
 /** Auswahl mit Erklärung, eine von mehreren. */
 export function Wahl({ titel, text, an, onPress, disabled }: { titel: string; text?: string; an: boolean; onPress: () => void; disabled?: boolean }) {
   useThema();
   return (
-    <Tipp role="radio" state={{ checked: an }} label={text ? `${titel}. ${text}` : titel} disabled={disabled} onPress={onPress} style={[st.wahl, an && { borderColor: F.tinte, backgroundColor: F.gruenHell }]}>
+    <Tipp role="radio" state={{ checked: an }} label={text ? `${titel}. ${text}` : titel} disabled={disabled} onPress={onPress} style={[st.wahl, an && { borderColor: F.tinte }]}>
       <View style={{ flex: 1, gap: 2 }}><Text style={[T.fett, disabled && { color: F.grau }]}>{titel}</Text>{text && <Text style={T.neben}>{text}</Text>}</View>
       <View style={[st.punkt, an && { backgroundColor: F.tinte, borderColor: F.tinte }]}>{an && <Zeichen name="haken" groesse={18} farbe={F.weiss} />}</View>
     </Tipp>
@@ -84,21 +84,22 @@ export function Haken({ an, onPress, children, label }: { an: boolean; onPress: 
 
 const GESICHT = { neutral: 'Ruhig', froh: 'Froh', frech: 'Frech', denkt: 'Denkt', zwinkert: 'Zwinkert' }, HUT = { ohne: 'Ohne', kappe: 'Kappe', muetze: 'Mütze', kopfhoerer: 'Kopfhörer', blume: 'Blume', brille: 'Brille', helm: 'Bauhelm' };
 const FARBNAME = { gelb: 'Gelb', gruen: 'Grün', blau: 'Blau', koralle: 'Koralle', rosa: 'Rosa' };
+const NAMEN: Record<'hut' | 'gesicht' | 'farbe' | 'grund', Record<string, string>> = { hut: HUT, gesicht: GESICHT, farbe: FARBNAME, grund: FARBNAME };
 const FAECHER = { hut: 'Dazu', gesicht: 'Gesicht', farbe: 'Münze', grund: 'Rand' } as const;
 export function Baukasten({ a, onChange, ohneBild }: { /** Wenn die Münze schon woanders auf der Seite steht. */ ohneBild?: boolean; a: AvatarBau; onChange: (a: AvatarBau) => void }) {
   useThema();
   const [fach, setFach] = useState<keyof typeof FAECHER>('hut');
-  const teile: { wert: AvatarBau; name: string; an: boolean }[] = fach === 'hut' ? HUETE.map((hut) => ({ wert: { ...a, hut }, name: HUT[hut], an: a.hut === hut }))
-    : fach === 'gesicht' ? GESICHTER.map((gesicht) => ({ wert: { ...a, gesicht }, name: GESICHT[gesicht], an: a.gesicht === gesicht }))
-    : FARBEN.map((f) => ({ wert: { ...a, [fach]: f }, name: FARBNAME[f], an: a[fach] === f }));
+  // Wer noch etwas aus der alten, größeren Auswahl trägt, behält es und sieht es hier weiter.
+  const [vorher] = useState(a), alle: readonly string[] = ANFANG[fach], werte = alle.includes(vorher[fach]) ? alle : [...alle, vorher[fach]];
+  const teile = werte.map((w) => ({ wert: { ...a, zubehoer: undefined, [fach]: w } as AvatarBau, name: NAMEN[fach][w], an: a[fach] === w })), g = teile.length > 3 ? 62 : 84;
   return (
     <View style={{ gap: 16 }}>
       {!ohneBild && <View style={{ alignItems: 'center' }}><Avatar a={a} groesse={168} /></View>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>{(Object.keys(FAECHER) as (keyof typeof FAECHER)[]).map((k) => <Klein key={k} text={FAECHER[k]} an={fach === k} onPress={() => setFach(k)} />)}</View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
         {teile.map((t) => (
-          <Tipp key={t.name} role="radio" state={{ checked: t.an }} label={t.name} onPress={() => onChange(t.wert)} style={[st.teil, t.an && { borderColor: F.tinte }]}>
-            {fach === 'hut' || fach === 'gesicht' ? <Avatar a={t.wert} groesse={60} /> : <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: FARBE[a[fach] && (t.wert[fach])] }} />}
+          <Tipp key={t.name} role="radio" state={{ checked: t.an }} label={t.name} onPress={() => onChange({ ...t.wert, zubehoer: a.zubehoer })} style={[st.teil, t.an && { borderColor: F.tinte }]}>
+            {fach === 'hut' || fach === 'gesicht' ? <Avatar a={t.wert} groesse={g} /> : <View style={{ width: g, height: g, borderRadius: g / 2, backgroundColor: FARBE[t.wert[fach]] }} />}
           </Tipp>
         ))}
       </View>
@@ -106,10 +107,10 @@ export function Baukasten({ a, onChange, ohneBild }: { /** Wenn die Münze schon
   );
 }
 const st = stil((F) => ({
-  feld: { minHeight: 58, borderRadius: 22, borderWidth: 2, borderColor: 'transparent', backgroundColor: F.feld, paddingHorizontal: 18, fontSize: 19, color: F.tinte, ...schrift(500) },
-  fehler: { backgroundColor: F.koralleHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 14 },
-  klein: { minHeight: 46, borderRadius: 23, paddingHorizontal: 17, backgroundColor: F.feld, justifyContent: 'center' },
-  wahl: { flexDirection: 'row', gap: 12, alignItems: 'center', borderWidth: 2, borderColor: F.linie, borderRadius: 26, paddingHorizontal: 18, paddingVertical: 16 },
+  feld: { minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: 'transparent', backgroundColor: F.feld, paddingHorizontal: 16, fontSize: 17, color: F.tinte, ...schrift(500) },
+  fehler: { backgroundColor: F.koralleHell, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 14 },
+  klein: { minHeight: 44, borderRadius: 14, paddingHorizontal: 16, backgroundColor: F.feld, justifyContent: 'center' },
+  wahl: { flexDirection: 'row', gap: 12, alignItems: 'center', borderWidth: 2, borderColor: F.linie, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 16 },
   punkt: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: F.rand, alignItems: 'center', justifyContent: 'center' },
-  teil: { padding: 5, borderRadius: 40, borderWidth: 3, borderColor: 'transparent' },
+  teil: { padding: 5, borderRadius: 60, borderWidth: 3, borderColor: 'transparent' },
 }));

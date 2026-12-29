@@ -24,7 +24,7 @@ export type Ereignis = { id: string } & (
   | { t: 'mythos'; ref: string } | { t: 'ereignis'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number });
 type Flammenstand = Pick<Flamme, 'reihe' | 'rekord' | 'tage' | 'letzter'>;
 /** Der Teil des Stands, den der Server verwaltet. */
-export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Letzter Tag mit Übungsbonus. */ uebung?: string | null; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; /** Sieht nur man selbst. Der Server merkt sie sich für das nächste Handy. */ flamme?: Flammenstand | null; zaehler: { rechnungen: number; gerettet: number } }
+export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Letzter Tag mit Übungsbonus. */ uebung?: string | null; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; /** Sieht nur man selbst. Der Server merkt sie sich für das nächste Handy. */ flamme?: Flammenstand | null; avatar?: { zubehoer?: string[] }; zaehler: { rechnungen: number; gerettet: number } }
 
 /** Aussehen der App. 'auto' folgt den Einstellungen des Handys. */
 export type Aussehen = 'auto' | 'hell' | 'dunkel';
@@ -37,8 +37,8 @@ export interface Stand {
   /** Abzeichen mit Datum. Einmal verdient, bleiben sie für immer. */
   erfolge: Record<string, string>; erfolgeNeu: string[];
   mythen: Record<string, boolean>; missionen: string[]; /** So viele Schritte wurden schon belohnt. Abhaken, wegnehmen und neu abhaken bringt nichts. */ schritte: number;
-  /** Lerntage hintereinander. outfit: Was Groschen gerade trägt. */
-  flamme: Flamme; outfit: string | null;
+  /** Lerntage hintereinander. traegt: Was Groschen gerade anhat, höchstens ein Teil je Platz. kleidOffen: Das weiß der Server noch nicht. */
+  flamme: Flamme; traegt: string[]; kleidOffen: boolean;
   /** An diesem Tag gab es zuletzt den Bonus für die erste Übungsrunde. */ uebung: string | null;
   /** Gesehene Stadtereignisse und Kapitel der Nachbarn mit Datum. */
   ereignisse: Record<string, string>; angefangen: Angefangen | null;
@@ -47,13 +47,13 @@ export interface Stand {
   /** Übungsgroschen der letzten 24 Stunden mit Zeitpunkt (ms). */ geuebt: { am: number; n: number }[];
   ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, outfit: null, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus; /** Nur beim Abgleich: was es fürs Üben schon gab. */ ueben?: number }
   | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
-  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { t: 'outfit'; id: string | null }
+  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
   | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
@@ -112,8 +112,10 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
     if (e.t === 'ereignis') return { ...schritt(z, { t: 'ereignis', id: e.ref }), ...(basis.ereignisse[e.ref] ? { ereignisse: { ...z.ereignisse, [e.ref]: basis.ereignisse[e.ref] } } : {}) };
     return schritt(z, { t: 'deko', id: e.ref });
   }, n);
-  // Hat der Server einen Kauf abgelehnt, trägt Groschen das Outfit auch nicht mehr.
-  return fertig.outfit && !fertig.deko.includes(fertig.outfit) ? { ...fertig, outfit: null } : fertig;
+  // Was hier zuletzt geändert wurde, gilt. Sonst kommt das Zubehör vom Server, zum Beispiel auf einem neuen Handy.
+  const uebernommen = !s.konto && basis.traegt.length > 0, kleidOffen = basis.kleidOffen || uebernommen;
+  // Hat der Server einen Kauf abgelehnt, trägt Groschen das Teil auch nicht mehr.
+  return { ...fertig, kleidOffen, traegt: (kleidOffen ? basis.traegt : x.avatar?.zubehoer ?? basis.traegt).filter((id) => fertig.deko.includes(id)) };
 }
 /** Jeder weitere Schritt im echten Leben wird einmal belohnt. */
 const mitSchritten = (s: Stand, n: number): Stand => (n > s.schritte ? { ...s, schritte: n, groschen: s.groschen + (n - s.schritte) * LOHN_SCHRITT } : s);
@@ -149,7 +151,9 @@ function schritt(s: Stand, a: Aktion): Stand {
       const lohn = EREIGNISSE.some((e) => e.id === a.id) ? LOHN_EREIGNIS : KAPITEL.includes(a.id) ? LOHN_KAPITEL : 0;
       return a.id in s.ereignisse || !lohn ? s : { ...s, ereignisse: { ...s.ereignisse, [a.id]: heute() }, groschen: s.groschen + lohn };
     }
-    case 'outfit': return a.id && !s.deko.includes(a.id) ? s : { ...s, outfit: a.id };
+    case 'anziehen': return !s.deko.includes(a.id) ? s : { ...s, traegt: angezogen(s.traegt, a.id), kleidOffen: true };
+    case 'ausziehen': return { ...s, traegt: s.traegt.filter((x) => x !== a.id), kleidOffen: true };
+    case 'kleidGesichert': return a.traegt.join() === s.traegt.join() ? { ...s, kleidOffen: false } : s;
     case 'erfolgeGesehen': return s.erfolgeNeu.length ? { ...s, erfolgeNeu: [] } : s;
     case 'deko': {
       const extra = [...OUTFITS, ...SELTENES].find((x) => x.id === a.id);
@@ -168,8 +172,11 @@ function schritt(s: Stand, a: Aktion): Stand {
   }
 }
 
+/** Zieht ein Teil an. Was vorher am selben Platz war, kommt weg. */
+export const angezogen = (traegt: string[], id: string) => { const platz = (x: string) => OUTFITS.find((o) => o.id === x)?.platz; return [...traegt.filter((x) => platz(x) !== platz(id)), id]; };
+
 /** Ergänzt gespeicherte Stände um Felder, die es beim Speichern noch nicht gab. */
-export const ergaenzt = (d: Partial<Stand>): Stand => ({ ...START, ...d, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } });
+export const ergaenzt = ({ outfit, ...d }: Partial<Stand> & { /** Bis Dezember 2026 gab es nur ein Teil. */ outfit?: string | null }): Stand => ({ ...START, ...d, traegt: d.traegt ?? (outfit ? [outfit] : []), kleidOffen: d.kleidOffen ?? !!outfit, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } });
 /** Fragen, die es nach einem Update nicht mehr gibt, würden sonst für immer als offen gezählt. */
 const gibtEs = (w: string) => { const [l, id] = w.split('/'), x = lektionZu(l); return !!x && [...x.fragen, ...x.wiederholung, ...x.profi].some((q) => q.id === id); };
 /** Was die nächste Übungsrunde bringt. */

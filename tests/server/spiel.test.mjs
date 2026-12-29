@@ -81,6 +81,17 @@ describe('Abgleich', { concurrency: 6 }, () => {
     const { stand } = await ruf(p, 'abgleichen', { ereignisse: [k('mia-1'), k('mia-1'), k('mia-2')] });
     assert.deepEqual([stand.groschen, stand.ereignisse], [50, ['mia-1']]);
   });
+  test('Zubehör am Avatar: nur Gekauftes, andere sehen es, und es übersteht das Ändern des Profils', async () => {
+    const [p, b] = await Promise.all([person(), person()]), an = (...teile) => ruf(p, 'zubehoer_anlegen', { teile });
+    assert.deepEqual((await an('outfit-krone')).avatar.zubehoer, []);
+    await assert.rejects(ruf(p, 'profil_aendern', { anzeige: 'Neu', avatar: { ...AVATAR, hut: 'outfit-krone' }, angeheftet: [] }), /avatar/);
+    await lerne(p, 'konto'); await lerne(p, 'karte'); await ruf(p, 'abgleichen', { ereignisse: [ereignis('deko', { ref: 'outfit-partyhut' })] });
+    assert.deepEqual((await an('outfit-partyhut', 'outfit-partyhut', 'outfit-krone', 'laterne-gehalt')).avatar.zubehoer, ['outfit-partyhut']);
+    const n = await ruf(p, 'profil_aendern', { anzeige: 'Neu', avatar: { ...AVATAR, zubehoer: ['outfit-krone'] }, angeheftet: [] });
+    assert.deepEqual([n.avatar.zubehoer, n.avatar.hut], [['outfit-partyhut'], 'kappe']);
+    assert.deepEqual((await ruf(b, 'profil', { name: p.name })).avatar.zubehoer, ['outfit-partyhut']);
+    assert.deepEqual((await an()).avatar.zubehoer, []);
+  });
   test('Outfits sind an kein Viertel gebunden, kosten aber', async () => {
     const p = await person(), kauf = () => ereignis('deko', { ref: 'outfit-partyhut' }), mit = async (...x) => (await ruf(p, 'abgleichen', { ereignisse: x })).stand;
     await lerne(p, 'konto'); assert.deepEqual((await mit(kauf())).deko, [], '40 reichen nicht');

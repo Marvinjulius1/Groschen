@@ -3,6 +3,7 @@ import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 import { misch } from '@/city/zeichnen';
 import type { AvatarBau } from '@/konto/typen';
 import { Koerper } from './Figur';
+import { platzVon, teileVon } from './Outfit';
 import { F, FARBE } from './theme';
 
 const DUNKEL = '#1B2027';
@@ -16,14 +17,17 @@ const HUT: Record<AvatarBau['hut'], ReactNode> = {
   brille: <G stroke={DUNKEL} strokeWidth={5} fill="#FFFFFF" fillOpacity={0.35}><Circle cx={46} cy={56} r={15} /><Circle cx={75} cy={56} r={15} /><Path d="M10 52 L31 54 M90 54 L104 51" fill="none" /></G>,
   helm: <><Path d="M16 36 Q18 -2 57 -2 Q96 -2 98 36 Z" fill={F.gelb} /><Path d="M46 34 V0 Q57 -7 68 0 V34 Z" fill="#FFE066" /><Rect x={8} y={29} width={98} height={12} rx={6} fill="#E88700" /></>,
 };
+const HUT_PLATZ: Record<AvatarBau['hut'], string> = { ohne: '', kappe: 'kopf', muetze: 'kopf', blume: 'kopf', helm: 'kopf', kopfhoerer: 'ohren', brille: 'augen' };
 /** Profilbild aus dem Baukasten: Groschen in deiner Farbe. Fotos gibt es nicht. */
 export function Avatar({ a, groesse = 56 }: { a: AvatarBau; groesse?: number }) {
+  // Gekauftes geht vor: Sitzt am selben Platz etwas aus dem Shop, bleibt das einfache Teil weg.
+  const zu = (a.zubehoer ?? []).filter((x) => platzVon(x)), belegt = zu.some((x) => platzVon(x) === HUT_PLATZ[a.hut]), hoch = zu.some((x) => platzVon(x) === 'kopf');
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <Svg width={groesse} height={groesse} viewBox="0 0 160 160" aria-hidden>
       <Defs><ClipPath id={`k${id}`}><Circle cx={80} cy={80} r={80} /></ClipPath></Defs>
       <Circle cx={80} cy={80} r={80} fill={misch(FARBE[a.grund], '#ffffff', 0.62)} />
-      <G clipPath={`url(#k${id})`}><G transform="translate(20 28)"><Koerper id={id} mimik={a.gesicht} farbe={a.farbe}>{HUT[a.hut]}</Koerper></G></G>
+      <G clipPath={`url(#k${id})`}><G transform={hoch ? 'translate(33 54) scale(0.82)' : zu.length ? 'translate(28 34) scale(0.9)' : 'translate(20 28)'}><Koerper id={id} mimik={a.gesicht} farbe={a.farbe}>{!belegt && HUT[a.hut]}{teileVon(zu)}</Koerper></G></G>
     </Svg>
   );
 }

@@ -17,11 +17,11 @@ export function Suche({ onNeu }: { onNeu?: () => void }) {
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
-        <View style={{ flex: 1 }}><Feld titel="Profil suchen" value={name} onChangeText={(x) => { setName(x); setFund(undefined); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" maxLength={21} placeholder="Genauer Nutzername" onSubmitEditing={() => !kurz && los()} returnKeyType="search" /></View>
-        <Tipp label="Suchen" disabled={a.laeuft || kurz} onPress={los} style={{ width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: kurz ? F.matt : F.blau }}><Zeichen name="suche" farbe={F.rein} /></Tipp>
+        <View style={{ flex: 1 }}><Feld titel="Nutzername suchen" value={name} onChangeText={(x) => { setName(x); setFund(undefined); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" maxLength={21} placeholder="Genauer Name" onSubmitEditing={() => !kurz && los()} returnKeyType="search" /></View>
+        <Tipp label="Suchen" disabled={a.laeuft || kurz} onPress={los} style={{ width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: kurz ? F.feld : F.tinte }}><Zeichen name="suche" farbe={kurz ? F.grau : F.weiss} /></Tipp>
       </View>
       {fund === null && <Text accessibilityLiveRegion="polite" style={T.neben}>Unter diesem Namen haben wir niemanden gefunden. Stimmt jeder Buchstabe?</Text>}
-      {fund && <View accessibilityLiveRegion="polite" style={{ backgroundColor: F.blauHell, borderRadius: 28, paddingHorizontal: 14, paddingVertical: 4 }}>
+      {fund && <View accessibilityLiveRegion="polite" style={{ backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 4 }}>
         <Person p={fund} unter={fund.ich ? 'Das bist du.' : fund.beziehung === 'angefragt' ? 'Anfrage ist unterwegs' : fund.beziehung === 'bestaetigt' ? 'Ist in deiner Nachbarschaft' : fund.privat ? 'Privat' : `@${fund.username}`}
           rechts={!fund.ich && fund.beziehung === 'keine' ? <Klein voll text={a.laeuft ? 'Moment …' : 'Hinzufügen'} label={`${fund.username} als Nachbar hinzufügen`} onPress={() => !a.laeuft && dazu(fund)} /> : undefined} />
       </View>}

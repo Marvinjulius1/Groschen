@@ -8,7 +8,7 @@ import { useRuhig } from '@/lib/gefuehl';
 import type { Stand } from '@/state/stand';
 import { Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
-import { hatOutfit } from '@/ui/Outfit';
+import { traegtHut } from '@/ui/Outfit';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
 import { zeichneGeruest, zeichneMitDach } from './haus';
@@ -42,7 +42,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
 }) {
   const m = breite / WELT.b, nacht = useNacht(), ruhig = useRuhig(), schild = SCHILD[nacht ? 'nacht' : 'tag'];
   const { stufen, deko } = stand;
-  const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stufen), steht = werSteht(stand), muetze = nacht && !hatOutfit(stand.outfit);
+  const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stufen), steht = werSteht(stand), muetze = nacht && !traegtHut(stand.traegt);
   const boden = useMemo(() => {
     const da = DEKO.filter((d) => deko.includes(d.id));
     return zeichneBoden(Object.fromEntries(da.filter((d) => d.art === 'platz').map((d) => [d.viertel, FARBE[d.farbe]])), da.filter((d) => GROSS.includes(d.art)).map((d) => d.viertel));

@@ -134,7 +134,7 @@ export default function Konto() {
   );
   if (schritt === 'avatar') return (
     <Buehne key="avatar" grund={FARBE[avatar.grund]} hoehe={250} schritt={kopf} von={FOLGE.length} zurueck={zurueck} szene={<View style={{ marginBottom: 46 }}><Avatar a={avatar} groesse={height < 640 ? 118 : 168} /></View>} unten={<Knopf art="blau" text="Weiter" onPress={() => gehe('sichtbar')} />}>
-      <Titel text="Bau dir deine Münze." /><Baukasten a={avatar} onChange={setAvatar} ohneBild />
+      <Titel text="Bau dir deine Münze." /><Baukasten a={avatar} onChange={setAvatar} ohneBild /><Text style={[T.neben, { textAlign: 'center' }]}>Ohrhörer, Ketten und coole Caps holst du dir später mit Groschen.</Text>
     </Buehne>
   );
   if (schritt === 'sichtbar') return (
@@ -154,7 +154,7 @@ export default function Konto() {
     <Buehne key="freunde" grund={FARBE.blau} hoehe={250} szene={<StadtSzene stufen={stand.stufen} mimik="froh" />} unten={<><Knopf art="blau" text="Link teilen" onPress={() => { Share.share({ message: `Besuch meine Stadt in Groschen: ${einladungslink(name)}` }).catch(() => {}); }} />
       {einladung && einladung !== name ? <Knopf art="leise" text={`@${einladung} besuchen`} onPress={() => { const e = einladung; merkeEinladung(null); zurStadt(); besuche(e); }} /> : <Knopf art="leise" text="Zur Stadt" onPress={zurStadt} />}</>}>
       <Titel text={leer ? 'Willkommen in der Stadt.' : 'Deine Stadt ist sicher.'} unter="Hol dir jemanden als Nachbarn dazu." />
-      <View style={{ backgroundColor: F.gelb, borderRadius: 34, padding: 20, gap: 10, alignItems: 'center' }}><Qr text={einladungslink(name)} groesse={156} label={`QR-Code zu deiner Stadt, ${name}`} /><Text style={[T.titel, { color: F.schwarz }]}>@{name}</Text></View>
+      <View style={{ backgroundColor: F.gelb, borderRadius: 16, padding: 20, gap: 10, alignItems: 'center' }}><Qr text={einladungslink(name)} groesse={156} label={`QR-Code zu deiner Stadt, ${name}`} /><Text style={[T.titel, { color: F.schwarz }]}>@{name}</Text></View>
     </Buehne>
   );
 }

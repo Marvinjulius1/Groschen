@@ -22,7 +22,7 @@ export default function Pro() {
         <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
           <Text style={[T.text, { flex: 1 }]}>Für alle, die tiefer rein wollen. Die Grundlagen bleiben kostenlos.</Text><BewegteFigur auftritt="da" groesse={84} mimik="frech" />
         </View>
-        <Liste titel="Das ist in Pro dabei" grund={F.gelbHell} punkte={[`Die schweren Viertel: ${PRO}`, `Mehr Fragen an ${MARKE.figur}`, 'Extra-Übungen zu jedem Gebäude', 'Besondere Deko, zum Beispiel ein Heißluftballon']} />
+        <Liste titel="Das ist in Pro dabei" grund={F.feld} punkte={[`Die schweren Viertel: ${PRO}`, `Mehr Fragen an ${MARKE.figur}`, 'Extra-Übungen zu jedem Gebäude', 'Besondere Deko, zum Beispiel ein Heißluftballon']} />
         <Liste titel="Das hast du ohne Pro" grund={F.feld} punkte={[`Die Viertel ${FREI}`, `${KI_FRAGEN_FREI} Fragen an ${MARKE.figur} pro Tag`, 'Wiederholungen und Profi-Aufgaben', 'Deine Stadt. Sie bleibt immer stehen.']} />
         <View style={{ gap: 4 }}>
           <Text style={T.titel}>X,XX € im Monat</Text>
@@ -35,7 +35,7 @@ export default function Pro() {
 function Liste({ titel, punkte, grund }: { titel: string; punkte: string[]; grund: string }) {
   useThema();
   return (
-    <View style={{ backgroundColor: grund, borderRadius: 30, padding: 20, gap: 12 }}>
+    <View style={{ backgroundColor: grund, borderRadius: 16, padding: 20, gap: 12 }}>
       <Text accessibilityRole="header" style={[T.titel, { fontSize: 22 }]}>{titel}</Text>
       {punkte.map((p) => <View key={p} style={{ flexDirection: 'row', gap: 10 }}><Zeichen name="haken" /><Text style={[T.neben, { flex: 1, color: F.tinte }]}>{p}</Text></View>)}
     </View>

@@ -30,7 +30,7 @@ function Ergebnis({ gross, text, zeilen, grund = F.gruenHell }: { gross: string;
   useThema();
   const { width } = useWindowDimensions(), groesse = passend(gross, Math.min(width, BREITE) - 92, 46, 22);
   return (
-    <View accessibilityLiveRegion="polite" style={{ backgroundColor: grund, borderRadius: 32, padding: 22, gap: 4 }}>
+    <View accessibilityLiveRegion="polite" style={{ backgroundColor: grund, borderRadius: 16, padding: 22, gap: 4 }}>
       <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: groesse, lineHeight: 54 }]}>{gross}</Text>
       <Text style={T.fett}>{text}</Text>
       {zeilen && <View style={{ marginTop: 10, gap: 5 }}>{zeilen.map(([n, w]) => <View key={n} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 10 }}><Text style={[T.neben, { flexShrink: 1, color: F.tinte }]}>{n}</Text><Text style={[T.fett, { fontSize: 17 }]}>{w}</Text></View>)}</View>}
@@ -81,7 +81,7 @@ function Netto() {
   return <Block>
     <Ergebnis gross={cent(e.rest)} text="nach Sozialabgaben, vor Lohnsteuer" zeilen={e.teile.map(([n, b]) => [n, `− ${cent(b)}`])} />
     <Regler name="Brutto im Monat" wert={brutto} von={700} bis={4500} schritt={10} zeige={euro} onWert={setBrutto} />
-    <Tipp role="checkbox" state={{ checked: ab23 }} onPress={() => setAb23(!ab23)} style={{ minHeight: 56, borderRadius: 24, backgroundColor: ab23 ? F.gelb : F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12 }}><Text style={[T.fett, { fontSize: 17, color: ab23 ? F.schwarz : F.tinte }]}>{ab23 ? 'Ja: ' : ''}23 oder älter und ohne Kind</Text></Tipp>
+    <Tipp role="checkbox" state={{ checked: ab23 }} onPress={() => setAb23(!ab23)} style={{ minHeight: 56, borderRadius: 16, backgroundColor: ab23 ? F.gelb : F.feld, justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12 }}><Text style={[T.fett, { fontSize: 17, color: ab23 ? F.schwarz : F.tinte }]}>{ab23 ? 'Ja: ' : ''}23 oder älter und ohne Kind</Text></Tipp>
     <Text style={T.klein}>Sätze für 2027 mit durchschnittlichem Zusatzbeitrag. Lohnsteuer kommt je nach Gehalt dazu, bei vielen Azubis ist sie 0 €. In Sachsen ist die Pflegeversicherung anders aufgeteilt. Außerhalb einer Ausbildung gelten bis 2.000 € brutto oft niedrigere Beiträge.</Text>
   </Block>;
 }

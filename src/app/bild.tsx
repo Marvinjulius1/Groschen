@@ -92,7 +92,7 @@ function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>
 const st = stil((F) => ({
   voll: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
   titel: { paddingTop: 20, paddingBottom: 16, paddingHorizontal: 22, borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
-  marke: { position: 'absolute', right: 14, bottom: 16, borderRadius: 32, paddingVertical: 9, paddingLeft: 12, paddingRight: 20, flexDirection: 'row', alignItems: 'center', gap: 11 },
-  wahl: { flexDirection: 'row', borderRadius: 26, backgroundColor: F.feld, padding: 4 },
+  marke: { position: 'absolute', right: 14, bottom: 16, borderRadius: 16, paddingVertical: 9, paddingLeft: 12, paddingRight: 20, flexDirection: 'row', alignItems: 'center', gap: 11 },
+  wahl: { flexDirection: 'row', borderRadius: 16, backgroundColor: F.feld, padding: 4 },
   teil: { flex: 1, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 }));

@@ -203,3 +203,7 @@ Diese Liste stammt aus meinem allgemeinen Wissen. Sie ersetzt keine Beratung.
 - **Marke:** Ob „Groschen“ und der Slogan frei sind
 - **Inhalte:** Abgrenzung zu Anlage-, Steuer- und Rechtsberatung, besonders wenn eine echte KI antwortet
 - **Barrierefreiheit:** Ob das Barrierefreiheitsstärkungsgesetz für dich gilt
+
+## Nachtrag: Zubehör am Avatar
+
+Gekauftes Zubehör zeigt auch der eigene Avatar, also sehen es andere. `zubehoer_anlegen` übernimmt nur Teile, die in `city_items` stehen, höchstens vier. `profil_aendern` lässt das Zubehör unverändert. Der Startbaukasten bietet je drei Möglichkeiten, ältere Avatare bleiben gültig.

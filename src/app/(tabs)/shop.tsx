@@ -1,85 +1,131 @@
-import { router } from 'expo-router';
-import { Text, View } from 'react-native';
-import { useMemo } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { memo, useMemo, useState, type ReactNode } from 'react';
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Zeichnung } from '@/city/Bild';
+import { SeltenBild } from '@/city/Selten';
 import { DREHT, misch, welt, mitte, ortVon, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneRad, type Flaeche } from '@/city/zeichnen';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
-import { SeltenBild } from '@/city/Selten';
 import { DEKO, gebaeude, OUTFITS, SELTENES, VIERTEL } from '@/content';
-import type { Deko, Selten } from '@/content/typen';
+import type { Deko, Outfit, Platz } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
-import { dekoOffen, viertelBegonnen } from '@/state/regeln';
+import { angezogen, dekoOffen, viertelBegonnen } from '@/state/regeln';
 import { useStand } from '@/state/stand';
 import { Knopf, MiniMuenze, Tipp, Zeichen } from '@/ui/Bausteine';
-import { Figur } from '@/ui/Figur';
-import { Seite } from '@/ui/Seite';
+import { BewegteFigur, Figur } from '@/ui/Figur';
 import { useThema } from '@/ui/Thema';
-import { F, FARBE, T } from '@/ui/theme';
+import { BREITE, F, FARBE, stil, T } from '@/ui/theme';
+
+const BEREICHE = [{ id: 'deko', name: 'Deko' }, { id: 'kleidung', name: 'Kleidung' }, { id: 'accessoires', name: 'Accessoires' }, { id: 'effekte', name: 'Effekte' }] as const;
+type Bereich = (typeof BEREICHE)[number]['id'];
+const PLATZ: Record<Platz, string> = { kopf: 'Kopf', augen: 'Augen', ohren: 'Ohren', hals: 'Hals' };
+interface Gruppe { titel?: string; ware: Ware[] }
+/** Alles im Shop sieht gleich aus und funktioniert gleich: antippen, ansehen, unten kaufen. */
+interface Ware { id: string; name: string; preis: number; text: string; bild: ReactNode; deko?: Deko; outfit?: Outfit; zu?: boolean }
 
 export default function Shop() {
   useThema();
-  const { stand } = useStand();
-  // Deko gibt es für Viertel, in denen schon ein Gebäude steht. Was jemand schon gekauft hat, bleibt immer zu sehen.
-  const zeigt = VIERTEL.map((v) => ({ v, liste: DEKO.filter((d) => d.viertel === v.id && (dekoOffen(stand.stufen, d) || stand.deko.includes(d.id))) })).filter((x) => x.liste.length);
+  const { stand, tu } = useStand(), g = useGefuehl(), r = useSafeAreaInsets(), { height } = useWindowDimensions(), kachel = useKachel(), p = useLocalSearchParams<{ bereich?: string }>();
+  const [bereich, setBereich] = useState<Bereich>('deko'), [wahl, setWahl] = useState<string>(), [mal, setMal] = useState(0);
+  // Andere Seiten können einen Bereich öffnen.
+  const [vonAussen, setVonAussen] = useState<string>();
+  if (vonAussen !== p.bereich) { setVonAussen(p.bereich); const b = BEREICHE.find((x) => x.id === p.bereich); if (b) { setBereich(b.id); setWahl(undefined); } }
+  const wechsle = (b: Bereich) => { g.tipp(); setBereich(b); setWahl(undefined); setMal(0); router.setParams({ bereich: undefined }); };
+
+  const gruppen = useMemo((): Gruppe[] => {
+    const anziehen = (art: Outfit['art']) => (Object.keys(PLATZ) as Platz[]).map((k) => ({ titel: PLATZ[k], ware: OUTFITS.filter((o) => o.art === art && o.platz === k).map((o) => ({ ...o, text: 'Anprobieren ist umsonst.', outfit: o, bild: <View style={{ paddingTop: 16 }}><Figur groesse={44} outfit={[o.id]} schatten={false} /></View> })) })).filter((x) => x.ware.length);
+    if (bereich === 'kleidung') return anziehen('kleidung');
+    if (bereich === 'accessoires') return anziehen('accessoire');
+    if (bereich === 'effekte') return [{ ware: SELTENES.map((x) => ({ ...x, bild: <SeltenBild id={x.id} g={kachel} /> })) }];
+    // Deko gibt es für Viertel, in denen schon ein Gebäude steht. Was jemand schon gekauft hat, bleibt immer zu sehen.
+    return VIERTEL.map((v) => ({ titel: v.name, ware: DEKO.filter((d) => d.viertel === v.id && (dekoOffen(stand.stufen, d) || stand.deko.includes(d.id))).map((d) => { const haus = gebaeude(d.haus); return { id: d.id, name: d.name, preis: d.preis, deko: d, zu: d.pro && !PRO_OFFEN, text: haus ? `Fürs Dach: ${haus.name}` : `Für ${v.name}`, bild: <DekoBild d={d} g={kachel * 0.76} /> }; }) })).filter((x) => x.ware.length);
+  }, [bereich, stand.stufen, stand.deko, kachel]);
+  const w = gruppen.flatMap((x) => x.ware).find((x) => x.id === wahl), zumAnziehen = bereich === 'kleidung' || bereich === 'accessoires', figur = height < 700 ? 70 : 96;
   const naechstes = VIERTEL.find((v) => !viertelBegonnen(stand.stufen, v.id));
+
   return (
-    <Seite reiter titel="Shop" rechts={<View accessible accessibilityLabel={`${stand.groschen} ${MARKE.waehrung}`} style={{ minHeight: 44, borderRadius: 22, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: F.feld }}><MiniMuenze /><Text style={T.fett}>{tausend(stand.groschen)}</Text></View>}>
-      <Text style={[T.neben, { marginBottom: 16 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
-      <Tipp onPress={() => router.push('/outfits')} label={`Outfits für ${MARKE.figur}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.feld, borderRadius: 28, padding: 16, marginBottom: 12 }}>
-        <View style={{ height: 66, justifyContent: 'flex-end' }}><Figur groesse={50} outfit={stand.outfit ?? OUTFITS[6].id} mimik="froh" schatten={false} /></View><View style={{ flex: 1 }}><Text style={T.fett}>Outfits für {MARKE.figur}</Text><Text style={T.klein}>Von Partyhut bis Raumhelm</Text></View><Zeichen name="weiter" groesse={20} />
-      </Tipp>
-      {naechstes && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.gelbHell, borderRadius: 28, padding: 18 }}>
-        <Figur groesse={58} mimik="frech" schatten={false} />
-        <View style={{ flex: 1, gap: 3 }}><Text style={T.fett}>{zeigt.length ? `Als Nächstes: ${naechstes.name}` : 'Erst bauen, dann schmücken.'}</Text><Text style={T.neben}>{`Steht dort dein erstes Gebäude, gibt es Deko für ${naechstes.name}.`}</Text></View>
-      </View>}
-      {!zeigt.length && <Knopf text="Zur Stadt" onPress={() => router.navigate('/stadt')} style={{ marginTop: 16 }} />}
-      {zeigt.map(({ v, liste }) => (
-        <View key={v.id} style={{ marginTop: 22 }}>
-          <Text accessibilityRole="header" style={[T.titel, { marginBottom: 6 }]}>{v.name}</Text>
-          {liste.map((d) => <Zeile key={d.id} d={d} />)}
+    <View style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>
+      <View style={[st.kopf, { paddingTop: r.top + 14 }]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Text accessibilityRole="header" style={[T.gross, { flex: 1 }]}>Shop</Text>
+          <View accessible accessibilityLabel={`${tausend(stand.groschen)} ${MARKE.waehrung}`} style={st.kasse}><MiniMuenze /><Text style={T.fett}>{tausend(stand.groschen)}</Text></View>
         </View>
-      ))}
-      {!!zeigt.length && <View style={{ marginTop: 26 }}>
-        <Text accessibilityRole="header" style={T.titel}>Selten</Text>
-        <Text style={[T.neben, { marginBottom: 8 }]}>Für den Himmel über deiner Stadt. Darauf spart man eine Weile.</Text>
-        {SELTENES.map((x) => <SeltenZeile key={x.id} x={x} />)}
-      </View>}
-    </Seite>
-  );
-}
-function SeltenZeile({ x }: { x: Selten }) {
-  useThema();
-  const { stand, tu } = useStand(), g = useGefuehl(), da = stand.deko.includes(x.id), geht = stand.groschen >= x.preis;
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
-      <SeltenBild id={x.id} />
-      <View style={{ flex: 1 }}><Text style={T.fett}>{x.name}</Text><Text style={T.klein}>{x.text}</Text>
-        {!da && !geht && <View accessible accessibilityLabel={`${stand.groschen} von ${x.preis} ${MARKE.waehrung} gespart`} style={{ height: 6, borderRadius: 3, backgroundColor: F.linie, marginTop: 8, overflow: 'hidden' }}><View style={{ height: 6, borderRadius: 3, width: `${Math.min(100, (stand.groschen / x.preis) * 100)}%`, backgroundColor: F.gruen }} /></View>}
+        <View accessibilityRole="tablist" style={st.reiter}>{BEREICHE.map((b) => (
+          <Tipp key={b.id} role="tab" state={{ selected: bereich === b.id }} label={b.name} onPress={() => wechsle(b.id)} style={[st.tab, bereich === b.id && { borderColor: F.tinte }]}>
+            <Text maxFontSizeMultiplier={1.15} style={[T.fett, { fontSize: 16 }, bereich !== b.id && { color: F.grau }]}>{b.name}</Text>
+          </Tipp>
+        ))}</View>
+        {zumAnziehen && <View style={{ height: figur * 1.62, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 14 }}>
+          <BewegteFigur key={mal} auftritt={mal ? 'faellt' : 'da'} hoehe={180} groesse={figur} mimik="froh" funken={mal > 0} outfit={w?.outfit ? angezogen(stand.traegt, w.id) : stand.traegt} />
+        </View>}
       </View>
-      {da ? <Tipp onPress={() => router.navigate('/stadt')} label={`${x.name} am Himmel ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
-        : <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: x.id }); g.groschen(); }} label={`${x.name} für ${x.preis} ${MARKE.waehrung} kaufen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{tausend(x.preis)}</Text></Tipp>}
+      <ScrollView key={bereich} style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 28 }}>
+        {!gruppen.length && <View style={{ alignItems: 'center', gap: 10, paddingTop: 44 }}>
+          <Figur groesse={96} mimik="frech" /><Text style={[T.titel, { textAlign: 'center' }]}>Erst bauen, dann schmücken.</Text>
+          <Text style={[T.neben, { textAlign: 'center' }]}>Steht dein erstes Gebäude, gibt es hier Deko dafür.</Text><Knopf text="Zur Stadt" onPress={() => router.navigate('/stadt')} style={{ marginTop: 10, paddingHorizontal: 34 }} />
+        </View>}
+        {gruppen.map((x, i) => (
+          <View key={x.titel ?? i} style={{ marginTop: 20 }}>
+            {x.titel && <Text accessibilityRole="header" style={[T.titel, { marginBottom: 12 }]}>{x.titel}</Text>}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 20 }}>
+              {x.ware.map((y) => <Kachel key={y.id} w={y} an={wahl === y.id} da={stand.deko.includes(y.id)} traegt={stand.traegt.includes(y.id)} onPress={() => setWahl(wahl === y.id ? undefined : y.id)} />)}
+            </View>
+          </View>
+        ))}
+        {bereich === 'deko' && gruppen.length > 0 && naechstes && <Text style={[T.neben, { textAlign: 'center', marginTop: 28 }]}>Als Nächstes gibt es Deko für {naechstes.name}. Dafür muss dort ein Gebäude stehen.</Text>}
+        <Text style={[T.klein, { textAlign: 'center', marginTop: 24 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
+      </ScrollView>
+      {w && <Kasse w={w} onKauf={() => { g.groschen(); tu({ t: 'deko', id: w.id }); if (w.outfit) { tu({ t: 'anziehen', id: w.id }); setMal(mal + 1); } }} onAn={(an) => { g.tipp(); tu({ t: an ? 'anziehen' : 'ausziehen', id: w.id }); if (an) setMal(mal + 1); else setWahl(undefined); }} />}
     </View>
   );
 }
-function Zeile({ d }: { d: Deko }) {
+/** Drei nebeneinander, auf schmalen Handys etwas kleiner. */
+const useKachel = () => Math.min(98, Math.floor((Math.min(useWindowDimensions().width, BREITE) - 44) / 3) - 8);
+function Kachel({ w, an, da, traegt, onPress }: { w: Ware; an: boolean; da: boolean; traegt: boolean; onPress: () => void }) {
   useThema();
-  const { stand, tu } = useStand(), g = useGefuehl();
-  const da = stand.deko.includes(d.id), zu = d.pro && !PRO_OFFEN, fehlt = d.preis - stand.groschen;
-  const haus = gebaeude(d.haus), geht = !da && !zu && fehlt <= 0;
+  const g = useKachel(), wo = traegt ? 'An' : w.deko ? 'Steht' : 'Deins';
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
-      <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: '#D6F5E1', alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
-      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${tausend(fehlt)}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
-      {da ? <Tipp onPress={() => router.navigate({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
-        : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{tausend(d.preis)}</Text></Tipp>}
+    <View style={{ width: '33.33%', alignItems: 'center' }}><Tipp state={{ selected: an }} label={`${w.name}, ${da ? (traegt ? 'trägt er gerade' : w.deko ? 'steht in deiner Stadt' : 'gehört dir') : `${tausend(w.preis)} ${MARKE.waehrung}`}`} onPress={onPress} style={{ alignItems: 'center', width: g + 4 }}>
+      <View style={[st.kreis, { width: g, height: g, borderColor: an ? F.tinte : 'transparent' }]}>{w.bild}</View>
+      <Text numberOfLines={2} maxFontSizeMultiplier={1.2} style={st.name}>{w.name}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 20 }}>{da ? <Zeichen name="haken" groesse={15} farbe={F.gruenText} /> : <MiniMuenze groesse={14} />}<Text maxFontSizeMultiplier={1.2} style={[T.klein, da && { color: F.gruenText }]}>{da ? wo : tausend(w.preis)}</Text></View>
+    </Tipp></View>
+  );
+}
+/** Der eine Kaufknopf für alles. Er erscheint erst, wenn etwas ausgesucht ist. */
+function Kasse({ w, onKauf, onAn }: { w: Ware; onKauf: () => void; onAn: (an: boolean) => void }) {
+  useThema();
+  const { stand } = useStand(), da = stand.deko.includes(w.id), traegt = stand.traegt.includes(w.id), fehlt = w.preis - stand.groschen, geht = da || (!w.zu && fehlt <= 0);
+  const text = da ? (w.outfit ? 'Gehört dir.' : w.deko ? 'Steht in deiner Stadt.' : 'Ist an deinem Himmel.') : w.zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${tausend(fehlt)}` : w.text;
+  const tun = () => { if (!da) onKauf(); else if (w.outfit) onAn(!traegt); else router.navigate(w.deko ? { pathname: '/stadt', params: { viertel: w.deko.viertel, haus: w.deko.haus } } : '/stadt'); };
+  const wort = w.outfit ? (traegt ? 'Ausziehen' : 'Anziehen') : 'Ansehen';
+  return (
+    <View style={st.unten}>
+      <View accessibilityLiveRegion="polite" style={{ flex: 1, gap: 2 }}>
+        <Text numberOfLines={2} style={T.fett}>{w.name}</Text><Text style={T.klein}>{text}</Text>
+        {!da && !w.zu && fehlt > 0 && <View accessible accessibilityLabel={`${tausend(stand.groschen)} von ${tausend(w.preis)} ${MARKE.waehrung} gespart`} style={st.balken}><View style={{ height: 6, borderRadius: 3, width: `${(stand.groschen / w.preis) * 100}%`, backgroundColor: F.gruen }} /></View>}
+      </View>
+      <Tipp disabled={!geht} onPress={tun} label={da ? `${w.name}: ${wort}` : `${w.name} für ${tausend(w.preis)} ${MARKE.waehrung} kaufen`} style={[st.kauf, { backgroundColor: geht ? F.tinte : F.feld }]}>
+        {!da && <MiniMuenze groesse={18} />}<Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{da ? wort : geht ? `Kaufen, ${tausend(w.preis)}` : tausend(w.preis)}</Text>
+      </Tipp>
     </View>
   );
 }
-const knopf = { minWidth: 78, height: 46, borderRadius: 23, paddingHorizontal: 13, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' } as const;
+const st = stil((F) => ({
+  kopf: { width: '100%', maxWidth: BREITE, paddingHorizontal: 22, backgroundColor: F.weiss, zIndex: 1 },
+  kasse: { minHeight: 40, borderRadius: 14, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: F.feld },
+  reiter: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, borderBottomWidth: 1, borderColor: F.linie },
+  tab: { minHeight: 46, justifyContent: 'center', borderBottomWidth: 2, borderColor: 'transparent', marginBottom: -1 },
+  kreis: { borderRadius: 18, borderWidth: 2, /* Im Dunkeln heller, sonst verschwinden schwarze Teile. */ backgroundColor: F.weiss === '#FFFFFF' ? F.feld : '#525B68', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  name: { ...T.fett, fontSize: 14, lineHeight: 18, textAlign: 'center', marginTop: 7, marginBottom: 2 },
+  unten: { width: '100%', maxWidth: BREITE, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 22, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie, backgroundColor: F.weiss },
+  balken: { height: 6, borderRadius: 3, backgroundColor: F.linie, marginTop: 5, overflow: 'hidden' },
+  kauf: { minHeight: 50, borderRadius: 14, paddingHorizontal: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
+}));
 /** Ausschnitt je Art: halbe Breite und wie weit die Mitte über dem Boden liegt. */
 const MASS: Partial<Record<Deko['art'], [number, number]>> = { ballon: [54, 48], brunnen: [24, 10], bank: [24, 6], beet: [24, 3], denkmal: [22, 13], fahrraeder: [20, 6], wagen: [26, 13], markt: [27, 13], cafe: [23, 17], spielplatz: [50, 8], sportplatz: [54, 6], teich: [48, 3], windrad: [48, 40], riesenrad: [42, 30], buehne: [46, 14] };
-function DekoBild({ d }: { d: Deko }) {
+const DekoBild = memo(function DekoBild({ d, g }: { d: Deko; g: number }) {
   const [bild, box] = useMemo((): [Flaeche[], [number, number, number, number]] => {
     if (d.art === 'platz') return [[{ d: 'M24 6L42 15Q46 18 42 21L28 29Q24 31 20 29L6 21Q2 18 6 15L20 7Q24 5 24 6Z', f: misch(FARBE[d.farbe], '#ffffff', 0.35) }], [0, -6, 48, 48]];
     const g = gebaeude(d.haus), k = VIERTEL.findIndex((v) => v.id === d.viertel);
@@ -88,11 +134,11 @@ function DekoBild({ d }: { d: Deko }) {
     const [x, y] = welt(mitte(0), 0, 0), [r, hoch] = MASS[d.art] ?? [22, 16];
     return [zeichneDeko(0, { ...d, ort: [0, 0] }), [x - r, y - hoch - r, 2 * r, 2 * r]];
   }, [d]);
-  const rad = DREHT[d.art], g = 58;
+  const rad = DREHT[d.art];
   return (
-    <View style={{ width: g, height: g, borderRadius: 18, overflow: 'hidden' }}>
+    <View style={{ width: g, height: g, overflow: 'hidden' }}>
       <Zeichnung flaechen={bild} box={box} />
       {rad && <View style={{ position: 'absolute', left: ((mitte(0)[0] - rad.r - box[0]) / box[2]) * g, top: ((mitte(0)[1] - rad.hoch - rad.r - box[1]) / box[3]) * g, width: ((2 * rad.r) / box[2]) * g, height: ((2 * rad.r) / box[3]) * g }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>}
     </View>
   );
-}
+});

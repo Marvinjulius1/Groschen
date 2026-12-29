@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import { misch } from '@/city/stift';
+import { OUTFITS } from '@/content';
+import type { Platz } from '@/content/typen';
 import { FARBE } from './theme';
 
 const S = '#111318', W = '#ffffff', B = FARBE.blau, K = FARBE.koralle, G1 = FARBE.gruen, Y = FARBE.gelb, R = FARBE.rosa;
@@ -20,11 +22,28 @@ const ZEICHNUNG: Record<string, () => ReactNode> = {
   'outfit-maske': () => <><Path d="M14 44L-12 34L-6 50L-16 60L14 58Z" fill={misch(K, S, 0.25)} /><Path fillRule="evenodd" d="M12 42Q36 34 59 45Q82 34 103 42Q106 68 82 72Q66 72 59 62Q50 72 34 72Q10 68 12 42ZM35 56a12 14 0 1 0 24 0a12 14 0 1 0 -24 0M60.5 56a12 14 0 1 0 24 0a12 14 0 1 0 -24 0" fill={K} /></>,
   'outfit-doktorhut': () => <><Path d="M29 4H86V25Q57 12 29 26Z" fill="#26304a" /><Path d="M57 -28L118 -6L57 14L-4 -6Z" fill={S} /><Path d="M57 -7L100 -2V20" stroke={Y} strokeWidth={4} fill="none" strokeLinecap="round" /><Path d="M95 18H105L107 32H93Z" fill={Y} /></>,
   'outfit-astronaut': () => <><Path d="M100 4L114 -20" stroke="#8a96a0" strokeWidth={5} /><Circle cx={115} cy={-22} r={7} fill={K} /><Circle cx={57} cy={59} r={60} fill="#BFE4FF" fillOpacity={0.22} stroke="#dfe8ee" strokeWidth={9} /><Circle cx={57} cy={59} r={65} fill="none" stroke="#aebcc7" strokeWidth={2.5} /><Path d="M16 42Q23 22 42 14" stroke={W} strokeWidth={7} strokeLinecap="round" fill="none" /><Rect x={-12} y={48} width={12} height={26} rx={5} fill={B} /><Rect x={114} y={48} width={12} height={26} rx={5} fill={B} /></>,
+  'outfit-fischerhut': () => <><Path d="M24 22Q26 -18 57 -18Q88 -18 90 22Z" fill="#8FD3B0" /><Path d="M23 14Q57 4 91 14L93 24Q57 12 21 24Z" fill="#5DB38A" /><Path d="M21 20Q57 8 93 20L108 38Q57 20 4 40Z" fill="#8FD3B0" /><Path d="M12 36Q57 18 101 35" stroke="#5DB38A" strokeWidth={2.5} strokeDasharray="5 4" fill="none" /></>,
+  'outfit-cap-verkehrt': () => <><Path d="M84 26Q112 30 124 46Q112 52 98 42Z" fill="#0B0D10" /><Path d="M14 30Q15 -14 57 -14Q99 -14 100 30Q57 16 14 30Z" fill="#2A3140" /><Path d="M36 20Q38 2 57 2Q76 2 78 20Q57 13 36 20Z" fill="#FFE0B0" /><Path d="M33 23Q57 14 81 23" stroke={K} strokeWidth={6} strokeLinecap="round" fill="none" /><Circle cx={57} cy={-14} r={5} fill={K} /></>,
+  'outfit-cap-blitz': () => <><Path d="M15 29Q17 -14 57 -14Q95 -14 99 27Q57 14 15 29Z" fill={S} /><Path d="M56 20Q98 8 136 28Q138 38 125 38Q92 25 56 31Z" fill={B} /><Path d="M44 -9L30 9H40L35 22L55 3H44L51 -9Z" fill={Y} /><Circle cx={57} cy={-14} r={5} fill={B} /></>,
+  'outfit-krone': () => <><Path d="M18 26L10 -20L35 -2L57 -34L79 -2L104 -20L96 26Q57 12 18 26Z" fill={Y} stroke="#E88700" strokeWidth={3.5} strokeLinejoin="round" /><Path d="M18 25Q57 11 96 25" stroke="#E88700" strokeWidth={7} strokeLinecap="round" fill="none" /><Circle cx={10} cy={-22} r={6} fill={K} /><Circle cx={57} cy={-37} r={7} fill={B} /><Circle cx={104} cy={-22} r={6} fill={K} /><Path d="M57 -10L65 0L57 10L49 0Z" fill={W} /></>,
+  'outfit-herzbrille': () => <><Path d="M10 48H104" stroke={misch(K, S, 0.25)} strokeWidth={5} strokeLinecap="round" />{[45, 84].map((x) => <Path key={x} d={`M${x} 74C${x - 32} 56 ${x - 16} 34 ${x} 47C${x + 16} 34 ${x + 32} 56 ${x} 74Z`} fill={K} stroke={misch(K, S, 0.25)} strokeWidth={3.5} />)}<Path d="M35 56Q35 50 40 49M74 56Q74 50 79 49" stroke={W} strokeWidth={4} strokeLinecap="round" fill="none" /></>,
+  'outfit-pixelbrille': () => <><Path d="M8 44H110V52H102V60H96V68H72V60H66V52H60V60H54V68H30V60H24V52H8Z" fill={S} /><Path d="M32 52H38V58H32ZM38 58H44V64H38ZM44 52H50V58H44ZM74 52H80V58H74ZM80 58H86V64H80ZM86 52H92V58H86Z" fill={W} /></>,
+  'outfit-skibrille': () => <><Path d="M8 48L20 44V68L8 64ZM106 48L98 44V68L106 64Z" fill={S} /><Rect x={18} y={37} width={83} height={38} rx={18} fill="#FF7A2F" stroke={W} strokeWidth={5} /><Path d="M28 66Q46 40 70 42H84Q94 44 94 56Q94 68 84 69H34Z" fill={Y} opacity={0.75} /><Path d="M33 58Q38 47 50 46" stroke={W} strokeWidth={5} strokeLinecap="round" fill="none" /></>,
+  'outfit-creolen': () => <>{[8, 107].map((x) => <G key={x}><Circle cx={x} cy={82} r={13} fill="none" stroke="#B86A00" strokeWidth={7} /><Circle cx={x} cy={82} r={13} fill="none" stroke="#FFE066" strokeWidth={3.5} /></G>)}</>,
+  'outfit-stoepsel': () => <>{[7, 108].map((x) => <G key={x} fill={W} stroke="#A9B6C0" strokeWidth={2.5}><Rect x={x - 5} y={56} width={10} height={36} rx={5} /><Circle cx={x} cy={58} r={10} /><Path d={`M${x - 3} 54H${x + 3}`} stroke="#7B8893" strokeLinecap="round" /></G>)}</>,
+  'outfit-funkelstecker': () => <>{[8, 107].map((x) => <G key={x}><Path d={`M${x} 60L${x + 12} 72L${x} 88L${x - 12} 72Z`} fill="#8FE3FF" stroke="#1E9CCB" strokeWidth={3} strokeLinejoin="round" /><Path d={`M${x - 11} 72H${x + 11}M${x} 61L${x - 5} 72L${x} 86L${x + 5} 72Z`} stroke={W} strokeWidth={2} fill="none" /><Path d={`M${x + 13} 50V60M${x + 8} 55H${x + 18}`} stroke="#1E9CCB" strokeWidth={3} strokeLinecap="round" /></G>)}</>,
+  'outfit-fliege': () => <><Path d="M57 98L30 84Q26 98 30 112ZM57 98L84 84Q88 98 84 112Z" fill={K} stroke={misch(K, S, 0.25)} strokeWidth={3} strokeLinejoin="round" /><Rect x={50} y={90} width={14} height={16} rx={5} fill={misch(K, S, 0.25)} /></>,
+  'outfit-schal': () => <><Path d="M76 98L94 92L104 124L86 128Z" fill={misch(B, S, 0.2)} /><Path d="M88 118L103 113" stroke={W} strokeWidth={5} /><Path d="M12 80Q57 118 102 78" stroke={B} strokeWidth={19} strokeLinecap="round" fill="none" /><Path d="M28 81L22 98M50 91L48 109M72 90L76 107" stroke={W} strokeWidth={5} /></>,
+  'outfit-kette': () => <><Path d="M13 76Q57 122 101 76" stroke="#B86A00" strokeWidth={10} strokeLinecap="round" fill="none" /><Path d="M13 76Q57 122 101 76" stroke="#FFE066" strokeWidth={6} strokeLinecap="round" strokeDasharray="7 6" fill="none" /><Circle cx={57} cy={107} r={14} fill="#FFE066" stroke="#B86A00" strokeWidth={3.5} /><Path d="M62 101Q56 97 52 102Q49 108 53 112Q58 115 62 111V107H57" stroke="#B86A00" strokeWidth={3.5} fill="none" strokeLinecap="round" strokeLinejoin="round" /></>,
 };
-export const hatOutfit = (id?: string | null) => !!id && id in ZEICHNUNG;
+/** So liegt es übereinander: Der Hut kommt zuletzt. */
+const LAGE: Platz[] = ['hals', 'ohren', 'augen', 'kopf'];
+export const platzVon = (id: string) => OUTFITS.find((o) => o.id === id)?.platz;
+export const traegtHut = (ids: string[]) => ids.some((id) => platzVon(id) === 'kopf');
+/** Alle Teile richtig geschichtet, im Maß der Figur. Der Avatar nutzt dieselben Zeichnungen. */
+export const teileVon = (ids: string[]) => LAGE.flatMap((l) => ids.filter((id) => platzVon(id) === l && id in ZEICHNUNG).map((id) => <G key={id}>{ZEICHNUNG[id]()}</G>));
 /** Liegt über der Figur und ragt über ihren Rand hinaus. g: Größe der Figur. */
-export function Outfit({ id, g }: { id: string; g: number }) {
-  const zeichne = ZEICHNUNG[id], e = g / 120;
-  if (!zeichne) return null;
-  return <View pointerEvents="none" style={{ position: 'absolute', left: -24 * e, top: -60 * e, width: 168 * e, height: 190 * e }}><Svg width="100%" height="100%" viewBox="-24 -60 168 190" aria-hidden><G transform="rotate(-7 60 60)">{zeichne()}</G></Svg></View>;
+export function Outfit({ ids, g }: { ids: string[]; g: number }) {
+  const e = g / 120;
+  return <View pointerEvents="none" style={{ position: 'absolute', left: -24 * e, top: -60 * e, width: 168 * e, height: 190 * e }}><Svg width="100%" height="100%" viewBox="-24 -60 168 190" aria-hidden><G transform="rotate(-7 60 60)">{teileVon(ids)}</G></Svg></View>;
 }

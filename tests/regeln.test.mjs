@@ -154,9 +154,27 @@ test('Übungsgroschen: höchstens 100 in 24 Stunden, wie beim Server. Neue Stufe
   assert.equal(weiter(morgen, fertig('konto')).groschen, 145);
 });
 test('abgelehntes Outfit wird ausgezogen, verschwundene Fragen wackeln nicht ewig', () => {
-  const s = { ...START, konto: 'k', deko: ['x'], outfit: 'x' }, stand = { id: 'k', groschen: 0, stufen: {}, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } };
-  assert.equal(weiter(s, { t: 'server', stand, erledigt: [] }).outfit, null);
-  assert.equal(weiter(s, { t: 'server', stand: { ...stand, deko: ['x'] }, erledigt: [] }).outfit, 'x');
+  const s = { ...START, konto: 'k', deko: ['x'], traegt: ['x'], kleidOffen: true }, stand = { id: 'k', groschen: 0, stufen: {}, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } };
+  assert.deepEqual(weiter(s, { t: 'server', stand, erledigt: [] }).traegt, []);
+  assert.deepEqual(weiter(s, { t: 'server', stand: { ...stand, deko: ['x'] }, erledigt: [] }).traegt, ['x']);
   const echt = `konto/${LEKTIONEN.find((l) => l.id === 'konto').fragen[0].id}`;
   assert.deepEqual(ergaenzt({ wackler: [echt, 'konto/weg', 'weg/f1'] }).wackler, [echt]);
+});
+
+test('Zubehör: je Platz ein Teil, alte Spielstände behalten ihr Outfit', () => {
+  const deko = ['outfit-kappe', 'outfit-krone', 'outfit-stoepsel', 'outfit-kette', 'outfit-brille'];
+  const s = deko.reduce((z, id) => weiter(z, { t: 'anziehen', id }), { ...START, deko });
+  assert.deepEqual(s.traegt, deko.slice(1), 'die Krone ersetzt die Kappe');
+  const alt = ergaenzt({ deko: ['outfit-kappe'], outfit: 'outfit-kappe' });
+  assert.deepEqual([alt.traegt, alt.kleidOffen, 'outfit' in alt], [['outfit-kappe'], true, false]);
+});
+test('Zubehör und Server: Eigenes bleibt bis es gesichert ist, ein neues Handy übernimmt es', () => {
+  const x = { id: 'k', groschen: 0, stufen: {}, deko: ['outfit-kappe', 'outfit-krone'], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 }, avatar: { zubehoer: ['outfit-krone'] } };
+  const neu = weiter(START, { t: 'server', stand: x, erledigt: [] }); assert.deepEqual([neu.traegt, neu.kleidOffen], [['outfit-krone'], false]);
+  const um = weiter(neu, { t: 'anziehen', id: 'outfit-kappe' }), nach = weiter(um, { t: 'server', stand: x, erledigt: [] });
+  assert.deepEqual([nach.traegt, nach.kleidOffen], [['outfit-kappe'], true]);
+  assert.equal(weiter(nach, { t: 'kleidGesichert', traegt: ['outfit-krone'] }).kleidOffen, true, 'inzwischen umgezogen');
+  assert.equal(weiter(nach, { t: 'kleidGesichert', traegt: ['outfit-kappe'] }).kleidOffen, false);
+  const erst = weiter({ ...START, deko: ['outfit-kappe'], traegt: ['outfit-kappe'] }, { t: 'server', stand: { ...x, avatar: {} }, erledigt: [] });
+  assert.deepEqual([erst.traegt, erst.kleidOffen], [['outfit-kappe'], true], 'ohne Konto gekauft, kommt mit');
 });

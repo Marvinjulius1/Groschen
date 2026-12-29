@@ -38,12 +38,12 @@ const GEIST = { 400: 'Geist_400Regular', 500: 'Geist_500Medium', 600: 'Geist_600
 export const schrift = (s: Staerke): TextStyle => (Platform.OS === 'ios' ? { fontWeight: String(s) as '400' } : { fontFamily: GEIST[s] });
 
 export const T = je((f) => ({
-  gross: { ...schrift(700), fontSize: 34, lineHeight: 41, letterSpacing: -0.6, color: f.tinte },
-  titel: { ...schrift(700), fontSize: 25, lineHeight: 32, letterSpacing: -0.3, color: f.tinte },
-  text: { ...schrift(400), fontSize: 19, lineHeight: 29, color: f.tinte },
-  fett: { ...schrift(600), fontSize: 18, lineHeight: 25, color: f.tinte },
-  neben: { ...schrift(500), fontSize: 17, lineHeight: 24, color: f.grau },
-  klein: { ...schrift(500), fontSize: 15, lineHeight: 21, color: f.grau },
+  gross: { ...schrift(700), fontSize: 30, lineHeight: 36, letterSpacing: -0.6, color: f.tinte },
+  titel: { ...schrift(700), fontSize: 21, lineHeight: 27, letterSpacing: -0.3, color: f.tinte },
+  text: { ...schrift(400), fontSize: 18, lineHeight: 27, color: f.tinte },
+  fett: { ...schrift(600), fontSize: 17, lineHeight: 23, color: f.tinte },
+  neben: { ...schrift(500), fontSize: 16, lineHeight: 22, color: f.grau },
+  klein: { ...schrift(500), fontSize: 14, lineHeight: 19, color: f.grau },
 } satisfies Record<string, TextStyle>));
 /** Größte Inhaltsbreite, damit die App auf Tablets nicht auseinanderläuft. */
 export const BREITE = 520;

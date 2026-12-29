@@ -124,7 +124,7 @@ export function TorSzene({ offen }: { offen: boolean }) {
 export function Umschalter<A extends string>({ werte, wert, onWahl }: { werte: [A, string][]; wert: A; onWahl: (a: A) => void }) {
   useThema();
   return (
-    <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: F.feld, borderRadius: 26, padding: 4 }}>
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: F.feld, borderRadius: 16, padding: 4 }}>
       {werte.map(([k, t]) => <Tipp key={k} role="tab" state={{ selected: wert === k }} onPress={() => onWahl(k)} style={[{ flex: 1, minHeight: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' }, wert === k && { backgroundColor: F.gelb }]}><Text numberOfLines={1} maxFontSizeMultiplier={1.3} style={[T.fett, { fontSize: 17, color: wert === k ? F.schwarz : F.grau }]}>{t}</Text></Tipp>)}
     </View>
   );

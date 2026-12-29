@@ -25,7 +25,7 @@ export function Start({ onDa, onFrei, onWeg }: { onDa: () => void; onFrei: () =>
   const kopf = useAnimatedStyle(() => ({ transform: [{ rotate: `${neigt.get() * 8}deg` }, { scale: 1 + neigt.get() * 0.06 + (1 - sicht.get()) * 0.25 }] }));
   return (
     <Animated.View onLayout={onDa} aria-hidden style={[StyleSheet.absoluteFill, { backgroundColor: F.blau, alignItems: 'center', justifyContent: 'center' }, blatt]}>
-      <Animated.View style={kopf}><Figur outfit={null} groesse={160} mimik={mimik} schatten={false} /></Animated.View>
+      <Animated.View style={kopf}><Figur outfit={[]} groesse={160} mimik={mimik} schatten={false} /></Animated.View>
     </Animated.View>
   );
 }

@@ -131,7 +131,7 @@ export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number): Fl
   if (stufe >= 3) muenze(s, x + w * vorne(g), y + w * vorne(g), z + (g.id === 'leuchtturm' ? 0.64 : 0));
   return s.aus;
 }
-export const laternen = [[3.4, 0.6], [3.4, 2.6], [0.6, 3.4], [2.6, 3.4]] as const;
+export const laternen = [[3.4, 0.6], [0.6, 3.4]] as const;
 /** Laternen und, wenn alle Gebäude stehen, eine Lichterkette über dem Platz. */
 export function zeichneStrasse(k: number, fertig: boolean): Flaeche[] {
   const s = new Stift(mitte(k));
@@ -174,7 +174,7 @@ export function zeichneBoden(platz: Record<string, string>, belegt: string[] = [
     s.flaeche(s.umriss(-4, -4, 8, 8, 0.01, 1).map((q) => [...q, 0] as [number, number, number]), '#f4fbf6', { s: '#f4fbf6', sw: 1 });
     s.flaeche(s.umriss(-h, -h, FELD, FELD, 0.8).map((q) => [...q, 0] as [number, number, number]), markt ? '#f6ead7' : k === null ? '#bfeccb' : '#d9f4df');
     if (markt) { pflaster(s); aus.push(...s.aus); continue; }
-    if (k === null) for (const [x, y, g] of [[-2, -1.6, 1.15], [0.3, -2.2, 1], [2.1, -0.9, 1.05], [-0.8, 0.5, 1.15], [1.2, 1.7, 1], [-2.2, 1.9, 0.95]]) if (!seite || Math.hypot(x + seite * 1.83, y - seite * 1.83) > 2.3) s.baum(x, y, g);
+    if (k === null) for (const [x, y, g] of [[-2, -1.6, 1.15], [2.1, -0.9, 1.05], [-0.8, 0.5, 1.15], [1.2, 1.7, 1]]) if (!seite || Math.hypot(x + seite * 1.83, y - seite * 1.83) > 2.3) s.baum(x, y, g);
     if (k === null) for (const [x, y] of laternen) s.lampe(x, y);
     if (k !== null) {
       const farbe = platz[VIERTEL[k].id];

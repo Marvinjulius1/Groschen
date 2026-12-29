@@ -53,7 +53,7 @@ function Luecke({ frage, schluessel, gesperrt, onAntwort }: P<LueckeFrage>) {
     </View>
   );
 }
-const PAARFARBEN = [F.gelb, '#7FA6FF', '#7FDDAA', '#FFAA9F'];
+const PAARFARBEN = ['#FFE79A', '#C2D5FF', '#BCEBD0', '#FFD0C8'];
 function Zuordnen({ frage, schluessel, gesperrt, onAntwort }: P<ZuordnenFrage>) {
   useThema();
   const rechts = useMemo(() => gemischt(frage.paare.map((p) => p[1]), schluessel), [frage, schluessel]);
@@ -114,7 +114,7 @@ function Sortieren({ frage, schluessel, gesperrt, onAntwort }: P<SortierenFrage>
   );
 }
 const st = stil((F) => ({
-  feld: { minHeight: 68, borderRadius: 24, borderWidth: 2.5, paddingHorizontal: 20, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  feld: { minHeight: 68, borderRadius: 16, borderWidth: 2.5, paddingHorizontal: 20, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
   nummer: { width: 32, height: 32, borderRadius: 16, backgroundColor: F.weiss, alignItems: 'center', justifyContent: 'center' },
-  paar: { minHeight: 64, borderRadius: 20, borderWidth: 2.5, paddingHorizontal: 14, paddingVertical: 12, justifyContent: 'center' },
+  paar: { minHeight: 64, borderRadius: 16, borderWidth: 2.5, paddingHorizontal: 14, paddingVertical: 12, justifyContent: 'center' },
 }));

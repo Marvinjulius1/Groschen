@@ -28,17 +28,17 @@ export default function MythosSeite() {
   return (
     <Seite titel="Stimmt das?" unten={wahl !== undefined && <><Knopf text="Noch einer" onPress={naechster} /><Knopf art="leise" text="Reicht für heute" onPress={() => { tu({ t: 'erfolgeGesehen' }); if (router.canGoBack()) router.back(); else router.replace('/stadt'); }} /></>}>
       <View style={{ gap: 20 }}>
-        <View style={{ alignItems: 'center' }}><BewegteFigur key={`${m.id}${wahl}`} auftritt={wahl === undefined ? 'da' : richtig ? 'faellt' : 'kante'} funken={wahl !== undefined && richtig} groesse={120} mimik={wahl === undefined ? 'denkt' : richtig ? 'froh' : 'frech'} /></View>
-        <Text style={[T.titel, { fontSize: 28, lineHeight: 35, textAlign: 'center' }]}>{m.satz}</Text>
+        <View style={{ alignItems: 'center' }}><BewegteFigur key={`${m.id}${wahl}`} auftritt={wahl === undefined ? 'da' : richtig ? 'faellt' : 'kante'} funken={wahl !== undefined && richtig} groesse={88} mimik={wahl === undefined ? 'denkt' : richtig ? 'froh' : 'frech'} /></View>
+        <Text style={[T.titel, { fontSize: 24, lineHeight: 31, textAlign: 'center' }]}>{m.satz}</Text>
         {wahl === undefined ? <View style={{ flexDirection: 'row', gap: 12 }}>
-          {[true, false].map((a) => <Tipp key={String(a)} onPress={() => antworte(a)} style={{ flex: 1, minHeight: 92, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: a ? '#7FDDAA' : '#FFAA9F' }}><Text style={[T.titel, { fontSize: 23, color: F.schwarz }]}>{a ? 'Stimmt' : 'Quatsch'}</Text></Tipp>)}
-        </View> : <Animated.View entering={ruhig ? undefined : FadeInDown.duration(260)} accessibilityLiveRegion="polite" style={{ backgroundColor: richtig ? F.gruenHell : F.koralleHell, borderRadius: 30, padding: 20, gap: 8 }}>
+          {[true, false].map((a) => <Tipp key={String(a)} onPress={() => antworte(a)} style={{ flex: 1, minHeight: 64, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: F.feld }}><Text style={[T.titel, { fontSize: 19 }]}>{a ? 'Stimmt' : 'Quatsch'}</Text></Tipp>)}
+        </View> : <Animated.View entering={ruhig ? undefined : FadeInDown.duration(260)} accessibilityLiveRegion="polite" style={{ backgroundColor: richtig ? F.gruenHell : F.koralleHell, borderRadius: 16, padding: 20, gap: 8 }}>
           <Text style={T.titel}>{richtig ? 'Richtig erkannt.' : 'Reingefallen. Passiert.'}</Text>
           <Text style={T.fett}>{m.wahr ? 'Das stimmt.' : 'Das ist Quatsch.'}</Text>
           <Text style={[T.text, { fontSize: 18, lineHeight: 26 }]}>{m.warum}</Text>
           <Text style={T.klein}>+{LOHN_FEST.mythos} {MARKE.waehrung} fürs Nachdenken, egal wie du getippt hast.</Text>
         </Animated.View>}
-        {wahl !== undefined && neu.map((e) => <View key={e.id} accessible accessibilityLabel={`Neues Abzeichen: ${e.name}. ${e.text}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.gelbHell, borderRadius: 30, padding: 18 }}><Abzeichen e={e} groesse={76} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={T.fett}>{e.name}</Text><Text style={T.neben}>{e.text}</Text></View></View>)}
+        {wahl !== undefined && neu.map((e) => <View key={e.id} accessible accessibilityLabel={`Neues Abzeichen: ${e.name}. ${e.text}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: F.feld, borderRadius: 16, padding: 18 }}><Abzeichen e={e} groesse={76} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={T.fett}>{e.name}</Text><Text style={T.neben}>{e.text}</Text></View></View>)}
         <Text style={[T.klein, { textAlign: 'center' }]}>{da} von {MYTHEN.length} geprüft</Text>
       </View>
     </Seite>

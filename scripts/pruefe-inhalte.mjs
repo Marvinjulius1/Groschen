@@ -52,6 +52,8 @@ for (const b of leute) {
   }
 }
 const { outfits, selten } = lies('besonderes.json');
+const zeichnungen = readFileSync(new URL('../src/ui/Outfit.tsx', import.meta.url), 'utf8');
+for (const x of outfits) pruefe(['kopf', 'augen', 'ohren', 'hals'].includes(x.platz) && ['kleidung', 'accessoire'].includes(x.art) && zeichnungen.includes(`'${x.id}': `), `besonderes.json: ${x.id} ohne Platz oder Zeichnung`);
 for (const [art, liste] of [['outfit', outfits], ['selten', selten]]) for (const x of liste) pruefe(x.id.startsWith(`${art}-`) && x.name && x.preis > 0, `besonderes.json: ${x.id} unvollständig`);
 for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
   const l = lies(`lektionen/${datei}`);

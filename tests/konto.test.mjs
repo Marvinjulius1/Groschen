@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { VIERTEL } from '@/content';
-import { FARBEN, GESICHTER, HUETE } from '@/konto/typen';
+import { ANFANG, FARBEN, GESICHTER, HUETE } from '@/konto/typen';
 import { ladeEin, mussKonto } from '@/konto/pflicht';
 import { ergaenzt, START, weiter } from '@/state/regeln';
 
@@ -62,5 +62,7 @@ test('alte Spielstände ohne Konto-Felder laden weiter', () => {
 });
 test('Avatar-Baukasten: App und Server kennen dieselben Teile', () => {
   const sql = readFileSync(new URL('../supabase/migrations/20261227100100_funktionen.sql', import.meta.url), 'utf8');
+  assert.ok(Object.values(ANFANG).every((l) => l.length === 3));
+  for (const [f, l] of [['hut', HUETE], ['gesicht', GESICHTER], ['farbe', FARBEN], ['grund', FARBEN]]) assert.ok(ANFANG[f].every((x) => l.includes(x)));
   for (const l of [FARBEN, GESICHTER, HUETE]) assert.ok(sql.includes(`in (${l.map((x) => `'${x}'`).join(', ')})`), l.join());
 });

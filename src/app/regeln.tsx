@@ -14,7 +14,7 @@ export default function Regeln() {
   useThema();
   return (
     <Seite titel="Regeln und Datenschutz">
-      <View style={{ backgroundColor: F.gelbHell, borderRadius: 26, padding: 18, marginBottom: 24 }}><Text style={T.fett}>Entwurf für den Prototyp</Text><Text style={T.neben}>Stand {REGELN_STAND.split('-').reverse().join('.')}. Vor dem Start kommt hier der geprüfte rechtliche Text mit Anbieter und Kontakt hin.</Text></View>
+      <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 18, marginBottom: 24 }}><Text style={T.fett}>Entwurf für den Prototyp</Text><Text style={T.neben}>Stand {REGELN_STAND.split('-').reverse().join('.')}. Vor dem Start kommt hier der geprüfte rechtliche Text mit Anbieter und Kontakt hin.</Text></View>
       {TEILE.map(([t, l]) => <View key={t} style={{ gap: 10, marginBottom: 26 }}><Text accessibilityRole="header" style={T.titel}>{t}</Text>{l.map((x) => <Text key={x} style={T.text}>{x}</Text>)}</View>)}
     </Seite>
   );

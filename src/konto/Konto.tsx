@@ -72,6 +72,14 @@ export function KontoProvider({ children }: { children: ReactNode }) {
   useEffect(() => { if (!standDa || !stand.konto) return; const t = setTimeout(() => abgleichRef.current(), wartet ? 1200 : 0); return () => clearTimeout(t); }, [standDa, stand.konto, wartet]);
   useEffect(() => { const a = AppState.addEventListener('change', (s) => { if (s === 'active') abgleichRef.current(); }); return () => { a.remove(); clearTimeout(wecker.current); }; }, []);
 
+  // Was Groschen trägt, sehen auch andere. Erst wenn alle Käufe beim Server sind, sonst kennt er das Teil noch nicht. Klappt es nicht, versucht es der nächste Abgleich.
+  const { konto, kleidOffen, traegt } = stand, meinIch = m.ich;
+  useEffect(() => {
+    if (!konto || !kleidOffen || wartet || meinIch?.id !== konto) return;
+    const t = setTimeout(() => { server.zubehoer(traegt).then((neu) => { if (aktuell.current.konto !== neu.id) return; tu({ t: 'kleidGesichert', traegt }); setzeIch(neu); }).catch(() => {}); }, 900);
+    return () => clearTimeout(t);
+  }, [konto, kleidOffen, traegt, wartet, meinIch, tu, setzeIch]);
+
   const verbinde = useCallback(async (trotzdem = false) => {
     let ich = await server.meinStand();
     if (!ich) return false;

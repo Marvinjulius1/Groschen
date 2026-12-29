@@ -1,65 +1,180 @@
 {
- "_hinweis": "Was viel Groschen kostet. Die Zeichnung zu jeder Kennung steht in src/ui/Outfit.tsx und src/city/Selten.tsx. Nach Änderungen: npm run katalog",
+ "_hinweis": "Was viel Groschen kostet. platz: kopf, augen, ohren oder hals, je Platz trägt Groschen ein Teil. art: Bereich im Shop, kleidung oder accessoire. Die Zeichnung zu jeder Kennung steht in src/ui/Outfit.tsx und src/city/Selten.tsx. Nach Änderungen: npm run katalog",
  "outfits": [
   {
    "id": "outfit-partyhut",
    "name": "Partyhut",
-   "preis": 60
+   "preis": 60,
+   "platz": "kopf",
+   "art": "kleidung"
   },
   {
    "id": "outfit-muetze",
    "name": "Strickmütze",
-   "preis": 90
+   "preis": 90,
+   "platz": "kopf",
+   "art": "kleidung"
   },
   {
    "id": "outfit-kappe",
-   "name": "Kappe",
-   "preis": 120
+   "name": "Grüne Kappe",
+   "preis": 120,
+   "platz": "kopf",
+   "art": "kleidung"
   },
   {
    "id": "outfit-brille",
    "name": "Schlaue Brille",
-   "preis": 150
+   "preis": 150,
+   "platz": "augen",
+   "art": "accessoire"
   },
   {
    "id": "outfit-kochmuetze",
    "name": "Kochmütze",
-   "preis": 180
+   "preis": 180,
+   "platz": "kopf",
+   "art": "kleidung"
   },
   {
    "id": "outfit-bauhelm",
    "name": "Bauhelm",
-   "preis": 220
+   "preis": 220,
+   "platz": "kopf",
+   "art": "kleidung"
   },
   {
    "id": "outfit-sonnenbrille",
    "name": "Sonnenbrille",
-   "preis": 260
+   "preis": 260,
+   "platz": "augen",
+   "art": "accessoire"
   },
   {
    "id": "outfit-kopfhoerer",
    "name": "Kopfhörer",
-   "preis": 300
+   "preis": 300,
+   "platz": "ohren",
+   "art": "accessoire"
   },
   {
    "id": "outfit-blumenkranz",
    "name": "Blumenkranz",
-   "preis": 350
+   "preis": 350,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-fliege",
+   "name": "Fliege",
+   "preis": 400,
+   "platz": "hals",
+   "art": "kleidung"
   },
   {
    "id": "outfit-maske",
-   "name": "Heldenmaske",
-   "preis": 420
+   "name": "Maske",
+   "preis": 420,
+   "platz": "augen",
+   "art": "accessoire"
   },
   {
    "id": "outfit-doktorhut",
    "name": "Doktorhut",
-   "preis": 600
+   "preis": 600,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-schal",
+   "name": "Schal",
+   "preis": 600,
+   "platz": "hals",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-herzbrille",
+   "name": "Herzbrille",
+   "preis": 650,
+   "platz": "augen",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-fischerhut",
+   "name": "Fischerhut",
+   "preis": 750,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-creolen",
+   "name": "Creolen",
+   "preis": 800,
+   "platz": "ohren",
+   "art": "accessoire"
   },
   {
    "id": "outfit-astronaut",
    "name": "Raumhelm",
-   "preis": 900
+   "preis": 900,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-cap-verkehrt",
+   "name": "Cap falsch rum",
+   "preis": 1000,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-stoepsel",
+   "name": "Kabellose Ohrhörer",
+   "preis": 1200,
+   "platz": "ohren",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-cap-blitz",
+   "name": "Blitz-Cap",
+   "preis": 1500,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-pixelbrille",
+   "name": "Pixelbrille",
+   "preis": 1600,
+   "platz": "augen",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-skibrille",
+   "name": "Skibrille",
+   "preis": 2000,
+   "platz": "augen",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-funkelstecker",
+   "name": "Funkelstecker",
+   "preis": 2200,
+   "platz": "ohren",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-kette",
+   "name": "Dicke Kette",
+   "preis": 3000,
+   "platz": "hals",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-krone",
+   "name": "Krone",
+   "preis": 5000,
+   "platz": "kopf",
+   "art": "kleidung"
   }
  ],
  "selten": [

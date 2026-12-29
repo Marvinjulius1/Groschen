@@ -38,9 +38,9 @@ export default function Park() {
 }
 function Karte({ z, tu }: { z: Ziel; tu: (f: () => Promise<unknown>) => void }) {
   useThema();
-  if (!z.dabei) return z.erreicht ? null : <View style={{ backgroundColor: F.gelbHell, borderRadius: 28, padding: 16, gap: 10 }}><Person p={z.von} unter="möchte mit dir einen Park bauen" /><Knopf text="Bin dabei" onPress={() => tu(() => server.zielAntworten(z.id, true))} /><Knopf art="leise" text="Nein danke" onPress={() => tu(() => server.zielAntworten(z.id, false))} /></View>;
+  if (!z.dabei) return z.erreicht ? null : <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 16, gap: 10 }}><Person p={z.von} unter="möchte mit dir einen Park bauen" /><Knopf text="Bin dabei" onPress={() => tu(() => server.zielAntworten(z.id, true))} /><Knopf art="leise" text="Nein danke" onPress={() => tu(() => server.zielAntworten(z.id, false))} /></View>;
   return (
-    <View style={{ backgroundColor: F.gruenHell, borderRadius: 30, padding: 18, gap: 12 }}>
+    <View style={{ backgroundColor: F.gruenHell, borderRadius: 16, padding: 18, gap: 12 }}>
       <Bild teil={z.erreicht ? 12 : Math.round((z.geschafft / z.ziel) * 12)} />
       <Text style={T.titel}>{z.erreicht ? 'Euer Park ist fertig.' : `${z.geschafft} von ${z.ziel} Schritten`}</Text>
       <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Dabei: ${z.leute.map((p) => p.anzeige ?? p.username).join(', ')}`}>{z.leute.map((p) => <Avatar key={p.id} a={p.avatar} groesse={44} />)}</View>

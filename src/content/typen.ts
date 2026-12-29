@@ -37,7 +37,8 @@ export interface Deko { id: string; name: string; art: 'baum' | 'laterne' | 'hun
 export interface Bewohner { id: string; name: string; text: string; haut: string; haar: string; frisur: 'kurz' | 'lang' | 'locken' | 'dutt' | 'zopf' | 'bob' | 'bart' | 'glatze'; kleid: Farbname; kapitel: Kapitel[] }
 export interface Kapitel { haus: string; titel: string; text: string; frage: string; antworten: { text: string; richtig?: boolean; warum: string }[]; ende: string }
 /** Etwas zum Anziehen für Groschen. */
-export interface Outfit { id: string; name: string; preis: number }
+export type Platz = 'kopf' | 'augen' | 'ohren' | 'hals';
+export interface Outfit { id: string; name: string; preis: number; /** Je Platz trägt Groschen höchstens ein Teil. */ platz: Platz; /** Bereich im Shop. */ art: 'kleidung' | 'accessoire' }
 /** Etwas Seltenes für den Himmel über der ganzen Stadt. */
 export interface Selten { id: string; name: string; text: string; preis: number }
 export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
