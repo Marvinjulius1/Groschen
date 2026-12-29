@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEKO, EREIGNISSE, GEBAEUDE, LEKTIONEN, LEXIKON, MYTHEN, SPIELBAR } from '@/content';
-import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan } from '@/lesson/ablauf';
+import { mixPlan, MIX_LAENGE, nachAntwort, planAus, startPlan, sonderPlan } from '@/lesson/ablauf';
 import { ereignisHeute } from '@/lesson/ereignis';
 import { SZENEN } from '@/lesson/nachbarn';
-import { mythosHeute } from '@/lesson/mythos';
-import { ERFOLGE, NICHT_MEHR } from '@/state/erfolge';
+import { ERFOLGE, freieAufgaben, NICHT_MEHR } from '@/state/erfolge';
 import { belohnung, dekoOffen, einwohner, ergaenzt, heute, kiUebrig, lohnMix, START, viertelFertig, weiter } from '@/state/regeln';
 
 const mach = (...a) => a.reduce(weiter, START);
@@ -64,26 +63,38 @@ test('ein Mythos wird höchstens einmal belohnt', () => {
   assert.equal(mach(a, a).groschen, 2);
   assert.equal(mach({ t: 'mythos', id: 'gibtsnicht', antwort: true }).groschen, 0);
 });
-test('Abzeichen: kommen automatisch, bleiben, werden nicht doppelt gemeldet', () => {
+const sonder = (id) => ({ t: 'sonder', id });
+test('Abzeichen gibt es erst nach der Sonderaufgabe, und die erst nach der Voraussetzung', () => {
+  assert.deepEqual(mach(sonder('erster'), sonder('ganz'), sonder('gibtsnicht')).erfolge, {});
   let s = mach(fertig('gehaltsabrechnung'));
-  assert.deepEqual(s.erfolgeNeu, ['erster', 'abrechnung']);
-  s = weiter(weiter(s, { t: 'erfolgeGesehen' }), fertig('gehaltsabrechnung'));
-  assert.deepEqual(s.erfolgeNeu, []);
-  assert.ok(s.erfolge.erster);
+  assert.deepEqual([s.erfolge, freieAufgaben(s).map((e) => e.id)], [{}, ['erster', 'abrechnung']]);
+  s = weiter(s, sonder('erster')); assert.ok(s.erfolge.erster); assert.deepEqual(freieAufgaben(s).map((e) => e.id), ['abrechnung']);
+  assert.equal(weiter(s, sonder('erster')), s);
+  assert.deepEqual(mach(fertig('konto'), sonder('gerettet'), sonder('nachbar')).erfolge, {}, 'Taten lassen sich nicht einfach melden');
 });
 test('alle Abzeichen sind erreichbar', () => {
   let s = START;
   for (const l of LEKTIONEN) for (const m of ['lektion', 'wiederholung', 'profi']) s = weiter(s, fertig(l.id, m));
-  for (const m of MYTHEN) s = weiter(s, { t: 'mythos', id: m.id, antwort: true });
   for (let i = 0; i < 25; i++) for (const richtig of [false, true]) s = weiter(s, { t: 'antwort', frage: 'konto/x', richtig });
   for (const x of SZENEN.slice(0, 10)) s = weiter(s, { t: 'ereignis', id: x.id });
+  assert.deepEqual(Object.keys(s.erfolge).sort(), ['gerettet', 'nachbar']);
+  for (const e of freieAufgaben(s)) s = weiter(s, sonder(e.id));
   assert.deepEqual(ERFOLGE.filter((e) => !(e.id in s.erfolge) && !NICHT_MEHR.includes(e.id)).map((e) => e.id), []);
   assert.equal(einwohner(s), LEKTIONEN.length * 60);
 });
-test('alter Spielstand wird ergänzt, Abzeichen werden still nachgetragen', () => {
-  const s = weiter(START, { t: 'geladen', stand: ergaenzt({ v: 1, begruesst: true, groschen: 40, stufen: { lohnbuero: 1 }, einstellungen: { ton: false } }) });
+test('jede Sonderaufgabe hat genug Fragen, sobald sie frei ist, und fragt nur Gelerntes', () => {
+  const pruefe = (s, wo) => { for (const e of freieAufgaben(s)) {
+    const p = sonderPlan(e, s, wo + e.id);
+    assert.equal(p.length, e.pruefung.fragen, `${e.id} ${wo}`); assert.equal(new Set(p.map((x) => `${x.lektion}/${x.ganz.id}`)).size, p.length, `${e.id}: doppelt`);
+    for (const x of p) assert.ok(s.stufen[SPIELBAR.find((g) => g.lektion === x.lektion).id] > 0, `${e.id} fragt ${x.lektion}`);
+  } };
+  for (const l of LEKTIONEN) pruefe(mach(fertig(l.id)), l.id);
+  let s = START; for (const l of LEKTIONEN) { for (const m of ['lektion', 'wiederholung', 'profi']) s = weiter(s, fertig(l.id, m)); pruefe(s, `bis-${l.id}`); }
+});
+test('alter Spielstand wird ergänzt, verdiente Abzeichen bleiben', () => {
+  const s = weiter(START, { t: 'geladen', stand: ergaenzt({ v: 1, begruesst: true, groschen: 40, stufen: { lohnbuero: 1 }, erfolge: { mythen: '2026-12-1' }, einstellungen: { ton: false } }) });
   assert.equal(s.groschen, 40); assert.equal(s.einstellungen.ton, false); assert.equal(s.einstellungen.haptik, true);
-  assert.deepEqual([s.wackler, s.erfolgeNeu], [[], []]); assert.ok(s.erfolge.erster);
+  assert.deepEqual([s.wackler, s.erfolgeNeu], [[], []]); assert.deepEqual(s.erfolge, { mythen: '2026-12-1' });
 });
 test('Neustart löscht den Fortschritt, behält aber die Einstellungen', () => {
   const s = mach({ t: 'einstellung', name: 'ton' }, fertig('konto'), { t: 'neustart' });
@@ -121,11 +132,6 @@ test('Übungsmix: nur Gelerntes, Wackler zuerst, keine Doppelten', () => {
     for (const w of wackler) assert.ok(ids.includes(w));
     assert.ok(p.every((x) => ['konto', 'karte'].includes(x.lektion)));
   }
-});
-test('Mythen: jeden Tag einer, nie ein bekannter, am Ende keiner', () => {
-  const alle = Object.fromEntries(MYTHEN.map((m) => [m.id, true])), { [MYTHEN[3].id]: _, ...fast } = alle;
-  assert.equal(mythosHeute(fast, 77).id, MYTHEN[3].id);
-  assert.equal(mythosHeute(alle, 77), undefined);
 });
 test('Lexikon ohne Doppelte', () => { assert.ok(LEXIKON.length > 60); assert.equal(new Set(LEXIKON.map((b) => b.name)).size, LEXIKON.length); });
 

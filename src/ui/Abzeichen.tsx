@@ -1,6 +1,10 @@
-import Svg, { G, Path } from 'react-native-svg';
+import { useEffect, useId } from 'react';
+import { Pressable } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
+import Svg, { Circle, ClipPath, Defs, G, Path } from 'react-native-svg';
 import type { Erfolg, Zeichnung } from '@/state/erfolge';
 import { misch } from '@/city/zeichnen';
+import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { useThema } from '@/ui/Thema';
 import { F, FARBE } from './theme';
 
@@ -16,6 +20,7 @@ const bogen = (n: number, r1: number, r2: number) => {
 };
 const FORM: Record<Erfolg['form'], string> = {
   rund: 'M48 6 A42 42 0 1 1 47.9 6 Z', eckig: 'M26 8 H70 Q88 8 88 26 V70 Q88 88 70 88 H26 Q8 88 8 70 V26 Q8 8 26 8 Z',
+  wappen: 'M14 16 H82 Q88 16 88 22 V50 Q88 79 48 93 Q8 79 8 50 V22 Q8 16 14 16 Z',
   bluete: bogen(8, 38, 52), sechseck: 'M42 7 Q48 4 54 7 L82 23 Q88 27 88 34 V62 Q88 69 82 73 L54 89 Q48 92 42 89 L14 73 Q8 69 8 62 V34 Q8 27 14 23 Z',
 };
 /** Jedes Abzeichen hat ein eigenes Motiv. w = weiß, t = dunkel, h = heller Ton. */
@@ -39,16 +44,33 @@ const MOTIV: Record<Zeichnung, { d: string; f?: 'w' | 't' | 'h'; s?: 'w' | 't'; 
   leute: [{ d: 'M66 36 A7 7 0 1 1 65.9 36 Z M56 70 Q57 53 66 53 Q77 53 77 70 Z', f: 'h' }, { d: 'M40 26 A10 10 0 1 1 39.9 26 Z M21 71 Q22 50 40 50 Q58 50 59 71 Z', f: 'w' }],
   schild: [{ d: 'M48 22 L70 30 V48 Q70 66 48 76 Q26 66 26 48 V30 Z', f: 'w' }, { d: 'M40 42 L56 58 M56 42 L40 58', s: 't', sw: 5.5 }],
 };
-/** offen: noch nicht verdient. Das Motiv ist zu sehen, aber ohne Farbe. */
+/** Die Mauerkrone auf den Wappen der Viertel. */
+const KRONE = 'M16 18 V3 H30 V9 H41 V3 H55 V9 H66 V3 H80 V18 Z';
+/** Ein Abzeichen wie eine dicke Münze: Kante, Rand, Glanz und ein Motiv, das leicht absteht. offen: noch nicht verdient, nur in Grau. */
 export function Abzeichen({ e, groesse = 92, offen }: { e: Erfolg; groesse?: number; offen?: boolean }) {
   useThema();
-  const c = offen ? F.linie : FARBE[e.farbe], rand = offen ? F.matt : misch(FARBE[e.farbe], '#0b1a4a', 0.24);
-  const ton = { w: offen ? F.weiss : F.rein, t: offen ? F.rand : F.schwarz, h: misch(c, '#ffffff', 0.55) };
+  const id = useId().replace(/\W/g, ''), klein = groesse < 60;
+  const c = offen ? F.feld : FARBE[e.farbe], kante = offen ? F.linie : misch(FARBE[e.farbe], '#0b1a4a', 0.38), hell = misch(c, '#ffffff', 0.45), tief = offen ? F.linie : misch(FARBE[e.farbe], '#0b1a4a', 0.14);
+  const ton = { w: offen ? F.matt : F.rein, t: offen ? F.feld : F.schwarz, h: offen ? F.linie : misch(c, '#ffffff', 0.55) }, form = FORM[e.form];
   return (
-    <Svg width={groesse} height={groesse} viewBox="0 0 102 98" aria-hidden>
-      <G transform="translate(5 3)"><Path d={FORM[e.form]} fill={rand} /></G>
-      <Path d={FORM[e.form]} fill={c} />
-      {MOTIV[e.zeichnung].map((m, i) => <Path key={i} d={m.d} fill={m.f ? ton[m.f] : 'none'} stroke={m.s ? ton[m.s] : undefined} strokeWidth={m.sw} strokeLinecap="round" strokeLinejoin="round" />)}
+    <Svg width={groesse} height={(groesse * 106) / 96} viewBox="0 0 96 106" aria-hidden>
+      <Defs><ClipPath id={`f${id}`}><Path d={form} /></ClipPath></Defs>
+      {e.form === 'wappen' && <><Path d={KRONE} fill={kante} transform="translate(0 4)" /><Path d={KRONE} fill={hell} /></>}
+      {[9, 6, 3].map((y) => <Path key={y} d={form} fill={kante} transform={`translate(0 ${y})`} />)}
+      <Path d={form} fill={tief} />
+      <G transform="translate(48 48) scale(0.88) translate(-48 -48)"><Path d={form} fill={c} /></G>
+      {!offen && <G clipPath={`url(#f${id})`}><Path d="M-10 62 L62 -10 H84 L-10 84 Z" fill="#ffffff" opacity={0.2} /><Path d="M-10 96 L96 -10 H103 L-10 103 Z" fill="#ffffff" opacity={0.16} /></G>}
+      {!offen && !klein && <G transform="translate(48 48) scale(0.8) translate(-48 -44.5)" opacity={0.26}>{MOTIV[e.zeichnung].filter((m) => (m.f ?? m.s) !== 't').map((m, i) => <Path key={i} d={m.d} fill={m.f ? '#0b1a4a' : 'none'} stroke={m.s ? '#0b1a4a' : undefined} strokeWidth={m.sw} strokeLinecap="round" strokeLinejoin="round" />)}</G>}
+      <G transform="translate(48 48) scale(0.8) translate(-48 -48)">{MOTIV[e.zeichnung].map((m, i) => <Path key={i} d={m.d} fill={m.f ? ton[m.f] : 'none'} stroke={m.s ? ton[m.s] : undefined} strokeWidth={m.sw} strokeLinecap="round" strokeLinejoin="round" />)}</G>
+      {!klein && Array.from({ length: e.rang }, (_, i) => <Circle key={i} cx={48 + (i - (e.rang - 1) / 2) * 9} cy={e.form === 'wappen' ? 81 : 80} r={2.9} fill={offen ? F.matt : F.rein} />)}
     </Svg>
   );
+}
+/** Dreht sich beim Erscheinen und beim Antippen einmal um sich selbst, wie eine geworfene Münze. */
+export function DrehAbzeichen({ e, groesse, offen }: { e: Erfolg; groesse: number; offen?: boolean }) {
+  const ruhig = useRuhig(), g = useGefuehl(), w = useSharedValue(ruhig || offen ? 0 : -540);
+  useEffect(() => { if (!ruhig && !offen) w.set(withDelay(150, withTiming(0, { duration: 1100, easing: Easing.out(Easing.cubic) }))); }, [ruhig, offen, w]);
+  const stil = useAnimatedStyle(() => ({ transform: [{ perspective: 700 }, { rotateY: `${w.get()}deg` }] }));
+  const drehe = () => { if (ruhig || offen) return; g.tipp(); w.set(-360); w.set(withTiming(0, { duration: 900, easing: Easing.out(Easing.cubic) })); };
+  return <Pressable onPress={drehe} accessible={false}><Animated.View style={stil}><Abzeichen e={e} groesse={groesse} offen={offen} /></Animated.View></Pressable>;
 }

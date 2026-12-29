@@ -38,7 +38,7 @@ export default function BildSeite() {
     setLaeuft(false);
   };
   return (
-    <Seite titel="Zeig deine Stadt" unten={<>{!!hinweis && <Text accessibilityLiveRegion="polite" style={[T.neben, { textAlign: 'center' }]}>{hinweis}</Text>}<Knopf text={laeuft ? 'Einen Moment' : 'Bild teilen'} disabled={laeuft} onPress={teile} /></>}>
+    <Seite titel="Stadt teilen" unten={<>{!!hinweis && <Text accessibilityLiveRegion="polite" style={[T.neben, { textAlign: 'center' }]}>{hinweis}</Text>}<Knopf text={laeuft ? 'Einen Moment' : 'Bild teilen'} disabled={laeuft} onPress={teile} /></>}>
       <View style={{ height: h * passt, alignItems: 'center' }}>
         <View style={{ width: B, height: h, transform: [{ scale: passt }], transformOrigin: 'top', borderRadius: 26, overflow: 'hidden' }} accessible accessibilityRole="image" accessibilityLabel="Vorschau: ein Bild deiner Stadt">
           <View ref={karte} collapsable={false} style={{ width: B, height: h }}><Karte stufen={stand.stufen} deko={stand.deko} nacht={nacht} format={format} /></View>

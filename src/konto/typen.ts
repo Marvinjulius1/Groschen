@@ -12,10 +12,10 @@ export type Beziehung = 'keine' | 'angefragt' | 'bestaetigt';
 export type Reaktion = 'stark' | 'glueckwunsch' | 'schoene_stadt';
 export type Meldegrund = 'name' | 'belaestigung' | 'gibt_sich_aus' | 'zu_jung' | 'anderes';
 
-/** Andere Menschen, so weit man sie sehen darf. Ohne Freigabe fehlt der Anzeigename. */
-export interface Karte { id: string; username: string; avatar: AvatarBau; anzeige?: string }
+/** Andere Menschen, so weit man sie sehen darf. */
+export interface Karte { id: string; username: string; avatar: AvatarBau }
 export interface MeinKonto extends ServerStand {
-  username: string; anzeige: string; avatar: AvatarBau; oeffentlich: boolean; angeheftet: string[]; gesperrt: boolean; admin: boolean;
+  username: string; avatar: AvatarBau; oeffentlich: boolean; angeheftet: string[]; gesperrt: boolean; admin: boolean;
   sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number;
 }
 /** Fehlende Felder heißen: nicht freigegeben. */
@@ -25,9 +25,8 @@ export interface Profil extends Karte {
 }
 type Was = { art: 'gebaut' | 'fertig' | 'erfolg'; ref: string };
 export type Neuigkeit = Was & { id: number; von: Karte; am: string; meine: Reaktion | null };
-export interface Ziel { id: string; von: Karte; meins: boolean; dabei: boolean; ziel: number; geschafft: number; erreicht: boolean; leute: Karte[] }
 export interface Bahnhof {
   anfragen: Karte[]; ich_folge: (Karte & { status: Beziehung })[]; follower: Karte[]; blockiert: Karte[];
-  neuigkeiten: Neuigkeit[]; reaktionen: (Was & { von: Karte; wie: Reaktion })[]; ziele: Ziel[];
+  neuigkeiten: Neuigkeit[]; reaktionen: (Was & { von: Karte; wie: Reaktion })[];
 }
-export interface Meldung { id: number; grund: Meldegrund; am: string; username: string; anzeige: string; avatar: AvatarBau; gesperrt: boolean; offen: number }
+export interface Meldung { id: number; grund: Meldegrund; am: string; username: string; avatar: AvatarBau; gesperrt: boolean; offen: number }

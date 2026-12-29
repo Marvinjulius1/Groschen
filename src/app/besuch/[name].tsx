@@ -9,7 +9,7 @@ import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
 import { useKonto } from '@/konto/Konto';
 import { useAktion, useLaden } from '@/konto/laden';
-import { Abzeichenwand, Viertelleiste, Zahlen } from '@/konto/ProfilTeile';
+import { Abzeichenwand, Zahlen } from '@/konto/ProfilTeile';
 import { Fehler, Laden, Wahl, Zustand } from '@/konto/Teile';
 import type { Meldegrund, Profil } from '@/konto/typen';
 import { GRUND } from '@/konto/worte';
@@ -18,6 +18,7 @@ import { useStand } from '@/state/stand';
 import { Avatar } from '@/ui/Avatar';
 import { Knopf, RundKnopf, Zeichen } from '@/ui/Bausteine';
 import { zurueck } from '@/ui/Seite';
+import { Skyline } from '@/ui/Skyline';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
@@ -43,10 +44,10 @@ export default function Besuch() {
 function Drin({ name }: { name: string }) {
   useThema();
   const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width } = useWindowDimensions(), r = useSafeAreaInsets();
-  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), a = useAktion(), nacht = useNacht();
+  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), [dach, setDach] = useState<number>(), a = useAktion(), nacht = useNacht();
   if (!p) return <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>{!laedt && !fehler ? <Zustand mimik="denkt" titel="Hier wohnt niemand." text="Vielleicht hat sich der Name geändert. Oder das Konto gibt es nicht mehr." knopf="Zurück" onPress={zurueck} /> : <Laden fehler={fehler} neu={neu} was="Der Zug rollt los." />}</View>;
   const himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
-  const wer = p.anzeige ?? `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
+  const wer = `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
@@ -56,7 +57,7 @@ function Drin({ name }: { name: string }) {
       <View style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <Avatar a={p.avatar} groesse={92} />
-          <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text>{p.anzeige && <Text style={T.neben}>@{p.username}</Text>}<Zahlen follower={p.follower} /></View>
+          <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text><Zahlen follower={p.follower} /></View>
         </View>
         {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
         <Fehler f={a.fehler} />
@@ -65,7 +66,7 @@ function Drin({ name }: { name: string }) {
           : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Aus der Nachbarschaft entfernen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
         {p.folgt_mir === 'angefragt' && <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>{wer} möchte dich besuchen.</Text><Knopf text="Annehmen" onPress={() => tu(() => server.antworten(p.id, true))} /><Knopf art="leise" text="Ablehnen" onPress={() => tu(() => server.antworten(p.id, false))} /></View>}
         {p.privat && p.beziehung !== 'bestaetigt' && !p.ich && <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}><Zeichen name="schloss" /><Text style={[T.neben, { flex: 1 }]}>{p.beziehung === 'angefragt' ? 'Deine Anfrage ist unterwegs. Nach der Bestätigung siehst du die Stadt.' : 'Dieses Profil ist privat. Die Stadt siehst du nach der Bestätigung.'}</Text></View>}
-        {p.stufen && <Viertelleiste stufen={p.stufen} />}
+        {p.stufen && <View style={{ marginHorizontal: -22, alignItems: 'center', overflow: 'hidden' }}><Skyline figur={p.avatar} stufen={p.stufen} deko={p.deko ?? []} wahl={dach} onWahl={setDach} onOeffnen={() => {}} /></View>}
         {!p.stufen && (p.beziehung === 'bestaetigt' || !p.privat) && <Text style={T.neben}>Die Stadt ist gerade nicht freigegeben.</Text>}
         {p.erfolge && <View style={{ gap: 12 }}><Text accessibilityRole="header" style={T.titel}>Abzeichen</Text><Abzeichenwand ids={p.erfolge} oben={p.angeheftet ?? []} /></View>}
         {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}

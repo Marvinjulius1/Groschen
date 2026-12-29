@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import test, { describe } from 'node:test';
-import { AVATAR, befreunden, ereignis, lerne, lies, neuerClient, person, ruf, sql } from './hilfe.mjs';
+import { AVATAR, befreunden, ereignis, hole, lerne, lies, neuerClient, person, ruf, sql } from './hilfe.mjs';
 
 const INHALT = ['city_buildings', 'city_items', 'user_achievements', 'activities'];
 const GEHEIM = ['coin_transactions', 'lesson_progress', 'learning_counts', 'privacy_settings', 'consents', 'entitlements'];
@@ -20,7 +20,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
     const [a, b] = await Promise.all([person({ aktivitaet: true }), person()]);
     await lerne(a, 'konto');
     for (const t of [...INHALT, ...GEHEIM]) assert.deepEqual(await lies(b, t, 'user_id', a.id), [], t);
-    const { data } = await b.c.from('profiles').select('id, display_name').eq('id', a.id);
+    const { data } = await b.c.from('profiles').select('id, avatar').eq('id', a.id);
     assert.deepEqual(data, []);
     const p = await ruf(b, 'profil', { name: a.name });
     assert.deepEqual(Object.keys(p).sort(), ['avatar', 'beziehung', 'folgt_mir', 'ich', 'id', 'privat', 'username']);
@@ -36,7 +36,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
   });
   test('bestätigte Follower sehen Stadt und Erfolge, aber nichts Geheimes', async () => {
     const [a, b] = await Promise.all([person(), person()]);
-    await lerne(a, 'konto'); await befreunden(b, a);
+    await lerne(a, 'konto'); await hole(a, 'erster'); await befreunden(b, a);
     assert.deepEqual((await lies(b, 'user_achievements', 'user_id', a.id)).map((x) => x.achievement), ['erster']);
     const p = await ruf(b, 'profil', { name: a.name });
     assert.deepEqual([p.stufen, p.erfolge, p.beziehung], [{ filiale: 1 }, ['erster'], 'bestaetigt']);
@@ -48,7 +48,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
     const [a, b] = await Promise.all([person(), person()]);
     await befreunden(b, a);
     await ruf(a, 'sichtbarkeit_aendern', { oeffentlich: false, stadt: 'niemand', erfolge: 'follower', aktivitaet: 'follower' });
-    await lerne(a, 'konto');
+    await lerne(a, 'konto'); await hole(a, 'erster');
     let p = await ruf(b, 'profil', { name: a.name });
     assert.equal(p.stufen, undefined); assert.deepEqual(p.erfolge, ['erster']);
     assert.equal((await ruf(b, 'bahnhof')).neuigkeiten.length, 2);
@@ -127,7 +127,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
   });
   test('gelöschte Konten sind in jeder Tabelle weg', async () => {
     const [a, b] = await Promise.all([person({ aktivitaet: true }), person({ aktivitaet: true })]);
-    await lerne(a, 'konto'); await lerne(b, 'konto'); await befreunden(a, b); await befreunden(b, a);
+    await lerne(a, 'konto'); await lerne(b, 'konto'); await hole(a, 'erster'); await befreunden(a, b); await befreunden(b, a);
     const n = (await ruf(a, 'bahnhof')).neuigkeiten[0];
     await ruf(a, 'reagieren', { auf: n.id, wie: 'stark' });
     await ruf(a, 'ziel_starten', { mit: [b.id] }); await ruf(a, 'melden', { wen: b.id, grund: 'name' });
@@ -138,7 +138,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
     assert.equal(sql(`select count(*) from auth.users where email = '${a.email}'`), '0');
     assert.equal((await ruf(b, 'bahnhof')).reaktionen.length, 0);
     await assert.rejects(ruf(a, 'abgleichen', { ereignisse: [ereignis('mix')] }), 'das alte Token kann nichts mehr');
-    await assert.rejects(ruf(a, 'konto_anlegen', { name: a.name, anzeige: 'Test', avatar: AVATAR, oeffentlich: false, aktivitaet: false, mindestens_16: true, regeln: '2026-12-27' }));
+    await assert.rejects(ruf(a, 'konto_anlegen', { name: a.name, avatar: AVATAR, oeffentlich: false, aktivitaet: false, mindestens_16: true, regeln: '2026-12-27' }));
   });
   test('Datenexport enthält die eigenen Daten und keine fremden Kennungen', async () => {
     const [a, b] = await Promise.all([person(), person()]);

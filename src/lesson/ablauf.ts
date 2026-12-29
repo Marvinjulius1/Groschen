@@ -1,6 +1,7 @@
 import type { EinzelFrage, Frage, Karte, Lektion } from '@/content/typen';
 import type { Angefangen, Modus, Stand } from '@/state/regeln';
-import { gebaeudeZuLektion, LEKTIONEN, lektion } from '@/content';
+import type { Erfolg } from '@/state/erfolge';
+import { gebaeude, gebaeudeZuLektion, LEKTIONEN, lektion } from '@/content';
 
 export type Schritt =
   | { typ: 'karte'; karte: Karte; lektion: string; schluessel: string }
@@ -43,10 +44,22 @@ export function mixPlan(s: Pick<Stand, 'stufen' | 'wackler'>, saat: string): Sch
     return stufe < 1 ? [] : [...l.fragen, ...l.wiederholung, ...(stufe >= 3 ? l.profi : [])].map((f) => ({ l: l.id, f }));
   });
   const wackelt = gemischt(s.wackler, saat).map((w) => { const [l, id] = w.split('/'), x = lektion(l); return { l, f: x && [...x.fragen, ...x.wiederholung, ...x.profi].find((q) => q.id === id) }; }).filter((x): x is { l: string; f: Frage } => !!x.f).slice(0, 4);
-  const rest = gemischt(topf.filter((x) => !wackelt.some((w) => w.l === x.l && w.f.id === x.f.id)), saat);
-  const auswahl = [...wackelt];
+  return ziehe(topf.filter((x) => !wackelt.some((w) => w.l === x.l && w.f.id === x.f.id)), MIX_LAENGE, saat, wackelt);
+}
+/** Die Fragen einer Sonderaufgabe. */
+export function sonderPlan(e: Erfolg, s: Stand, saat: string): Schritt[] {
+  const p = e.pruefung;
+  if (!p) return [];
+  const alle = p.aus(s).flatMap((id) => lektion(gebaeude(id)?.lektion ?? '') ?? []), los = (l: Lektion, f: Frage) => ({ l: l.id, f });
+  const normal = alle.flatMap((l) => [...l.fragen, ...l.wiederholung].map((f) => los(l, f)));
+  // Bei Profi-Aufgaben kommt das Schwere zuerst. Reicht es noch nicht, füllt der Rest derselben Lektionen auf.
+  return ziehe(normal, p.fragen, saat, p.profi ? gemischt(alle.flatMap((l) => l.profi.map((f) => los(l, f))), saat).slice(0, p.fragen) : []);
+}
+type Los = { l: string; f: Frage };
+function ziehe(topf: Los[], laenge: number, saat: string, fest: Los[] = []): Schritt[] {
+  const rest = gemischt(topf, saat), auswahl = [...fest];
   // Erst eine Frage je Lektion, danach auffüllen.
-  for (const nurNeue of [true, false]) for (const x of rest) if (auswahl.length < MIX_LAENGE && !auswahl.includes(x) && (!nurNeue || !auswahl.some((y) => y.l === x.l))) auswahl.push(x);
+  for (const nurNeue of [true, false]) for (const x of rest) if (auswahl.length < laenge && !auswahl.includes(x) && (!nurNeue || !auswahl.some((y) => y.l === x.l))) auswahl.push(x);
   return gemischt(auswahl, saat + 'x').map(({ l, f }, i): Schritt => {
     const andere = gemischt([0, 1, 2], `${saat}${l}${f.id}`)[0] === 0; // Ab und zu gleich die zweite Form
     return { typ: 'frage', frage: andere ? f.nochmal : f, ganz: f, nochmal: false, lektion: l, schluessel: `${l}/${f.id}/${i}/${saat}` };

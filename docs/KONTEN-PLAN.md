@@ -17,7 +17,7 @@ Jede Zeile ist eine Tabelle, also eine Art Liste auf dem Server.
 
 | Tabelle | Was drinsteht | Wichtigste Regel |
 | --- | --- | --- |
-| `profiles` | Nutzername, Anzeigename, Avatar-Bausteine, privat oder öffentlich, bis zu 3 angeheftete Erfolge | Nutzername nur einmal, Groß- und Kleinschreibung egal |
+| `profiles` | Nutzername (nach der Anmeldung fest), Avatar-Bausteine, privat oder öffentlich, bis zu 3 angeheftete Erfolge | Nutzername nur einmal, Groß- und Kleinschreibung egal |
 | `privacy_settings` | Wer Stadt, Erfolge und Aktivität sieht | „Alle“ geht nur bei öffentlichem Profil |
 | `consents` | Bestätigung „mindestens 16“ und der Nutzungsregeln mit Zeitpunkt | Kein Geburtsdatum |
 | `lesson_progress` | Welche Lektion in welcher Stufe geschafft ist | Pro Person, Lektion und Stufe nur einmal |
@@ -25,7 +25,7 @@ Jede Zeile ist eine Tabelle, also eine Art Liste auf dem Server.
 | `city_items` | Gekaufte Deko | Jede Deko nur einmal |
 | `coin_transactions` | Jede Buchung einzeln | Kontostand ist immer die Summe, nie ein eigenes Feld |
 | `achievements` | Liste aller Abzeichen | Nur lesbar |
-| `user_achievements` | Wer welches Abzeichen wann bekam | Pro Person nur einmal, vergibt nur der Server |
+| `user_achievements` | Wer welches Abzeichen wann bekam | Pro Person nur einmal, vergibt nur der Server und erst nach der Sonderaufgabe |
 | `follows` | Wer wem folgt, „angefragt“ oder „bestätigt“ | Nicht sich selbst, nicht doppelt |
 | `blocks` | Wer wen blockiert | Löscht das Folgen in beide Richtungen sofort |
 | `reports` | Meldungen mit festem Grund | Kein freies Textfeld |
@@ -38,7 +38,13 @@ Jede Zeile ist eine Tabelle, also eine Art Liste auf dem Server.
 
 Was dein Vorschlag nicht hatte und ich ergänzt habe: `consents`, `entitlements`, `admins`, `rate_events`, `app_config`.
 
-Tabellen für gemeinsame Ziele kommen erst im letzten Schritt.
+Tabellen für gemeinsame Ziele gibt es auf dem Server, die App zeigt sie gerade nicht.
+
+**Nutzername:** Er wird einmal bei der Anmeldung gewählt. Nur wer nach einer Meldung einen Gast-Namen bekommen hat, wählt noch einmal neu.
+
+**Passwort:** Es lässt sich nur über einen Code aus der E-Mail ändern.
+
+**Sonderaufgaben:** Der Server prüft, ob die Voraussetzung erfüllt ist. Die Antworten selbst prüft er wie bei den Lektionen nicht.
 
 **Flamme:** Der Server merkt sich nur vier Werte: Länge, Rekord, Anzahl der Lerntage und den letzten Lerntag. Sie bringt weder Groschen noch Abzeichen und ist für andere nie sichtbar, auch nicht für bestätigte Follower. Welche Outfits jemand trägt, bleibt auf dem Gerät.
 
@@ -53,7 +59,7 @@ Grundregel: Alles ist verboten, bis eine Regel es erlaubt. Das steht in der Date
 | | Ich | Bestätigte Follower | Fremde, Profil öffentlich | Fremde, Profil privat | Blockiert |
 | --- | --- | --- | --- | --- | --- |
 | Avatar, Nutzername | ja | ja | ja | ja | nein |
-| Anzeigename, Follower-Zahl | ja | ja | ja | nein | nein |
+| Follower-Zahl | ja | ja | ja | nein | nein |
 | Stadt, Viertel | ja | ja, abschaltbar | nur bei „Alle“ | nein | nein |
 | Erfolge | ja | ja, abschaltbar | nur bei „Alle“ | nein | nein |
 | Aktivität | ja | nur wenn eingeschaltet | nur bei „Alle“ | nein | nein |

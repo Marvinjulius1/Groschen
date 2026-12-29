@@ -7,6 +7,8 @@ import { HOECHSTES, zeichneMitDach, zeichneRand } from '@/city/haus';
 import { ortVon } from '@/city/zeichnen';
 import { GEBAEUDE, VIERTEL } from '@/content';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
+import type { AvatarBau } from '@/konto/typen';
+import { AvatarFigur } from './Avatar';
 import { Tipp } from './Bausteine';
 import { Figur } from './Figur';
 import { useThema } from './Thema';
@@ -24,7 +26,7 @@ const viertelVon = (i: number) => VIERTEL.indexOf(GEBAEUDE[i].viertel);
  * Die eigenen Gebäude als Straße zum Durchscrollen, dieselben Zeichnungen wie in der Stadt.
  * In der Mitte steht Groschen und hüpft beim Scrollen von Dach zu Dach. wahl: Nummer des Gebäudes in der Mitte, undefined solange noch niemand gescrollt hat.
  */
-export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
+export function Skyline({ figur, stufen, deko, wahl, onWahl, onOeffnen }: { /** Wer hier hüpft. Ohne Angabe Groschen selbst. */ figur?: AvatarBau; stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
   const dunkel = useThema(), { width } = useWindowDimensions(), g = useGefuehl(), ruhig = useRuhig();
   const m = Math.min(1.5, width / 250), zelle = Math.round(76 * m), rand = (width - zelle) / 2, haus = HOECHSTES * m, hoch = Math.round(haus + WIESE + MUENZE);
   const stufe = (i: number) => stufen[GEBAEUDE[i].id] ?? 0;
@@ -66,7 +68,7 @@ export function Skyline({ stufen, deko, wahl, onWahl, onOeffnen }: { stufen: Rec
               onPress={() => { if (i === mitte) { if (wahl === undefined) onWahl(i); else onOeffnen(i); } else hin(i); }} />
           ))}
         </Animated.ScrollView>
-        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (width - MUENZE) / 2, bottom: WIESE - 5 }, muenze]}><Figur groesse={MUENZE} mimik={stufe(mitte) ? 'froh' : 'denkt'} schatten={false} /></Animated.View>
+        <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (width - MUENZE) / 2, bottom: WIESE - 5, width: MUENZE, height: MUENZE }, muenze]}>{figur ? <View style={{ position: 'absolute', bottom: 0, left: -MUENZE * 0.1 }}><AvatarFigur a={figur} groesse={MUENZE} /></View> : <Figur groesse={MUENZE} mimik={stufe(mitte) ? 'froh' : 'denkt'} schatten={false} />}</Animated.View>
       </View>
       <View style={st.viertel}>
         {VIERTEL.map((v, k) => {

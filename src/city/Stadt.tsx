@@ -16,8 +16,8 @@ import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel
 import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
-import { Auto, fahrten, useFahrt } from './Verkehr';
-import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, reihenmitte, reiheVon, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
+import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
+import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
@@ -63,7 +63,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const gebaut = VIERTEL.map((v) => v.gebaeude.filter((g) => stufen[g.id] > 0).length), alle = gebaut.reduce((a, b) => a + b, 0);
   const markt = useMemo(() => zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))), [stufen]), uhr = useSpaziergang(ruhig);
   // Solange Groschen etwas sagt, macht das Schild an dieser Stelle Platz.
-  const frei = (r: number) => { const y = reihenmitte(r)[1] + 38; return !morgen || !!zo || (r % 2 === 1) !== (fx > 195) || (y + 32 / m) < fy - 42 - 56 / m || y > fy; };
+  const frei = (r: number) => { const y = schildY(r); return !morgen || !!zo || (r % 2 === 1) !== (fx > 195) || (y + 32 / m) < fy - 42 - 56 / m || y > fy; };
   const autos = ruhig ? [] : fahrten(alle);
   const takte = [useFahrt(autos[0]), useFahrt(autos[1]), useFahrt(autos[2]), useFahrt(autos[3]), useFahrt(autos[4]), useFahrt(autos[5]), useFahrt(autos[6])];
   const verkehr = (luecke: number) => autos.map((f, i) => Math.abs(f.k - luecke) <= 1 && <Auto key={i} f={f} t={takte[i]} luecke={luecke} m={m} nacht={nacht} />);
@@ -122,7 +122,8 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       </Animated.View>}
       {onBahnhof && <>
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={592} bis={WELT.h} />
-        <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 60) * m, width: 124 * m, height: 112 * m, alignItems: 'center', justifyContent: 'flex-end' }}>
+        <Zug m={m} nacht={nacht} ruhig={ruhig} />
+        <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 88) * m, width: 124 * m, height: 126 * m, alignItems: 'center' }}>
           <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>
             <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: schild.schrift }]}>Bahnhof</Text>{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: FARBE.koralle }} />}
           </View>
@@ -144,12 +145,12 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   );
 }
 
-/** Steht unten am Rand des Viertels, unterhalb der Figuren und ihrer Sprechblasen. */
+/** Steht über dem Viertel, am äußeren Rand. */
 function Schild({ name, r, m, c, onPress }: { c: { grund: string; schrift: string }; name: string; r: number; m: number; onPress: () => void }) {
-  const y = reihenmitte(r)[1], rechts = r % 2 === 1;
+  const rechts = r % 2 === 1;
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={r === MARKT ? name : `Viertel ${name}`} testID={`schild-${r}`} hitSlop={8}
-      style={[{ position: 'absolute', top: (y + 38) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
+      style={[{ position: 'absolute', top: schildY(r) * m, minHeight: 32, justifyContent: 'center', borderRadius: 16, paddingHorizontal: 10, backgroundColor: c.grund }, rechts ? { right: 8 * m } : { left: 8 * m }]}
       ><Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: c.schrift }]}>{name}</Text></Pressable>
   );
 }

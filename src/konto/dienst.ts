@@ -18,7 +18,7 @@ const TEXTE: Record<string, string> = {
   zu_schnell: 'Das war gerade etwas viel auf einmal. Versuch es später noch mal.',
   name_vergeben: 'Der Name ist schon weg.', name_gesperrt: 'Der Name geht leider nicht.', name_form: 'Bitte nur Buchstaben und Zahlen.',
   zu_jung: 'Groschen-Konten gibt es ab 16.', nicht_gefunden: 'Diese Person haben wir nicht gefunden.', spaeter_wieder: 'Gerade nicht. Vielleicht ein anderes Mal.',
-  ziel_laeuft: 'Du baust schon einen Park. Erst fertig bauen, dann der nächste.', gesperrt: 'Dein Konto ist für Freunde gesperrt. Lernen geht weiter.',
+  name_fest: 'Dein Nutzername steht fest.', gesperrt: 'Dein Konto ist für Freunde gesperrt. Lernen geht weiter.',
   anderes_konto: 'Auf diesem Gerät wartet noch Fortschritt aus einem anderen Konto.', wartet_noch: 'Ein Teil deines Fortschritts ist noch nicht gesichert. Geh kurz online und versuch es noch mal.', abgebrochen: 'Kein Problem, versuch es einfach noch mal.', avatar: 'Dieser Avatar geht leider nicht.', nur_oeffentlich: 'Alle geht nur bei einem öffentlichen Profil.',
   zweiter_faktor: 'Bitte bestätige den zweiten Faktor.', verboten: 'Hier darfst du nicht rein.', kein_profil: 'Dein Profil ist noch nicht fertig.',
   mail: 'Die Mail ging nicht raus. Das liegt an uns, nicht an dir. Versuch es später noch mal.', schon_da: 'Für diese Adresse gibt es schon ein Konto. Melde dich an.', falsch: 'E-Mail oder Passwort stimmt nicht.', unbestaetigt: 'Bestätige zuerst deine E-Mail.',
@@ -58,8 +58,9 @@ async function ruf<T>(name: string, args?: Record<string, unknown>): Promise<T> 
   return data as T;
 }
 
-/** Jeder Code gilt nur einmal. Klappt danach das Passwort nicht, ist die Person schon angemeldet und braucht keinen neuen. */
-async function pruefeCode(email: string, token: string, type: 'email' | 'recovery') { if ((await da().auth.getSession()).data.session?.user.email === email) return; const { error } = await da().auth.verifyOtp({ email, token, type }); if (error) throw deute(error); }
+/** Jeder Code gilt nur einmal. Klappt danach das Passwort nicht, merken wir uns den geprüften Code, damit niemand einen neuen braucht. */
+let geprueft = '';
+async function pruefeCode(email: string, token: string, type: 'email' | 'recovery') { const dieser = `${type} ${email} ${token}`; if (geprueft === dieser) return; const { error } = await da().auth.verifyOtp({ email, token, type }); if (error) throw deute(error); geprueft = dieser; }
 async function setzePasswort(password: string) { const { error } = await da().auth.updateUser({ password }); if (error) throw deute(error); }
 export interface Schalter { kontopflicht: Kontopflicht; anmeldung: { apple: boolean; google: boolean } }
 export const server = {
@@ -81,7 +82,8 @@ export const server = {
   anmelden: async (email: string, password: string) => { const { error } = await da().auth.signInWithPassword({ email, password }); if (error) throw deute(error); },
   passwortVergessen: async (email: string) => { const { error } = await da().auth.resetPasswordForEmail(email); if (error) throw deute(error); },
   passwortNeu: async (email: string, token: string, passwort: string) => { await pruefeCode(email, token, 'recovery'); await setzePasswort(passwort).catch((e) => { if ((e as KontoFehler).art !== 'passwort_gleich') throw e; }); },
-  passwortAendern: (passwort: string) => setzePasswort(passwort),
+  /** Die Adresse des angemeldeten Kontos. Sie steht nur auf diesem Gerät. */
+  meineMail: async () => (await da().auth.getSession()).data.session?.user.email ?? '',
   mitApple: async () => {
     const a = await Apple.signInAsync({ requestedScopes: [Apple.AppleAuthenticationScope.EMAIL] }).catch(() => { throw new KontoFehler('abgebrochen'); });
     if (!a.identityToken) throw new KontoFehler('unbekannt');
@@ -102,16 +104,17 @@ export const server = {
   // Eigenes Konto
   meinStand: () => ruf<MeinKonto | null>('mein_stand'),
   namePruefen: (name: string) => ruf<'frei' | 'vergeben' | 'gesperrt' | 'form'>('name_pruefen', { name }),
-  anlegen: (x: { name: string; anzeige: string; avatar: AvatarBau; oeffentlich: boolean; aktivitaet: boolean; mindestens_16: boolean; regeln: string }) => ruf<MeinKonto>('konto_anlegen', x),
-  profilAendern: (anzeige: string, avatar: AvatarBau, angeheftet: string[]) => ruf<MeinKonto>('profil_aendern', { anzeige, avatar, angeheftet }),
+  anlegen: (x: { name: string; avatar: AvatarBau; oeffentlich: boolean; aktivitaet: boolean; mindestens_16: boolean; regeln: string }) => ruf<MeinKonto>('konto_anlegen', x),
+  profilAendern: (avatar: AvatarBau, angeheftet: string[]) => ruf<MeinKonto>('profil_aendern', { avatar, angeheftet }),
   zubehoer: (teile: string[]) => ruf<MeinKonto>('zubehoer_anlegen', { teile }),
+  /** Geht nur, wenn wir den Namen nach einer Meldung zurückgesetzt haben. */
   nameAendern: (name: string) => ruf<MeinKonto>('nutzername_aendern', { name }),
   sichtbarkeit: (oeffentlich: boolean, s: MeinKonto['sicht']) => ruf<MeinKonto>('sichtbarkeit_aendern', { oeffentlich, ...s } satisfies Record<string, boolean | Sicht>),
   daten: () => ruf<Record<string, unknown>>('meine_daten'),
   loeschen: () => ruf<null>('konto_loeschen'),
   // Lernen
   abgleichen: (ereignisse: Ereignis[]) => ruf<{ stand: MeinKonto; spaeter: string[] }>('abgleichen', { ereignisse }),
-  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, mythen: Object.keys(s.mythen), ereignisse: Object.keys(s.ereignisse), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: Math.max(s.missionen.length, s.schritte), flamme: { reihe: s.flamme.reihe, rekord: s.flamme.rekord, tage: s.flamme.tage, letzter: s.flamme.letzter } } }),
+  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, mythen: Object.keys(s.mythen), ereignisse: Object.keys(s.ereignisse), erfolge: Object.keys(s.erfolge), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: Math.max(s.missionen.length, s.schritte), flamme: { reihe: s.flamme.reihe, rekord: s.flamme.rekord, tage: s.flamme.tage, letzter: s.flamme.letzter } } }),
   // Freunde
   profil: (name: string) => ruf<Profil | null>('profil', { name }),
   bahnhof: () => ruf<Bahnhof>('bahnhof'),
@@ -123,8 +126,6 @@ export const server = {
   entblocken: (wen: string) => ruf<null>('entblocken', { wen }),
   melden: (wen: string, grund: Meldegrund) => ruf<null>('melden', { wen, grund }),
   reagieren: (auf: number, wie: Reaktion | null) => ruf<null>('reagieren', { auf, wie }),
-  zielStarten: (mit: string[]) => ruf<string>('ziel_starten', { mit }),
-  zielAntworten: (ziel: string, ja: boolean) => ruf<null>('ziel_antworten', { ziel, ja }),
   // Zweiter Faktor, nur für die Bearbeitung von Meldungen
   faktor: async (): Promise<{ id: string; neu?: { uri: string; geheim: string } } | null> => {
     const mfa = da().auth.mfa, { data: stufe } = await mfa.getAuthenticatorAssuranceLevel();

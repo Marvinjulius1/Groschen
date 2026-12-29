@@ -46,7 +46,7 @@ function Seiten() {
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="besuch/[name]" />
       <Stack.Screen name="lektion/[id]" options={{ gestureEnabled: false }} />
-      {['nachbarn', 'flamme', 'mythos', 'erfolge', 'ereignisse', 'bild', 'rechner', 'lexikon', 'frag', 'pro', 'einstellungen', 'quellen', 'konto', 'bahnhof', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'park', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
+      {['nachbarn', 'flamme', 'erfolge', 'abzeichen/[id]', 'ereignisse', 'bild', 'rechner', 'lexikon', 'frag', 'pro', 'einstellungen', 'quellen', 'konto', 'bahnhof', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'einladen', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
     </Stack>}
     {!ruhig && start !== 'weg' && <Start onDa={ladebildWeg} onFrei={() => setStart('frei')} onWeg={() => setStart('weg')} />}
   </>);

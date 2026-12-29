@@ -46,3 +46,10 @@ test('Passwort vergessen: neuer Code, neues Passwort, das alte gilt nicht mehr',
   assert.equal((await rein(email, PW)).error.code, 'invalid_credentials');
   assert.equal((await rein(email, ANDERES)).error, null);
 });
+test('wer nur eine alte Anmeldung in der Hand hat, kann das Passwort nicht ändern, mit frischem Code schon', async () => {
+  const email = adresse(); await bestaetige(await neu(email), email);
+  const c = neuerClient(); assert.equal((await c.auth.signInWithPassword({ email, password: PW })).error, null);
+  sql(`update auth.sessions set created_at = now() - interval '3 days' where user_id = (select id from auth.users where email = '${email}')`);
+  assert.equal((await c.auth.updateUser({ password: ANDERES })).error?.code, 'reauthentication_needed');
+  assert.equal((await rein(email, PW)).error, null);
+});

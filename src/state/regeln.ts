@@ -1,7 +1,7 @@
 /** Alle Spielregeln an einer Stelle: ohne React, ohne Speicher, dadurch direkt testbar (tests/). */
 import { PRO_OFFEN } from '@/config/marke';
 import { BEWOHNER, DEKO, EREIGNISSE, gebaeudeZuLektion, lektion as lektionZu, MYTHEN, OUTFITS, SELTENES, VIERTEL } from '@/content';
-import { neueErfolge } from './erfolge';
+import { ERFOLGE, istFrei, neueErfolge } from './erfolge';
 import { AUS, lerntag, neuere, type Flamme } from './flamme';
 
 export type Modus = 'lektion' | 'wiederholung' | 'profi';
@@ -21,7 +21,7 @@ export interface Angefangen { lektion: string; modus: Modus; i: number; schritte
 /** Was der Server noch erfahren muss. Jedes Ereignis hat eine eigene Kennung und zählt dort höchstens einmal. */
 export type Ereignis = { id: string } & (
   | { t: 'geschafft'; lektion: string; modus: Modus; rechnungen: number; gerettet: number; flamme?: Flammenstand; /** Was es fürs Üben gab. Nur für die Anzeige, der Server rechnet selbst. */ ueben?: number } | { t: 'mix'; rechnungen: number; gerettet: number; flamme?: Flammenstand; ueben?: number; /** Tag, für den es den Bonus gab. */ bonus?: string }
-  | { t: 'mythos'; ref: string } | { t: 'ereignis'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number });
+  | { t: 'mythos'; ref: string } | { t: 'ereignis'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number } | { t: 'sonder'; ref: string });
 type Flammenstand = Pick<Flamme, 'reihe' | 'rekord' | 'tage' | 'letzter'>;
 /** Der Teil des Stands, den der Server verwaltet. */
 export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Letzter Tag mit Übungsbonus. */ uebung?: string | null; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; /** Sieht nur man selbst. Der Server merkt sie sich für das nächste Handy. */ flamme?: Flammenstand | null; avatar?: { zubehoer?: string[] }; zaehler: { rechnungen: number; gerettet: number } }
@@ -53,7 +53,7 @@ export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, d
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus; /** Nur beim Abgleich: was es fürs Üben schon gab. */ ueben?: number }
   | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
-  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
+  | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { /** Sonderaufgabe geschafft. */ t: 'sonder'; id: string } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
   | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
@@ -93,6 +93,7 @@ function melden(s: Stand, n: Stand, a: Aktion): Stand {
     case 'mythos': return dazu({ id: a.eid, t: 'mythos', ref: a.id });
     case 'ereignis': return dazu({ id: a.eid, t: 'ereignis', ref: a.id });
     case 'deko': return dazu({ id: a.eid, t: 'deko', ref: a.id });
+    case 'sonder': return dazu({ id: a.eid, t: 'sonder', ref: a.id });
     case 'mission': return dazu({ id: a.eid, t: 'schritte', n: n.missionen.length });
     default: return n;
   }
@@ -108,6 +109,7 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
   const fertig = rest.reduce((z, e) => {
     if (e.t === 'geschafft' || e.t === 'mix') { const y = schritt(z, e.t === 'mix' ? { t: 'mix', bonus: e.bonus ?? '', ueben: e.ueben ?? LOHN_MIX } : { t: 'geschafft', lektion: e.lektion, modus: e.modus, ueben: e.ueben ?? LOHN_UEBEN }); return { ...y, angefangen: z.angefangen, zaehler: { ...z.zaehler, rechnungen: z.zaehler.rechnungen + e.rechnungen, gerettet: z.zaehler.gerettet + e.gerettet } }; }
     if (e.t === 'mythos') return schritt(z, { t: 'mythos', id: e.ref, antwort: basis.mythen[e.ref] ?? true });
+    if (e.t === 'sonder') return schritt(z, { t: 'sonder', id: e.ref });
     if (e.t === 'schritte') return mitSchritten(z, e.n);
     if (e.t === 'ereignis') return { ...schritt(z, { t: 'ereignis', id: e.ref }), ...(basis.ereignisse[e.ref] ? { ereignisse: { ...z.ereignisse, [e.ref]: basis.ereignisse[e.ref] } } : {}) };
     return schritt(z, { t: 'deko', id: e.ref });
@@ -154,6 +156,7 @@ function schritt(s: Stand, a: Aktion): Stand {
     case 'anziehen': return !s.deko.includes(a.id) ? s : { ...s, traegt: angezogen(s.traegt, a.id), kleidOffen: true };
     case 'ausziehen': return { ...s, traegt: s.traegt.filter((x) => x !== a.id), kleidOffen: true };
     case 'kleidGesichert': return a.traegt.join() === s.traegt.join() ? { ...s, kleidOffen: false } : s;
+    case 'sonder': { const e = ERFOLGE.find((x) => x.id === a.id); return e && istFrei(e, s) ? { ...s, erfolge: { ...s.erfolge, [a.id]: heute() } } : s; }
     case 'erfolgeGesehen': return s.erfolgeNeu.length ? { ...s, erfolgeNeu: [] } : s;
     case 'deko': {
       const extra = [...OUTFITS, ...SELTENES].find((x) => x.id === a.id);

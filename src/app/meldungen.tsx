@@ -30,7 +30,7 @@ export default function Meldungen() {
       {d.liste.length === 0 && <Zustand mimik="froh" titel="Alles ruhig." text="Keine offenen Meldungen." />}
       {d.liste.map((m) => (
         <View key={m.id} style={{ borderWidth: 2, borderColor: F.linie, borderRadius: 16, padding: 16, gap: 10, marginTop: 12 }}>
-          <Person p={{ id: '', username: m.username, avatar: m.avatar, anzeige: m.anzeige }} onPress={() => {}} />
+          <Person p={{ id: '', username: m.username, avatar: m.avatar }} onPress={() => {}} />
           <Text style={T.text}>{GRUND[m.grund]}{m.offen > 1 ? `, ${m.offen} offene Meldungen` : ''}</Text><Text style={T.klein}>{new Date(m.am).toLocaleString('de-DE')}</Text>
           <Knopf art="leise" text="Alles in Ordnung" onPress={() => tu(m.id, 'abgelehnt')} /><Knopf art="leise" text="Namen zurücksetzen" onPress={() => tu(m.id, 'name_zurueckgesetzt')} /><Knopf text="Konto sperren" onPress={() => tu(m.id, 'gesperrt')} />
         </View>

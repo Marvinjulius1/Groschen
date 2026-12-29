@@ -51,9 +51,9 @@ export function Person({ p, rechts, unter, onPress }: { p: Karte; rechts?: React
   useThema();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8 }}>
-      <Tipp onPress={onPress ?? (() => besuche(p.username))} label={`${p.anzeige ?? p.username} besuchen`} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 58 }}>
+      <Tipp onPress={onPress ?? (() => besuche(p.username))} label={`${p.username} besuchen`} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 13, minHeight: 58 }}>
         <Avatar a={p.avatar} groesse={56} />
-        <View style={{ flex: 1 }}><Text numberOfLines={1} style={T.fett}>{p.anzeige ?? p.username}</Text><Text numberOfLines={1} style={T.klein}>{unter ?? `@${p.username}`}</Text></View>
+        <View style={{ flex: 1 }}><Text numberOfLines={1} style={T.fett}>{p.username}</Text>{!!unter && <Text numberOfLines={1} style={T.klein}>{unter}</Text>}</View>
       </Tipp>
       {rechts}
     </View>

@@ -18,6 +18,11 @@ const HUT: Record<AvatarBau['hut'], ReactNode> = {
   helm: <><Path d="M16 36 Q18 -2 57 -2 Q96 -2 98 36 Z" fill={F.gelb} /><Path d="M46 34 V0 Q57 -7 68 0 V34 Z" fill="#FFE066" /><Rect x={8} y={29} width={98} height={12} rx={6} fill="#E88700" /></>,
 };
 const HUT_PLATZ: Record<AvatarBau['hut'], string> = { ohne: '', kappe: 'kopf', muetze: 'kopf', blume: 'kopf', helm: 'kopf', kopfhoerer: 'ohren', brille: 'augen' };
+/** Dieselbe Münze ohne Hintergrund, zum Beispiel auf der Skyline. groesse gilt für die Münze, oben ist Platz für einen Hut. */
+export function AvatarFigur({ a, groesse = 40, mimik }: { a: AvatarBau; groesse?: number; mimik?: AvatarBau['gesicht'] }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, ''), zu = (a.zubehoer ?? []).filter((x) => platzVon(x)), belegt = zu.some((x) => platzVon(x) === HUT_PLATZ[a.hut]);
+  return <Svg width={groesse * 1.2} height={groesse * 1.35} viewBox="-12 -42 144 162" aria-hidden><Koerper id={id} mimik={mimik ?? a.gesicht} farbe={a.farbe}>{!belegt && HUT[a.hut]}{teileVon(zu)}</Koerper></Svg>;
+}
 /** Profilbild aus dem Baukasten: Groschen in deiner Farbe. Fotos gibt es nicht. */
 export function Avatar({ a, groesse = 56 }: { a: AvatarBau; groesse?: number }) {
   // Gekauftes geht vor: Sitzt am selben Platz etwas aus dem Shop, bleibt das einfache Teil weg.

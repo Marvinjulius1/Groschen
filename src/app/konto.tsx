@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams, type Href } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, Share, Text, useWindowDimensions, View } from 'react-native';
 import { PASSWORT_AB, REGELN_STAND } from '@/config/konto';
 import { BriefSzene, Buehne, CodeFeld, Empfaenger, SchildSzene, StadtSzene, Titel, TorSzene, Umschalter } from '@/konto/Buehne';
@@ -24,14 +24,16 @@ const istMail = (x: string) => /^\S+@\S+\.\S{2,}$/.test(x);
 export default function Konto() {
   useThema();
   const { stand, tu } = useStand(), { ich, schalter, einladung, merkeEinladung, verbinde, setzeIch, netz } = useKonto();
-  const { schonda } = useLocalSearchParams<{ schonda?: string }>();
-  const [schritt, setSchritt] = useState<Schritt>('start'), [weg, setWeg] = useState<'neu' | 'da'>(schonda || stand.hatteKonto || netz === 'neu_anmelden' ? 'da' : 'neu'), { laeuft, fehler, los, setFehler } = useAktion();
+  const { schonda, passwort: reset } = useLocalSearchParams<{ schonda?: string; passwort?: string }>();
+  const [schritt, setSchritt] = useState<Schritt>(reset ? 'vergessen' : 'start'), [weg, setWeg] = useState<'neu' | 'da'>(schonda || stand.hatteKonto || netz === 'neu_anmelden' ? 'da' : 'neu'), { laeuft, fehler, los, setFehler } = useAktion();
   const [mail, setMail] = useState(''), [passwort, setPasswort] = useState(''), [code, setCode] = useState(''), [neuerCode, setNeuerCode] = useState(false), [tippt, setTippt] = useState(false), [offen, setOffen] = useState(false);
-  const [name, setName] = useState(''), [anzeige, setAnzeige] = useState(''), [nameFehler, setNameFehler] = useState<string>();
+  const [name, setName] = useState(''), [nameFehler, setNameFehler] = useState<string>();
   const [avatar, setAvatar] = useState<AvatarBau>({ farbe: 'gelb', gesicht: 'froh', hut: 'ohne', grund: 'blau' });
   const [oeffentlich, setOeffentlich] = useState(false), [aktivitaet, setAktivitaet] = useState(false), [alt, setAlt] = useState(false), [regeln, setRegeln] = useState(false);
 
   const { height } = useWindowDimensions();
+  // Vom eigenen Konto aus: Der Code geht immer an die Adresse, mit der man angemeldet ist.
+  useEffect(() => { if (reset) server.meineMail().then(setMail).catch(() => {}); }, [reset]);
   // Ein Konto geht auch schon vor der ersten Lektion. Dann gibt es noch keine Stadt zu sichern.
   const leer = !Object.values(stand.stufen).some((x) => x > 0), email = mail.trim().toLowerCase();
   const zurStadt = () => { if (!stand.begruesst) tu({ t: 'begruesst' }); router.dismissTo('/stadt'); };
@@ -49,11 +51,11 @@ export default function Konto() {
   const vergessen = () => los(async () => { await server.passwortVergessen(email); setPasswort(''); gehe('neu'); });
   const nochmal = () => los(async () => { await (schritt === 'neu' ? server.passwortVergessen(email) : server.nochmalSchicken(email)); setCode(''); setNeuerCode(true); });
   const bestaetigen = (c: string) => los(async () => { await server.bestaetigen(email, c, passwort); await angemeldet(); });
-  const neuesPasswort = () => los(async () => { await server.passwortNeu(email, code, passwort); await angemeldet(); });
+  const neuesPasswort = () => los(async () => { await server.passwortNeu(email, code, passwort); if (reset) raus(); else await angemeldet(); });
   const mit = (f: () => Promise<void>) => los(async () => { await f(); await angemeldet(); });
-  const pruefeName = () => los(async () => { const u = await server.namePruefen(name); setNameFehler(NAME[u]); if (u === 'frei') { if (!anzeige.trim()) setAnzeige(name); setSchritt('avatar'); } });
+  const pruefeName = () => los(async () => { const u = await server.namePruefen(name); setNameFehler(NAME[u]); if (u === 'frei') setSchritt('avatar'); });
   const anlegen = () => los(async () => {
-    try { setzeIch(await server.anlegen({ name, anzeige: anzeige.trim() || name, avatar, oeffentlich, aktivitaet, mindestens_16: alt, regeln: REGELN_STAND })); }
+    try { setzeIch(await server.anlegen({ name, avatar, oeffentlich, aktivitaet, mindestens_16: alt, regeln: REGELN_STAND })); }
     catch (e) { const art = (e as { art?: string }).art; if (art === 'name_vergeben' || art === 'name_gesperrt' || art === 'name_form') { setSchritt('name'); if (art === 'name_gesperrt') setNameFehler(NAME.gesperrt); } throw e; }
     await verbinde();
     setSchritt('freunde');
@@ -64,7 +66,7 @@ export default function Konto() {
   // Auf dem iPhone verlangt Apple neben Google auch eine datensparsame Anmeldung. Deshalb gibt es Google dort nur zusammen mit Apple.
   const google = schalter.anmeldung.google && (Platform.OS !== 'ios' || schalter.anmeldung.apple);
   const raus = () => (router.canGoBack() ? router.back() : router.replace('/'));
-  const zurueck = schritt === 'start' ? { art: 'zu' as const, los: raus } : schritt === 'freunde' || schritt === 'name' ? undefined : { art: 'zurueck' as const, los: () => gehe(kopf > 0 ? FOLGE[kopf - 1] : 'start') };
+  const zurueck = schritt === 'start' ? { art: 'zu' as const, los: raus } : schritt === 'freunde' || schritt === 'name' ? undefined : { art: 'zurueck' as const, los: () => (reset && schritt === 'vergessen' ? raus() : gehe(kopf > 0 ? FOLGE[kopf - 1] : reset ? 'vergessen' : 'start')) };
   const wechsel = fehler?.art === 'anderes_konto' && <Knopf art="leise" text="Trotzdem wechseln" onPress={() => los(() => angemeldet(true))} />;
   const passwortFeld = (titel: string, frisch: boolean, fertig: () => void) => (
     // textContentType bleibt "password": "newPassword" legt ohne eigene Webadresse einen gelben Balken über das Feld.
@@ -109,8 +111,8 @@ export default function Konto() {
   );
   if (schritt === 'vergessen') return (
     <Buehne key="vergessen" grund={FARBE.koralle} hoehe={236} szene={<BriefSzene mimik="denkt" />} zurueck={zurueck}>
-      <Titel text="Passwort vergessen?" unter="Kein Drama. Hol dir einen Code." />
-      {mailFeld}<Fehler f={fehler} />
+      <Titel text={reset ? 'Passwort zurücksetzen.' : 'Passwort vergessen?'} unter={reset ? undefined : 'Kein Drama. Hol dir einen Code.'} />
+      {reset ? <Empfaenger text="Der Code geht an" email={email} /> : mailFeld}<Fehler f={fehler} />
       <Knopf art="blau" text={laeuft ? 'Moment …' : 'Code schicken'} disabled={laeuft || !istMail(email)} onPress={vergessen} />
     </Buehne>
   );
@@ -127,9 +129,8 @@ export default function Konto() {
   );
   if (schritt === 'name') return (
     <Buehne key="name" grund={FARBE.koralle} hoehe={214} schritt={kopf} von={FOLGE.length} szene={<SchildSzene name={name} />} unten={<><Fehler f={fehler} /><Knopf art="blau" text={laeuft ? 'Moment …' : 'Weiter'} disabled={laeuft || name.length < 3} onPress={pruefeName} /></>}>
-      <Titel text="Wie heißt du hier?" />
-      <Feld titel="Nutzername" zeichen="person" value={name} onChangeText={(x) => { setName(x.toLowerCase().replace(/\s/g, '').slice(0, 20)); setNameFehler(undefined); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" placeholder="lena.baut" fehler={nameFehler} hinweis="So finden dich Freunde. Lieber nicht dein voller Name." />
-      <Feld titel="Anzeigename" zeichen="stern" value={anzeige} onChangeText={setAnzeige} maxLength={24} autoComplete="off" placeholder="Lena" hinweis="Freiwillig und jederzeit änderbar." />
+      <Titel text="Wie heißt du hier?" unter="Der Name bleibt für immer." />
+      <Feld titel="Nutzername" zeichen="person" value={name} onChangeText={(x) => { setName(x.toLowerCase().replace(/\s/g, '').slice(0, 20)); setNameFehler(undefined); }} autoCapitalize="none" autoCorrect={false} autoComplete="off" placeholder="lena.baut" fehler={nameFehler} hinweis="So finden dich Freunde. Du kannst ihn später nicht ändern. Nimm lieber nicht deinen vollen Namen." />
     </Buehne>
   );
   if (schritt === 'avatar') return (

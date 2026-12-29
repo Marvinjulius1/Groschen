@@ -5,10 +5,10 @@ import Animated, { FadeInRight, SlideInDown, useAnimatedStyle, useSharedValue, w
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MARKE } from '@/config/marke';
 import { lektion } from '@/content';
-import { ERFOLGE } from '@/state/erfolge';
-import { Abzeichen } from '@/ui/Abzeichen';
+import { ERFOLGE, freieAufgaben, istFrei, type Erfolg } from '@/state/erfolge';
+import { Abzeichen, DrehAbzeichen } from '@/ui/Abzeichen';
 import type { Lektion } from '@/content/typen';
-import { mixPlan, nachAntwort, planAus, silben, startPlan, type Schritt } from '@/lesson/ablauf';
+import { mixPlan, nachAntwort, planAus, silben, sonderPlan, startPlan, type Schritt } from '@/lesson/ablauf';
 import { LektionsBild } from '@/lesson/Bilder';
 import { FrageAnsicht, type Antwort } from '@/lesson/FrageAnsicht';
 import { FragKnopf } from '@/lesson/FragKnopf';
@@ -24,12 +24,18 @@ import { flammeAm } from '@/state/flamme';
 import { heute } from '@/state/regeln';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
+/** Ein neuer Versuch an einer Sonderaufgabe fängt ganz von vorn an, mit neuen Fragen. */
 export default function LektionSeite() {
-  const p = useLocalSearchParams<{ id: string; modus?: Modus }>();
+  const { versuch } = useLocalSearchParams<{ versuch?: string }>();
+  return <Durchgang key={versuch ?? ''} />;
+}
+function Durchgang() {
+  const p = useLocalSearchParams<{ id: string; modus?: Modus; abzeichen?: string }>();
   const { stand } = useStand();
-  const mix = p.id === 'mix', l = lektion(p.id), modus = p.modus ?? 'lektion';
+  const mix = p.id === 'mix', [sonder] = useState(() => (p.id === 'sonder' ? ERFOLGE.find((e) => e.id === p.abzeichen && istFrei(e, stand)) : undefined)), l = lektion(p.id), modus = p.modus ?? 'lektion';
   const [anfang] = useState((): { plan: Schritt[]; i: number } => {
     if (mix) return { plan: mixPlan(stand, String(Date.now() % 1e7)), i: 0 };
+    if (sonder) return { plan: sonderPlan(sonder, stand, String(Date.now() % 1e7)), i: 0 };
     if (!l) return { plan: [], i: 0 };
     const a = stand.angefangen;
     const plan = a?.lektion === l.id && a.modus === modus ? planAus(l, a) : null;
@@ -37,13 +43,13 @@ export default function LektionSeite() {
   });
   const leer = anfang.plan.length === 0;
   useEffect(() => { if (leer) router.replace('/stadt'); }, [leer]);
-  return leer ? null : <Spiel l={l} modus={modus} anfang={anfang} />;
+  return leer ? null : <Spiel l={l} modus={modus} anfang={anfang} sonder={sonder} />;
 }
 
 /** So lange fährt das Antwortblatt hoch, und so lange wartet die Figur, bevor sie darauf fällt (ms). */
 const AUF = 240, LOS = 190;
-/** Ohne l ist es der Übungsmix aus mehreren Lektionen. */
-function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan: Schritt[]; i: number } }) {
+/** Ohne l ist es der Übungsmix aus mehreren Lektionen oder eine Sonderaufgabe. */
+function Spiel({ l, modus, anfang, sonder }: { sonder?: Erfolg; l?: Lektion; modus: Modus; anfang: { plan: Schritt[]; i: number } }) {
   useThema();
   const g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets(), { tu } = useStand();
   const [plan, setPlan] = useState(anfang.plan);
@@ -51,13 +57,13 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
   const [antwort, setAntwort] = useState<(Antwort & { spruch: string }) | null>(null);
   const [start] = useState(() => String(Math.random()));
   const gesagt = useRef<Partial<Record<Lage, number>>>({});
-  const [blatt, setBlatt] = useState(0);
+  const [blatt, setBlatt] = useState(0), [richtige, setRichtige] = useState(0);
   const { width, height: hoch } = useWindowDimensions();
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
   const s = plan[i];
   // Merkt sich die Stelle, damit man später hier weitermachen kann.
   useEffect(() => { if (l && i > 0 && i < plan.length) tu({ t: 'angefangen', stelle: { lektion: l.id, modus, i, schritte: plan.map((x) => x.schluessel) } }); }, [l, modus, i, plan, tu]);
-  if (!s) return <Abschluss l={l} modus={modus} />;
+  if (!s) return sonder ? <SonderAbschluss e={sonder} richtige={richtige} /> : <Abschluss l={l} modus={modus} />;
   const thema = lektion(s.lektion)!;
 
   const weiter = () => { setAntwort(null); setBlatt(0); setI(i + 1); rolle.current?.scrollTo({ y: 0, animated: false }); };
@@ -67,7 +73,8 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
     const n = gesagt.current[lage] ?? 0;
     gesagt.current[lage] = n + 1;
     setAntwort({ ...a, spruch: spruch(lage, n, start) });
-    setPlan(nachAntwort(plan, s, a.richtig));
+    // In der Sonderaufgabe zählt der erste Versuch, deshalb kommt dort nichts noch mal.
+    if (!sonder) setPlan(nachAntwort(plan, s, a.richtig)); else if (a.richtig) setRichtige(richtige + 1);
     if (s.typ === 'frage' && !s.nochmal) tu({ t: 'antwort', frage: `${s.lektion}/${s.ganz.id}`, richtig: a.richtig });
     // Klang und Haptik kommen genau dann, wenn die Figur auf dem Blatt landet.
     const klang = a.richtig ? g.groschen : g.kante;
@@ -84,7 +91,7 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
       <View style={[st.leiste, { paddingTop: r.top + 8 }]}>
         <View style={{ marginLeft: -10 }}><RundKnopf name="zu" label="Lektion verlassen" onPress={zurueck} leer /></View>
         <Fortschritt teil={(i + (antwort ? 1 : 0)) / plan.length} />
-        <FragKnopf onPress={() => router.push({ pathname: '/frag', params: { lektion: thema.id } })} />
+        {!sonder && <FragKnopf onPress={() => router.push({ pathname: '/frag', params: { lektion: thema.id } })} />}
       </View>
       <ScrollView ref={rolle} style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ padding: 22, paddingTop: 18, paddingBottom: antwort ? blatt + sitz : 24, flexGrow: 1 }}>
         <Animated.View key={s.schluessel} entering={ruhig ? undefined : FadeInRight.duration(240)} style={{ gap: 24 }}>
@@ -92,7 +99,7 @@ function Spiel({ l, modus, anfang }: { l?: Lektion; modus: Modus; anfang: { plan
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               {/* Nach der Antwort springt die Figur von hier auf das Antwortblatt. */}
               {klein && <View style={{ opacity: antwort ? 0 : 1 }}><BewegteFigur auftritt="da" groesse={hoch < 640 ? 52 : 60} mimik={karte ? (s.karte.figur ?? 'neutral') : 'denkt'} /></View>}
-              <Text style={[T.neben, { flex: 1 }]}>{!karte && s.nochmal ? 'Noch mal, anders gefragt' : thema.titel}</Text>
+              <Text style={[T.neben, { flex: 1 }]}>{!karte && s.nochmal ? 'Noch mal, anders gefragt' : sonder ? `Sonderaufgabe, Frage ${i + 1} von ${plan.length}` : thema.titel}</Text>
             </View>
             <Text accessibilityRole="header" style={[T.gross, { fontSize: gross, lineHeight: Math.round(gross * 1.22), letterSpacing: gross * -0.015 }]} accessibilityLabel={titel}>{silben(titel)}</Text>
           </View>
@@ -129,6 +136,26 @@ function Fortschritt({ teil }: { teil: number }) {
   return <View accessibilityRole="progressbar" accessibilityLabel="Fortschritt" accessibilityValue={{ min: 0, max: 100, now: Math.round(teil * 100) }} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: F.linie, overflow: 'hidden' }}><Animated.View style={[{ height: 8, borderRadius: 4, backgroundColor: F.gruen }, stil]} /></View>;
 }
 
+/** Geschafft oder noch nicht. Beides ist in Ordnung, und der nächste Versuch geht sofort. */
+function SonderAbschluss({ e, richtige }: { e: Erfolg; richtige: number }) {
+  useThema();
+  const { tu } = useStand(), g = useGefuehl(), r = useSafeAreaInsets(), erledigt = useRef(false), { fragen, noetig } = e.pruefung!, da = richtige >= noetig;
+  useEffect(() => { if (erledigt.current) return; erledigt.current = true; if (da) { tu({ t: 'sonder', id: e.id }); g.groschen(); } else g.kante(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <View style={{ flex: 1, backgroundColor: F.weiss, alignItems: 'center' }}>
+      <ScrollView style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, paddingTop: r.top + 24, gap: 16 }}>
+        {da ? <DrehAbzeichen e={e} groesse={210} /> : <BewegteFigur auftritt="kante" groesse={120} mimik="denkt" />}
+        <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center', marginTop: 10 }]}>{da ? e.name : 'Fast.'}</Text>
+        <Text style={[T.text, { textAlign: 'center' }]}>{da ? e.text : `${richtige} von ${fragen} saßen sofort. Für das Abzeichen brauchst du ${noetig}.`}</Text>
+        <Text style={[T.neben, { textAlign: 'center' }]}>{da ? `${richtige} von ${fragen} beim ersten Versuch. Das Abzeichen bleibt für immer deins.` : 'Was gewackelt hat, kommt beim Üben noch mal dran. Du kannst es jederzeit wieder versuchen.'}</Text>
+      </ScrollView>
+      <View style={[st.fuss, { gap: 10, paddingBottom: Math.max(r.bottom, 18) }]}>
+        {!da && <Knopf text="Noch mal versuchen" onPress={() => router.replace({ pathname: '/lektion/[id]', params: { id: 'sonder', abzeichen: e.id, versuch: String(Date.now()) } })} />}
+        <Knopf art={da ? 'voll' : 'leise'} text={da ? 'Zu deinen Abzeichen' : 'Später'} onPress={() => (da && !router.canGoBack() ? router.replace('/erfolge') : zurueck())} />
+      </View>
+    </View>
+  );
+}
 function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   useThema();
   const { stand, tu } = useStand(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
@@ -138,6 +165,8 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
   const waechst = b.neu > b.alt;
+  // Was durch diese Lektion an Sonderaufgaben frei geworden ist.
+  const [vorher] = useState(() => freieAufgaben(stand).map((e) => e.id)), neueAufgaben = freieAufgaben(stand).filter((e) => !vorher.includes(e.id));
   useEffect(() => {
     if (erledigt.current) return;
     erledigt.current = true;
@@ -170,6 +199,9 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
               <Abzeichen e={e} groesse={68} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={T.titel}>{e.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>{e.text}</Text></View>
             </View>
           ))}
+          {neueAufgaben.length > 0 && <View style={st.neu} accessible accessibilityLabel={`Neue Sonderaufgabe: ${neueAufgaben.map((e) => e.name).join(', ')}`}>
+            <Abzeichen e={neueAufgaben.at(-1)!} groesse={60} offen /><View style={{ flex: 1 }}><Text style={T.klein}>{neueAufgaben.length === 1 ? 'Neue Sonderaufgabe' : `${neueAufgaben.length} neue Sonderaufgaben`}</Text><Text style={T.titel}>{neueAufgaben.at(-1)!.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>Im Profil unter Abzeichen.</Text></View>
+          </View>}
           {l && modus === 'lektion' && <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}
           <Text style={[T.klein, { textAlign: 'center' }]}>{MARKE.waehrung} gibt es nur in der App. Sie haben keinen echten Geldwert.</Text>
         </Animated.View>

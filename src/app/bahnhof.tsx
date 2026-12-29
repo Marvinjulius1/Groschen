@@ -1,22 +1,20 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { Share, Text, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Text, View } from 'react-native';
 import { KONTEN_AN } from '@/config/konto';
 import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
+import { Gleis } from '@/konto/Gleis';
 import { useKonto } from '@/konto/Konto';
 import { useAktion, useLaden } from '@/konto/laden';
-import { einladungslink } from '@/konto/link';
-import { Suche } from '@/konto/Suche';
 import { besuche, Fehler, Klein, Laden, Person, Zustand } from '@/konto/Teile';
 import type { Neuigkeit, Reaktion } from '@/konto/typen';
-import { REAKTION, wasPassiert } from '@/konto/worte';
+import { nachbarnAus, REAKTION, wasPassiert } from '@/konto/worte';
 import { ERFOLGE } from '@/state/erfolge';
 import { useStand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Avatar } from '@/ui/Avatar';
-import { Knopf, Tipp, Zeichen, Zeile } from '@/ui/Bausteine';
-import { Qr } from '@/ui/Qr';
+import { Knopf, Reihe, Tipp, Zeichen } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
@@ -36,19 +34,27 @@ export default function BahnhofSeite() {
 }
 function Bahnhof() {
   useThema();
-  const { ich, abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion();
-  const [code, setCode] = useState(false), [gewaehlt, setListe] = useState<'ich_folge' | 'follower'>();
-  useFocusEffect(useCallback(() => { neu(); }, [neu]));
+  const { ich, abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion(), { stand } = useStand();
+  const [gewaehlt, setWahl] = useState<number>(), [ab, setAb] = useState(false);
+  useFocusEffect(useCallback(() => { neu(); return () => setAb(false); }, [neu]));
   const antworte = (id: string, ja: boolean) => a.los(async () => { await server.antworten(id, ja); await neu(); abgleichen(); });
   const reagiere = (n: Neuigkeit, wie: Reaktion) => a.los(async () => { await server.reagieren(n.id, n.meine === wie ? null : wie); await neu(); });
-  if (!d) return <Seite titel="Bahnhof"><Laden fehler={fehler} neu={neu} was="Der Zug fährt gleich ein." /></Seite>;
-  const link = ich ? einladungslink(ich.username) : '', liste = gewaehlt ?? (d.ich_folge.length || !d.follower.length ? 'ich_folge' : 'follower'), leute = d[liste], park = d.ziele.filter((z) => !z.erreicht)[0], parkFrage = d.ziele.filter((z) => !z.dabei && !z.erreicht).length;
+  // Am Gleis steht nur, wen man wirklich besuchen kann.
+  const halte = d ? d.ich_folge.filter((p) => p.status === 'bestaetigt') : [], wahl = Math.min(gewaehlt ?? (halte.length ? 1 : 0), halte.length + 1), ziel = halte[wahl - 1], zielName = useRef<string>(undefined);
+  useEffect(() => { zielName.current = ziel?.username; }, [ziel]);
+  const weg = useCallback(() => { if (zielName.current) besuche(zielName.current); }, []);
+  if (!d || !ich) return <Seite titel="Bahnhof"><Laden fehler={fehler} neu={neu} was="Der Zug fährt gleich ein." /></Seite>;
+  const fahre = () => { if (ziel) setAb(true); else if (halte.length && wahl === 0) setWahl(1); else router.push('/einladen'); };
+  const leute = nachbarnAus(d), beide = (id: string) => d.follower.some((x) => x.id === id) && halte.some((x) => x.id === id);
   return (
     <Seite titel="Bahnhof">
-      <Text style={[T.neben, { marginTop: -8, marginBottom: 16 }]}>Von hier fährst du in die Städte deiner Freunde.</Text>
-      {fehler && <View style={{ marginBottom: 14 }}><Fehler f={fehler} /></View>}
+      <View style={{ marginHorizontal: -22, alignItems: 'center' }}><Gleis key={halte.map((p) => p.id).join()} ich={{ ...ich.avatar, zubehoer: stand.traegt }} halte={halte} wahl={wahl} onWahl={setWahl} onTipp={fahre} ab={ab} onWeg={weg} /></View>
+      <View style={{ gap: 10, marginTop: 18 }}>
+        <Text accessibilityLiveRegion="polite" style={[T.neben, { textAlign: 'center' }]}>{ziel ? `Nächster Halt: ${ziel.username}` : halte.length ? (wahl === 0 ? `${halte.length} ${halte.length === 1 ? 'Dorf liegt' : 'Dörfer liegen'} an deiner Strecke.` : 'Hier ist noch Platz für jemanden.') : 'Noch ist es ruhig am Gleis. Hol jemanden dazu, dann fährt hier ein Zug.'}</Text>
+        <Knopf art="blau" text={ziel || (halte.length && wahl === 0) ? 'Ab ins Nachbardorf' : 'Nachbarn hinzufügen'} disabled={ab} onPress={fahre} />
+      </View>
+      {fehler && <View style={{ marginTop: 14 }}><Fehler f={fehler} /></View>}
       <Fehler f={a.fehler} />
-      <Suche onNeu={neu} />
 
       {d.anfragen.length > 0 && <>
         <Titel text={d.anfragen.length === 1 ? 'Jemand möchte dich besuchen' : `${d.anfragen.length} möchten dich besuchen`} />
@@ -65,21 +71,9 @@ function Bahnhof() {
         {d.reaktionen.map((x, i) => <Person key={i} p={x.von} unter={`${REAKTION[x.wie]} Zu: ${x.art === 'erfolg' ? ERFOLGE.find((e) => e.id === x.ref)?.name : gebaeude(x.ref)?.name}`} />)}
       </>}
 
-      <Titel text="Deine Nachbarn" />
-      {d.ich_folge.length + d.follower.length === 0 ? <Zustand mimik="frech" titel="Noch ist es ruhig am Gleis." text="Lade jemanden ein oder such oben nach einem Nutzernamen. Alleine lernen ist auch völlig okay." /> : <>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginVertical: 6 }}><Klein text={`Von dir hinzugefügt: ${d.ich_folge.length}`} an={liste === 'ich_folge'} onPress={() => setListe('ich_folge')} /><Klein text={`Können dich besuchen: ${d.follower.length}`} an={liste === 'follower'} onPress={() => setListe('follower')} /></View>
-        {leute.map((p) => <Person key={p.id} p={p} unter={'status' in p && p.status === 'angefragt' ? 'Anfrage ist unterwegs' : undefined} />)}
-        {leute.length === 0 && <Text style={[T.neben, { paddingVertical: 14 }]}>{liste === 'ich_folge' ? 'Du hast noch niemanden hinzugefügt.' : 'Noch hat dich niemand hinzugefügt.'}</Text>}
-      </>}
-
-      <View style={{ marginTop: 26, backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 12 }}>
-        <Text style={T.titel}>Jemanden einladen</Text>
-        <Text style={T.neben}>Wer den Link öffnet, landet direkt vor deiner Stadt.</Text>
-        {code && <Qr text={link} label={`QR-Code zu deiner Stadt, ${ich?.username}`} />}
-        <Knopf text="Link teilen" onPress={() => { Share.share({ message: `Besuch meine Stadt in Groschen: ${link}` }).catch(() => setCode(true)); }} />
-        <Tipp onPress={() => setCode(!code)} style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}><Text style={T.fett}>{code ? 'QR-Code ausblenden' : 'QR-Code zeigen'}</Text></Tipp>
-      </View>
-      <Zeile zeichen="baum" titel="Zusammen einen Park bauen" text={parkFrage ? 'Du bist eingeladen' : park ? `${park.geschafft} von ${park.ziel} Schritten` : 'Freiwillig, mit bis zu 4 Freunden'} marke={parkFrage} onPress={() => router.push('/park')} />
+      {leute.length > 0 && <Titel text="Alle Nachbarn" />}
+      {leute.map(({ p, wartet }) => <Person key={p.id} p={p} unter={wartet ? 'Anfrage ist unterwegs' : beide(p.id) ? 'Ihr besucht euch gegenseitig' : halte.some((x) => x.id === p.id) ? 'Von dir hinzugefügt' : 'Kann dich besuchen'} />)}
+      {leute.length > 0 && <Reihe zeichen="plus" titel="Nachbarn hinzufügen" onPress={() => router.push('/einladen')} />}
     </Seite>
   );
 }
@@ -89,9 +83,9 @@ function Postkarte({ n, onReaktion }: { n: Neuigkeit; onReaktion: (w: Reaktion) 
   const e = n.art === 'erfolg' ? ERFOLGE.find((x) => x.id === n.ref) : undefined, g = gebaeude(n.ref);
   return (
     <View style={{ borderWidth: 2, borderColor: F.linie, borderRadius: 16, padding: 16, gap: 12, marginTop: 10 }}>
-      <Tipp onPress={() => besuche(n.von.username)} label={`${n.von.anzeige ?? n.von.username} ${wasPassiert(n)}. Besuchen`} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+      <Tipp onPress={() => besuche(n.von.username)} label={`${n.von.username} ${wasPassiert(n)}. Besuchen`} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
         <Avatar a={n.von.avatar} groesse={48} />
-        <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 24 }]}><Text style={T.fett}>{n.von.anzeige ?? n.von.username}</Text> {wasPassiert(n)}</Text>
+        <Text style={[T.text, { flex: 1, fontSize: 18, lineHeight: 24 }]}><Text style={T.fett}>{n.von.username}</Text> {wasPassiert(n)}</Text>
         {e ? <Abzeichen e={e} groesse={56} /> : <View style={{ width: 46, height: 54, borderRadius: 8, backgroundColor: FARBE[g?.farbe ?? 'blau'], alignItems: 'center', justifyContent: 'center' }}><Zeichen name={n.art === 'fertig' ? 'haken' : 'plus'} farbe={g?.farbe === 'gelb' ? F.schwarz : F.rein} /></View>}
       </Tipp>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{(Object.keys(REAKTION) as Reaktion[]).map((w) => <Klein key={w} text={REAKTION[w]} an={n.meine === w} onPress={() => onReaktion(w)} />)}</View>

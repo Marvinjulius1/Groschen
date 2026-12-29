@@ -185,7 +185,7 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {!frisch && <Text style={[T.neben, { marginTop: -8 }]}>{x.thema}</Text>}
       <Stufen stufe={stufe} haus={frisch ? undefined : x} />
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop?bereich=deko')} /></>}
-      {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Bild teilen" onPress={() => router.push('/bild')} /></>}
+      {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
       <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
     </Rahmen>
   );
@@ -199,7 +199,6 @@ function Markt({ onZu }: { onZu: () => void }) {
       <Text style={[T.neben, { marginTop: -8 }]}>{staende === VIERTEL.length ? 'Alle Stände sind da. Hier trifft sich die ganze Stadt.' : 'Für jedes Viertel, in dem du baust, kommt ein Stand dazu.'}</Text>
       {staende > 0 && <Knopf text={lohnMix(stand) ? `Bunt gemischt üben, +${lohnMix(stand)}` : 'Bunt gemischt üben'} onPress={() => router.push('/lektion/mix')} />}
       <Knopf art="leise" text={fragen ? `Fragen aus der Stadt, ${fragen} offen` : 'Fragen aus der Stadt'} onPress={() => router.push('/nachbarn')} />
-      <Knopf art="leise" text="Geldmythen prüfen" onPress={() => router.push('/mythos')} />
     </Rahmen>
   );
 }

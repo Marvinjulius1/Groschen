@@ -3,9 +3,10 @@ import test, { describe } from 'node:test';
 import { DEKO, EREIGNISSE, LEKTIONEN, MYTHEN, VIERTEL } from '@/content';
 import { SZENEN } from '@/lesson/nachbarn';
 import { START, weiter } from '@/state/regeln';
-import { AVATAR, anmelden, befreunden, ereignis, lerne, person, ruf, sql } from './hilfe.mjs';
+import { ERFOLGE, NICHT_MEHR } from '@/state/erfolge';
+import { AVATAR, anmelden, befreunden, ereignis, hole, lerne, person, ruf, sql } from './hilfe.mjs';
 
-const anlegen = (p, mehr) => ruf(p, 'konto_anlegen', { name: p.name, anzeige: 'Testperson', avatar: AVATAR, oeffentlich: false, aktivitaet: false, mindestens_16: true, regeln: '2026-12-27', ...mehr });
+const anlegen = (p, mehr) => ruf(p, 'konto_anlegen', { name: p.name, avatar: AVATAR, oeffentlich: false, aktivitaet: false, mindestens_16: true, regeln: '2026-12-27', ...mehr });
 
 describe('Konto', { concurrency: 6 }, () => {
   test('ohne "mindestens 16" gibt es kein Profil', async () => { const p = await anmelden(); await assert.rejects(anlegen(p, { mindestens_16: false }), /zu_jung/); assert.equal(await ruf(p, 'mein_stand'), null); });
@@ -19,13 +20,28 @@ describe('Konto', { concurrency: 6 }, () => {
     for (const n of ['groschen_support', 'gr0schen.team', 'supp0rt', '4dmin', 'h1tler88', 'sparkasse.de', 'hurens0hn', 'n.a.z.i']) assert.equal(await ruf(p, 'name_pruefen', { name: n }), 'gesperrt', n);
     for (const n of ['badminton_mia', 'lena.k', 'marschall7', 'emil_2009', 'sparfuchs']) assert.equal(await ruf(p, 'name_pruefen', { name: n }), 'frei', n);
     for (const n of ['ab', 'mit leer', 'zu'.repeat(20), "x';drop"]) assert.equal(await ruf(p, 'name_pruefen', { name: n }), 'form', n);
-    await assert.rejects(anlegen(p, { anzeige: 'Groschen Support' }), /name_gesperrt/);
+    await assert.rejects(anlegen(p, { name: 'groschen_support' }), /name_gesperrt/);
     await assert.rejects(anlegen(p, { avatar: { ...AVATAR, hut: 'https://bild' } }), /avatar/);
   });
   test('angeheftet werden nur echte eigene Erfolge, höchstens drei', async () => {
-    const p = await person(); await lerne(p, 'konto');
-    assert.deepEqual((await ruf(p, 'profil_aendern', { anzeige: 'Neu', avatar: AVATAR, angeheftet: ['ganz', 'erster', 'erster'] })).angeheftet, ['erster']);
+    const p = await person(); await lerne(p, 'konto'); await hole(p, 'erster');
+    assert.deepEqual((await ruf(p, 'profil_aendern', { avatar: AVATAR, angeheftet: ['ganz', 'erster', 'erster'] })).angeheftet, ['erster']);
   });
+});
+
+test('der Nutzername steht fest, nur nach einer Meldung wählt man neu', async () => {
+  const p = await person(), neu = `n_${p.name}`.slice(0, 20);
+  await assert.rejects(ruf(p, 'nutzername_aendern', { name: neu }), /name_fest/);
+  assert.equal((await ruf(p, 'profil_aendern', { anzeige: 'Ganz Anders', avatar: AVATAR, angeheftet: [] })).username, p.name);
+  assert.equal(sql(`select display_name from public.profiles where id = '${p.id}'`), p.name);
+  sql(`update public.profiles set username = 'gast' || substr(md5('${p.id}'), 1, 12) where id = '${p.id}'`);
+  assert.equal((await ruf(p, 'nutzername_aendern', { name: neu })).username, neu);
+  await assert.rejects(ruf(p, 'nutzername_aendern', { name: p.name }), /name_fest/);
+});
+test('Sonderaufgaben gelten nur mit erfüllter Voraussetzung', async () => {
+  const p = await person();
+  assert.deepEqual((await hole(p, 'erster', 'ganz', 'gerettet', 'nachbar', 'mythen', 'zz')).stand.erfolge, {});
+  await lerne(p, 'konto'); assert.deepEqual(Object.keys((await hole(p, 'erster', 'ganz', 'viertel-taschengeld')).stand.erfolge), ['erster']);
 });
 
 describe('Abgleich', { concurrency: 6 }, () => {
@@ -48,7 +64,7 @@ describe('Abgleich', { concurrency: 6 }, () => {
     assert.equal(r.spaeter.length, alle.length - 60);
     sql(`update public.lesson_progress set reached_at = now() - interval '2 days' where user_id = '${p.id}'`);
     const z = await ruf(p, 'abgleichen', { ereignisse: alle.filter((e) => r.spaeter.includes(e.id)) });
-    assert.equal(z.spaeter.length, 0); assert.equal(Object.values(z.stand.stufen).filter((s) => s === 3).length, LEKTIONEN.length); assert.ok(z.stand.erfolge.ganz);
+    assert.equal(z.spaeter.length, 0); assert.equal(Object.values(z.stand.stufen).filter((s) => s === 3).length, LEKTIONEN.length); assert.deepEqual(z.stand.erfolge, {}); assert.ok((await hole(p, 'ganz')).stand.erfolge.ganz);
   });
   test('Übungsbonus: je Tag einmal, nicht für die Zukunft und nicht für die Zeit vor dem Konto', async () => {
     const p = await person(), tag = (n) => { const d = new Date(Date.now() + n * 864e5); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`; };
@@ -84,10 +100,10 @@ describe('Abgleich', { concurrency: 6 }, () => {
   test('Zubehör am Avatar: nur Gekauftes, andere sehen es, und es übersteht das Ändern des Profils', async () => {
     const [p, b] = await Promise.all([person(), person()]), an = (...teile) => ruf(p, 'zubehoer_anlegen', { teile });
     assert.deepEqual((await an('outfit-krone')).avatar.zubehoer, []);
-    await assert.rejects(ruf(p, 'profil_aendern', { anzeige: 'Neu', avatar: { ...AVATAR, hut: 'outfit-krone' }, angeheftet: [] }), /avatar/);
+    await assert.rejects(ruf(p, 'profil_aendern', { avatar: { ...AVATAR, hut: 'outfit-krone' }, angeheftet: [] }), /avatar/);
     await lerne(p, 'konto'); await lerne(p, 'karte'); await ruf(p, 'abgleichen', { ereignisse: [ereignis('deko', { ref: 'outfit-partyhut' })] });
     assert.deepEqual((await an('outfit-partyhut', 'outfit-partyhut', 'outfit-krone', 'laterne-gehalt')).avatar.zubehoer, ['outfit-partyhut']);
-    const n = await ruf(p, 'profil_aendern', { anzeige: 'Neu', avatar: { ...AVATAR, zubehoer: ['outfit-krone'] }, angeheftet: [] });
+    const n = await ruf(p, 'profil_aendern', { avatar: { ...AVATAR, zubehoer: ['outfit-krone'] }, angeheftet: [] });
     assert.deepEqual([n.avatar.zubehoer, n.avatar.hut], [['outfit-partyhut'], 'kappe']);
     assert.deepEqual((await ruf(b, 'profil', { name: p.name })).avatar.zubehoer, ['outfit-partyhut']);
     assert.deepEqual((await an()).avatar.zubehoer, []);
@@ -120,15 +136,16 @@ describe('Abgleich', { concurrency: 6 }, () => {
     for (const x of SZENEN.slice(0, 14)) { if (!(s.stufen[x.kapitel.haus] > 0)) continue; s = weiter(s, { t: 'ereignis', id: x.id }); ereignisse.push(ereignis('ereignis', { ref: x.id })); }
     ereignisse.push(ereignis('schritte', { n: 5 }));
     for (const d of DEKO.slice(0, 6)) { s = weiter(s, { t: 'deko', id: d.id }); ereignisse.push(ereignis('deko', { ref: d.id })); }
-    const { stand } = await ruf(p, 'abgleichen', { ereignisse });
-    assert.equal(stand.groschen, s.groschen); assert.deepEqual(stand.stufen, s.stufen); assert.deepEqual([...stand.deko].sort(), [...s.deko].sort());
+    for (const e of ERFOLGE) { s = weiter(s, { t: 'sonder', id: e.id }); ereignisse.push(ereignis('sonder', { ref: e.id })); }
+    const { stand } = await ruf(p, 'abgleichen', { ereignisse: ereignisse.filter((e) => e.t !== 'sonder' || !NICHT_MEHR.includes(e.ref)) });
+    assert.ok(Object.keys(s.erfolge).length > 3); assert.equal(stand.groschen, s.groschen); assert.deepEqual(stand.stufen, s.stufen); assert.deepEqual([...stand.deko].sort(), [...s.deko].sort());
     assert.deepEqual(Object.keys(stand.erfolge).sort(), Object.keys(s.erfolge).sort());
   });
   test('Übernahme vom Gerät: nichts geht verloren, nichts zählt doppelt', async () => {
-    const p = await person(), geraet = { stufen: { filiale: 3, kiosk: 1, quatsch: 3 }, deko: ['brunnen'], mythen: ['m1', 'm2', 'zz'], groschen: 137, rechnungen: 30, gerettet: 2, schritte: 1 };
+    const p = await person(), geraet = { stufen: { filiale: 3, kiosk: 1, quatsch: 3 }, deko: ['brunnen'], mythen: ['m1', 'm2', 'zz'], groschen: 137, rechnungen: 30, gerettet: 2, schritte: 1, erfolge: ['erster', 'profi', 'rechnen', 'ganz', 'zz'] };
     const a = await ruf(p, 'uebernehmen', { geraet });
     assert.deepEqual([a.groschen, a.stufen, a.deko, a.mythen.sort()], [137, { filiale: 3, kiosk: 1 }, ['brunnen'], ['m1', 'm2']]);
-    assert.ok(a.erfolge.rechnen && a.erfolge.profi);
+    assert.deepEqual(Object.keys(a.erfolge).sort(), ['erster', 'profi', 'rechnen'], 'was nicht stimmen kann, kommt nicht mit');
     const b = await ruf(p, 'uebernehmen', { geraet: { ...geraet, groschen: 99999 } });
     assert.deepEqual([b.groschen, b.stufen], [137, a.stufen]);
     const c = await ruf(p, 'uebernehmen', { geraet: { stufen: { filiale: 1, sparturm: 1 }, groschen: 40 } });
@@ -152,7 +169,7 @@ describe('Freunde', { concurrency: 6 }, () => {
   });
   test('nur feste Reaktionen, nur von Followern, nie auf sich selbst', async () => {
     const [a, b, c] = await Promise.all([person({ aktivitaet: true }), person(), person()]);
-    await befreunden(b, a); await lerne(a, 'konto');
+    await befreunden(b, a); await lerne(a, 'konto'); await hole(a, 'erster');
     const n = (await ruf(b, 'bahnhof')).neuigkeiten; assert.deepEqual(n.map((x) => x.art).sort(), ['erfolg', 'gebaut']);
     await ruf(b, 'reagieren', { auf: n[0].id, wie: 'stark' }); await ruf(b, 'reagieren', { auf: n[0].id, wie: 'glueckwunsch' });
     await assert.rejects(ruf(b, 'reagieren', { auf: n[0].id, wie: 'eigener Text' })); await assert.rejects(ruf(c, 'reagieren', { auf: n[0].id, wie: 'stark' }), /nicht_gefunden/); await assert.rejects(ruf(a, 'reagieren', { auf: n[0].id, wie: 'stark' }), /nicht_gefunden/);

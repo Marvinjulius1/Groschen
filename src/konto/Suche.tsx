@@ -22,7 +22,7 @@ export function Suche({ onNeu }: { onNeu?: () => void }) {
       </View>
       {fund === null && <Text accessibilityLiveRegion="polite" style={T.neben}>Unter diesem Namen haben wir niemanden gefunden. Stimmt jeder Buchstabe?</Text>}
       {fund && <View accessibilityLiveRegion="polite" style={{ backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 4 }}>
-        <Person p={fund} unter={fund.ich ? 'Das bist du.' : fund.beziehung === 'angefragt' ? 'Anfrage ist unterwegs' : fund.beziehung === 'bestaetigt' ? 'Ist in deiner Nachbarschaft' : fund.privat ? 'Privat' : `@${fund.username}`}
+        <Person p={fund} unter={fund.ich ? 'Das bist du.' : fund.beziehung === 'angefragt' ? 'Anfrage ist unterwegs' : fund.beziehung === 'bestaetigt' ? 'Ist in deiner Nachbarschaft' : fund.privat ? 'Privat' : 'Öffentlich'}
           rechts={!fund.ich && fund.beziehung === 'keine' ? <Klein voll text={a.laeuft ? 'Moment …' : 'Hinzufügen'} label={`${fund.username} als Nachbar hinzufügen`} onPress={() => !a.laeuft && dazu(fund)} /> : undefined} />
       </View>}
       <Fehler f={a.fehler} />

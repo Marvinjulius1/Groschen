@@ -31,6 +31,8 @@ export function Knopf({ text, onPress, art = 'voll', disabled, style }: { text: 
   );
 }
 const PFADE = {
+  qr: 'M4 4 H10 V10 H4 Z M14 4 H20 V10 H14 Z M4 14 H10 V20 H4 Z M14 14 H16 M20 14 V16 M14 18 V20 M18 18 H20 V20',
+  stift: 'M4 20 L5 15.5 L15.5 5 Q17 3.8 18.6 5.4 Q20.2 7 19 8.5 L8.5 19 Z M13.5 7 L17 10.5',
   zu: 'M5 5 L19 19 M19 5 L5 19', haken: 'M5 13 L10 18 L19 7', zurueck: 'M15 5 L8 12 L15 19', senden: 'M12 19 V5 M6 11 L12 5 L18 11',
   regler: 'M4 8 H11 M17 8 H20 M4 16 H7 M13 16 H20 M14 5.5 V10.5 M10 13.5 V18.5', loeschen: 'M9 6 H20 V18 H9 L3 12 Z M12 10 L16 14 M16 10 L12 14', weiter: 'M9 5 L16 12 L9 19', suche: 'M10.5 4 a6.5 6.5 0 1 0 0.01 0 M15.5 15.5 L20 20', raster: 'M5 5 H10 V10 H5 Z M14 5 H19 V10 H14 Z M5 14 H10 V19 H5 Z M14 14 H19 V19 H14 Z',
   person: 'M12 5 a3.8 3.8 0 1 0 0.01 0 M4.5 20 Q5 14.5 12 14.5 Q19 14.5 19.5 20', punkte: 'M5 12 H5.1 M12 12 H12.1 M19 12 H19.1', plus: 'M12 5 V19 M5 12 H19',

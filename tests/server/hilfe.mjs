@@ -34,10 +34,12 @@ export async function anmelden() {
 export const ruf = async (p, f, args) => { const { data, error } = await p.c.rpc(f, args); if (error) throw new Error(error.message); return data; };
 export async function person({ oeffentlich = false, aktivitaet = false } = {}) {
   const p = await anmelden();
-  await ruf(p, 'konto_anlegen', { name: p.name, anzeige: 'Testperson', avatar: AVATAR, oeffentlich, aktivitaet, mindestens_16: true, regeln: '2026-12-27' });
+  await ruf(p, 'konto_anlegen', { name: p.name, avatar: AVATAR, oeffentlich, aktivitaet, mindestens_16: true, regeln: '2026-12-27' });
   return p;
 }
 export const ereignis = (t, mehr = {}) => ({ id: randomUUID(), t, ...mehr });
 export const lerne = (p, lektion, modus = 'lektion') => ruf(p, 'abgleichen', { ereignisse: [ereignis('geschafft', { lektion, modus })] });
+/** Eine geschaffte Sonderaufgabe melden. */
+export const hole = (p, ...refs) => ruf(p, 'abgleichen', { ereignisse: refs.map((ref) => ereignis('sonder', { ref })) });
 export const lies = async (p, tabelle, spalte, wert) => { const { data, error } = await p.c.from(tabelle).select('*').eq(spalte, wert); if (error) throw new Error(error.message); return data; };
 export async function befreunden(a, b) { await ruf(a, 'folgen', { wem: b.id }); await ruf(b, 'anfrage_beantworten', { wer: a.id, ja: true }); }

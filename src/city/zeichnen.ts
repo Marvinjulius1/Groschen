@@ -149,6 +149,9 @@ function kette(s: Stift) {
     for (let n = 1; n < 6; n++) { const [p, q] = bei(n / 6), f = farben[(n + i) % 5]; s.kreis(p, q + 2, 2.1, f, { licht: misch(f, '#ffffff', 0.35) }); s.schein(p, q + 2, 6.5, 6.5, 0.6); }
   });
 }
+/** Hier steht das Schild einer Reihe: über dem Viertel, am äußeren Rand. */
+export const schildY = (r: number) => reihenmitte(r)[1] - SCHILD_UEBER;
+const SCHILD_UEBER = 92;
 /** Bodenpunkt und Dachhöhe eines Gebäudes in Weltpunkten, für Tippflächen und Animation. */
 export function ortVon(viertel: number, g: Gebaeude, stufe = 0) {
   const [x, y] = eckeVon(g), w = breiteVon(g), { d, z } = wuchs(g, stufe);
@@ -392,7 +395,6 @@ export function zeichneAuto(achse: 'x' | 'y', vor: 1 | -1, farbe: Farbname, bus:
   return s.aus;
 }
 
-/** Der Bahnhof am Stadtrand. Von hier fährt man zu den Städten der Freunde. */
 /** Pflaster des Marktplatzes: ein Ring um den Brunnen und vier Wege. */
 function pflaster(s: Stift) {
   const [a, b] = s.mitte;
@@ -425,44 +427,60 @@ export function zeichneMarkt(da: boolean[]): Flaeche[] {
   for (const [x, y] of laternen) s.lampe(x, y);
   return [...dinge.sort((p, q) => p[0] - q[0]).flatMap(([, f]) => f()), ...s.aus];
 }
-export const BAHNHOF: Punkt = [318, 694];
+/** Der Bahnhof am Stadtrand. Von hier fährt man zu den Städten der Freunde. GLEIS: So weit liegt das Gleis vom Bahnhof weg. */
+export const BAHNHOF: Punkt = [318, 694], GLEIS = 1.42;
 export function zeichneBahnhof(): Flaeche[] {
   const s = new Stift(BAHNHOF);
-  eben(s, -2.1, -2.1, 4.2, 4.2, 0.6, '#f4fbf6');
-  // Gleis und Zug
-  eben(s, 1.05, -2.1, 0.75, 4.2, 0.05, '#d5dde2');
-  for (const q of [1.22, 1.56]) s.flaeche([[q, -2.1, 0], [q + 0.06, -2.1, 0], [q + 0.06, 2.1, 0], [q, 2.1, 0]], '#8a96a0');
-  // Empfangsgebäude mit Uhrturm
+  eben(s, -2.1, -2.1, 3.1, 4.2, 0.4, '#f4fbf6');
+  // Das Gleis kommt von rechts und läuft vorn aus der Stadt hinaus.
+  eben(s, GLEIS - 0.46, -6, 0.92, 15, 0.02, '#cfd6da');
+  for (let y = -5.8; y < 8.8; y += 0.42) eben(s, GLEIS - 0.36, y, 0.72, 0.15, 0.01, '#a5835f');
+  for (const q of [-0.23, 0.17]) s.flaeche([[GLEIS + q, -6, 0.03], [GLEIS + q + 0.07, -6, 0.03], [GLEIS + q + 0.07, 9, 0.03], [GLEIS + q, 9, 0.03]], '#6d7882');
+  // Bahnsteig mit gelber Kante
+  s.koerper(0.02, -2.1, 0, 0.9, 4.2, 0.12, TON, 0.08);
+  s.flaeche([[0.78, -2.05, 0.121], [0.84, -2.05, 0.121], [0.84, 2.05, 0.121], [0.78, 2.05, 0.121]], '#ffc800');
+  s.aus.push(...bahnhofshaus(BAHNHOF));
+  s.lampe(0.4, 1.75); s.lampe(-1.9, -1.8);
+  return s.aus;
+}
+/** Empfangsgebäude mit Uhrturm, auch für die Bahnhofsseite. */
+export function bahnhofshaus(m: Punkt): Flaeche[] {
+  const s = new Stift(m);
   s.schatten(-1.75, -1.5, 1.5, 2.9, 1.2);
   s.koerper(-1.75, -1.5, 0, 1.5, 2.9, 1.15, TON, 0.12);
   s.fenster('r', -0.25, [-1.25, -0.65, 0.95], [0.2], 0.36, 0.55, misch('#0a55f5', '#ffffff', 0.45), true);
   s.koerper(-1.85, -1.6, 1.15, 1.75, 3.1, 0.2, material('#ff5c49'), 0.12);
   s.koerper(-1.55, 0.05, 1.35, 1, 1, 1.25, TON, 0.1);
   s.koerper(-1.65, -0.05, 2.6, 1.2, 1.2, 0.2, material('#ff5c49'), 0.12);
-  const [u, v] = welt(BAHNHOF, -0.55, 0.55, 2.05);
+  const [u, v] = welt(m, -0.55, 0.55, 2.05);
   s.kreis(u, v, 5.4, '#111318', {}, 6.2); s.kreis(u, v, 4, '#ffffff', { licht: '#FFF3C9' }, 4.8); s.aus.push({ d: `M${u} ${v - 2.8}V${v}L${u + 2} ${v + 1}`, s: '#111318', sw: 1.3 });
-  s.schatten(1.08, -1.5, 0.66, 2.7, 0.7, 0.2);
-  s.koerper(1.08, -1.5, 0.1, 0.66, 2.7, 0.72, material('#0a55f5'), 0.2);
-  s.fenster('r', 1.74, [-1.2, -0.72, -0.24, 0.24, 0.72], [0.42], 0.3, 0.24, '#dfe9ff', true);
-  s.fenster('l', 1.2, [1.2], [0.42], 0.4, 0.24, '#ffffff', true);
-  s.lampe(-0.2, 1.75); s.lampe(-1.9, -1.8);
   return s.aus;
 }
-
-/** Der gemeinsame Park. teil: 0 bis 12, mit jedem Schritt kommt etwas dazu. */
-export function zeichnePark(teil: number): Flaeche[] {
-  const s = new Stift([150, 104]);
-  s.koerper(-3.7, -3.7, -0.35, 7.4, 7.4, 0.35, ['#a9e3b8', '#7fcf97', '#5fb87c'], 0.9);
-  const dinge: [number, () => void][] = [
-    [1, () => eben(s, -0.45, -3.7, 0.9, 7.4, 0.1, '#f4fbf6')], [2, () => eben(s, -3.7, -0.45, 7.4, 0.9, 0.1, '#f4fbf6')],
-    [3, () => s.baum(-2.6, -2.6, 1.3)], [4, () => s.baum(2.6, -2.5, 1.2, '#ff9ec4')], [9, () => s.baum(-1.5, -2.7, 1.1, '#12a35c')],
-    [5, () => { s.koerper(-0.95, -0.95, 0, 1.9, 1.9, 0.3, TON, 0.949); const [a, b] = welt([150, 104], 0, 0, 0.32); s.kreis(a, b, 19, '#8db6ff', {}, 9.5); s.aus.push({ d: `M${a} ${b}V${b - 20}M${a} ${b - 18}Q${a - 7} ${b - 28} ${a - 12} ${b - 4}M${a} ${b - 18}Q${a + 7} ${b - 28} ${a + 12} ${b - 4}`, s: '#dfe9ff', sw: 3 }); }],
-    [6, () => s.baum(-2.7, 1.6, 1.25, '#ff9ec4')], [10, () => s.baum(1.6, -1.7, 1, '#1fb267')],
-    [7, () => { s.koerper(1.2, 0.75, 0.24, 1.4, 0.45, 0.12, material('#ff5c49'), 0.05); }], [8, () => { s.koerper(-2.3, 0.75, 0.24, 1.4, 0.45, 0.12, material('#0a55f5'), 0.05); }],
-    [11, () => { s.koerper(1.3, 1.7, 0, 1.3, 1.3, 0.14, ['#4fc47e', '#35a865', '#268a51'], 0.4); for (const [i, j] of [[1.6, 2], [2.1, 1.95], [1.7, 2.5], [2.25, 2.45], [1.95, 2.25]]) { const [a, b] = welt([150, 104], i, j, 0.14); s.kreis(a, b - 5, 3.6, '#ffc800'); } }],
-    [12, () => { muenze(s, 0, 0, 1.1, 0.5); }],
-  ];
-  // Reihenfolge der Liste ist hinten nach vorn, die Zahl sagt, ab wann es steht.
-  for (const [ab, f] of dinge) if (teil >= ab) f();
+/** Der Zug, drei Wagen lang, Mitte bei [0, 0]. Er fährt nach links unten. */
+export function zeichneZug(): Flaeche[] {
+  const s = new Stift([0, 0]), blau = material(GRUND.blau), b = 0.52;
+  for (const [i, y] of [-2.42, -0.78, 0.86].entries()) {
+    eben(s, -b / 2, y, b + 0.18, 1.5, 0.1, '#0b5a33', 0, { o: 0.14 });
+    s.koerper(-b / 2, y, 0.08, b, 1.54, 0.62, blau, i === 2 ? 0.2 : 0.09);
+    s.koerper(-b / 2 + 0.04, y + 0.05, 0.7, b - 0.08, 1.44, 0.07, TON, 0.1);
+    s.fenster('r', b / 2, [y + 0.14, y + 0.46, y + 0.78, y + 1.1], [0.36], 0.23, 0.22, '#dfe9ff', true);
+    s.flaeche([[b / 2, y + 0.08, 0.2], [b / 2, y + 1.44, 0.2], [b / 2, y + 1.44, 0.26], [b / 2, y + 0.08, 0.26]], '#ffc800');
+  }
+  s.fenster('l', 2.4, [-0.16], [0.36], 0.32, 0.24, '#ffffff', true);
+  const [a, c] = welt([0, 0], 0, 3, 0); s.schein(a, c, 14, 7, 0.8);
+  return s.aus;
+}
+/** Ein kleines Dorf für die Bahnhofsseite, je Name ein anderes. Es zeigt nicht die echte Stadt der Person. */
+export function zeichneDorf(m: Punkt, name: string): Flaeche[] {
+  const s = new Stift(m); let n = 7; for (const c of name) n = (n * 31 + c.charCodeAt(0)) % 9973;
+  const farben: Farbname[] = ['koralle', 'blau', 'gelb', 'gruen', 'rosa'];
+  s.baum(-2.2, -0.6, 1.1); s.baum(0.2, -2.3, 1);
+  for (const [i, [x, y, w]] of ([[-1.5, -1.5, 1.35], [0.45, -1.15, 1.15], [-1.35, 0.45, 1.15]] as const).entries()) {
+    const f = farben[(n + i * 2) % 5], h = 0.75 + ((n >> (i + 1)) % 3) * 0.32, wand: Material = [misch(GRUND[f], '#ffffff', 0.8), '#ffffff', '#dfe7ec'];
+    s.schatten(x, y, w, w, h);
+    haus(s, x, y, w, h, 'giebel', wand, misch(GRUND.blau, '#ffffff', 0.55), misch(GRUND.blau, '#ffffff', 0.45), true);
+    giebeldach(s, x, y, w, h, '#ffffff', material(GRUND[f]));
+  }
+  s.baum(1.5, 0.9, 0.8, (n % 3) ? '#1fb267' : '#ff9ec4');
   return s.aus;
 }
