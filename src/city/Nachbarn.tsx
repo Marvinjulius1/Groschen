@@ -36,9 +36,9 @@ interface Wer { b: Bewohner; k: number; g: Gebaeude; m: number; uhr: SharedValue
 /** Tippfläche über den Häusern, nur so groß wie Figur und Sprechblase, damit die Häuser gut zu treffen bleiben. */
 export function NachbarTipp({ b, k, g, m, uhr, frage, kartons, onPress }: Wer & { onPress: () => void }) {
   const { x, y, stil } = useGang(k, g, m, uhr), hoehe = HOCH * m, w = frage ? 44 : Math.max(26, (hoehe * (kartons ? 74 : 40)) / 64), h = hoehe + (frage ? 34 : 4);
-  return <Animated.View style={[{ position: 'absolute', left: x * m - w / 2, top: y * m + 3 - h, width: w, height: h }, stil]}><Pressable onPress={onPress} testID={`nachbar-${b.id}`} accessibilityRole="button" accessibilityLabel={kartons ? `${b.name} wartet am Bauplatz` : frage ? `${b.name} hat eine Frage` : b.name} style={{ flex: 1 }} /></Animated.View>;
+  return <Animated.View style={[{ position: 'absolute', left: x * m - w / 2, top: y * m + 3 - h, width: w, height: h }, stil]}><Pressable onPress={onPress} testID={`nachbar-${b.id}`} accessibilityRole="button" accessibilityLabel={kartons ? 'Jemand wartet am Bauplatz' : frage ? 'Jemand hat eine Frage' : 'Jemand aus der Stadt'} style={{ flex: 1 }} /></Animated.View>;
 }
-/** Jemand mit Namen ist bei seinem Gebäude und läuft ab und zu ein paar Schritte. Mit offener Frage winkt eine Sprechblase. */
+/** Jemand ist bei seinem Gebäude und läuft ab und zu ein paar Schritte. Mit offener Frage winkt eine Sprechblase. */
 export const Nachbar = memo(function Nachbar({ b, k, g, m, uhr, nacht, frage, kartons }: Wer & { nacht: boolean }) {
   const ruhig = useRuhig(), { x, y, stil } = useGang(k, g, m, uhr), hoehe = HOCH * m, breite = (hoehe * (kartons ? 74 : 40)) / 64;
   const wipp = useSharedValue(0), blase = useSharedValue(ruhig ? 1 : 0), i = b.id.length + k;

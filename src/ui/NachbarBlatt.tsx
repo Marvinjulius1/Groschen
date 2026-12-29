@@ -21,7 +21,7 @@ export function NachbarBlatt({ x, onZu }: { x: Szene; onZu: () => void }) {
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
         <Portrait b={wer} groesse={58} froh={fertig} />
         <View style={{ flex: 1 }}>
-          <Text style={T.klein}>{wer.name}, Kapitel {x.n} von {wer.kapitel.length}</Text>
+          <Text style={T.klein}>{wer.name}. {wer.text}{/[?!.]$/.test(wer.text) ? '' : '.'}</Text>
           <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={[T.titel, { fontSize: 22, lineHeight: 28 }]}>{a ? (a.richtig ? 'Genau.' : 'Nicht ganz.') : k.titel}</Text>
         </View>
         <RundKnopf name="zu" label="Schließen" onPress={onZu} />

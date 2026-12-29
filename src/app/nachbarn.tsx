@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
-import { BEWOHNER, gebaeude } from '@/content';
-import { istOffen, SZENEN } from '@/lesson/nachbarn';
+import { gebaeude } from '@/content';
+import { offeneSzenen, SZENEN, type Szene } from '@/lesson/nachbarn';
 import { useStand } from '@/state/stand';
 import { Tipp, Zeichen } from '@/ui/Bausteine';
 import { Portrait } from '@/ui/Person';
@@ -9,36 +9,27 @@ import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, T } from '@/ui/theme';
 
-export default function Nachbarn() {
+/** Alle Fragen aus der Stadt: erst die offenen, dann die beantworteten zum Nachlesen. */
+export default function Fragen() {
   useThema();
-  const { stand } = useStand();
-  const leute = BEWOHNER.map((b) => {
-    const x = SZENEN.filter((s) => s.wer === b), offen = x.find((s) => istOffen(stand, s)), fertig = x.filter((s) => s.id in stand.ereignisse), naechste = x.find((s) => !(s.id in stand.ereignisse));
-    return { b, offen, fertig, naechste, da: !!offen || fertig.length > 0 };
-  }).sort((a, b) => Number(!!b.offen) - Number(!!a.offen));
-  const da = leute.filter((x) => x.da), rest = leute.filter((x) => !x.da);
+  const { stand } = useStand(), offen = offeneSzenen(stand), fertig = SZENEN.filter((x) => x.id in stand.ereignisse);
   return (
-    <Seite titel="Bewohner">
-      <Text style={[T.neben, { marginBottom: 14 }]}>{da.length ? 'Alle erfunden, aber mit echten Fragen. Du hilfst ihnen mit dem, was du gelernt hast.' : 'Noch ist es ruhig hier. Mit deinem ersten Gebäude zieht jemand ein.'}</Text>
-      {da.map(({ b, offen, fertig, naechste }) => {
-        const ziel = offen ?? fertig.at(-1)!;
-        return (
-          <Tipp key={b.id} onPress={() => router.dismissTo({ pathname: '/stadt', params: { nachbar: ziel.id } })} label={`${b.name}. ${offen ? `Hat eine Frage: ${offen.kapitel.titel}` : `${fertig.length} von ${b.kapitel.length} Kapiteln`}`}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
-            <Portrait b={b} groesse={64} froh={!offen} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={T.fett}>{b.name}</Text>
-              <Text style={[T.klein, !!offen && { color: F.tinte }]}>{offen ? `Fragt: ${offen.kapitel.titel}` : naechste ? `Weiter geht es, wenn dieses Haus steht: ${gebaeude(naechste.kapitel.haus)!.name}` : b.text}</Text>
-              <View style={{ flexDirection: 'row', gap: 5, marginTop: 5 }}>{b.kapitel.map((k, i) => <View key={k.haus} style={{ width: 26, height: 6, borderRadius: 3, backgroundColor: i < fertig.length ? F.gruen : F.linie }} />)}</View>
-            </View>
-            <Zeichen name="weiter" groesse={18} farbe={F.grau} />
-          </Tipp>
-        );
-      })}
-      {rest.length > 0 && <View style={{ marginTop: 22, gap: 12 }}>
-        <Text style={T.fett}>{rest.length === 1 ? 'Eine Person zieht noch ein' : `${rest.length} Leute ziehen noch ein`}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{rest.map((x) => <Portrait key={x.b.id} b={x.b} groesse={48} aus />)}</View>
-      </View>}
+    <Seite titel="Fragen aus der Stadt">
+      <Text style={[T.neben, { marginBottom: 14 }]}>{offen.length ? 'Hilf mit dem, was du gelernt hast.' : fertig.length === SZENEN.length ? 'Du hast alle Fragen beantwortet.' : 'Gerade ist nichts offen. Mit neuen Gebäuden kommen neue Fragen.'}</Text>
+      {offen.map((x) => <Eintrag key={x.id} x={x} offen />)}
+      {fertig.length > 0 && <Text accessibilityRole="header" style={[T.titel, { marginTop: offen.length ? 28 : 4, marginBottom: 8 }]}>Beantwortet</Text>}
+      {fertig.map((x) => <Eintrag key={x.id} x={x} />)}
     </Seite>
+  );
+}
+function Eintrag({ x, offen = false }: { x: Szene; offen?: boolean }) {
+  const haus = gebaeude(x.kapitel.haus)!.name;
+  return (
+    <Tipp onPress={() => router.dismissTo({ pathname: '/stadt', params: { nachbar: x.id } })} label={`${x.kapitel.titel}, ${haus}, ${offen ? 'offen' : 'beantwortet'}`}
+      style={{ minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10, borderTopWidth: 1, borderColor: F.linie }}>
+      <Portrait b={x.wer} groesse={44} froh={!offen} />
+      <View style={{ flex: 1, gap: 2 }}><Text style={T.fett}>{x.kapitel.titel}</Text><Text style={T.klein}>{haus}</Text></View>
+      <Zeichen name="weiter" groesse={18} farbe={F.grau} />
+    </Tipp>
   );
 }
