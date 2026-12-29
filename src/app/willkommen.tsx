@@ -30,7 +30,8 @@ export default function Willkommen() {
     <View style={{ flex: 1, backgroundColor: F[s.grund], alignItems: 'center' }}>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden', width: '100%', paddingTop: r.top }}>
         <Tipp label={`${MARKE.figur} fallen lassen`} onPress={() => { setFalls(falls + 1); g.groschen(); }}>
-          <BewegteFigur key={`${i}-${falls}`} auftritt={falls ? 'faellt' : s.auftritt} hoehe={460} groesse={230} mimik={falls ? 'froh' : s.mimik} />
+          {/* Sonst fängt die Figur den Tipp selbst ab und fällt nicht. */}
+          <View pointerEvents="none"><BewegteFigur key={`${i}-${falls}`} auftritt={falls ? 'faellt' : s.auftritt} hoehe={460} groesse={230} mimik={falls ? 'froh' : s.mimik} /></View>
         </Tipp>
       </View>
       <View style={{ width: '100%', maxWidth: BREITE, backgroundColor: F.weiss, borderTopLeftRadius: 38, borderTopRightRadius: 38, paddingHorizontal: 24, paddingTop: 34, paddingBottom: Math.max(r.bottom, 22) + 8, gap: 12 }}>

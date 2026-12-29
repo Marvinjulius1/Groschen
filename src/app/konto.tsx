@@ -138,7 +138,7 @@ export default function Konto() {
     </Buehne>
   );
   if (schritt === 'sichtbar') return (
-    <Buehne key="sichtbar" grund={FARBE.gruen} hoehe={214} schritt={kopf} von={FOLGE.length} zurueck={zurueck} szene={<TorSzene offen={oeffentlich} />} unten={<><Fehler f={fehler} /><Knopf art="blau" text={laeuft ? 'Moment …' : leer ? 'Fertig' : 'Stadt sichern'} disabled={laeuft || !alt || !regeln} onPress={anlegen} /></>}>
+    <Buehne key="sichtbar" grund={FARBE.gruen} hoehe={214} schritt={kopf} von={FOLGE.length} zurueck={zurueck} szene={<TorSzene offen={oeffentlich} />} unten={<><Fehler f={fehler} />{wechsel}<Knopf art="blau" text={laeuft ? 'Moment …' : leer ? 'Fertig' : 'Stadt sichern'} disabled={laeuft || !alt || !regeln} onPress={anlegen} /></>}>
       <Titel text="Wer darf dich besuchen?" />
       <Wahl titel="Privat, ich bestätige Nachbarn" text="Nur wen du annimmst, sieht deine Stadt und deine Abzeichen." an={!oeffentlich} onPress={() => setOeffentlich(false)} />
       <Wahl titel="Öffentlich" text="Alle mit Konto können deine Stadt und deine Abzeichen ansehen." an={oeffentlich} onPress={() => setOeffentlich(true)} />

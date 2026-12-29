@@ -34,8 +34,11 @@ export function KontoProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!KONTEN_AN) return;
-    AsyncStorage.getItem(MERKER).then((t) => { if (t) setM({ ...LEER, ...(JSON.parse(t) as Partial<Merker>) }); }).catch(() => {}).finally(() => setBereit(true));
-    server.schalter().then((s) => setM((x) => ({ ...x, schalter: { ...x.schalter, ...s } }))).catch(() => {});
+    AsyncStorage.getItem(MERKER).then((t) => { if (t) setM({ ...LEER, ...(JSON.parse(t) as Partial<Merker>) }); }).catch(() => {}).finally(() => {
+      setBereit(true);
+      // Erst jetzt, sonst überschreibt der gemerkte Stand die frischen Schalter vom Server.
+      server.schalter().then((s) => setM((x) => ({ ...x, schalter: { ...x.schalter, ...s } }))).catch(() => {});
+    });
   }, []);
   useEffect(() => { if (KONTEN_AN && bereit) AsyncStorage.setItem(MERKER, JSON.stringify(m)).catch(() => {}); }, [m, bereit]);
 

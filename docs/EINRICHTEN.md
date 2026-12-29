@@ -10,11 +10,12 @@ Stand 28.12.2026, Supabase-CLI 3.
 
 1. Auf [supabase.com](https://supabase.com) ein Konto anlegen und die Zwei-Faktor-Anmeldung einschalten.
 2. Neues Projekt `groschen-test` anlegen. Region: **Central EU (Frankfurt)**. Das Datenbank-Passwort kommt in deinen Passwortmanager.
-3. **Eigenen E-Mail-Versand eintragen.** Ohne ihn schickt Supabase nur 2 Mails pro Stunde und nur an Mitglieder deines Projekts. Neue Gratis-Projekte dürfen seit Juni 2026 außerdem die Mailvorlage nicht ändern, dann käme ein Link statt eines Codes ([Supabase](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier)). Zum Testen reicht ein eigenes Gmail-Konto mit App-Passwort. Im Dashboard unter **Authentication, Emails, SMTP Settings**:
-   - Host `smtp.gmail.com`, Port `465`
-   - Benutzer und Absender: die Gmail-Adresse, Name: `Groschen`
-   - Passwort: das App-Passwort. Es gehört nur in dieses Feld.
-   Empfänger sehen diese Adresse. Vor dem Start brauchst du eine eigene Domain und einen richtigen Versanddienst.
+3. **Eigenen E-Mail-Versand eintragen.** Ohne ihn schickt Supabase nur 2 Mails pro Stunde und nur an Mitglieder deines Projekts. Neue Gratis-Projekte dürfen seit Juni 2026 außerdem die Mailvorlage nicht ändern, dann käme ein Link statt eines Codes ([Supabase](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier)). Wir nutzen [Brevo](https://www.brevo.com/free-smtp-server), kostenlos bis 300 Mails am Tag. Dort die Absenderadresse bestätigen und unter **SMTP & API** einen SMTP-Schlüssel anlegen. Dann in Supabase unter **Authentication, Emails, SMTP Settings**:
+   - Host und Port: wie auf der Brevo-Seite, `smtp-relay.brevo.com` und `587`
+   - Benutzer: der Login von der Brevo-Seite, meist mit `@smtp-brevo.com` am Ende
+   - Absender: die bestätigte Adresse, Name: `Groschen`
+   - Passwort: der SMTP-Schlüssel. Er gehört nur in dieses Feld.
+   Empfänger sehen die Absenderadresse. Vor dem Start brauchst du eine eigene Domain, sonst landen Mails leicht im Spam.
 4. Im Projektordner anmelden und das Projekt verbinden. Die Projekt-ID steht in der Adresse des Dashboards, sie ist nicht geheim.
 
 ```bash
@@ -38,11 +39,11 @@ npx supabase db push --remote
 6. Mailvorlage, 6-stelligen Code und Grenzen übertragen. Die Werte stehen in `supabase/config.jsonc` unter `remotes`, dort muss deine Projekt-ID stehen. Der erste Befehl vergleicht nur, der zweite fragt vorher nach:
 
 ```bash
-npx supabase config diff
+npx supabase config diff --remote
 ```
 
 ```bash
-npx supabase config push
+npx supabase config push --remote
 ```
 
 7. Unter **API Keys** die Projekt-Adresse und den **publishable key** kopieren. Der `secret key` bleibt, wo er ist.
@@ -74,7 +75,7 @@ Lege in der App dein Konto an. Dann im SQL Editor:
 insert into intern.admins select id from profiles where username = 'dein_name';
 ```
 
-Danach steht im Profil „Meldungen bearbeiten“. Beim ersten Mal richtest du eine Authenticator-App ein. Ohne zweiten Faktor gibt der Server nichts heraus.
+Danach steht in den Einstellungen „Meldungen bearbeiten“. Beim ersten Mal richtest du eine Authenticator-App ein. Ohne zweiten Faktor gibt der Server nichts heraus.
 
 ## 4. Neue Lektionen
 

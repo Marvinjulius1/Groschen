@@ -18,6 +18,7 @@ import { bauplatz, istOffen, offeneSzenen, szeneIn, SZENEN, type Szene } from '@
 import { ereignisHeute } from '@/lesson/ereignis';
 import { mythosHeute } from '@/lesson/mythos';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
+import { tausend } from '@/lib/zahl';
 import { flammeAm } from '@/state/flamme';
 import { heute, lohnMix, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
@@ -43,6 +44,9 @@ export default function StadtSeite() {
   if (vonAussen !== `${p.viertel}/${p.haus}`) { setVonAussen(`${p.viertel}/${p.haus}`); if (p.viertel) setWahl({ viertel: p.viertel, gebaeude: p.haus }); }
   // Stadtereignis: Groschen läuft von Gebäude zu Gebäude. Die Karte fährt mit, als hätte man das Gebäude angetippt.
   const [schritt, setSchritt] = useState(-1), lauf = muss || neu ? undefined : EREIGNISSE.find((e) => e.id === p.ereignis), station = lauf?.stationen[schritt];
+  // Ein anderes Ereignis beginnt immer vorn.
+  const [ereignis, setEreignis] = useState(p.ereignis);
+  if (ereignis !== p.ereignis) { setEreignis(p.ereignis); setSchritt(-1); }
   // Jemand aus der Stadt erzählt. Das Kapitel bleibt offen, bis man es schließt.
   const szene = muss || neu || lauf ? undefined : SZENEN.find((x) => x.id === p.nachbar && (istOffen(stand, x) || x.id in stand.ereignisse));
   const besuche = (id?: string) => { setWahl(undefined); setFrisch(undefined); router.setParams({ nachbar: id, viertel: undefined, haus: undefined }); };
@@ -85,7 +89,7 @@ export default function StadtSeite() {
     const v = gebaeude(neu.id)?.viertel.id;
     if (v) setWahl({ viertel: v, gebaeude: neu.id });
     setFrisch(neu.id);
-    router.setParams({ neu: undefined, alt: undefined });
+    router.setParams({ neu: undefined, alt: undefined, viertel: undefined, haus: undefined });
   }, [neu, setFrisch, setWahl]);
 
   const flamme = flammeAm(stand.flamme, heute());
@@ -98,7 +102,7 @@ export default function StadtSeite() {
       <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
-          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); if (szene) router.setParams({ nachbar: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
+          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); router.setParams({ nachbar: undefined, viertel: undefined, haus: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
         </View>
       </ScrollView>
 
@@ -107,7 +111,7 @@ export default function StadtSeite() {
         <View style={st.kopf} pointerEvents="box-none">
           <View style={{ flex: 1 }}><Text accessibilityRole="header" maxFontSizeMultiplier={1.2} numberOfLines={1} adjustsFontSizeToFit style={[T.gross, { fontSize: width < 360 ? 21 : kopfzeile.length > 13 ? 25 : 30, lineHeight: 40, color: himmel.schrift }]}>{kopfzeile}</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben, flexShrink: 1 }]}>{unter}</Text>
             {flamme.reihe > 0 && <Tipp onPress={() => router.push('/flamme')} hitSlop={10} label={`Deine Flamme: ${flamme.reihe} ${flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 30 }}><Flamme reihe={flamme.reihe} groesse={26} gesicht={false} /><Text maxFontSizeMultiplier={1.2} style={[T.fett, { color: himmel.schrift }]}>{flamme.reihe}</Text></Tipp>}</View></View>
-          <Tipp onPress={() => router.navigate('/shop')} label={`${stand.groschen} ${MARKE.waehrung}. Zum Shop`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{stand.groschen}</Text></Tipp>
+          <Tipp onPress={() => router.navigate('/shop')} label={`${stand.groschen} ${MARKE.waehrung}. Zum Shop`} style={st.kasse}><MiniMuenze /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{tausend(stand.groschen)}</Text></Tipp>
         </View>
       </View>
 
@@ -166,7 +170,7 @@ function Blatt({ wahl, frisch, onZu, onNachbar }: { onNachbar: (id: string) => v
   const l = lektion(x?.lektion);
   if (!x) { // Alles Spielbare steht schon
     const y = [...SPIELBAR].sort((a, b) => stufen[a.id] - stufen[b.id])[0];
-    return <Rahmen titel={stufen[y.id] < 3 ? `${y.name} kann noch wachsen.` : 'Deine Stadt ist komplett.'}><Text style={T.neben}>{stufen[y.id] < 3 ? y.thema : `Eine Übungsrunde bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}.`}</Text>{stufen[y.id] < 3 ? <Knopf text={NACH[stufen[y.id]].knopf} onPress={() => lerne(y.lektion!, NACH[stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}<Nebenbei /></Rahmen>;
+    return <Rahmen titel={stufen[y.id] < 3 ? `${y.name} kann noch wachsen.` : 'Deine Stadt ist komplett.'}><Text style={T.neben}>{stufen[y.id] < 3 ? y.thema : lohnMix(stand) ? `Eine Übungsrunde bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}.` : 'Üben geht immer. Neue Groschen dafür gibt es später wieder.'}</Text>{stufen[y.id] < 3 ? <Knopf text={NACH[stufen[y.id]].knopf} onPress={() => lerne(y.lektion!, NACH[stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}<Nebenbei /></Rahmen>;
   }
   const stufe = stufen[x.id] ?? 0;
   if (!l) return <Rahmen titel={x.name} onZu={onZu}><Text style={T.neben}>Hier lernst du: {x.thema}. Die Lektion dazu kommt noch.</Text></Rahmen>;
@@ -209,7 +213,7 @@ function Markt({ onZu }: { onZu: () => void }) {
   return (
     <Rahmen titel="Marktplatz" onZu={onZu}>
       <Text style={[T.neben, { marginTop: -8 }]}>{staende === VIERTEL.length ? 'Alle Stände sind da. Hier trifft sich die ganze Stadt.' : 'Für jedes Viertel, in dem du baust, kommt ein Stand dazu.'}</Text>
-      {staende > 0 && <Knopf text={`Bunt gemischt üben, +${lohnMix(stand)}`} onPress={() => router.push('/lektion/mix')} />}
+      {staende > 0 && <Knopf text={lohnMix(stand) ? `Bunt gemischt üben, +${lohnMix(stand)}` : 'Bunt gemischt üben'} onPress={() => router.push('/lektion/mix')} />}
       <Knopf art="leise" text={fragen ? `Bewohner, ${fragen} ${fragen === 1 ? 'hat eine Frage' : 'haben Fragen'}` : 'Wer wohnt hier?'} onPress={() => router.push('/nachbarn')} />
       <Knopf art="leise" text="Geldmythen prüfen" onPress={() => router.push('/mythos')} />
     </Rahmen>
@@ -238,7 +242,7 @@ function Nebenbei() {
   if (wackelt < 3 && !m) return null;
   return (
     <Tipp onPress={() => router.push(wackelt >= 3 ? '/lektion/mix' : '/mythos')} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: F.gelbHell, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 10 }}>
-      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 17 }]}>{wackelt >= 3 ? `${wackelt} Fragen wackeln noch` : 'Stimmt das?'}</Text><Text numberOfLines={1} style={T.klein}>{wackelt >= 3 ? `Auffrischen bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}` : m!.satz}</Text></View>
+      <View style={{ flex: 1 }}><Text style={[T.fett, { fontSize: 17 }]}>{wackelt >= 3 ? `${wackelt} Fragen wackeln noch` : 'Stimmt das?'}</Text><Text numberOfLines={1} style={T.klein}>{wackelt >= 3 ? (lohnMix(stand) ? `Auffrischen bringt jetzt ${lohnMix(stand)} ${MARKE.waehrung}` : 'Kurz auffrischen?') : m!.satz}</Text></View>
       <Zeichen name="weiter" groesse={20} />
     </Tipp>
   );

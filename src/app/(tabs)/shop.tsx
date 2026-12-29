@@ -70,9 +70,9 @@ function Zeile({ d }: { d: Deko }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderColor: F.linie }}>
       <View style={{ width: 68, height: 68, borderRadius: 22, backgroundColor: '#D6F5E1', alignItems: 'center', justifyContent: 'center' }}><DekoBild d={d} /></View>
-      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${fehlt}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
+      <View style={{ flex: 1 }}><Text style={T.fett}>{d.name}</Text><Text style={T.klein}>{da ? 'Steht in deiner Stadt' : zu ? `Später in ${MARKE.pro}` : fehlt > 0 ? `Dir fehlen noch ${tausend(fehlt)}` : d.pro ? `${MARKE.pro}, zum Testen offen` : haus ? `Für das Dach: ${haus.name}` : 'Kannst du aufstellen'}</Text></View>
       {da ? <Tipp onPress={() => router.navigate({ pathname: '/stadt', params: { viertel: d.viertel, haus: d.haus } })} label={`${d.name} in der Stadt ansehen`} style={[knopf, { backgroundColor: F.gruenHell }]}><Text style={[T.fett, { fontSize: 16 }]}>Ansehen</Text></Tipp>
-        : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{d.preis}</Text></Tipp>}
+        : !zu && <Tipp disabled={!geht} onPress={() => { tu({ t: 'deko', id: d.id }); g.groschen(); }} label={`${d.name} für ${d.preis} ${MARKE.waehrung} aufstellen`} style={[knopf, { backgroundColor: geht ? F.tinte : F.feld }]}><MiniMuenze groesse={17} /><Text style={[T.fett, { color: geht ? F.weiss : F.grau }]}>{tausend(d.preis)}</Text></Tipp>}
     </View>
   );
 }

@@ -158,8 +158,8 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <View style={{ alignItems: 'center' }}><BewegteFigur auftritt="faellt" hoehe={420} groesse={170} mimik="froh" funken /></View>
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 36, lineHeight: 44, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
-          <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>
-          {!l && b.groschen > LOHN_FEST.mix && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
+          {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
+          {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>
               <Flamme reihe={stand.flamme.reihe} groesse={78} /><View style={{ flex: 1 }}><Text style={T.klein}>{stand.flamme.reihe === 1 ? (stand.flamme.tage === 1 ? 'Neu' : 'Neue Flamme') : 'Deine Flamme'}</Text><Text style={[T.titel, { fontSize: 22, lineHeight: 28 }]}>{stand.flamme.reihe === 1 ? 'Deine Flamme brennt.' : `${stand.flamme.reihe} Lerntage`}</Text><Text style={[T.neben, { marginTop: 2 }]}>{WACHSTUM.includes(stand.flamme.reihe) ? 'Sie ist gerade gewachsen.' : 'Ein Tag Pause ist immer drin.'}</Text></View>

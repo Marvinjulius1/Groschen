@@ -62,10 +62,20 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
     await assert.rejects(ruf(a, 'sichtbarkeit_aendern', { oeffentlich: false, stadt: 'alle', erfolge: 'follower', aktivitaet: 'niemand' }), /nur_oeffentlich/);
     await ruf(a, 'sichtbarkeit_aendern', { oeffentlich: true, stadt: 'alle', erfolge: 'follower', aktivitaet: 'niemand' });
     await lerne(a, 'konto');
-    assert.equal((await lies(b, 'city_buildings', 'user_id', a.id)).length, 1);
-    assert.equal((await lies(b, 'user_achievements', 'user_id', a.id)).length, 0);
+    let p = await ruf(b, 'profil', { name: a.name });
+    assert.deepEqual([p.stufen, p.erfolge], [{ filiale: 1 }, undefined]);
     await ruf(a, 'sichtbarkeit_aendern', { oeffentlich: false, stadt: 'follower', erfolge: 'follower', aktivitaet: 'niemand' });
-    assert.equal((await lies(b, 'city_buildings', 'user_id', a.id)).length, 0);
+    p = await ruf(b, 'profil', { name: a.name });
+    assert.equal(p.stufen, undefined);
+  });
+  test('öffentliche Profile lassen sich nicht auflisten, nur mit genauem Namen finden', async () => {
+    const [a, b] = await Promise.all([person({ oeffentlich: true, aktivitaet: true }), person()]);
+    await lerne(a, 'konto');
+    assert.deepEqual((await b.c.from('profiles').select('id')).data, [{ id: b.id }]);
+    for (const t of INHALT) assert.deepEqual((await b.c.from(t).select('user_id')).data, [], t);
+    assert.deepEqual((await ruf(b, 'profil', { name: a.name })).stufen, { filiale: 1 });
+    await ruf(b, 'folgen', { wem: a.id });
+    assert.equal((await lies(b, 'city_buildings', 'user_id', a.id)).length, 1);
   });
   test('Blockieren wirkt sofort und in beide Richtungen', async () => {
     const [a, b] = await Promise.all([person({ oeffentlich: true, aktivitaet: true }), person({ oeffentlich: true, aktivitaet: true })]);

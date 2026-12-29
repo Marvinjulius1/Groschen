@@ -139,3 +139,24 @@ test('Übungsbonus: nur die erste Runde am Tag, und der Server erfährt genau ei
   assert.equal(weiter(neuesHandy, { t: 'mix' }).groschen, 50, 'auf dem zweiten Handy gibt es den Bonus nicht noch mal');
   assert.equal(weiter({ ...START, uebung: '2026-1-1' }, { t: 'mix' }).groschen, 30);
 });
+
+test('Übungsgroschen: höchstens 100 in 24 Stunden, wie beim Server. Neue Stufen zählen immer voll', () => {
+  let s = { ...START, konto: 'k', uebung: heute() };
+  for (let i = 0; i < 12; i++) s = weiter(s, { t: 'mix', eid: `m${i}` });
+  assert.deepEqual([s.groschen, lohnMix(s), s.zaehler.mixe], [100, 0, 12]);
+  assert.deepEqual(s.warteliste.map((e) => e.ueben), [...Array(10).fill(10), 0, 0]);
+  const leer = { id: 'k', groschen: 0, stufen: {}, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } };
+  const z = weiter(s, { t: 'server', stand: leer, erledigt: [] });
+  assert.deepEqual([z.groschen, z.geuebt.length], [100, 10], 'Nachspielen zählt nicht doppelt');
+  s = weiter(s, fertig('konto')); assert.equal(s.groschen, 140);
+  assert.equal(weiter(s, fertig('konto')).groschen, 140);
+  const morgen = { ...s, geuebt: s.geuebt.map((x) => ({ ...x, am: x.am - 864e5 })) };
+  assert.equal(weiter(morgen, fertig('konto')).groschen, 145);
+});
+test('abgelehntes Outfit wird ausgezogen, verschwundene Fragen wackeln nicht ewig', () => {
+  const s = { ...START, konto: 'k', deko: ['x'], outfit: 'x' }, stand = { id: 'k', groschen: 0, stufen: {}, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } };
+  assert.equal(weiter(s, { t: 'server', stand, erledigt: [] }).outfit, null);
+  assert.equal(weiter(s, { t: 'server', stand: { ...stand, deko: ['x'] }, erledigt: [] }).outfit, 'x');
+  const echt = `konto/${LEKTIONEN.find((l) => l.id === 'konto').fragen[0].id}`;
+  assert.deepEqual(ergaenzt({ wackler: [echt, 'konto/weg', 'weg/f1'] }).wackler, [echt]);
+});

@@ -31,7 +31,7 @@ export default function Outfits() {
           return (
             <Tipp key={id ?? 'ohne'} role="radio" state={{ checked: probe === id }} label={x ? `${x.name}, ${meins ? 'gehört dir' : `${x.preis} ${MARKE.waehrung}`}` : 'Ohne Outfit'} onPress={() => { g.tipp(); setProbe(id); }} style={{ width: 92, alignItems: 'center', gap: 6 }}>
               <View style={[st.kreis, { borderColor: probe === id ? F.tinte : 'transparent' }]}><Figur groesse={44} outfit={id} schatten={false} /></View>
-              {!x ? <Text style={T.klein}>Ohne</Text> : meins ? <Zeichen name="haken" groesse={20} farbe={F.gruenText} /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><MiniMuenze groesse={14} /><Text maxFontSizeMultiplier={1.3} style={[T.fett, { fontSize: 16, lineHeight: 20 }]}>{x.preis}</Text></View>}
+              {!x ? <Text style={T.klein}>Ohne</Text> : meins ? <Zeichen name="haken" groesse={20} farbe={F.gruenText} /> : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><MiniMuenze groesse={14} /><Text maxFontSizeMultiplier={1.3} style={[T.fett, { fontSize: 16, lineHeight: 20 }]}>{tausend(x.preis)}</Text></View>}
             </Tipp>
           );
         })}
