@@ -1,3 +1,5 @@
+import { kommtDazu } from '@/city/ausbau';
+import { istPracht } from '@/city/haus';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
@@ -148,9 +150,6 @@ const NACH: Record<number, { knopf: string; modus: Modus }> = {
   0: { knopf: 'Starten', modus: 'lektion' }, 1: { knopf: 'Wiederholen und aufstocken', modus: 'wiederholung' },
   2: { knopf: 'Profi-Aufgabe und aufstocken', modus: 'profi' }, 3: { knopf: 'Noch mal üben', modus: 'wiederholung' },
 };
-/** So wächst ein Gebäude, je nach Bauform. */
-const WUCHS: Record<Gebaeude['form'], string> = { saeulen: 'Höher und breiter. Das Wissen trägt.', laden: 'Größer und ein Stockwerk höher.', stufen: 'Der Turm ist ein Stück höher.', rund: 'Der Turm ist ein Stück höher.', haus: 'Ein Stockwerk mehr. Es sitzt.', giebel: 'Ein Stockwerk mehr, direkt unterm Dach.' };
-
 function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: () => void }) {
   useThema();
   const { stand } = useStand(), { stufen } = stand, { muss, netz, schalter } = useKonto(), [spaeter, setSpaeter] = useState(false);
@@ -202,10 +201,12 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   const neuesDeko = frisch && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
   return (
     <Rahmen titel={frisch ? (stufe > 1 ? `${x.name} ist gewachsen.` : `${x.name} steht.`) : x.name} onZu={onZu}>
-      {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : stufe === 2 ? WUCHS[x.form] : 'Noch mal gewachsen, mit Groschen auf dem Dach.'}</Text>}
+      {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : `Neu: ${kommtDazu(x, stufe === 2 ? 2 : 3)}.`}</Text>}
       {!frisch && <Text style={[T.neben, { marginTop: -8 }]}>{x.thema}</Text>}
       <Stufen stufe={stufe} haus={frisch ? undefined : x} />
+      {!frisch && stufe < 3 && <Text style={T.klein}>Als Nächstes: {kommtDazu(x, stufe === 1 ? 2 : 3)}.</Text>}
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop?bereich=deko')} /></>}
+      {frisch && stufe === 3 && istPracht(x.viertel.gebaeude, stufen) && <><Text style={T.text}>{x.viertel.name} ist jetzt ein Prachtviertel.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
       <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
     </Rahmen>
@@ -266,7 +267,7 @@ function Stufen({ stufe, haus }: { stufe: number; haus?: Gebaeude }) {
   return (
     <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Stufe ${stufe} von 3`}>
       {['Lektion', 'Wiederholung', 'Profi'].map((n, i) => (
-        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}>{bild && plaene && <View style={{ height: 84, opacity: i < stufe ? 1 : 0.32 }}><Zeichnung flaechen={plaene.bilder[i]} box={plaene.box} /></View>}<View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
+        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}>{bild && plaene && <View style={{ height: 84, opacity: i <= stufe ? 1 : 0.4 }}><Zeichnung flaechen={plaene.bilder[i]} box={plaene.box} /></View>}<View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
       ))}
     </View>
   );

@@ -45,6 +45,7 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 
 - **Gebäude** in `stadt.json`: `platz` ist Spalte und Reihe im Viertel (0 bis 2, jeder Platz nur einmal), `hoehe` meist 0.9 bis 2.2. `form`: `haus`, `laden`, `rund`, `giebel`, `saeulen`, `stufen`.
   - Eigene Merkmale eines Gebäudes (Schild, Turm, Kran) stehen in `src/city/besonders.ts` unter seiner Kennung. Ohne Eintrag ist es ein schlichtes Haus, und ein Test erinnert daran.
+  - Farben je Viertel und alles, was mit Stufe 2 und 3 dazukommt (Dachgarten, Pool, Aufzug, Kuppel), stehen in `src/city/ausbau.ts`. Stehen alle Häuser eines Viertels auf Stufe 3, bekommt der Platz ein Mosaik und goldene Masten.
 - **Stadtereignisse** in `ereignisse.json`: eine erfundene Nachricht mit 3 bis 6 Stationen. `haus` ist die Kennung des Gebäudes, `pfeil` ist `hoch`, `runter` oder fehlt. Am Ende steht eine Auswahlfrage. Keine aktuellen Zahlen nennen, dann veraltet nichts. Danach `npm run katalog` ausführen.
 - **Nachbarn** in `bewohner.json`: zwölf erfundene Leute mit je drei Kapiteln. Jedes Gebäude hat genau ein Kapitel (`haus`), es wird frei, sobald das Gebäude steht und das Kapitel davor erzählt ist. Die richtige Antwort steht zuerst, die App mischt. Danach `npm run katalog`.
 - **Outfits und Seltenes** in `besonderes.json`: Name und Preis, bei Outfits auch der Platz (`kopf`, `augen`, `ohren` oder `hals`) und der Bereich im Shop (`kleidung` oder `accessoire`). Ein neues Stück braucht zusätzlich eine Zeichnung in `src/ui/Outfit.tsx` oder `src/city/Selten.tsx`. Danach `npm run katalog`.

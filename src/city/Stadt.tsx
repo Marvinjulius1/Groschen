@@ -12,13 +12,13 @@ import { BewegteFigur } from '@/ui/Figur';
 import { traegtHut } from '@/ui/Outfit';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
-import { zeichneGeruest, zeichneMitDach } from './haus';
+import { istPracht, zeichneGeruest, zeichneMitDach } from './haus';
 import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
-import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichnePracht, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
@@ -56,6 +56,8 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   // Jedes Viertel ist eine Reihe für sich: Dazwischen fahren Autos, und ein neues Gebäude wächst richtig zwischen seinen Nachbarn.
   const reihen = useMemo(() => VIERTEL.map((v, k) => {
     const e: { hinten: Flaeche[]; ziel: Flaeche[]; vorn: Flaeche[] } = { hinten: [], ziel: [], vorn: [] }, da = DEKO.filter((d) => d.viertel === v.id && deko.includes(d.id));
+    const pracht = istPracht(v.gebaeude, stufen);
+    if (pracht) e.hinten.push(...zeichnePracht(k));
     let ebene = e.hinten;
     for (const g of vonHintenNachVorn(v.gebaeude)) {
       const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => zeichneMitDach(k, g, s, deko);
@@ -63,7 +65,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       else ebene.push(...zeichne(stufe), ...(g.id === geruest ? zeichneGeruest(k, g) : []));
     }
     for (const d of da.filter((x) => !x.haus).sort((a, b) => a.ort[0] + a.ort[1] - b.ort[0] - b.ort[1])) ebene.push(...zeichneDeko(k, d));
-    ebene.push(...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0)));
+    ebene.push(...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0), pracht));
     return e;
   }), [stufen, deko, neu, geruest]);
   const gebaut = VIERTEL.map((v) => v.gebaeude.filter((g) => stufen[g.id] > 0).length), alle = gebaut.reduce((a, b) => a + b, 0);

@@ -1,6 +1,7 @@
 /** Zeichnet die Stadt als Vektorflächen: Gebäude, Straßen, Deko, Autos und Bahnhof. Der Stift dazu steht in stift.ts. */
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { VIERTEL } from '@/content';
+import { dachflaeche, dachHinten, dachmuenze, dachVorn, glasetage, kappe, kuppel, sockel, stilVon, vorDemHaus, type Haus } from './ausbau';
 import { zeichneBesonderes } from './besonders';
 import { ABSTAND, E, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
 export * from './bahnhof';
@@ -87,63 +88,71 @@ function stockwerk(s: Stift, x: number, y: number, w: number, z: number, h: numb
   s.fenster('l', y + w, reihe(x + 0.32, x + w - 0.48, 0.5), [f], 0.26, 0.3, licht, true); s.fenster('r', x + w, reihe(y + 0.32, y + w - 0.48, 0.5), [f], 0.26, 0.3, schattenlicht, true);
 }
 
-/** Profi-Aufgabe geschafft: der Groschen auf dem Dach. Nachts leuchtet er sanft. */
-const muenze = (s: Stift, x: number, y: number, z: number, r = 0.42) => {
-  s.koerper(x - r, y - r, z, 2 * r, 2 * r, 0.3, material('#ffc800'), r - 0.001);
-  const [a, b] = welt(s.mitte, x, y, z + 0.3);
-  s.kreis(a, b, r * E * 1.36, '#ffd640', { nurNachts: true }, r * E * 0.68); s.schein(a, b - 2, 24, 17, 0.7);
-};
-
-/** Auf Läden und dem Rathaus steht schon etwas auf dem Dach, dort liegt der Groschen weiter vorn. */
-const vorne = (g: Gebaeude) => (g.form === 'laden' ? 0.7 : g.id === 'rathaus' ? 0.66 : 0.5);
-
-export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number): Flaeche[] {
-  const s = new Stift(mitte(viertel)), { d, h, z, ein } = wuchs(g, stufe), an = stufe > 0;
-  const [ex, ey] = eckeVon(g), x = ex - d, y = ey - d, w = breiteVon(g) + 2 * d, c = GRUND[g.farbe];
-  const mat = an ? material(c) : (TON.map((t) => misch(t, c, 0.13)) as Material);
-  const hell = an ? misch(c, '#ffffff', 0.78) : misch('#d5dfe6', c, 0.12), dunkel = an ? misch(c, '#ffffff', 0.55) : misch('#b7c5cf', c, 0.12);
+/** dachFrei: Auf dem Dach liegt gekaufte Deko, dann bleibt die eigene Dachterrasse weg. */
+export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dachFrei = false): Flaeche[] {
+  const s = new Stift(mitte(viertel)), { d, h, z, ein } = wuchs(g, stufe), an = stufe > 0, glatt = GLATT.includes(g.id), st = stilVon(VIERTEL[viertel].id, g);
+  const [ex, ey] = eckeVon(g), x = ex - d, y = ey - d, w = breiteVon(g) + 2 * d, r = g.form === 'rund' ? w / 2 - 0.001 : g.form === 'giebel' ? 0.06 : g.form === 'stufen' ? 0.3 : 0.35;
+  const mat = an ? material(st.wand) : (TON.map((t) => misch(t, st.dach, 0.08)) as Material);
+  const hell = an ? st.glas : misch('#d5dfe6', st.dach, 0.08), dunkel = an ? misch(st.glas, '#0b1a4a', 0.14) : misch('#b7c5cf', st.dach, 0.08);
+  const oben = g.form === 'stufen' ? (stufe > 1 ? ein : 0.24) : 0, q: Haus = { s, g, x, y, w, dx: x + oben, dy: y + oben, dw: w - 2 * oben, h, z, stil: st, stufe, dachFrei };
   s.schatten(x, y, w, w, z, g.form === 'rund' ? w / 2 - 0.001 : 0.35);
-  /** Die neuen Stockwerke ab der Höhe von. */
-  const auf = (von: number, farbe: Material, licht: string, schattenlicht: string) => STOCK.slice(0, Math.max(0, stufe - 1)).forEach((hoch, n) => {
+  sockel(q);
+  /** Die neuen Stockwerke ab der Höhe von. Das letzte ist aus Glas. */
+  const auf = (von: number) => STOCK.slice(0, Math.max(0, stufe - 1)).forEach((hoch, n) => {
     const i = g.form === 'stufen' ? [0.24, 0.36][n] : 0;
-    stockwerk(s, x + i, y + i, w - 2 * i, von, hoch, g.form, farbe, licht, schattenlicht); von += hoch;
+    if (n === 1) glasetage(q, x + i, y + i, w - 2 * i, von, hoch, r); else stockwerk(s, x + i, y + i, w - 2 * i, von, hoch, g.form, mat, hell, dunkel);
+    von += hoch;
   });
-  const besonderes = (dach: number) => s.aus.push(...zeichneBesonderes(s.mitte, g, { x, y, w, d, h }, dach, stufe));
+  const besonderes = (dach: number) => s.aus.push(...zeichneBesonderes(s.mitte, g, { x, y, w, d, h }, dach, stufe, st.akzent));
   if (g.form === 'giebel') { // Das Dach bleibt immer oben, neue Stockwerke schieben sich darunter.
-    const dach = an ? ([misch(c, '#ffffff', 0.12), c, misch(c, g.farbe === 'gelb' ? '#e0560b' : '#0b1a4a', 0.26)] as Material) : (['#ffffff', '#e9eff2', '#c6d2da'] as Material);
-    const wand = an ? ([mat[0], misch(c, '#ffffff', 0.42), misch(c, '#ffffff', 0.12)] as Material) : mat, licht = an ? '#ffffff' : hell, schattenlicht = an ? misch(c, '#ffffff', 0.8) : dunkel;
-    haus(s, x, y, w, h, 'giebel', wand, licht, schattenlicht, an); auf(h, wand, licht, schattenlicht);
-    giebeldach(s, x, y, w, z, an ? misch(c, '#ffffff', 0.42) : mat[1], dach);
+    haus(s, x, y, w, h, 'giebel', mat, hell, dunkel, an); auf(h);
+    giebeldach(s, x, y, w, z, mat[1], an ? [misch(st.dach, '#ffffff', 0.3), st.dach, misch(st.dach, '#0b1a4a', 0.12)] : ['#ffffff', '#e9eff2', '#c6d2da']);
+    dachflaeche(q, GIEBEL);
     besonderes(z + GIEBEL);
-    if (stufe >= 3) muenze(s, x + w / 2, y + w / 2, z + GIEBEL - 0.12);
+    vorDemHaus(q);
+    if (stufe >= 3) dachmuenze(s, x + w / 2, y + 0.24, z + GIEBEL);
     return s.aus;
   }
-  if (g.form === 'saeulen') { // Die Säulen werden länger, später kommt ein Aufbau dazu.
-    haus(s, x, y, w, h, 'saeulen', mat, hell, dunkel, an);
-    if (ein) stockwerk(s, x + ein, y + ein, w - 2 * ein, h, z - h, 'saeulen', mat, hell, dunkel);
-  } else if (GLATT.includes(g.id)) haus(s, x, y, w, h, g.form, mat, hell, dunkel, an);
+  if (g.form === 'saeulen') { // Die Säulen werden länger, zum Schluss kommt eine Kuppel dazu. Auf dem Rathaus steht schon der Uhrturm.
+    haus(s, x, y, w, h, 'saeulen', an ? [misch(st.dach, '#ffffff', 0.3), st.dach, misch(st.dach, '#0b1a4a', 0.24)] : mat, hell, dunkel, an);
+    if (ein) { if (g.id === 'rathaus') glasetage(q, x + ein, y + ein, w - 2 * ein, h, z - h, 0.3); else kuppel(q, h, g.id === 'boersensaal'); }
+  } else if (glatt) haus(s, x, y, w, h, g.form, mat, hell, dunkel, an);
   else {
     haus(s, x, y, w, g.hoehe, g.form, mat, hell, dunkel, an);
     const vordach = g.form === 'laden' && an ? 0.18 : 0;
     if (vordach) s.koerper(x - 0.08, y - 0.08, g.hoehe, w + 0.16, w + 0.3, vordach, TON);
-    auf(g.hoehe + vordach, mat, hell, dunkel);
+    auf(g.hoehe + vordach);
+    if (an) { kappe(q, r); dachHinten(q); }
   }
   besonderes(z);
-  if (stufe >= 3) muenze(s, x + w * vorne(g), y + w * vorne(g), z + (g.id === 'leuchtturm' ? 0.64 : 0));
+  if (!glatt && g.form !== 'saeulen') dachVorn(q);
+  vorDemHaus(q);
+  if (stufe >= 3 && g.form !== 'saeulen') dachmuenze(s, q.dx + q.dw * (g.form === 'rund' ? 0.84 : 0.88), q.dy + q.dw * (g.form === 'rund' ? 0.5 : 0.12), z + (g.id === 'leuchtturm' ? 0.64 : 0));
   return s.aus;
 }
 export const laternen = [[3.4, 0.6], [0.6, 3.4]] as const;
 /** Laternen und, wenn alle Gebäude stehen, eine Lichterkette über dem Platz. */
-export function zeichneStrasse(k: number, fertig: boolean): Flaeche[] {
+export function zeichneStrasse(k: number, fertig: boolean, pracht = false): Flaeche[] {
   const s = new Stift(mitte(k));
-  if (fertig) kette(s);
-  for (const [x, y] of laternen) s.lampe(x, y);
+  if (fertig) kette(s, pracht ? VIERTEL[k].id : undefined);
+  for (const [x, y] of laternen) s.lampe(x, y, pracht ? '#ffc800' : undefined, pracht);
   return s.aus;
 }
-function kette(s: Stift) {
+/** Sind alle Häuser eines Viertels ganz ausgebaut, bekommt der Platz ein Mosaik mit goldenem Rand. Liegt unter den Häusern. */
+export function zeichnePracht(k: number): Flaeche[] {
+  const s = new Stift(mitte(k)), st = stilVon(VIERTEL[k].id, VIERTEL[k].gebaeude[0]), platte = (e: number, f: string, r: number, rand?: string) => s.flaeche(s.umriss(1.35 + e, 1.35 + e, 1.85 - 2 * e, 1.85 - 2 * e, r).map((q) => [...q, 0] as [number, number, number]), f, rand ? { s: rand, sw: 1.8 } : {});
+  platte(0, '#fbf0d9', 0.5, '#e5a916'); platte(0.16, misch(st.dach, '#ffffff', 0.62), 0.4); platte(0.28, '#fbf0d9', 0.32);
+  const [a, b] = welt(s.mitte, 2.275, 2.275), stern = Array.from({ length: 16 }, (_, i) => { const w = (i * Math.PI) / 8, r = i % 2 ? 5 : 12.5; return `${(a + r * Math.cos(w)).toFixed(1)} ${(b + (r / 2) * Math.sin(w)).toFixed(1)}`; });
+  s.aus.push({ d: `M${stern.join('L')}Z`, f: '#f2b91d', licht: '#ffd45e' });
+  return s.aus;
+}
+function kette(s: Stift, pracht?: string) {
   const pfosten = [[1.3, 1.3], [3.25, 1.3], [3.25, 3.25], [1.3, 3.25]].map(([x, y]) => welt(s.mitte, x, y));
   const farben = ['#ffc800', '#ff5c49', '#ffffff', '#ff9ec4', '#7fddaa'];
-  for (const [a, b] of pfosten) s.aus.push({ d: `M${a} ${b}V${b - 30}`, s: '#8a6a4f', sw: 2 });
+  for (const [a, b] of pfosten) {
+    s.aus.push({ d: `M${a} ${b}V${b - 30}`, s: pracht ? '#e5a916' : '#8a6a4f', sw: pracht ? 2.6 : 2 });
+    if (pracht) { const f = stilVon(pracht, VIERTEL[0].gebaeude[0]).akzent; s.aus.push({ d: `M${a} ${b - 27}h9v14l-4.5 -3.6L${a} ${b - 13}Z`, f, licht: misch(f, '#ffffff', 0.2) }); s.kreis(a, b - 32, 2.6, '#ffc800', { licht: '#ffe27a' }); s.schein(a, b - 32, 9, 9, 0.6); }
+  }
   pfosten.forEach(([a, b], i) => {
     const [c, d] = pfosten[(i + 1) % 4], tief = 9, bei = (t: number): Punkt => [a + (c - a) * t, b - 30 + (d - b) * t + tief * 4 * t * (1 - t)];
     s.aus.push({ d: `M${a} ${b - 30}Q${(a + c) / 2} ${(b + d) / 2 - 30 + tief * 2} ${c} ${d - 30}`, s: '#3a424d', sw: 0.9 });
@@ -371,7 +380,6 @@ export function zeichneDach(k: number, g: Gebaeude, stufe: number, art: Deko['ar
   if (art === 'dachgarten') {
     s.koerper(x - h, y - h, z, 2 * h, 2 * h, 0.09, ['#4fc47e', '#35a865', '#268a51'], 0.2);
     for (const [i, j, f] of [[-0.6, -0.6, '#1fb267'], [0.62, -0.55, c], [-0.6, 0.6, c], [0.6, 0.62, '#1fb267']] as const) { const [a, b] = welt(s.mitte, x + i * h, y + j * h, z + 0.09); s.aus.push({ d: `M${a} ${b}v-5`, s: '#8a6a4f', sw: 1.6 }); s.kreis(a, b - 8, 4.6, f); s.kreis(a - 1.2, b - 9.4, 2.2, misch(f, '#ffffff', 0.35)); }
-    if (stufe >= 3) { const v = (vorne(g) - 0.5) * (w + 2 * d); muenze(s, x + v, y + v, z + 0.09); }
   }
   if (art === 'solar') {
     const feld = (i: number, j: number) => { s.flaeche([[x + i - 0.24, y + j - 0.2, z + 0.34], [x + i + 0.24, y + j - 0.2, z + 0.34], [x + i + 0.24, y + j + 0.2, z + 0.06], [x + i - 0.24, y + j + 0.2, z + 0.06]], '#1b3f9c', { s: '#dbe4ea', sw: 1 }); s.aus.push({ d: `M${s.p(x + i, y + j - 0.2, z + 0.34)}L${s.p(x + i, y + j + 0.2, z + 0.06)}M${s.p(x + i - 0.24, y + j, z + 0.2)}L${s.p(x + i + 0.24, y + j, z + 0.2)}`, s: '#7fa6ff', sw: 0.8 }); };

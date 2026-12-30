@@ -1,13 +1,15 @@
 import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { GRUND, misch, RASTER, Stift, type Punkt } from './stift';
-import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
+import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
 export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[]): Flaeche[] {
   const dach = stufe > 0 ? DEKO.filter((d) => d.haus === g.id && deko.includes(d.id)) : [];
-  return [...zeichneGebaeude(k, g, stufe), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
+  return [...zeichneGebaeude(k, g, stufe, dach.some((d) => d.art !== 'fahne')), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
 }
+/** Prachtviertel: Jedes Haus steht auf der höchsten Stufe. */
+export const istPracht = (gs: Gebaeude[], stufen: Record<string, number>) => gs.every((g) => stufen[g.id] >= 3);
 /** Gerüst um einen Bauplatz: Stangen und Bretter an den beiden Seiten, die man sieht. */
 export function zeichneGeruest(k: number, g: Gebaeude): Flaeche[] {
   const s = new Stift(mitte(k)), w = g.form === 'rund' ? 1.5 : 1.75, x = -3.05 + g.platz[0] * RASTER - 0.14, y = -3.05 + g.platz[1] * RASTER - 0.14, b = w + 0.28, h = Math.min(g.hoehe, 2.6) + 0.35;
@@ -53,9 +55,10 @@ export function zeichneStadt(stufen: Record<string, number>, deko: string[]): { 
   const da = DEKO.filter((d) => deko.includes(d.id));
   const boden = zeichneBoden(Object.fromEntries(da.filter((d) => d.art === 'platz').map((d) => [d.viertel, GRUND[d.farbe]])), da.filter((d) => GROSS.includes(d.art)).map((d) => d.viertel));
   const stadt = VIERTEL.map((v, k) => [
+    ...(istPracht(v.gebaeude, stufen) ? zeichnePracht(k) : []),
     ...vonHintenNachVorn(v.gebaeude).flatMap((g) => zeichneMitDach(k, g, stufen[g.id] ?? 0, deko)),
     ...da.filter((d) => d.viertel === v.id && !d.haus).sort((a, b) => a.ort[0] + a.ort[1] - b.ort[0] - b.ort[1]).flatMap((d) => zeichneDeko(k, d)),
-    ...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0)),
+    ...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0), istPracht(v.gebaeude, stufen)),
   ]);
   stadt.splice(MARKT, 0, zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))));
   return { boden, stadt: stadt.reverse().flat() };

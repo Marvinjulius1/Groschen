@@ -1,3 +1,5 @@
+import { AUSBAU, kommtDazu } from '@/city/ausbau';
+import { istPracht } from '@/city/haus';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
@@ -36,6 +38,18 @@ test('jedes Gebäude wächst mit jeder Stufe sichtbar, Läden und Säulenhäuser
     assert.ok(b.z - a.z >= 0.55 && c.z - b.z >= 0.55, g.id); assert.ok(c.z - a.z < 1.7, g.id);
     assert.equal(b.d > a.d && c.d > b.d, ['laden', 'saeulen'].includes(g.form), g.id);
   }
+});
+test('jedes Gebäude hat einen Ausbauplan und bekommt mit jeder Stufe etwas dazu', () => {
+  assert.deepEqual(Object.keys(AUSBAU).sort(), GEBAEUDE.map((g) => g.id).sort());
+  for (const [k, v] of VIERTEL.entries()) for (const g of v.gebaeude) {
+    const n = [1, 2, 3].map((s) => zeichneGebaeude(k, g, s).length);
+    assert.ok(n[1] > n[0] && n[2] > n[1], `${g.id}: ${n}`); assert.ok(n[2] < 360, `${g.id}: zu viele Formen (${n[2]})`);
+    assert.notEqual(kommtDazu(g, 2), kommtDazu(g, 3), g.id);
+  }
+});
+test('Prachtviertel: erst wenn alle Häuser auf Stufe 3 stehen', () => {
+  const gs = VIERTEL[0].gebaeude, s = Object.fromEntries(gs.map((g) => [g.id, 3]));
+  assert.ok(istPracht(gs, s)); assert.ok(!istPracht(gs, { ...s, [gs[0].id]: 2 })); assert.ok(!istPracht(gs, {}));
 });
 test('Lampen sind am Tag aus, nachts brennt Licht nur in gebauten Häusern', () => {
   assert.ok(!beleuchtet(alles(), false).some((f) => f.f === 'schein'));

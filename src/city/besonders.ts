@@ -3,7 +3,7 @@
  * Neues Gebäude? Einfach unter seiner Kennung aus stadt.json eine Zeichnung ergänzen. Ohne Eintrag bleibt es ein schlichtes Haus.
  */
 import type { Gebaeude } from '@/content/typen';
-import { GRUND, material, misch, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
+import { material, misch, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
 
 const W = '#ffffff', S = '#1b2333', GRAU = '#5a6472', HOLZ = '#a9774f', GELB = '#ffc800', ROT = '#ff5c49', BLAU = '#0a55f5', GRUEN = '#00b25b', ROSA = '#ff9ec4', HIMMEL = '#8fc0ff';
 const DUNKEL: Material = ['#5a6472', '#3a424d', '#2a3038'];
@@ -180,14 +180,14 @@ const HELL = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.
 const blass = (c?: string) => (c?.startsWith('#') ? misch('#a9b8c4', '#ffffff', 0.12 + 0.88 * HELL(c)) : c);
 
 /** front: Maße des Hauses in seiner Stufe, d: so viel breiter ist es geworden. z: Höhe, auf der das Dach liegt. */
-export function zeichneBesonderes(m: Punkt, g: Gebaeude, { d, h: hoch, ...front }: { x: number; y: number; w: number; d: number; h: number }, z: number, stufe: number): Flaeche[] {
+export function zeichneBesonderes(m: Punkt, g: Gebaeude, { d, h: hoch, ...front }: { x: number; y: number; w: number; d: number; h: number }, z: number, stufe: number, akzent: string): Flaeche[] {
   const f = BESONDERS[g.id];
   if (!f) return [];
   // Säulenhäuser zeichnen über die ganze Breite. Bei allen anderen bleibt der Schmuck gleich groß und rückt mit der Wand nach vorn.
   const breit = g.form === 'saeulen', x = front.x + (breit ? 0 : 2 * d), y = front.y + (breit ? 0 : 2 * d), w = front.w - (breit ? 0 : 2 * d);
   const s = new Stift(m), r = w / 2;
   const vorn: Wand = (a, h) => { const t = ((45 - a * 52) * Math.PI) / 180; return s.p(x + r + r * Math.cos(t), y + r + r * Math.sin(t), h); };
-  f({ s, x, y, w, front, h: hoch, z, c: GRUND[g.farbe], stufe, l: (a, h) => s.p(x + a, y + w, h), r: (a, h) => s.p(x + w, y + w - a, h), vorn });
+  f({ s, x, y, w, front, h: hoch, z, c: akzent, stufe, l: (a, h) => s.p(x + a, y + w, h), r: (a, h) => s.p(x + w, y + w - a, h), vorn });
   return stufe > 0 ? s.aus : s.aus.filter((q) => !q.nurNachts).map((q) => ({ ...q, licht: undefined, f: blass(q.f), s: blass(q.s) }));
 }
 /** Für den Test: Jedes Gebäude soll eigene Merkmale haben. */
