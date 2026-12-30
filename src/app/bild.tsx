@@ -4,7 +4,7 @@ import { Zeichnung } from '@/city/Bild';
 import { zeichneStadt } from '@/city/haus';
 import { Seltenes } from '@/city/Selten';
 import { useNacht } from '@/city/useNacht';
-import { DREHT, HIMMEL, mitte, welt, WELT, zeichneRad } from '@/city/zeichnen';
+import { DREHT, HIMMEL, mitte, welt, WELT, zeichneRad, ortVonDeko } from '@/city/zeichnen';
 import { MARKE } from '@/config/marke';
 import { DEKO, GEBAEUDE, VIERTEL } from '@/content';
 import { bildMachen, bildTeilen, bildWeg } from '@/lib/bildTeilen';
@@ -64,7 +64,7 @@ function Wahl({ label, teile, wert, onWahl }: { label: string; teile: [string, s
 function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>; deko: string[]; nacht: boolean; format: Format }) {
   const { boden, stadt } = useMemo(() => zeichneStadt(stufen, deko), [stufen, deko]), himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const steht = GEBAEUDE.filter((g) => stufen[g.id] > 0), leute = einwohner({ stufen }), h = FORMAT[format];
-  const weit = format === 'hoch' ? 446 : WELT.b, M = B / weit, links = (WELT.b - weit) / 2;
+  const weit = format === 'hoch' ? WELT.b + 112 : WELT.b, M = B / weit, links = (WELT.b - weit) / 2;
   // Hochkant passt die ganze Stadt aufs Bild, dafür etwas kleiner. Im Quadrat steht das Viertel in der Mitte, an dem zuletzt gebaut wurde.
   const letztes = steht.length ? VIERTEL.indexOf(steht[steht.length - 1].viertel) : 0;
   const oben = format === 'hoch' ? WELT.h - 34 - h / M : Math.max(-40, Math.min(WELT.h - h / M, mitte(letztes)[1] - 215)), box = [links, oben, weit, h / M] as const;
@@ -74,7 +74,7 @@ function Karte({ stufen, deko, nacht, format }: { stufen: Record<string, number>
       <View style={st.voll}><Zeichnung flaechen={boden} boden nacht={nacht} box={box} /></View>
       <View style={st.voll}><Zeichnung flaechen={stadt} nacht={nacht} box={box} /></View>
       {DEKO.filter((d) => DREHT[d.art] && deko.includes(d.id)).map((d) => {
-        const rad = DREHT[d.art]!, [x, y] = welt(mitte(VIERTEL.findIndex((v) => v.id === d.viertel)), ...d.ort);
+        const rad = DREHT[d.art]!, [x, y] = welt(mitte(VIERTEL.findIndex((v) => v.id === d.viertel)), ...ortVonDeko(d.ort));
         return <View key={d.id} style={{ position: 'absolute', left: (x - rad.r - links) * M, top: (y - rad.hoch - rad.r - oben) * M, width: 2 * rad.r * M, height: 2 * rad.r * M }}><Zeichnung flaechen={zeichneRad(d.art, d.farbe)} nacht={nacht} box={[-rad.r, -rad.r, 2 * rad.r, 2 * rad.r]} /></View>;
       })}
       <View style={[st.titel, { backgroundColor: himmel.oben, overflow: 'hidden' }]}>

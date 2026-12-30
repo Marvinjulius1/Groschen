@@ -6,10 +6,16 @@ import { VIERTEL } from '@/content';
 import type { Farbname } from '@/content/typen';
 
 export const E = 18;
-export const FELD = 6.8, ABSTAND = 8, RASTER = 2.25;
+/** ABSTAND: von Straße zu Straße. RASTER: von Haus zu Haus. Mehr heißt mehr Luft, dann muss auch WELT.b mitwachsen, damit am Rand nichts abgeschnitten wird. */
+export const ABSTAND = 9.6, RASTER = 2.55, FELD = ABSTAND - 1.2;
+/** Alles im Viertel ist für ein Raster von 2.25 eingerichtet: Wege, Deko, Laternen. WEIT zieht es mit auseinander. */
+export const WEIT = RASTER / 2.25;
+export const weit = ([x, y]: readonly [number, number]): Punkt => [x * WEIT, y * WEIT];
+/** Wo das erste Haus eines Viertels beginnt. */
+export const ECKE = -2.175 * WEIT - 0.875;
 /** Hier liegt das erste Viertel. Kommt eins dazu, wächst die Stadt nach oben, vorn bleibt alles gleich. */
-export const VORN = 206 + (VIERTEL.length * ABSTAND * E) / 2;
-export const WELT = { b: 390, h: VORN + 134 };
+export const VORN = 226 + (VIERTEL.length * ABSTAND * E) / 2;
+export const WELT = { b: 428, h: VORN + 148 };
 /** So weit laufen Wiese und Straßen oben und unten über die Stadt hinaus, damit man nie eine Kante sieht. */
 export const RAND = 180;
 
@@ -40,7 +46,7 @@ export const TON: Material = ['#ffffff', '#e9eff2', '#c6d2da'];
 export const GRUND: Record<Farbname, string> = { blau: '#0a55f5', gruen: '#00b25b', gelb: '#ffc800', koralle: '#ff5c49', rosa: '#ff9ec4' };
 
 /** Mitte einer Reihe der Stadt. 0 liegt vorne, die nächsten wechseln rechts und links nach hinten. */
-export const reihenmitte = (r: number): Punkt => [195 + (r % 2 ? 1 : -1) * (ABSTAND * E) / 2, VORN - r * (ABSTAND * E) / 2];
+export const reihenmitte = (r: number): Punkt => [WELT.b / 2 + (r % 2 ? 1 : -1) * (ABSTAND * E) / 2, VORN - r * (ABSTAND * E) / 2];
 /** In der Mitte der Stadt, zwischen dem 3. und dem 4. Viertel, liegt der Marktplatz. */
 export const MARKT = 3;
 /** Die Reihe, in der Viertel k steht. */

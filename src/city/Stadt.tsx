@@ -19,7 +19,7 @@ import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
-import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichnePracht, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, weit, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichnePracht, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
@@ -72,7 +72,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const gebaut = VIERTEL.map((v) => v.gebaeude.filter((g) => stufen[g.id] > 0).length), alle = gebaut.reduce((a, b) => a + b, 0);
   const markt = useMemo(() => zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))), [stufen]), uhr = useSpaziergang(ruhig);
   // Solange Groschen etwas sagt, macht das Schild an dieser Stelle Platz.
-  const frei = (r: number) => { const y = schildY(r); return !morgen || !!zo || (r % 2 === 1) !== (fx > 195) || (y + 32 / m) < fy - 42 - 56 / m || y > fy; };
+  const frei = (r: number) => { const y = schildY(r); return !morgen || !!zo || (r % 2 === 1) !== (fx > WELT.b / 2) || (y + 32 / m) < fy - 42 - 56 / m || y > fy; };
   const autos = ruhig ? [] : fahrten(alle);
   const takte = [useFahrt(autos[0]), useFahrt(autos[1]), useFahrt(autos[2]), useFahrt(autos[3]), useFahrt(autos[4]), useFahrt(autos[5]), useFahrt(autos[6])];
   const verkehr = (luecke: number) => autos.map((f, i) => Math.abs(f.k - luecke) <= 1 && <Auto key={i} f={f} t={takte[i]} luecke={luecke} m={m} nacht={nacht} />);
@@ -82,7 +82,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
   // Heute schon gelernt: Groschen wartet neugierig über dem nächsten Bauplatz.
   const kb = platz && !platz.da && !neu ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === platz.haus)) : -1, morgen = kb >= 0 ? ortVon(kb, VIERTEL[kb].gebaeude.find((g) => g.id === platz!.haus)!) : undefined;
-  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), 3.05, istRechts(kf) ? 2.4 : 2); // Vorn auf dem Platz, wo gerade niemand läuft.
+  const [fx, fy] = morgen ? [morgen.x, morgen.y - Math.min(morgen.hoehe, 2.9 * 18) - 14] : welt(mitte(kf), ...weit([3.05, istRechts(kf) ? 2.4 : 2])); // Vorn auf dem Platz, wo gerade niemand läuft.
   const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
 
   // Wer wo steht. Gezeichnet wird jede Person in ihrer Reihe, angetippt über allen Häusern.

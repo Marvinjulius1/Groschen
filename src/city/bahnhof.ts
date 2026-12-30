@@ -1,10 +1,10 @@
 /** Der eigene Bahnhof in sechs Stufen, mit Schmuck auf dem Vorplatz. x: zum Gleis hin, y: am Gleis entlang nach vorn. */
 import type { BahnhofBau } from '@/state/bahnhof';
-import { GRUND, material, misch, Stift, TON, VORN, welt, type Flaeche, type Material, type Punkt } from './stift';
+import { GRUND, material, misch, reihenmitte, Stift, TON, VORN, welt, type Flaeche, type Material, type Punkt } from './stift';
 import { eben, zeichneDing } from './zeichnen';
 
 /** GLEIS: So weit liegt das Gleis vom Bahnhof weg. */
-export const BAHNHOF: Punkt = [318, VORN + 56], GLEIS = 1.42;
+export const BAHNHOF: Punkt = [reihenmitte(-1)[0] + 51, VORN + 70], GLEIS = 1.42;
 /** So hoch ragt der Bahnhof je Stufe über seinen Standpunkt, in Punkten der Karte. */
 export const BAHNHOF_HOCH = [46, 50, 66, 88, 100, 128];
 /** Mitte und Unterkante des Schildes. Bei den großen Bahnhöfen hängt es über der Halle links vom Turm, sonst läge es über den Leuten dahinter. */

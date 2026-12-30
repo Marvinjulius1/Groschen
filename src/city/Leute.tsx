@@ -4,11 +4,11 @@ import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useSh
 import Svg, { Circle, Ellipse, Rect } from 'react-native-svg';
 import { useThema } from '@/ui/Thema';
 import { FARBE } from '@/ui/theme';
-import { imMondlicht, reihenmitte, welt } from './zeichnen';
+import { imMondlicht, reihenmitte, WEIT, welt } from './zeichnen';
 
 const HAUT = ['#8d5a3b', '#f0c3a0', '#c98d63', '#5d3a26', '#e8b48c'];
 const KLEID = [FARBE.koralle, FARBE.blau, FARBE.gelb, '#ffffff', FARBE.rosa];
-const VON = 1.5, BIS = 3.05;
+const VON = 1.5 * WEIT, BIS = 3.05 * WEIT;
 /** Auf dem Marktplatz laufen sie vor dem Brunnen. */
 const MARKTWEG = [0.75, 2.05];
 

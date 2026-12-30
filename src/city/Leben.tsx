@@ -4,7 +4,7 @@ import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useSh
 import Svg, { Ellipse, Path } from 'react-native-svg';
 import type { Deko, Gebaeude } from '@/content/typen';
 import { Zeichnung } from './Bild';
-import { DREHT, mitte, ortVon, welt, WELT, zeichneRad, zeichneSchwebendes } from './zeichnen';
+import { DREHT, mitte, ortVon, ortVonDeko, welt, WELT, zeichneRad, zeichneSchwebendes } from './zeichnen';
 import type { Jahreszeit } from './zeit';
 
 /** Läuft endlos von 0 bis 1. */
@@ -22,7 +22,7 @@ const Ort = ({ x, y, b, h, m, stil, children }: { x: number; y: number; b: numbe
 
 /** Riesenrad und Windrad drehen sich. Mit "Bewegung reduzieren" stehen sie still. */
 export const Rad = memo(function Rad({ k, d, m, nacht, ruhig }: { k: number; d: Deko; m: number; nacht: boolean; ruhig: boolean }) {
-  const { hoch, r, dauer } = DREHT[d.art]!, t = useTakt(dauer, 0, false, !ruhig), [x, y] = welt(mitte(k), ...d.ort);
+  const { hoch, r, dauer } = DREHT[d.art]!, t = useTakt(dauer, 0, false, !ruhig), [x, y] = welt(mitte(k), ...ortVonDeko(d.ort));
   const bild = useMemo(() => zeichneRad(d.art, d.farbe), [d]);
   const stil = useAnimatedStyle(() => ({ transform: [{ rotate: `${t.get() * 360}deg` }] }));
   return <Ort x={x} y={y - hoch} b={2 * r} h={2 * r} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[-r, -r, 2 * r, 2 * r]} /></Ort>;

@@ -1,5 +1,5 @@
 import type { Gebaeude } from '@/content/typen';
-import { istRechts } from './stift';
+import { istRechts, weit } from './stift';
 
 type Ort = [number, number];
 /**
@@ -16,4 +16,4 @@ const WEGE: Record<'links' | 'rechts', Record<string, [Ort, Ort, Ort]>> = {
     '2,0': [[3.2, -1], [2.6, -0.4], [3.4, -0.6]], '0,2': [[-1, 1.4], [-0.5, 1.5], [-0.6, 1.4]], '1,1': [[0.8, 1.4], [0.2, 2], [1.6, 1.2]],
   },
 };
-export const wegVon = (k: number, g: Gebaeude) => WEGE[istRechts(k) ? 'rechts' : 'links'][g.platz.join()];
+export const wegVon = (k: number, g: Gebaeude) => WEGE[istRechts(k) ? 'rechts' : 'links'][g.platz.join()].map(weit) as [Ort, Ort, Ort];

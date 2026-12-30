@@ -1,5 +1,6 @@
 /** Prüft, ob etwas in der Stadt hinter voll ausgebauten Häusern verschwindet. */
 import { DEKO, VIERTEL } from '@/content';
+import { ECKE, RASTER } from '@/city/stift';
 import { MARKT, mitte, reiheVon, welt, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt } from '@/city/zeichnen';
 
 /** Macht aus einem Pfad Vielecke. Kurven werden zu kurzen Strecken. */
@@ -27,7 +28,7 @@ function vielecke(d) {
 const drin = (p, a, b) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > b) !== (p[j][1] > b) && a < ((p[j][0] - p[i][0]) * (b - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
 const form = (fl) => fl.filter((f) => f.f && f.f !== 'none' && f.f !== 'schein' && !f.nurNachts && (f.o ?? 1) > 0.5).flatMap((f) => vielecke(f.d)).map((p) => ({ p, k: [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))] }));
 
-const haeuser = VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => ({ k, reihe: reiheVon(k), g, tiefe: (g.platz[0] + g.platz[1]) * 2.25 - 4.35,
+const haeuser = VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => ({ k, reihe: reiheVon(k), g, tiefe: (g.platz[0] + g.platz[1]) * RASTER + 2 * ECKE + 1.75,
   form: form([...zeichneGebaeude(k, g, 3), ...DEKO.filter((d) => d.haus === g.id).flatMap((d) => zeichneDach(k, g, 3, d.art, d.farbe))]) })));
 const davor = [...haeuser, { reihe: MARKT, form: form(zeichneMarkt([true, true, true, true, true, true])) }, ...DEKO.filter((d) => !d.haus && d.art !== 'platz').map((d) => { const k = VIERTEL.findIndex((v) => v.id === d.viertel); return { reihe: reiheVon(k), form: form(zeichneDeko(k, d)) }; })];
 
@@ -39,4 +40,4 @@ export function sicht(k, x, y) {
   return { person: KOERPER.filter(frei).length / KOERPER.length, blase: BLASE.filter(frei).length / BLASE.length };
 }
 /** Steht [x, y] frei, also nicht in einem Haus von Viertel k? */
-export const aufDemWeg = (k, x, y, rand = 0.12) => !VIERTEL[k].gebaeude.some((g) => { const w = (g.form === 'rund' ? 1.5 : 1.75) + 0.14 + rand, q = g.platz.map((p) => -3.05 + p * 2.25); return x > q[0] - 0.14 - rand && x < q[0] + w && y > q[1] - 0.14 - rand && y < q[1] + w; });
+export const aufDemWeg = (k, x, y, rand = 0.12) => !VIERTEL[k].gebaeude.some((g) => { const w = (g.form === 'rund' ? 1.5 : 1.75) + 0.14 + rand, q = g.platz.map((p) => ECKE + p * RASTER); return x > q[0] - 0.14 - rand && x < q[0] + w && y > q[1] - 0.14 - rand && y < q[1] + w; });

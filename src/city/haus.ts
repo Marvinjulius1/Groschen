@@ -1,7 +1,7 @@
 import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
-import { GRUND, misch, RASTER, Stift, type Punkt } from './stift';
-import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
+import { ECKE, GRUND, misch, RASTER, Stift, type Punkt } from './stift';
+import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneDing, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
 export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[], mitSchwebenden = true): Flaeche[] {
@@ -12,7 +12,7 @@ export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: stri
 export const istPracht = (gs: Gebaeude[], stufen: Record<string, number>) => gs.every((g) => stufen[g.id] >= 3);
 /** Gerüst um einen Bauplatz: Stangen und Bretter an den beiden Seiten, die man sieht. */
 export function zeichneGeruest(k: number, g: Gebaeude): Flaeche[] {
-  const s = new Stift(mitte(k)), w = g.form === 'rund' ? 1.5 : 1.75, x = -3.05 + g.platz[0] * RASTER - 0.14, y = -3.05 + g.platz[1] * RASTER - 0.14, b = w + 0.28, h = Math.min(g.hoehe, 2.6) + 0.35;
+  const s = new Stift(mitte(k)), w = g.form === 'rund' ? 1.5 : 1.75, x = ECKE + g.platz[0] * RASTER - 0.14, y = ECKE + g.platz[1] * RASTER - 0.14, b = w + 0.28, h = Math.min(g.hoehe, 2.6) + 0.35;
   const stange = (p: [number, number, number], q: [number, number, number], sw = 1.7, c = '#7d8b98') => s.aus.push({ d: `M${s.p(...p)}L${s.p(...q)}`, s: c, sw });
   const eben = Array.from({ length: Math.max(1, Math.floor(h / 0.75)) }, (_, i) => ((i + 1) * h) / Math.max(1, Math.floor(h / 0.75)) - 0.25);
   for (const z of eben) { stange([x, y + b, z], [x + b, y + b, z], 3.6, '#e3a54a'); stange([x + b, y, z], [x + b, y + b, z], 3.6, '#c98a35'); }
@@ -45,7 +45,7 @@ export function zeichneRand(k: number, g: Gebaeude, i: number): { hinten: Flaech
   const o = ortVon(k, g), [mx, my] = mitte(k), [h, v] = RAND[(i + k * 2) % RAND.length];
   const setze = ([art, farbe]: [Deko['art'] | Klein, Farbname], dx: number, dy: number) => {
     const a = o.x + dx, b = o.fuss + dy, u = (a - mx) / E, w = (2 * (b - my)) / E;
-    return KLEIN.includes(art) ? zeichneKlein(art as Klein, [a, b], GRUND[farbe]) : zeichneDeko(k, { art: art as Deko['art'], farbe, ort: [(u + w) / 2, (w - u) / 2] });
+    return KLEIN.includes(art) ? zeichneKlein(art as Klein, [a, b], GRUND[farbe]) : zeichneDing(mitte(k), { art: art as Deko['art'], farbe, ort: [(u + w) / 2, (w - u) / 2] });
   };
   return { hinten: setze(h, 40, -7), vorn: setze(v, i % 2 ? -22 : 20, 7) };
 }

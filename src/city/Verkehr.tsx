@@ -2,10 +2,10 @@ import { memo, useEffect, useMemo } from 'react';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import type { Farbname } from '@/content/typen';
 import { Zeichnung } from './Bild';
-import { BAHNHOF, GLEIS, reihenmitte, welt, zeichneAuto, zeichneZug } from './zeichnen';
+import { ABSTAND, BAHNHOF, GLEIS, reihenmitte, welt, zeichneAuto, zeichneZug } from './zeichnen';
 
-/** Die Straße vor Reihe k läuft quer durch die Stadt, von L = -12 (oben) bis 12 (unten). */
-const L = 12;
+/** Die Straße vor Reihe k läuft quer durch die Stadt, von -L (oben) bis L (unten). */
+const L = 1.5 * ABSTAND, HALB = ABSTAND / 2;
 export interface Fahrt { k: number; vor: 1 | -1; farbe: Farbname; bus: boolean; dauer: number; warte: number }
 const MOEGLICH: Fahrt[] = [
   { k: 1, vor: 1, farbe: 'koralle', bus: false, dauer: 21000, warte: 600 }, { k: 2, vor: -1, farbe: 'gelb', bus: true, dauer: 30000, warte: 3000 },
@@ -29,10 +29,10 @@ export function useFahrt(f: Fahrt | undefined) {
 export const Auto = memo(function Auto({ f, t, luecke, m, nacht }: { f: Fahrt; t: SharedValue<number>; luecke: number; m: number; nacht: boolean }) {
   const achse = f.k % 2 ? 'x' : 'y', teil = f.k - luecke; // 1: untere, 0: mittlere, -1: obere Strecke
   const bild = useMemo(() => zeichneAuto(achse, f.vor, f.farbe, f.bus), [achse, f]);
-  const spur = 4 + (achse === 'x' ? 0.27 : -0.27) * f.vor, punkt = (u: number) => (achse === 'x' ? welt(reihenmitte(f.k), u, spur) : welt(reihenmitte(f.k), spur, u));
+  const spur = HALB + (achse === 'x' ? 0.27 : -0.27) * f.vor, punkt = (u: number) => (achse === 'x' ? welt(reihenmitte(f.k), u, spur) : welt(reihenmitte(f.k), spur, u));
   const [ax, ay] = punkt(-L), [bx, by] = punkt(L), r = 38 * m, vor = f.vor;
   const stil = useAnimatedStyle(() => {
-    const q = t.get(), p = vor === 1 ? q : 1 - q, u = (p * 2 - 1) * L, hier = q > 0 && (teil === 1 ? u >= 4 : teil === 0 ? u > -4 && u < 4 : u <= -4);
+    const q = t.get(), p = vor === 1 ? q : 1 - q, u = (p * 2 - 1) * L, hier = q > 0 && (teil === 1 ? u >= HALB : teil === 0 ? u > -HALB && u < HALB : u <= -HALB);
     return { opacity: hier ? 1 : 0, transform: [{ translateX: (ax + (bx - ax) * p) * m - r }, { translateY: (ay + (by - ay) * p) * m - r }] };
   });
   return <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0, width: 2 * r, height: 2 * r }, stil]}><Zeichnung flaechen={bild} nacht={nacht} box={[-38, -38, 76, 76]} /></Animated.View>;
