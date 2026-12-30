@@ -1,7 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
+import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Himmel } from '@/city/Himmel';
 import { Stadt, type Auswahl } from '@/city/Stadt';
 import { useNacht } from '@/city/useNacht';
 import { HIMMEL, WELT } from '@/city/zeichnen';
@@ -44,16 +46,23 @@ export default function Besuch() {
 function Drin({ name }: { name: string }) {
   useThema();
   const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width } = useWindowDimensions(), r = useSafeAreaInsets();
-  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), [dach, setDach] = useState<number>(), a = useAktion(), nacht = useNacht();
+  const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), [dach, setDach] = useState<number>(), a = useAktion(), nacht = useNacht(), y = useSharedValue(0);
+  const m = Math.min(width, 620) / WELT.b, kopf = r.top + 108, himmelHoch = kopf + 52;
+  // Der Himmel bleibt oben stehen, bis das Profil ihn beim Scrollen hinausschiebt.
+  const karteHoch = p?.stufen ? kopf - 34 + (WELT.h - 56) * m : himmelHoch + 50, blattOben = karteHoch - 40;
+  const beimScrollen = useAnimatedScrollHandler((e) => { y.set(e.contentOffset.y); });
+  const geschoben = useAnimatedStyle(() => ({ transform: [{ translateY: Math.min(0, blattOben - himmelHoch - y.get()) }] }));
+  // Erst wenn das Profil oben ankommt, braucht die Uhrzeit einen festen Grund. Vorher sähe man dessen Kante auf der Karte.
+  const grund = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, (y.get() - blattOben + r.top + 30) / 30)) }));
   if (!p) return <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>{!laedt && !fehler ? <Zustand mimik="denkt" titel="Hier wohnt niemand." text="Vielleicht hat sich der Name geändert. Oder das Konto gibt es nicht mehr." knopf="Zurück" onPress={zurueck} /> : <Laden fehler={fehler} neu={neu} was="Der Zug rollt los." />}</View>;
   const himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
-  const wer = `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude), m = breite / WELT.b;
+  const wer = `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude);
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
-    <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
-      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
-        : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: himmel.wiese }} />}
+    <Animated.ScrollView onScroll={beimScrollen} scrollEventThrottle={16} bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
+      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
+        : <View style={{ height: karteHoch, width: '100%', backgroundColor: himmel.wiese }} />}
       <View style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <Avatar a={p.avatar} groesse={92} />
@@ -71,9 +80,16 @@ function Drin({ name }: { name: string }) {
         {p.erfolge && <View style={{ gap: 12 }}><Text accessibilityRole="header" style={T.titel}>Abzeichen</Text><Abzeichenwand ids={p.erfolge} oben={p.angeheftet ?? []} /></View>}
         {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}
       </View>
-    </ScrollView>
-    {/* Hält Uhrzeit und Akku beim Scrollen lesbar. */}
-    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: r.top, backgroundColor: himmel.wiese }} />
+    </Animated.ScrollView>
+    {/* Hält Uhrzeit und Akku lesbar, wenn der Himmel schon weg ist. */}
+    <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: r.top, backgroundColor: himmel.oben }, grund]} />
+    <Animated.View pointerEvents="box-none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: himmelHoch }, geschoben]}>
+      <Himmel deko={p.deko ?? []} hoehe={himmelHoch} oben={r.top} nacht={nacht} />
+      <View pointerEvents="none" style={{ position: 'absolute', top: r.top + 14, left: 72, right: 22 }}>
+        <Text accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: 26, lineHeight: 34, color: himmel.schrift }]}>Zu Besuch</Text>
+        <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>bei {wer}</Text>
+      </View>
+    </Animated.View>
   </>);
 }
 function Sicherheit({ p, wer, tu }: { p: Profil; wer: string; tu: (f: () => Promise<unknown>) => Promise<boolean> }) {
