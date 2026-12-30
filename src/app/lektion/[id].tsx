@@ -4,7 +4,7 @@ import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInRight, SlideInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MARKE } from '@/config/marke';
-import { lektion } from '@/content';
+import { gebaeudeZuLektion, lektion } from '@/content';
 import { ERFOLGE, freieAufgaben, istFrei, type Erfolg } from '@/state/erfolge';
 import { Abzeichen, DrehAbzeichen } from '@/ui/Abzeichen';
 import type { Lektion } from '@/content/typen';
@@ -15,13 +15,16 @@ import { FragKnopf } from '@/lesson/FragKnopf';
 import { fertigSpruch, spruch, type Lage } from '@/lesson/sprueche';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { belohnung, LOHN_FEST, lohnMix, useStand, type Modus } from '@/state/stand';
-import { Knopf, MiniMuenze, RundKnopf, Tipp } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, MiniSchein, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
 import { Flamme, WACHSTUM } from '@/ui/Flamme';
+import { Hinweis } from '@/ui/Hinweis';
 import { useThema } from '@/ui/Thema';
 import { flammeAm } from '@/state/flamme';
-import { heute } from '@/state/regeln';
+import { FERTIG, heute, tagVoll } from '@/state/regeln';
+import { SCHEIN_UEBEN, SCHEINE } from '@/config/spiel';
+import { useKonto } from '@/konto/Konto';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
 /** Ein neuer Versuch an einer Sonderaufgabe fängt ganz von vorn an, mit neuen Fragen. */
@@ -31,7 +34,7 @@ export default function LektionSeite() {
 }
 function Durchgang() {
   const p = useLocalSearchParams<{ id: string; modus?: Modus; abzeichen?: string }>();
-  const { stand } = useStand();
+  const { stand } = useStand(), { schalter } = useKonto();
   const mix = p.id === 'mix', [sonder] = useState(() => (p.id === 'sonder' ? ERFOLGE.find((e) => e.id === p.abzeichen && istFrei(e, stand)) : undefined)), l = lektion(p.id), modus = p.modus ?? 'lektion';
   const [anfang] = useState((): { plan: Schritt[]; i: number } => {
     if (mix) return { plan: mixPlan(stand, String(Date.now() % 1e7)), i: 0 };
@@ -41,8 +44,10 @@ function Durchgang() {
     const plan = a?.lektion === l.id && a.modus === modus ? planAus(l, a) : null;
     return plan && a ? { plan, i: a.i } : { plan: startPlan(l, modus), i: 0 };
   });
-  const leer = anfang.plan.length === 0;
-  useEffect(() => { if (leer) router.replace('/stadt'); }, [leer]);
+  // Sind die Bauplätze für heute voll, erklärt das die Stadt.
+  const [voll] = useState(() => !!l && !mix && !sonder && tagVoll(stand, l.id, schalter.neue_am_tag)), haus = gebaeudeZuLektion(p.id);
+  const leer = anfang.plan.length === 0 || voll;
+  useEffect(() => { if (leer) router.replace(voll && haus ? { pathname: '/stadt', params: { viertel: haus.viertel.id, haus: haus.id } } : '/stadt'); }, [leer, voll, haus]);
   return leer ? null : <Spiel l={l} modus={modus} anfang={anfang} sonder={sonder} />;
 }
 
@@ -69,6 +74,7 @@ function Spiel({ l, modus, anfang, sonder }: { sonder?: Erfolg; l?: Lektion; mod
   const weiter = () => { setAntwort(null); setBlatt(0); setI(i + 1); rolle.current?.scrollTo({ y: 0, animated: false }); };
   const beantwortet = (a: Antwort) => {
     if (antwort) return;
+    tu({ t: 'anleitung', schritt: FERTIG });
     const lage: Lage = !a.richtig ? 'falsch' : s.typ === 'frage' && s.nochmal ? 'nochmalRichtig' : 'richtig';
     const n = gesagt.current[lage] ?? 0;
     gesagt.current[lage] = n + 1;
@@ -108,9 +114,10 @@ function Spiel({ l, modus, anfang, sonder }: { sonder?: Erfolg; l?: Lektion; mod
           {bild && <LektionsBild bild={bild} lektion={thema} />}
           {beispiel && <Tipp onPress={() => router.push({ pathname: '/quellen', params: { lektion: thema.id } })} style={{ minHeight: 32, justifyContent: 'center', marginTop: -12 }} hitSlop={8} label="Beispiel. Annahmen und Quellen ansehen"><Text style={T.klein}>Beispielrechnung. <Text style={{ textDecorationLine: 'underline' }}>Annahmen und Quellen</Text></Text></Tipp>}
           {!karte && <FrageAnsicht frage={s.frage} schluessel={s.schluessel} gesperrt={!!antwort} onAntwort={beantwortet} />}
+          {!karte && !antwort && <Hinweis text="Such dir eine Antwort aus. Liegst du daneben, erkläre ich es dir." />}
         </Animated.View>
       </ScrollView>
-      {karte && <View style={[st.fuss, { paddingBottom: Math.max(r.bottom, 18) }]}><Knopf text={i === 0 ? 'Und dann?' : 'Weiter'} onPress={weiter} /></View>}
+      {karte && <View style={[st.fuss, { gap: 12, paddingBottom: Math.max(r.bottom, 18) }]}>{i < 2 && <Hinweis text={i === 0 ? 'Lies in Ruhe und tippe dann hier weiter.' : 'Etwas unklar? Oben rechts kannst du mich alles zum Thema fragen.'} />}<Knopf text={i === 0 ? 'Und dann?' : 'Weiter'} onPress={weiter} /></View>}
       {antwort && (
         <Animated.View entering={ruhig ? undefined : SlideInDown.duration(AUF)} onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} accessibilityLiveRegion="polite"
           style={[st.urteil, { backgroundColor: antwort.richtig ? F.gruenHell : F.koralleHell, paddingBottom: Math.max(r.bottom, 18) }]}>
@@ -164,7 +171,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const [titel] = useState(() => fertigSpruch(l ? modus : 'mix'));
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
-  const waechst = b.neu > b.alt;
+  const waechst = b.neu > b.alt, [scheineNeu] = useState(() => (waechst ? SCHEINE[b.neu - 1] : !l && b.groschen >= LOHN_FEST.bonus ? SCHEIN_UEBEN : 0));
   // Was durch diese Lektion an Sonderaufgaben frei geworden ist.
   const [vorher] = useState(() => freieAufgaben(stand).map((e) => e.id)), neueAufgaben = freieAufgaben(stand).filter((e) => !vorher.includes(e.id));
   useEffect(() => {
@@ -188,6 +195,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
+          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{Object.keys(stand.stufen).length < 2 && <Text style={[T.neben, { textAlign: 'center' }]}>Mit Scheinen baust du deinen Bahnhof aus.</Text>}</View>}
           {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>

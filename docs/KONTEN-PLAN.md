@@ -213,3 +213,8 @@ Diese Liste stammt aus meinem allgemeinen Wissen. Sie ersetzt keine Beratung.
 ## Nachtrag: Zubehör am Avatar
 
 Gekauftes Zubehör zeigt auch der eigene Avatar, also sehen es andere. `zubehoer_anlegen` übernimmt nur Teile, die in `city_items` stehen, höchstens vier. `profil_aendern` lässt das Zubehör unverändert. Der Startbaukasten bietet je drei Möglichkeiten, ältere Avatare bleiben gültig.
+
+## Nachtrag: Bahnhof
+- **Wer sieht ihn?** Stufe und Schmuck sehen nur Leute, die auch die Stadt sehen dürfen. Fremde sehen bei privaten Profilen weiter nur Avatar und Nutzernamen.
+- **Wer vergibt?** Der Server prüft bei jedem Kauf Scheine, Groschen und Stufe. Aufstellen lässt sich nur, was gekauft ist.
+- **Groschen für echtes Geld** sind nicht gebaut. Dafür nötig: In-App-Käufe von Apple und Google, Prüfung der Belege auf dem Server, ein Guthaben, das nicht verfällt, Preise in Euro neben den Groschen, Widerrufsrecht und eine klare Regel für Minderjährige. Vorher zum Anwalt. Scheine bleiben unverkäuflich.

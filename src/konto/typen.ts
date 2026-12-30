@@ -13,7 +13,7 @@ export type Reaktion = 'stark' | 'glueckwunsch' | 'schoene_stadt';
 export type Meldegrund = 'name' | 'belaestigung' | 'gibt_sich_aus' | 'zu_jung' | 'anderes';
 
 /** Andere Menschen, so weit man sie sehen darf. */
-export interface Karte { id: string; username: string; avatar: AvatarBau }
+export interface Karte { id: string; username: string; avatar: AvatarBau; /** Nur wenn man die Stadt sehen darf. */ bahnhof?: { stufe: number; teile: string[] } }
 export interface MeinKonto extends ServerStand {
   username: string; avatar: AvatarBau; oeffentlich: boolean; angeheftet: string[]; gesperrt: boolean; admin: boolean;
   sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number;

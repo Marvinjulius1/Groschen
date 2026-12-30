@@ -67,3 +67,8 @@ Beitragssätze und Freibeträge stehen mit Quelle und Stand in `src/content/wert
 ## Server
 
 Mit eingeschalteten Konten danach `npm run katalog` und `npx supabase db push --remote` ausführen, siehe [EINRICHTEN.md](EINRICHTEN.md).
+
+## Der Bahnhof
+Stufen und Schmuck stehen in `src/content/bahnhof.json`. `scheine` ist der Preis einer Stufe, `preis` der von Schmuck in Groschen, `ab` die Stufe, ab der es ihn gibt. Danach `npm run katalog`, sonst kennt der Server die neuen Preise nicht. Neuer Schmuck braucht zusätzlich eine Zeichnung in `src/city/bahnhof.ts`, eine neue Farbe für Dach oder Zug nicht.
+
+Scheine gibt es nur fürs Lernen: 1 je Lektion, 1 je Wiederholung, 2 je Profi-Aufgabe, 1 für die erste Übungsrunde am Tag. Sie werden nie gebucht, sondern immer aus dem Gelernten berechnet. Die Werte stehen in `src/config/spiel.ts` und in `intern.scheine` auf dem Server. Wer sie ändert, muss beide ändern, ein Servertest vergleicht sie.

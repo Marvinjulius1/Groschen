@@ -62,7 +62,7 @@ async function ruf<T>(name: string, args?: Record<string, unknown>): Promise<T> 
 let geprueft = '';
 async function pruefeCode(email: string, token: string, type: 'email' | 'recovery') { const dieser = `${type} ${email} ${token}`; if (geprueft === dieser) return; const { error } = await da().auth.verifyOtp({ email, token, type }); if (error) throw deute(error); geprueft = dieser; }
 async function setzePasswort(password: string) { const { error } = await da().auth.updateUser({ password }); if (error) throw deute(error); }
-export interface Schalter { kontopflicht: Kontopflicht; anmeldung: { apple: boolean; google: boolean } }
+export interface Schalter { kontopflicht: Kontopflicht; /** Neue Gebäude am Tag, 0 ohne Grenze. */ neue_am_tag: number; anmeldung: { apple: boolean; google: boolean } }
 export const server = {
   schalter: async () => {
     const { data, error, status } = await da().from('app_config').select('key, value');
@@ -107,6 +107,7 @@ export const server = {
   anlegen: (x: { name: string; avatar: AvatarBau; oeffentlich: boolean; aktivitaet: boolean; mindestens_16: boolean; regeln: string }) => ruf<MeinKonto>('konto_anlegen', x),
   profilAendern: (avatar: AvatarBau, angeheftet: string[]) => ruf<MeinKonto>('profil_aendern', { avatar, angeheftet }),
   zubehoer: (teile: string[]) => ruf<MeinKonto>('zubehoer_anlegen', { teile }),
+  bahnhofEinrichten: (teile: string[]) => ruf<MeinKonto>('bahnhof_einrichten', { teile }),
   /** Geht nur, wenn wir den Namen nach einer Meldung zurückgesetzt haben. */
   nameAendern: (name: string) => ruf<MeinKonto>('nutzername_aendern', { name }),
   sichtbarkeit: (oeffentlich: boolean, s: MeinKonto['sicht']) => ruf<MeinKonto>('sichtbarkeit_aendern', { oeffentlich, ...s } satisfies Record<string, boolean | Sicht>),
@@ -114,7 +115,7 @@ export const server = {
   loeschen: () => ruf<null>('konto_loeschen'),
   // Lernen
   abgleichen: (ereignisse: Ereignis[]) => ruf<{ stand: MeinKonto; spaeter: string[] }>('abgleichen', { ereignisse }),
-  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, mythen: Object.keys(s.mythen), ereignisse: Object.keys(s.ereignisse), erfolge: Object.keys(s.erfolge), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: Math.max(s.missionen.length, s.schritte), flamme: { reihe: s.flamme.reihe, rekord: s.flamme.rekord, tage: s.flamme.tage, letzter: s.flamme.letzter } } }),
+  uebernehmen: (s: Stand) => ruf<MeinKonto>('uebernehmen', { geraet: { stufen: s.stufen, deko: s.deko, frei: s.frei, bahnhof: s.bahnhof, mythen: Object.keys(s.mythen), ereignisse: Object.keys(s.ereignisse), erfolge: Object.keys(s.erfolge), groschen: s.groschen, rechnungen: s.zaehler.rechnungen, gerettet: s.zaehler.gerettet, schritte: Math.max(s.missionen.length, s.schritte), flamme: { reihe: s.flamme.reihe, rekord: s.flamme.rekord, tage: s.flamme.tage, letzter: s.flamme.letzter } } }),
   // Freunde
   profil: (name: string) => ruf<Profil | null>('profil', { name }),
   bahnhof: () => ruf<Bahnhof>('bahnhof'),

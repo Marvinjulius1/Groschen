@@ -60,6 +60,11 @@ export function MiniMuenze({ groesse = 20 }: { groesse?: number }) {
   useThema();
   return <Svg width={groesse} height={groesse} viewBox="0 0 20 20" aria-hidden><Rect x={3} y={1} width={17} height={18} rx={9} fill="#E88700" /><Rect x={0} y={1} width={17.5} height={18} rx={9} fill={F.gelb} /></Svg>;
 }
+/** Ein Schein. Den gibt es nur fürs Lernen, damit wächst der Bahnhof. */
+export function MiniSchein({ groesse = 20 }: { groesse?: number }) {
+  useThema();
+  return <Svg width={groesse * 1.4} height={groesse} viewBox="0 0 28 20" aria-hidden><Rect x={1} y={3} width={26} height={15} rx={3.5} fill={F.gruen} /><Rect x={4} y={6} width={20} height={9} rx={2} fill="none" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1.3} /><Rect x={10.5} y={7} width={7} height={7} rx={3.5} fill="#ffffff" /></Svg>;
+}
 export function Kopf({ titel, onZurueck }: { titel: string; onZurueck: () => void }) {
   useThema();
   return (

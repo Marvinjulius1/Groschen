@@ -41,6 +41,9 @@ export type Platz = 'kopf' | 'augen' | 'ohren' | 'hals';
 export interface Outfit { id: string; name: string; preis: number; /** Je Platz trägt Groschen höchstens ein Teil. */ platz: Platz; /** Bereich im Shop. */ art: 'kleidung' | 'accessoire' }
 /** Etwas Seltenes für den Himmel über der ganzen Stadt. */
 export interface Selten { id: string; name: string; text: string; preis: number }
+/** Der eigene Bahnhof. */
+export interface BahnhofStufe { id: string; name: string; scheine: number; text: string }
+export interface BahnhofTeil { id: string; name: string; gruppe: 'platz' | 'dach' | 'zug'; preis: number; ab: number; farbe?: string }
 export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
 export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {

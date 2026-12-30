@@ -1,3 +1,4 @@
+import bahnhofDatei from './bahnhof.json';
 import beratungDatei from './beratung.json';
 import besonderesDatei from './besonderes.json';
 import bewohnerDatei from './bewohner.json';
@@ -6,7 +7,7 @@ import ereignisDatei from './ereignisse.json';
 import mythenDatei from './mythen.json';
 import stadtDatei from './stadt.json';
 import werteDatei from './werte.json';
-import type { BeratungsDatei, Bewohner, Deko, Ereignis, FragenDatei, Gebaeude, Lektion, Mythos, Outfit, Selten, Viertel, Wert } from './typen';
+import type { BahnhofStufe, BahnhofTeil, BeratungsDatei, Bewohner, Deko, Ereignis, FragenDatei, Gebaeude, Lektion, Mythos, Outfit, Selten, Viertel, Wert } from './typen';
 
 /** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
 const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
@@ -26,6 +27,8 @@ export const DEKO = dekoDatei.deko as unknown as Deko[];
 /** Outfits und Seltenes gehören zu keinem Viertel. Gekauft werden sie wie Deko. */
 export const OUTFITS = besonderesDatei.outfits as Outfit[];
 export const SELTENES = besonderesDatei.selten as Selten[];
+export const BAHNHOF_STUFEN = bahnhofDatei.stufen as BahnhofStufe[];
+export const BAHNHOF_TEILE = bahnhofDatei.teile as BahnhofTeil[];
 export const BEWOHNER = JSON.parse(JSON.stringify(bewohnerDatei.leute).replace(/(\d) (€|%)/g, '$1\u00a0$2')) as Bewohner[];
 export const MYTHEN = mythenDatei.mythen as Mythos[];
 /** Stadtereignisse: Groschen erklärt an den Gebäuden, was eine Nachricht bedeutet. */

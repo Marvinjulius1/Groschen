@@ -1,10 +1,11 @@
-import { Fragment, useEffect, useMemo } from 'react';
+import { Fragment, memo, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { DEKO, SPIELBAR, VIERTEL } from '@/content';
 import type { Gebaeude } from '@/content/typen';
 import { bauplatz, istOffen, naechsterBau, szeneIn, werSteht } from '@/lesson/nachbarn';
 import { useRuhig } from '@/lib/gefuehl';
+import { bahnhofBau, bahnhofStufe, kannAusbauen, stufeVon } from '@/state/bahnhof';
 import type { Stand } from '@/state/stand';
 import { Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
@@ -17,12 +18,16 @@ import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
-import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
 const SCHILD = { tag: { grund: '#ffffff', schrift: '#111318' }, nacht: { grund: '#1B2A5C', schrift: '#ffffff' } };
-const GLEISE = zeichneBahnhof();
+const GLEISE = zeichneGleis();
+const EigenerBahnhof = memo(function EigenerBahnhof({ stufe, teile, m, nacht }: { stufe: number; teile: string[]; m: number; nacht: boolean }) {
+  const bild = useMemo(() => zeichneBahnhof(bahnhofBau(stufe, teile)), [stufe, teile]);
+  return <Bild flaechen={bild} nacht={nacht} m={m} von={BAHNHOF[1] - 250} bis={BAHNHOF[1] + 62} />;
+});
 /** Von hinten nach vorn. In der Mitte steht statt eines Viertels der Marktplatz. */
 const REIHEN = Array.from({ length: VIERTEL.length + 1 }, (_, i) => VIERTEL.length - i);
 const viertelIn = (r: number) => VIERTEL.findIndex((_, k) => reiheVon(k) === r);
@@ -37,11 +42,12 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   /** Jemand mit einer Geschichte wurde angetippt. */ onNachbar?: (szene: string) => void;
   /** Stadtereignis: Groschen steht auf diesem Gebäude und zeigt, ob dort etwas steigt oder sinkt. */ zeiger?: { haus: string; pfeil?: 'hoch' | 'runter' };
   stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut?: () => void;
-  /** Nur mit Konten: Ein Bahnhof am Stadtrand führt zu den Freunden. */
+  /** Der eigene Bahnhof am Stadtrand führt zu den Nachbarn. */
   onBahnhof?: () => void; anfragen?: number; /** Fremde Stadt: ohne den eigenen Groschen. */ zuBesuch?: boolean;
 }) {
   const m = breite / WELT.b, nacht = useNacht(), ruhig = useRuhig(), schild = SCHILD[nacht ? 'nacht' : 'tag'];
   const { stufen, deko } = stand;
+  const bfStufe = bahnhofStufe(deko), [bfX, bfY] = bahnhofSchild(bfStufe), bfNeu = !zuBesuch && kannAusbauen(stand);
   const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stufen), steht = werSteht(stand), muetze = nacht && !traegtHut(stand.traegt);
   const boden = useMemo(() => {
     const da = DEKO.filter((d) => deko.includes(d.id));
@@ -120,15 +126,16 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={muetze && <Muetze g={44 * m} />} />
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
       </Animated.View>}
-      {onBahnhof && <>
+      <>
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={BAHNHOF[1] - 102} bis={WELT.h + RAND} />
-        <Zug m={m} nacht={nacht} ruhig={ruhig} />
-        <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 88) * m, width: 124 * m, height: 126 * m, alignItems: 'center' }}>
-          <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>
-            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: schild.schrift }]}>Bahnhof</Text>{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: FARBE.koralle }} />}
-          </View>
+        <EigenerBahnhof stufe={bfStufe} teile={stand.bahnhof} m={m} nacht={nacht} />
+        <Zug m={m} nacht={nacht} ruhig={ruhig} farbe={bahnhofBau(bfStufe, stand.bahnhof).zug} />
+        <Pressable onPress={onBahnhof} disabled={!onBahnhof} accessibilityRole="button" accessibilityLabel={`${stufeVon(bfStufe).name}, Stufe ${bfStufe} von 6${bfNeu ? ', kann ausgebaut werden' : ''}${anfragen ? `, ${anfragen} neue Anfragen` : ''}`} testID="bahnhof" style={{ position: 'absolute', left: (bfX - 62) * m, top: bfY * m - 32, width: (BAHNHOF[0] - bfX + 128) * m, height: (BAHNHOF[1] - bfY + 38) * m + 32 }}>
+          <View style={{ width: 124 * m, alignItems: 'center' }}><View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>
+            <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: schild.schrift }]}>Bahnhof</Text>{bfNeu && <Zeichen name="hoch" groesse={15} farbe={nacht ? '#8FE3B5' : '#00834A'} />}{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: FARBE.koralle }} />}
+          </View></View>
         </Pressable>
-      </>}
+      </>
       {/* Das Viertel im Seitentitel braucht kein eigenes Schild. */}
       {VIERTEL.map((v, k) => v.id !== (auswahl?.viertel ?? naechstes.viertel.id) && frei(reiheVon(k)) && <Schild key={v.id} c={schild} name={v.name} r={reiheVon(k)} m={m} onPress={() => onWahl({ viertel: v.id })} />)}
       {auswahl?.viertel !== MARKTPLATZ && frei(MARKT) && <Schild c={schild} name="Marktplatz" r={MARKT} m={m} onPress={() => onWahl({ viertel: MARKTPLATZ })} />}

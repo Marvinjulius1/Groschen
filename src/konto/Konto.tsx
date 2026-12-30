@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { KONTEN_AN, KONTOPFLICHT } from '@/config/konto';
+import { NEUE_AM_TAG } from '@/config/spiel';
 import { useStand } from '@/state/stand';
 import { alsFehler, KontoFehler, server, supabase, type Schalter } from './dienst';
 import { mussKonto } from './pflicht';
@@ -9,7 +10,7 @@ import type { MeinKonto } from './typen';
 
 const MERKER = 'groschen.konto.v1';
 interface Merker { ich: MeinKonto | null; schalter: Schalter; einladung: string | null }
-const LEER: Merker = { ich: null, schalter: { kontopflicht: KONTOPFLICHT, anmeldung: { apple: false, google: false } }, einladung: null };
+const LEER: Merker = { ich: null, schalter: { kontopflicht: KONTOPFLICHT, neue_am_tag: NEUE_AM_TAG, anmeldung: { apple: false, google: false } }, einladung: null };
 
 interface KontoWert {
   bereit: boolean; ich: MeinKonto | null; schalter: Schalter;
@@ -34,7 +35,7 @@ export function KontoProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!KONTEN_AN) return;
-    AsyncStorage.getItem(MERKER).then((t) => { if (t) setM({ ...LEER, ...(JSON.parse(t) as Partial<Merker>) }); }).catch(() => {}).finally(() => {
+    AsyncStorage.getItem(MERKER).then((t) => { if (t) { const x = JSON.parse(t) as Partial<Merker>; setM({ ...LEER, ...x, schalter: { ...LEER.schalter, ...x.schalter } }); } }).catch(() => {}).finally(() => {
       setBereit(true);
       // Erst jetzt, sonst überschreibt der gemerkte Stand die frischen Schalter vom Server.
       server.schalter().then((s) => setM((x) => ({ ...x, schalter: { ...x.schalter, ...s } }))).catch(() => {});
@@ -79,6 +80,14 @@ export function KontoProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => { server.zubehoer(traegt).then((neu) => { if (aktuell.current.konto !== neu.id) return; tu({ t: 'kleidGesichert', traegt }); setzeIch(neu); }).catch(() => {}); }, 900);
     return () => clearTimeout(t);
   }, [konto, kleidOffen, traegt, wartet, meinIch, tu, setzeIch]);
+
+  // Dasselbe für den Bahnhof: Was dort steht, sehen auch Nachbarn.
+  const { bahnhof, bahnhofOffen } = stand;
+  useEffect(() => {
+    if (!konto || !bahnhofOffen || wartet || meinIch?.id !== konto) return;
+    const t = setTimeout(() => { server.bahnhofEinrichten(bahnhof).then((neu) => { if (aktuell.current.konto !== neu.id) return; tu({ t: 'bahnhofGesichert', bahnhof }); setzeIch(neu); }).catch(() => {}); }, 900);
+    return () => clearTimeout(t);
+  }, [konto, bahnhofOffen, bahnhof, wartet, meinIch, tu, setzeIch]);
 
   const verbinde = useCallback(async (trotzdem = false) => {
     let ich = await server.meinStand();

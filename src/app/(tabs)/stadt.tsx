@@ -10,18 +10,20 @@ import { Zeichnung } from '@/city/Bild';
 import { HIMMEL, MARKT, mitte, ortVon, reihenmitte, WELT, zeichneGebaeude } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
+import { PREIS_PLATZ } from '@/config/spiel';
 import { EREIGNISSE, gebaeude, lektion, SPIELBAR, VIERTEL } from '@/content';
-import type { Gebaeude } from '@/content/typen';
+import type { Gebaeude, Lektion } from '@/content/typen';
 import { useKonto } from '@/konto/Konto';
 import { ladeEin } from '@/konto/pflicht';
 import { istOffen, offeneSzenen, SZENEN } from '@/lesson/nachbarn';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
 import { flammeAm } from '@/state/flamme';
-import { heute, lohnMix, viertelFertig } from '@/state/regeln';
+import { FERTIG, heute, lohnMix, tagVoll, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
 import { EreignisBlatt } from '@/ui/EreignisBlatt';
 import { Flamme } from '@/ui/Flamme';
+import { Hinweis } from '@/ui/Hinweis';
 import { NachbarBlatt } from '@/ui/NachbarBlatt';
 import { Knopf, MiniMuenze, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { useThema } from '@/ui/Thema';
@@ -31,7 +33,7 @@ const lerne = (id: string, modus: Modus) => router.push({ pathname: '/lektion/[i
 
 export default function StadtSeite() {
   useThema();
-  const { stand } = useStand(), { ich, muss } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
+  const { stand, tu } = useStand(), { ich, muss, netz, schalter } = useKonto(), g = useGefuehl(), ruhig = useRuhig(), r = useSafeAreaInsets();
   const { width, height: fenster } = useWindowDimensions(), [height, setHoehe] = useState(fenster - 90); // Ohne die Leiste unten.
   const p = useLocalSearchParams<{ neu?: string; alt?: string; viertel?: string; haus?: string; ereignis?: string; nachbar?: string }>();
   const neu = useMemo(() => (p.neu ? { id: p.neu, alt: Number(p.alt ?? 0) } : undefined), [p.neu, p.alt]);
@@ -50,6 +52,10 @@ export default function StadtSeite() {
   const starte = (id?: string) => { setSchritt(-1); setWahl(undefined); setFrisch(undefined); router.setParams({ ereignis: id, viertel: undefined, haus: undefined }); };
   const wahl: Auswahl | undefined = neu ? undefined : lauf ? (station && { viertel: gebaeude(station.haus)!.viertel.id, gebaeude: station.haus }) : szene ? { viertel: gebaeude(szene.kapitel.haus)!.viertel.id, gebaeude: szene.kapitel.haus } : gewaehlt;
   const [frisch, setFrisch] = useState<string>();
+  // Die Anleitung läuft nur, solange nichts anderes offen ist. Überspringen geht jederzeit.
+  const erste = naechstes(stand), fuehrt = stand.anleitung < 2 && !muss && netz !== 'neu_anmelden' && !neu && !lauf && !szene && !wahl && !frisch;
+  const weiterGehts = !(stand.stufen[erste.id] > 0) && !tagVoll(stand, erste.lektion ?? '', schalter.neue_am_tag);
+  const zeigt = station ? { haus: station.haus, pfeil: station.pfeil } : fuehrt && stand.anleitung === 1 ? { haus: erste.id, pfeil: undefined } : undefined;
   const [blatt, setBlatt] = useState(200);
   const rolle = useRef<ComponentRef<typeof ScrollView>>(null);
   const breite = Math.min(width, 900), m = breite / WELT.b;
@@ -98,7 +104,7 @@ export default function StadtSeite() {
       <ScrollView ref={rolle} bounces={false} overScrollMode="never" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
-          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); router.setParams({ nachbar: undefined, viertel: undefined, haus: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />
+          <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={zeigt} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); router.setParams({ nachbar: undefined, viertel: undefined, haus: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={() => router.push('/bahnhof')} anfragen={ich?.anfragen} />
         </View>
       </ScrollView>
 
@@ -115,8 +121,8 @@ export default function StadtSeite() {
         <View onLayout={(e) => setBlatt(e.nativeEvent.layout.height)} style={st.blatt}>
           {/* Lange Blätter lassen sich schieben, damit die Stadt immer zu sehen bleibt. */}
           <ScrollView key={`${wahl?.gebaeude}${szene?.id}`} showsVerticalScrollIndicator={false} alwaysBounceVertical={false} style={{ flexGrow: 0, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: wahl?.gebaeude && !frisch && !szene && !lauf ? height * 0.62 : height - r.top - 70 }} contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 22, paddingBottom: 18 }}>
-          <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
-            {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : <Blatt wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
+          <Animated.View key={lauf ? `${lauf.id}${Math.min(schritt, lauf.stationen.length)}` : szene ? szene.id : fuehrt ? `a${stand.anleitung}` : `${wahl?.viertel}${wahl?.gebaeude}${frisch}`} entering={ruhig ? undefined : FadeInDown.duration(220)}>
+            {neu ? <Baustelle name={gebaeude(neu.id)?.name ?? ''} /> : lauf ? <EreignisBlatt e={lauf} i={schritt} onWeiter={() => setSchritt(schritt + 1)} onZu={() => starte()} /> : szene ? <NachbarBlatt x={szene} onZu={() => besuche()} /> : fuehrt ? <Fuehrung i={stand.anleitung} haus={erste.name} onWeiter={() => tu({ t: 'anleitung', schritt: weiterGehts ? stand.anleitung + 1 : FERTIG })} /> : <Blatt wahl={wahl} frisch={frisch} onZu={() => { setWahl(undefined); router.setParams({ viertel: undefined, haus: undefined }); }} />}
           </Animated.View>
           </ScrollView>
         </View>
@@ -126,6 +132,18 @@ export default function StadtSeite() {
 }
 const Baustelle = ({ name }: { name: string }) => { useThema(); return <View style={{ minHeight: 120, justifyContent: 'center' }}><Text style={T.titel}>Hier wird gebaut.</Text><Text style={T.neben}>{name}</Text></View>; };
 
+/** Die ersten zwei Schritte der Anleitung. Danach zeigt ein Hinweis auf „Starten“, und in der Lektion geht es weiter. */
+function Fuehrung({ i, haus, onWeiter }: { i: number; haus: string; onWeiter: () => void }) {
+  useThema();
+  const { tu } = useStand();
+  return (
+    <Rahmen titel={i === 0 ? 'Das ist deine Stadt.' : 'Hier wird als Nächstes gebaut.'}>
+      <Text style={T.text}>{i === 0 ? 'Sie wächst mit dem, was du verstehst. Eine Lektion, ein Haus.' : `Schaffst du die Lektion, steht dort: ${haus}.`}</Text>
+      <Knopf text="Weiter" onPress={onWeiter} />
+      <Knopf art="leise" text="Anleitung überspringen" onPress={() => tu({ t: 'anleitung', schritt: FERTIG })} />
+    </Rahmen>
+  );
+}
 const NACH: Record<number, { knopf: string; modus: Modus }> = {
   0: { knopf: 'Starten', modus: 'lektion' }, 1: { knopf: 'Wiederholen und aufstocken', modus: 'wiederholung' },
   2: { knopf: 'Profi-Aufgabe und aufstocken', modus: 'profi' }, 3: { knopf: 'Noch mal üben', modus: 'wiederholung' },
@@ -135,7 +153,7 @@ const WUCHS: Record<Gebaeude['form'], string> = { saeulen: 'Höher und breiter. 
 
 function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: () => void }) {
   useThema();
-  const { stand } = useStand(), { stufen } = stand, { muss, netz } = useKonto(), [spaeter, setSpaeter] = useState(false);
+  const { stand } = useStand(), { stufen } = stand, { muss, netz, schalter } = useKonto(), [spaeter, setSpaeter] = useState(false);
   if (KONTEN_AN && (muss || (frisch && !spaeter && ladeEin(stand, frisch)))) return (
     <Rahmen titel={frisch ? `${gebaeude(frisch)?.name} steht.` : Object.keys(stufen).length ? 'Deine Stadt wartet.' : 'Schön, dass du da bist.'}>
       <Text style={T.text}>Sichere deine Stadt und finde deine Freunde.</Text>
@@ -169,12 +187,15 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   if (offen?.lektion === l.id && !frisch) return (
     <Rahmen titel={l.titel} onZu={wahl ? onZu : undefined}>
       <Text style={[T.neben, { marginTop: -4 }]}>Du warst schon mittendrin.</Text>
+      {!wahl && <Hinweis text="Tippe hier, dann geht es weiter." />}
       <Knopf text="Hier weitermachen" onPress={() => lerne(l.id, offen.modus)} />
     </Rahmen>
   );
+  if (tagVoll(stand, l.id, schalter.neue_am_tag)) return <TagVoll x={x} l={l} grenze={schalter.neue_am_tag} onZu={wahl ? onZu : undefined} />;
   if (stufe === 0) return (
     <Rahmen titel={l.titel} onZu={wahl ? onZu : undefined}>
       <Text style={[T.neben, { marginTop: -4 }]}>{x.name}, {l.minuten} Minuten{x.viertel.pro ? `, ${MARKE.pro}, zum Testen offen` : ''}</Text>
+      <Hinweis text="Tippe auf Starten. Aufhören geht jederzeit, dein Platz bleibt gemerkt." />
       <Knopf text="Starten" onPress={() => lerne(l.id, 'lektion')} />
     </Rahmen>
   );
@@ -187,6 +208,19 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop?bereich=deko')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
       <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
+    </Rahmen>
+  );
+}
+/** Heute ist genug gebaut. Kein Zähler, der rückwärts läuft: Wiederholen geht immer, und wer will, nimmt einen Bauplatz mehr. */
+function TagVoll({ x, l, grenze, onZu }: { x: Gebaeude; l: Lektion; grenze: number; onZu?: () => void }) {
+  useThema();
+  const { stand, tu } = useStand(), g = useGefuehl(), fehlt = PREIS_PLATZ - stand.groschen;
+  const y = [...SPIELBAR].filter((b) => stand.stufen[b.id] > 0 && stand.stufen[b.id] < 3).sort((a, b) => stand.stufen[a.id] - stand.stufen[b.id])[0];
+  return (
+    <Rahmen titel={grenze === 1 ? 'Dein Bauplatz für heute steht voll.' : `Heute stehen schon ${grenze} neue Häuser.`} onZu={onZu}>
+      <Text style={[T.neben, { marginTop: -4 }]}>Morgen geht es mit „{l.titel}“ weiter. {y ? 'Wiederholen geht immer und bringt auch Scheine.' : 'Üben geht immer.'}</Text>
+      {y ? <Knopf text={`${y.name} aufstocken`} onPress={() => lerne(y.lektion!, NACH[stand.stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}
+      <Knopf art="leise" disabled={fehlt > 0} text={fehlt > 0 ? `Bauplatz für ${PREIS_PLATZ}, dir fehlen noch ${fehlt}` : `Heute noch bauen, ${PREIS_PLATZ} ${MARKE.waehrung}`} onPress={() => { g.groschen(); tu({ t: 'platz', lektion: l.id }); }} />
     </Rahmen>
   );
 }

@@ -10,9 +10,10 @@ import { DEKO, gebaeude, OUTFITS, SELTENES, VIERTEL } from '@/content';
 import type { Deko, Outfit, Platz } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
+import { bahnhofStufe, stufeVon } from '@/state/bahnhof';
 import { angezogen, dekoOffen, viertelBegonnen } from '@/state/regeln';
 import { useStand } from '@/state/stand';
-import { Knopf, MiniMuenze, Tipp, Zeichen } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, Reihe, Tipp, Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur, Figur } from '@/ui/Figur';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, FARBE, stil, T } from '@/ui/theme';
@@ -65,6 +66,7 @@ export default function Shop() {
           <Figur groesse={96} mimik="frech" /><Text style={[T.titel, { textAlign: 'center' }]}>Erst bauen, dann schmücken.</Text>
           <Text style={[T.neben, { textAlign: 'center' }]}>Steht dein erstes Gebäude, gibt es hier Deko dafür.</Text><Knopf text="Zur Stadt" onPress={() => router.navigate('/stadt')} style={{ marginTop: 10, paddingHorizontal: 34 }} />
         </View>}
+        {bereich === 'deko' && <View style={{ marginTop: 8 }}><Reihe zeichen="zug" titel="Dein Bahnhof" wert={stufeVon(bahnhofStufe(stand.deko)).name} onPress={() => router.push('/bahnhof-bauen')} /></View>}
         {gruppen.map((x, i) => (
           <View key={x.titel ?? i} style={{ marginTop: 20 }}>
             {x.titel && <Text accessibilityRole="header" style={[T.titel, { marginBottom: 12 }]}>{x.titel}</Text>}
@@ -74,7 +76,7 @@ export default function Shop() {
           </View>
         ))}
         {bereich === 'deko' && gruppen.length > 0 && naechstes && <Text style={[T.neben, { textAlign: 'center', marginTop: 28 }]}>Als Nächstes gibt es Deko für {naechstes.name}. Dafür muss dort ein Gebäude stehen.</Text>}
-        <Text style={[T.klein, { textAlign: 'center', marginTop: 24 }]}>{MARKE.waehrung} verdienst du nur mit Lernen. Sie haben keinen echten Geldwert.</Text>
+        <Text style={[T.klein, { textAlign: 'center', marginTop: 24 }]}>{MARKE.waehrung} verdienst du mit Lernen. Sie haben keinen echten Geldwert.</Text>
       </ScrollView>
       {w && <Kasse w={w} onKauf={() => { g.groschen(); tu({ t: 'deko', id: w.id }); if (w.outfit) { tu({ t: 'anziehen', id: w.id }); setMal(mal + 1); } }} onAn={(an) => { g.tipp(); tu({ t: an ? 'anziehen' : 'ausziehen', id: w.id }); if (an) setMal(mal + 1); else setWahl(undefined); }} />}
     </View>

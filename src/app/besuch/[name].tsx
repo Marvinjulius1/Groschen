@@ -15,6 +15,7 @@ import { Abzeichenwand, Zahlen } from '@/konto/ProfilTeile';
 import { Fehler, Laden, Wahl, Zustand } from '@/konto/Teile';
 import type { Meldegrund, Profil } from '@/konto/typen';
 import { GRUND } from '@/konto/worte';
+import { stufeVon } from '@/state/bahnhof';
 import { START } from '@/state/regeln';
 import { useStand } from '@/state/stand';
 import { Avatar } from '@/ui/Avatar';
@@ -61,7 +62,7 @@ function Drin({ name }: { name: string }) {
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
     <Animated.ScrollView onScroll={beimScrollen} scrollEventThrottle={16} bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
-      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
+      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [], bahnhof: p.bahnhof?.teile ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
         : <View style={{ height: karteHoch, width: '100%', backgroundColor: himmel.wiese }} />}
       <View style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
@@ -87,7 +88,7 @@ function Drin({ name }: { name: string }) {
       <Himmel deko={p.deko ?? []} hoehe={himmelHoch} oben={r.top} nacht={nacht} />
       <View pointerEvents="none" style={{ position: 'absolute', top: r.top + 14, left: 72, right: 22 }}>
         <Text accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: 26, lineHeight: 34, color: himmel.schrift }]}>Zu Besuch</Text>
-        <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>bei {wer}</Text>
+        <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>bei {wer}{p.bahnhof && width >= 360 ? `, ${stufeVon(p.bahnhof.stufe).name}` : ''}</Text>
       </View>
     </Animated.View>
   </>);

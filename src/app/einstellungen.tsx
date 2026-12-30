@@ -41,6 +41,7 @@ export default function Einstellungen() {
         {ich?.admin && <Zeile zeichen="blatt" titel="Meldungen bearbeiten" text="Nur für das Team" onPress={() => router.push('/meldungen')} />}
       </View>}
       <View style={{ marginTop: 20 }}>
+        <Zeile zeichen="frage" titel="Anleitung noch mal zeigen" onPress={() => { tu({ t: 'anleitung', schritt: 0 }); router.dismissTo('/stadt'); }} />
         <Zeile zeichen="blatt" titel="Quellen" text="Woher die Zahlen kommen und von wann" onPress={() => router.push('/quellen')} />
         <Zeile zeichen="stern" titel={MARKE.pro} text="Was später dazukommt" onPress={() => router.push('/pro')} />
         <Zeile zeichen="schloss" titel="Regeln und Datenschutz" onPress={() => router.push('/regeln')} />

@@ -1,18 +1,19 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedReaction, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Zeichnung } from '@/city/Bild';
-import { bahnhofshaus, zeichneDorf } from '@/city/zeichnen';
+import { bahnhofBox, zeichneBahnhof } from '@/city/zeichnen';
+import { bahnhofBau, type BahnhofBau } from '@/state/bahnhof';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { AvatarFigur } from '@/ui/Avatar';
 import { Tipp, Zeichen } from '@/ui/Bausteine';
 import { useThema } from '@/ui/Thema';
-import { F, FARBE, stil, T } from '@/ui/theme';
+import { F, stil, T } from '@/ui/theme';
 import type { AvatarBau, Karte } from './typen';
 
-const HOCH = 286, GLEISBETT = 46, ZUG_B = 176, ZUG_H = 84, BOX = [-62, -66, 124, 112] as const;
+const HOCH = 286, GLEISBETT = 46, ZUG_B = 176, ZUG_H = 84;
 /** Hell und dunkel: Himmel, Hügel hinten, Wiese, Schotter, Schwelle, Schiene. */
 const LAND = [['#DDF0FF', '#BFE6CC', '#A5DDB8', '#D5DBDF', '#A5835F', '#6D7882'], ['#14224A', '#17402F', '#1C4D37', '#2C3441', '#5D4A38', '#8D98A5']] as const;
 const KLECKSE = [0, 1, 2, 3, 4, 5, 6];
@@ -21,7 +22,7 @@ const KLECKSE = [0, 1, 2, 3, 4, 5, 6];
  * Der Bahnhof als Strecke zum Durchscrollen: vorn der eigene Bahnhof, danach ein Dorf je Nachbar, am Ende ein freier Halt.
  * Der Zug mit der eigenen Münze bleibt in der Mitte, die Landschaft zieht vorbei. ab: Der Zug fährt los und meldet sich, wenn er weg ist.
  */
-export function Gleis({ ich, halte, wahl, onWahl, onTipp, ab, onWeg }: { ich: AvatarBau; halte: Karte[]; wahl: number; onWahl: (i: number) => void; /** Der Halt in der Mitte wurde angetippt. */ onTipp: () => void; ab: boolean; onWeg: () => void }) {
+export function Gleis({ bau, ich, halte, wahl, onWahl, onTipp, ab, onWeg }: { /** Der eigene Bahnhof. */ bau: BahnhofBau; ich: AvatarBau; halte: Karte[]; wahl: number; onWahl: (i: number) => void; /** Der Halt in der Mitte wurde angetippt. */ onTipp: () => void; ab: boolean; onWeg: () => void }) {
   const dunkel = useThema(), { width } = useWindowDimensions(), breit = Math.min(width, 620), ruhig = useRuhig(), g = useGefuehl(), land = LAND[Number(dunkel)];
   const zelle = Math.round(Math.min(210, breit * 0.52)), rand = (breit - zelle) / 2, letzter = halte.length + 1;
   const rolle = useAnimatedRef<Animated.ScrollView>(), x = useSharedValue(wahl * zelle), los = useSharedValue(0), wippt = useSharedValue(0), jetzt = useRef(wahl), [start] = useState(wahl);
@@ -53,28 +54,28 @@ export function Gleis({ ich, halte, wahl, onWahl, onTipp, ab, onWeg }: { ich: Av
       </Animated.View>
       <Animated.ScrollView ref={rolle} testID="gleis" horizontal showsHorizontalScrollIndicator={false} onScroll={beimScrollen} scrollEventThrottle={16} snapToInterval={zelle} decelerationRate="fast" contentOffset={{ x: start * zelle, y: 0 }}
         contentContainerStyle={{ paddingHorizontal: rand }} style={{ width: breit, height: HOCH }}>
-        {Array.from({ length: letzter + 1 }, (_, i) => <Halt key={halte[i - 1]?.id ?? i} p={halte[i - 1]} zuhause={i === 0} zelle={zelle} dunkel={dunkel} onPress={() => { if (i === wahl) onTipp(); else rolle.current?.scrollTo({ x: i * zelle, animated: !ruhig }); }} />)}
+        {Array.from({ length: letzter + 1 }, (_, i) => <Halt key={halte[i - 1]?.id ?? i} p={halte[i - 1]} bau={i === 0 ? bau : undefined} zuhause={i === 0} zelle={zelle} dunkel={dunkel} onPress={() => { if (i === wahl) onTipp(); else rolle.current?.scrollTo({ x: i * zelle, animated: !ruhig }); }} />)}
       </Animated.ScrollView>
-      <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (breit - ZUG_B) / 2, bottom: 25, width: ZUG_B, height: ZUG_H }, zug]}><Lok ich={ich} /></Animated.View>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (breit - ZUG_B) / 2, bottom: 25, width: ZUG_B, height: ZUG_H }, zug]}><Lok ich={ich} b={bau.zug} /></Animated.View>
     </View>
   );
 }
-const Halt = memo(function Halt({ p, zuhause, zelle, dunkel, onPress }: { p?: Karte; zuhause: boolean; zelle: number; dunkel: boolean; onPress: () => void }) {
-  const bild = useMemo(() => (zuhause ? bahnhofshaus([14, 4]) : p ? zeichneDorf([0, 0], p.username) : []), [zuhause, p]);
+const Halt = memo(function Halt({ p, bau, zuhause, zelle, dunkel, onPress }: { p?: Karte; bau?: BahnhofBau; zuhause: boolean; zelle: number; dunkel: boolean; onPress: () => void }) {
+  // Jeder Bahnhof sieht so aus, wie ihn die Person gebaut hat. Ist die Stadt nicht freigegeben, steht dort ein Haltepunkt.
+  const b = bau ?? (p ? bahnhofBau(p.bahnhof?.stufe ?? 1, p.bahnhof?.teile ?? []) : undefined), bild = b ? zeichneBahnhof(b, [0, 0]) : [];
   const name = zuhause ? 'Zuhause' : p ? `@${p.username}` : 'Freier Halt';
   return (
     <Tipp onPress={onPress} label={zuhause ? 'Dein Bahnhof' : p ? `Dorf von ${p.username}` : 'Nachbarn hinzufügen'} style={{ width: zelle, height: HOCH, alignItems: 'center' }}>
       <View style={[st.schild, dunkel && { backgroundColor: '#1B2A5C' }]}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 15, color: dunkel ? '#ffffff' : '#111318', maxWidth: zelle - 44 }]}>{name}</Text></View>
-      <View style={{ position: 'absolute', bottom: GLEISBETT + 36, width: 155, height: 140 }}>
-        {bild.length > 0 ? <Zeichnung flaechen={bild} nacht={dunkel} box={BOX} /> : <View style={st.frei}><Zeichen name="plus" groesse={34} farbe={dunkel ? '#ffffff' : '#111318'} /></View>}
+      <View style={{ position: 'absolute', bottom: GLEISBETT + 8, width: zelle - 8, height: 184 }}>
+        {bild.length > 0 ? <Zeichnung flaechen={bild} nacht={dunkel} box={bahnhofBox(b?.stufe ?? 1, true)} /> : <View style={st.frei}><Zeichen name="plus" groesse={34} farbe={dunkel ? '#ffffff' : '#111318'} /></View>}
       </View>
-      {p && <View style={{ position: 'absolute', bottom: GLEISBETT + 56, left: zelle / 2 + 42 }}><AvatarFigur a={p.avatar} groesse={44} /></View>}
+      {p && <View style={{ position: 'absolute', bottom: GLEISBETT + 40, left: zelle / 2 + 48 }}><AvatarFigur a={p.avatar} groesse={44} /></View>}
     </Tipp>
   );
 });
 /** Die eigene Lok, von der Seite. Vorn schaut die eigene Münze heraus. */
-function Lok({ ich }: { ich: AvatarBau }) {
-  const b = FARBE.blau;
+function Lok({ ich, b }: { ich: AvatarBau; b: string }) {
   return (
     <View style={{ width: ZUG_B, height: ZUG_H }}>
       <View style={{ position: 'absolute', left: 113, top: 10 }}><AvatarFigur a={ich} groesse={40} /></View>

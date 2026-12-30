@@ -4,7 +4,7 @@
  * npm run katalog -- --pruefen   prüft nur
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { DEKO, EREIGNISSE, GEBAEUDE, MYTHEN, OUTFITS, SELTENES } from '../src/content/index.ts';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, DEKO, EREIGNISSE, GEBAEUDE, MYTHEN, OUTFITS, SELTENES } from '../src/content/index.ts';
 import { SZENEN } from '../src/lesson/nachbarn.ts';
 import { ERFOLGE } from '../src/state/erfolge.ts';
 
@@ -18,6 +18,9 @@ on conflict (id) do update set gebaeude = excluded.gebaeude, viertel = excluded.
 insert into intern.deko (id, preis, pro, viertel, haus) values
 ${zeilen([...DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel), d.haus ? t(d.haus) : 'null']), ...[...OUTFITS, ...SELTENES].map((o) => [t(o.id), o.preis, false, 'null', 'null'])])}
 on conflict (id) do update set preis = excluded.preis, pro = excluded.pro, viertel = excluded.viertel, haus = excluded.haus;
+insert into intern.deko (id, preis, pro, ab, scheine) values
+${zeilen([...BAHNHOF_STUFEN.slice(1).map((x, i) => [t(x.id), 0, false, i + 1, x.scheine]), ...BAHNHOF_TEILE.map((x) => [t(x.id), x.preis, false, x.ab, 0])])}
+on conflict (id) do update set preis = excluded.preis, ab = excluded.ab, scheine = excluded.scheine;
 insert into intern.mythen (id) values
 ${zeilen(MYTHEN.map((m) => [t(m.id)]))}
 on conflict do nothing;

@@ -119,3 +119,12 @@ npx supabase start
 ```bash
 npm run test:server
 ```
+
+## Neue Gebäude am Tag
+Drei neue Gebäude am Tag sind frei, danach kostet ein Bauplatz 80 Groschen. Wiederholen und Üben sind immer frei. Den Wert änderst du in Supabase im SQL-Editor, ohne App-Update:
+
+```sql
+update public.app_config set value = '5' where key = 'neue_am_tag';
+```
+
+`0` schaltet die Grenze ganz ab. Ohne Konten gilt der Wert in `src/config/spiel.ts`. Die Grenze prüft nur die App: Wer das Handy umstellt, kann mehr bauen. Der Server lehnt Gelerntes deshalb nie ab.

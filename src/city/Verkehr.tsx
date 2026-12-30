@@ -39,8 +39,9 @@ export const Auto = memo(function Auto({ f, t, luecke, m, nacht }: { f: Fahrt; t
 });
 
 /** Der Zug kommt herein, hält am Bahnsteig und fährt weiter. ruhig: Er steht einfach da. */
-const ZUG = zeichneZug(), HALT = -0.3, RUNDE = 26000;
-export const Zug = memo(function Zug({ m, nacht, ruhig }: { m: number; nacht: boolean; ruhig: boolean }) {
+const HALT = -0.3, RUNDE = 26000;
+export const Zug = memo(function Zug({ m, nacht, ruhig, farbe }: { m: number; nacht: boolean; ruhig: boolean; farbe: string }) {
+  const zug = useMemo(() => zeichneZug(farbe), [farbe]);
   const t = useSharedValue(ruhig ? 0.4 : 0), [x0, y0] = welt(BAHNHOF, GLEIS, 0);
   useEffect(() => {
     if (ruhig) { t.set(0.4); return; }
@@ -52,5 +53,5 @@ export const Zug = memo(function Zug({ m, nacht, ruhig }: { m: number; nacht: bo
     const u = ab > 0 ? HALT + 12 * ab * ab : HALT - 8 * (1 - an) * (1 - an);
     return { opacity: q < 0.76 ? 1 : 0, transform: [{ translateX: -u * 18 * m }, { translateY: u * 9 * m }] };
   });
-  return <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (x0 - 64) * m, top: (y0 - 46) * m, width: 128 * m, height: 92 * m }, stil]}><Zeichnung flaechen={ZUG} nacht={nacht} box={[-64, -46, 128, 92]} /></Animated.View>;
+  return <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: (x0 - 64) * m, top: (y0 - 46) * m, width: 128 * m, height: 92 * m }, stil]}><Zeichnung flaechen={zug} nacht={nacht} box={[-64, -46, 128, 92]} /></Animated.View>;
 });

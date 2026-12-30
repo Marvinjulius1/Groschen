@@ -1,6 +1,9 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
+import { Zeichnung } from '@/city/Bild';
+import { useNacht } from '@/city/useNacht';
+import { bahnhofBox, HIMMEL, zeichneBahnhof } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
@@ -11,10 +14,11 @@ import { besuche, Fehler, Klein, Laden, Person, Zustand } from '@/konto/Teile';
 import type { Neuigkeit, Reaktion } from '@/konto/typen';
 import { nachbarnAus, REAKTION, wasPassiert } from '@/konto/worte';
 import { ERFOLGE } from '@/state/erfolge';
-import { useStand } from '@/state/stand';
+import { bahnhofBau, bahnhofStufe, naechsteStufe, scheine, stufeVon } from '@/state/bahnhof';
+import { useStand, type Stand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Avatar } from '@/ui/Avatar';
-import { Knopf, Reihe, Tipp, Zeichen } from '@/ui/Bausteine';
+import { Knopf, MiniSchein, Reihe, Tipp, Zeichen } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { F, FARBE, T } from '@/ui/theme';
@@ -26,10 +30,28 @@ export default function BahnhofSeite() {
   const { stand } = useStand();
   if (KONTEN_AN && stand.konto) return <Bahnhof />;
   return (
-    <Seite titel="Freunde">
+    <Seite titel="Bahnhof">
+      <Zuhause /><Ausbau stand={stand} />
       {KONTEN_AN ? <Zustand mimik="froh" titel="Hol deine Freunde dazu." text="Mit einem Konto besuchst du ihre Städte und sie deine." knopf="Konto anlegen" onPress={() => router.push('/konto')} />
         : <Zustand mimik="denkt" titel="Hier fahren bald Züge zu deinen Freunden." text="In dieser Testversion sind Konten noch ausgeschaltet. Sobald sie an sind, findest du hier deine Freunde." />}
     </Seite>
+  );
+}
+/** Der eigene Bahnhof, solange es noch keine Strecke zu anderen gibt. */
+function Zuhause() {
+  useThema();
+  const { stand } = useStand(), nacht = useNacht(), stufe = bahnhofStufe(stand.deko), bild = useMemo(() => zeichneBahnhof(bahnhofBau(stufe, stand.bahnhof), [0, 0]), [stufe, stand.bahnhof]);
+  return <View style={{ height: 200, borderRadius: 20, overflow: 'hidden', backgroundColor: HIMMEL[nacht ? 'nacht' : 'tag'].wiese, padding: 10 }}><Zeichnung flaechen={bild} nacht={nacht} box={bahnhofBox(stufe, true)} /></View>;
+}
+/** Welche Stufe der Bahnhof hat und was als Nächstes geht. */
+function Ausbau({ stand }: { stand: Stand }) {
+  useThema();
+  const stufe = bahnhofStufe(stand.deko), n = naechsteStufe(stand), da = scheine(stand);
+  return (
+    <Tipp onPress={() => router.push('/bahnhof-bauen')} label={`${stufeVon(stufe).name}, Stufe ${stufe} von 6. ${da} Scheine. Ausbauen und schmücken`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 18, minHeight: 74, paddingVertical: 12, marginTop: 16 }}>
+      <View style={{ flex: 1, gap: 2 }}><Text style={T.fett}>{stufeVon(stufe).name}</Text><Text style={T.klein}>{!n ? 'Fertig ausgebaut. Schmücken geht immer.' : da >= n.scheine ? `Bereit für: ${n.name}` : `Noch ${n.scheine - da} ${n.scheine - da === 1 ? 'Schein' : 'Scheine'} bis ${n.name}`}</Text></View>
+      <MiniSchein /><Text style={T.fett}>{da}</Text><Zeichen name="weiter" groesse={18} farbe={F.grau} />
+    </Tipp>
   );
 }
 function Bahnhof() {
@@ -45,14 +67,16 @@ function Bahnhof() {
   const weg = useCallback(() => { if (zielName.current) besuche(zielName.current); }, []);
   if (!d || !ich) return <Seite titel="Bahnhof"><Laden fehler={fehler} neu={neu} was="Der Zug fährt gleich ein." /></Seite>;
   const fahre = () => { if (ziel) setAb(true); else if (halte.length && wahl === 0) setWahl(1); else router.push('/einladen'); };
+  const stufe = bahnhofStufe(stand.deko);
   const leute = nachbarnAus(d), beide = (id: string) => d.follower.some((x) => x.id === id) && halte.some((x) => x.id === id);
   return (
     <Seite titel="Bahnhof">
-      <View style={{ marginHorizontal: -22, alignItems: 'center' }}><Gleis key={halte.map((p) => p.id).join()} ich={{ ...ich.avatar, zubehoer: stand.traegt }} halte={halte} wahl={wahl} onWahl={setWahl} onTipp={fahre} ab={ab} onWeg={weg} /></View>
+      <View style={{ marginHorizontal: -22, alignItems: 'center' }}><Gleis bau={bahnhofBau(stufe, stand.bahnhof)} key={halte.map((p) => p.id).join()} ich={{ ...ich.avatar, zubehoer: stand.traegt }} halte={halte} wahl={wahl} onWahl={setWahl} onTipp={fahre} ab={ab} onWeg={weg} /></View>
       <View style={{ gap: 10, marginTop: 18 }}>
-        <Text accessibilityLiveRegion="polite" style={[T.neben, { textAlign: 'center' }]}>{ziel ? `Nächster Halt: ${ziel.username}` : halte.length ? (wahl === 0 ? `${halte.length} ${halte.length === 1 ? 'Dorf liegt' : 'Dörfer liegen'} an deiner Strecke.` : 'Hier ist noch Platz für jemanden.') : 'Noch ist es ruhig am Gleis. Hol jemanden dazu, dann fährt hier ein Zug.'}</Text>
+        <Text accessibilityLiveRegion="polite" style={[T.neben, { textAlign: 'center' }]}>{ziel ? `Nächster Halt: ${ziel.username}${ziel.bahnhof ? `, ${stufeVon(ziel.bahnhof.stufe).name}` : ''}` : halte.length ? (wahl === 0 ? `${halte.length} ${halte.length === 1 ? 'Dorf liegt' : 'Dörfer liegen'} an deiner Strecke.` : 'Hier ist noch Platz für jemanden.') : 'Noch ist es ruhig am Gleis. Hol jemanden dazu, dann fährt hier ein Zug.'}</Text>
         <Knopf art="blau" text={ziel || (halte.length && wahl === 0) ? 'Ab ins Nachbardorf' : 'Nachbarn hinzufügen'} disabled={ab} onPress={fahre} />
       </View>
+      <Ausbau stand={stand} />
       {fehler && <View style={{ marginTop: 14 }}><Fehler f={fehler} /></View>}
       <Fehler f={a.fehler} />
 
