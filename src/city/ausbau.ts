@@ -4,17 +4,18 @@
  * Neues Gebäude? Unter seiner Kennung in AUSBAU eintragen, was dazukommt. Ohne Eintrag bekommt es SONST.
  */
 import type { Gebaeude } from '@/content/typen';
+import { WAHRZEICHEN } from './wahrzeichen';
 import { E, material, misch, Stift, TON, welt, type Flaeche, type Material } from './stift';
 
-export interface Stil { wand: string; dach: string; akzent: string; glas: string }
+export interface Stil { wand: string; dach: string; akzent: string; glas: string; kante: string }
 /** Je Viertel zwei bis drei Wandtöne, eine Dachfarbe und ein Akzent. So gehört ein Viertel zusammen und bleibt vom nächsten zu unterscheiden. */
-const WELTEN: Record<string, { wand: string[]; dach: string; akzent: string; glas: string }> = {
-  taschengeld: { wand: ['#fff1cf', '#ffffff', '#ffdf8f'], dach: '#ffb400', akzent: '#0a55f5', glas: '#6f9fe0' }, // Sonnig
-  gehalt: { wand: ['#ffffff', '#d6e5fb', '#eef4fb'], dach: '#0a55f5', akzent: '#ffb400', glas: '#5b8fdc' }, // Büros in Blau und Weiß
-  wohnung: { wand: ['#f8e4cf', '#e07a62', '#fff3e4'], dach: '#b8412f', akzent: '#12a05c', glas: '#7c9cc0' }, // Ziegel und Sand
-  bank: { wand: ['#f7f5ee', '#e3ebe2', '#fffdf6'], dach: '#0b7a4b', akzent: '#e5a916', glas: '#5f9a8a' }, // Marmor, Dunkelgrün, Gold
-  boerse: { wand: ['#3c4f6d', '#2c3b55', '#506786'], dach: '#1c273a', akzent: '#19cf7a', glas: '#8ecbff' }, // Glas und Neon
-  wirtschaft: { wand: ['#f3e7d2', '#e8d6ba', '#fbf3e4'], dach: '#2f9d8c', akzent: '#ff5c49', glas: '#7893ad' }, // Sandstein und Kupferdächer
+const WELTEN: Record<string, { wand: string[]; dach: string; akzent: string; glas: string; kante: string }> = {
+  taschengeld: { wand: ['#fff1cf', '#ffffff', '#ffdf8f'], dach: '#ffb400', akzent: '#0a55f5', glas: '#6f9fe0', kante: '#ffffff' }, // Sonnig
+  gehalt: { wand: ['#ffffff', '#d6e5fb', '#eef4fb'], dach: '#0a55f5', akzent: '#ffb400', glas: '#5b8fdc', kante: '#c3d0de' }, // Büros in Blau und Weiß
+  wohnung: { wand: ['#f8e4cf', '#e07a62', '#fff3e4'], dach: '#b8412f', akzent: '#12a05c', glas: '#7c9cc0', kante: '#cf7a45' }, // Ziegel und Sand
+  bank: { wand: ['#f7f5ee', '#e3ebe2', '#fffdf6'], dach: '#0b7a4b', akzent: '#e5a916', glas: '#5f9a8a', kante: '#f2b91d' }, // Marmor, Dunkelgrün, Gold
+  boerse: { wand: ['#3c4f6d', '#2c3b55', '#506786'], dach: '#1c273a', akzent: '#19cf7a', glas: '#8ecbff', kante: '#19cf7a' }, // Glas und Neon
+  wirtschaft: { wand: ['#f3e7d2', '#e8d6ba', '#fbf3e4'], dach: '#2f9d8c', akzent: '#ff5c49', glas: '#7893ad', kante: '#d9a441' }, // Sandstein und Kupferdächer
 };
 /** Hier gibt das Gebäude selbst die Farbe vor. */
 const EIGEN: Record<string, Partial<Stil>> = {
@@ -22,12 +23,13 @@ const EIGEN: Record<string, Partial<Stil>> = {
 };
 export function stilVon(viertel: string, g: Gebaeude): Stil {
   const f = WELTEN[viertel] ?? WELTEN.taschengeld;
-  return { wand: f.wand[(g.platz[0] + 2 * g.platz[1]) % f.wand.length], dach: f.dach, akzent: f.akzent, glas: f.glas, ...EIGEN[g.id] };
+  return { wand: f.wand[(g.platz[0] + 2 * g.platz[1]) % f.wand.length], dach: f.dach, akzent: f.akzent, glas: f.glas, kante: f.kante, ...EIGEN[g.id] };
 }
 
 /** x, y, w: das ganze Haus. dx, dy, dw: die Dachfläche. z: Oberkante. kante: Unterkante des Daches am First- oder Flachdach. */
 export interface Haus { s: Stift; g: Gebaeude; x: number; y: number; w: number; dx: number; dy: number; dw: number; h: number; z: number; stil: Stil; stufe: number; dachFrei: boolean }
-const GOLD: Material = ['#ffe08a', '#f2b91d', '#c98f0c'], HOLZ: Material = ['#d9a873', '#b9814e', '#99683c'], BLATT = ['#1a9a57', '#23b56a', '#6bd49a'], STAHL: Material = ['#6d7a88', '#4a5664', '#36404c'];
+const GOLD: Material = ['#ffe08a', '#f2b91d', '#c98f0c'], HOLZ: Material = ['#d9a873', '#b9814e', '#99683c'], BLATT = ['#1a9a57', '#23b56a', '#6bd49a'];
+const kante = (q: Haus): Material => material(q.stil.kante);
 const glasmat = (st: Stil): Material => [misch(st.glas, '#ffffff', 0.62), misch(st.glas, '#ffffff', 0.32), misch(st.glas, '#0b1a4a', 0.12)];
 const ball = (s: Stift, x: number, y: number, z: number, r: number, bunt?: string) => { const [a, b] = welt(s.mitte, x, y, z); s.kreis(a, b - r * 0.7, r, BLATT[0]); s.kreis(a - r * 0.18, b - r * 0.95, r * 0.72, BLATT[1]); if (bunt) for (const [i, j] of [[-0.4, -0.5], [0.45, -0.9], [0.1, -0.2]]) s.kreis(a + i * r, b + j * r, r * 0.24, bunt); };
 const linie = (s: Stift, p: [number, number, number][], f: string, sw: number, extra: Partial<Flaeche> = {}) => s.aus.push({ d: `M${p.map((q) => s.p(...q)).join('L')}`, s: f, sw, ...extra });
@@ -87,42 +89,42 @@ interface Plan { zwei: { dach?: Dach[]; vorn: Vorn[] }; drei: { dach?: Dach[]; v
 const SONST: Plan = { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'schirme', 'lichter'], vorn: ['banner', 'aufzug', 'kuebel'] } };
 /** drei ersetzt zwei: Was auf Stufe 2 schon da ist und bleiben soll, steht in beiden. */
 export const AUSBAU: Record<string, Plan> = {
-  filiale: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['hecke', 'banner', 'lampen'] } },
-  kiosk: { zwei: { dach: ['garten'], vorn: ['raeder'] }, drei: { dach: ['deck', 'schirme', 'lichter'], vorn: ['tische'] } },
-  sparturm: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['deck', 'pool', 'lichter'], vorn: ['hecke', 'lampen'] } },
-  handyladen: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['neon', 'aufzug', 'kuebel'] } },
+  filiale: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['hecke', 'lampen'] } },
+  kiosk: { zwei: { dach: ['garten'], vorn: ['raeder'] }, drei: { dach: ['deck', 'lichter'], vorn: ['tische'] } },
+  sparturm: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['deck'], vorn: ['hecke', 'lampen'] } },
+  handyladen: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['neon', 'kuebel'] } },
   markthalle: { zwei: { dach: ['garten'], vorn: ['raeder'] }, drei: { dach: ['garten', 'lichter'], vorn: ['tische'] } },
-  paketstation: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['heli', 'lichter'], vorn: ['auto'] } },
-  lohnbuero: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'pool', 'lichter'], vorn: ['banner', 'aufzug', 'teppich'] } },
-  klinik: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['heli'], vorn: ['aufzug', 'neon', 'kuebel'] } },
-  finanzamt: { zwei: { dach: ['solar'], vorn: ['raeder'] }, drei: { dach: ['garten', 'solar', 'lichter'], vorn: ['banner', 'aufzug', 'auto'] } },
-  vertragshaus: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['banner', 'aufzug', 'lampen'] } },
-  minijob: { zwei: { dach: ['garten'], vorn: ['tische'] }, drei: { dach: ['deck', 'schirme', 'lichter'], vorn: ['tische'] } },
+  paketstation: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['heli'], vorn: ['auto'] } },
+  lohnbuero: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'pool'], vorn: ['teppich'] } },
+  klinik: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['heli'], vorn: ['neon', 'kuebel'] } },
+  finanzamt: { zwei: { dach: ['solar'], vorn: ['raeder'] }, drei: { dach: ['garten', 'solar'], vorn: ['banner', 'aufzug', 'auto'] } },
+  vertragshaus: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['lampen', 'hecke'] } },
+  minijob: { zwei: { dach: ['garten'], vorn: ['tische'] }, drei: { dach: ['deck', 'lichter'], vorn: ['tische'] } },
   beleghaus: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['kuebel', 'banner'] } },
   wohnhaus: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['balkone', 'hecke'] } },
   schluesseldienst: { zwei: { vorn: ['raeder'] }, drei: { vorn: ['efeu', 'balkone', 'lampen'] } },
-  auskunftei: { zwei: { dach: ['klima'], vorn: ['kuebel'] }, drei: { dach: ['lichter'], vorn: ['neon', 'aufzug', 'kuebel'] } },
-  heizwerk: { zwei: { vorn: ['hecke'] }, drei: { dach: ['lichter'], vorn: ['kuebel', 'lampen'] } },
-  feuerwache: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['heli', 'lichter'], vorn: ['lampen'] } },
+  auskunftei: { zwei: { dach: ['klima'], vorn: ['kuebel'] }, drei: { dach: ['deck'], vorn: ['neon', 'aufzug', 'kuebel'] } },
+  heizwerk: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['hecke'] } },
+  feuerwache: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['heli', 'lichter'], vorn: [] } },
   'wg-haus': { zwei: { vorn: ['efeu', 'raeder'] }, drei: { vorn: ['efeu', 'tische'] } },
-  zentrale: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['banner', 'kuebel', 'lampen'] } },
-  zinsturm: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['lichter'], vorn: ['neon', 'aufzug', 'auto'] } },
-  kreditbuero: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'pool', 'schirme'], vorn: ['banner', 'aufzug', 'teppich'] } },
-  supermarkt: { zwei: { dach: ['solar'], vorn: ['raeder'] }, drei: { dach: ['garten', 'solar', 'lichter'], vorn: ['auto'] } },
-  kaufhaus: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'schirme', 'lichter'], vorn: ['banner', 'aufzug', 'teppich'] } },
-  rentenhaus: { zwei: { dach: ['garten'], vorn: ['lampen'] }, drei: { dach: ['deck', 'pool', 'lichter'], vorn: ['lampen'] } },
-  boersensaal: { zwei: { vorn: ['lampen'] }, drei: { vorn: ['lampen', 'neon'] } },
-  korbhalle: { zwei: { vorn: [] }, drei: { vorn: [] } },
-  wetterwarte: { zwei: { dach: ['solar'], vorn: ['kuebel'] }, drei: { dach: ['lichter'], vorn: ['bildschirm', 'aufzug', 'kuebel'] } },
-  anleihehaus: { zwei: { dach: ['klima'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'pool', 'lichter'], vorn: ['neon', 'aufzug', 'teppich'] } },
-  leuchtturm: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['hecke', 'lampen'] } },
-  rechenzentrum: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['solar', 'heli', 'lichter'], vorn: ['bildschirm', 'auto'] } },
-  grossmarkt: { zwei: { dach: ['garten'], vorn: ['raeder'] }, drei: { dach: ['garten', 'schirme', 'lichter'], vorn: ['tische'] } },
-  messehalle: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['banner', 'aufzug', 'auto'] } },
-  zentralbank: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['lichter'], vorn: ['banner', 'aufzug', 'teppich'] } },
-  kontorhaus: { zwei: { dach: ['solar'], vorn: ['hecke'] }, drei: { dach: ['garten', 'pool', 'lichter'], vorn: ['banner', 'aufzug', 'hecke'] } },
-  gruenderhaus: { zwei: { vorn: ['raeder'] }, drei: { vorn: ['neon', 'aufzug', 'tische'] } },
-  rathaus: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['kuebel', 'banner', 'lampen'] } },
+  zentrale: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['lampen'] } },
+  zinsturm: { zwei: { dach: ['garten'], vorn: ['hecke'] }, drei: { dach: ['lichter'], vorn: ['auto'] } },
+  kreditbuero: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'pool'], vorn: ['banner', 'teppich'] } },
+  supermarkt: { zwei: { dach: ['solar'], vorn: ['raeder'] }, drei: { dach: ['garten', 'solar'], vorn: ['auto'] } },
+  kaufhaus: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck', 'lichter'], vorn: ['banner', 'teppich'] } },
+  rentenhaus: { zwei: { dach: ['garten'], vorn: ['lampen'] }, drei: { dach: ['pool'], vorn: ['lampen'] } },
+  boersensaal: { zwei: { vorn: ['lampen'] }, drei: { vorn: ['neon'] } },
+  korbhalle: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['kuebel', 'lampen'] } },
+  wetterwarte: { zwei: { dach: ['solar'], vorn: ['kuebel'] }, drei: { dach: ['deck'], vorn: ['bildschirm', 'neon', 'kuebel'] } },
+  anleihehaus: { zwei: { dach: ['klima'], vorn: ['kuebel'] }, drei: { dach: ['garten'], vorn: ['neon', 'aufzug', 'teppich'] } },
+  leuchtturm: { zwei: { vorn: ['hecke'] }, drei: { vorn: [] } },
+  rechenzentrum: { zwei: { dach: ['klima'], vorn: ['hecke'] }, drei: { dach: ['solar', 'lichter'], vorn: ['bildschirm', 'auto'] } },
+  grossmarkt: { zwei: { dach: ['garten'], vorn: ['raeder'] }, drei: { dach: ['garten', 'lichter'], vorn: ['tische'] } },
+  messehalle: { zwei: { vorn: ['hecke'] }, drei: { vorn: ['banner', 'auto'] } },
+  zentralbank: { zwei: { dach: ['garten'], vorn: ['kuebel'] }, drei: { dach: ['deck'], vorn: ['banner', 'aufzug', 'teppich'] } },
+  kontorhaus: { zwei: { dach: ['solar'], vorn: ['hecke'] }, drei: { dach: ['garten', 'lichter'], vorn: ['banner', 'hecke'] } },
+  gruenderhaus: { zwei: { vorn: ['raeder'] }, drei: { vorn: ['neon', 'tische'] } },
+  rathaus: { zwei: { vorn: ['kuebel'] }, drei: { vorn: ['kuebel', 'lampen'] } },
 };
 /** Auf einem Dach mit gekaufter Deko bleibt nur die Lichterkette. */
 const dachPlan = (q: Haus) => (plan(q).dach ?? []).filter((t) => !q.dachFrei || t === 'lichter');
@@ -132,7 +134,7 @@ const plan = (q: Haus): Plan['drei'] => { const p = AUSBAU[q.g.id] ?? SONST; ret
 export function sockel(q: Haus) {
   if (q.stufe < 2) return;
   const e = q.stufe >= 3 ? 0.2 : 0.14, r = q.g.form === 'rund' ? q.w / 2 + e - 0.01 : 0.3;
-  boden(q.s, q.x - e, q.y - e, q.w + 2 * e, q.w + 2 * e, 0, q.stufe >= 3 ? '#fbf0d9' : '#eef1ee', r, { s: q.stufe >= 3 ? '#e5a916' : '#d5dde0', sw: q.stufe >= 3 ? 1.5 : 1, licht: q.stufe >= 3 ? '#8a7440' : undefined });
+  boden(q.s, q.x - e, q.y - e, q.w + 2 * e, q.w + 2 * e, 0, q.stufe >= 3 ? '#fbf0d9' : '#eef1ee', r, { s: q.stufe >= 3 ? misch(q.stil.kante, '#0b1a4a', 0.12) : '#d5dde0', sw: q.stufe >= 3 ? 1.5 : 1, licht: q.stufe >= 3 ? '#8a7440' : undefined });
 }
 export function dachHinten(q: Haus) { for (const t of dachPlan(q)) if (t in HINTEN) HINTEN[t as keyof typeof HINTEN](q); }
 export function dachVorn(q: Haus) { for (const t of dachPlan(q)) if (t in VORN_DACH) VORN_DACH[t as keyof typeof VORN_DACH](q); }
@@ -142,13 +144,13 @@ export function vorDemHaus(q: Haus) { const v = plan(q).vorn; for (const t of v)
 export const KAPPE = 0.12;
 export function kappe(q: Haus, r: number) {
   const { s, dx: x, dy: y, dw: w, z } = q;
-  s.koerper(x - 0.05, y - 0.05, z - KAPPE, w + 0.1, w + 0.1, KAPPE, q.stufe >= 3 ? GOLD : material(q.stil.dach), r);
+  s.koerper(x - 0.05, y - 0.05, z - KAPPE, w + 0.1, w + 0.1, KAPPE, q.stufe >= 3 ? kante(q) : material(q.stil.dach), r);
   boden(s, x + 0.05, y + 0.05, w - 0.1, w - 0.1, z + 0.002, misch(q.stil.dach, '#ffffff', 0.18), Math.max(0.04, r - 0.08));
 }
 /** Das oberste Stockwerk auf Stufe 3: rundum Glas, nachts hell. */
 export function glasetage(q: Haus, x: number, y: number, w: number, z: number, h: number, r: number) {
   const { s } = q, rund = q.g.form === 'rund', m = glasmat(q.stil);
-  s.koerper(x - 0.05, y - 0.05, z, w + 0.1, w + 0.1, 0.1, GOLD, rund ? r + 0.05 : r);
+  s.koerper(x - 0.05, y - 0.05, z, w + 0.1, w + 0.1, 0.1, kante(q), rund ? r + 0.05 : r);
   const von = s.aus.length;
   s.koerper(x, y, z + 0.1, w, w, h - 0.1, m, r);
   for (const f of s.aus.slice(von)) { const c = f.f === m[1] || f.f === m[2]; f.licht = c && f.f === m[2] ? '#ffcf6b' : '#ffe08a'; }
@@ -176,25 +178,19 @@ export function dachflaeche(q: Haus, giebel: number) {
   const feld = (t: number, v: number, b: number, h: number, f: string, extra: Partial<Flaeche>) => s.flaeche([p(t, v), p(t + b, v), p(t + b, v + h), p(t, v + h)], f, extra);
   if (q.stufe === 2) { for (const t of [0.42, 0.7]) feld(t, 0.3, 0.17, 0.32, '#bfe0ff', { s: '#ffffff', sw: 1.4, licht: '#ffe08a' }); return; }
   for (const t of [0.38, 0.58, 0.78]) for (const v of [0.18, 0.46]) feld(t, v, 0.17, 0.24, '#16397f', { s: '#9db9e8', sw: 0.9 });
-  linie(s, [[x + w / 2, y - 0.12, z + giebel], [x + w / 2, y + w + 0.12, z + giebel]], '#f2b91d', 2.6);
+  linie(s, [[x + w / 2, y - 0.12, z + giebel], [x + w / 2, y + w + 0.12, z + giebel]], q.stil.kante, 2.6, { licht: misch(q.stil.kante, '#ffffff', 0.2) });
 }
-/** Ganz ausgebaut: eine kleine goldene Münze auf der Dachspitze, hinten, damit sie nichts verdeckt. */
-export function dachmuenze(s: Stift, x: number, y: number, z: number) {
-  const [a, b] = welt(s.mitte, x, y, z), v = b - 9;
-  s.schein(a, v, 11, 11, 0.7); s.aus.push({ d: `M${a} ${b}V${v + 3}`, s: STAHL[1], sw: 1.4 });
-  s.kreis(a + 0.8, v, 3.4, '#d98e00', { licht: '#e8a21a' }); s.kreis(a, v, 3.4, '#ffc800', { licht: '#ffe27a' });
-}
-
 const NAME: Record<Dach | Vorn, string> = {
   garten: 'ein Dachgarten', deck: 'eine Dachterrasse', solar: 'Solarzellen', klima: 'neue Technik auf dem Dach', pool: 'ein Pool', schirme: 'Sonnenschirme', heli: 'ein Landeplatz', lichter: 'eine Lichterkette',
   banner: 'ein Banner', aufzug: 'ein gläserner Aufzug', efeu: 'Efeu', balkone: 'Balkone', neon: 'Leuchtstreifen', bildschirm: 'eine Leuchttafel', kuebel: 'Pflanzkübel', hecke: 'eine Hecke', teppich: 'ein roter Teppich', auto: 'ein Auto vor der Tür', tische: 'Tische draußen', lampen: 'Wegleuchten', raeder: 'Fahrräder',
 };
 /** Das Auffälligste zuerst, damit im Blatt nicht die Hecke vor dem Pool steht. */
 const ZUERST: (Dach | Vorn)[] = ['pool', 'heli', 'aufzug', 'bildschirm', 'teppich', 'garten', 'deck', 'balkone', 'neon', 'tische', 'auto', 'solar', 'efeu', 'banner', 'lichter', 'raeder', 'hecke', 'lampen', 'schirme', 'kuebel', 'klima'];
-/** Was ein Gebäude auf dieser Stufe neu bekommt, in Worten: höchstens drei Dinge. */
+/** Was ein Gebäude auf dieser Stufe neu bekommt, in Worten: höchstens drei Dinge, auf Stufe 3 das Wahrzeichen zuerst. */
 export function kommtDazu(g: Gebaeude, stufe: 2 | 3): string {
   const p = AUSBAU[g.id] ?? SONST, alt = stufe === 3 ? [...(p.zwei.dach ?? []), ...p.zwei.vorn] : [], q = stufe === 3 ? p.drei : p.zwei;
-  const bau = g.id === 'wg-haus' ? (stufe === 2 ? 'mehr Höhe' : 'noch mehr bunte Zimmer') : stufe === 2 ? (g.form === 'saeulen' ? 'höhere Säulen' : 'mehr Höhe') : g.form === 'saeulen' && g.id !== 'rathaus' ? 'eine Kuppel' : ['korbhalle', 'leuchtturm'].includes(g.id) ? 'ein goldener Vorplatz' : 'eine Etage aus Glas';
-  const l = [bau, ...ZUERST.filter((t) => [...(q.dach ?? []), ...q.vorn].includes(t) && !alt.includes(t)).slice(0, 2).map((t) => NAME[t])];
+  const extra = ZUERST.filter((t) => [...(q.dach ?? []), ...q.vorn].includes(t) && !alt.includes(t)).slice(0, 2).map((t) => NAME[t]), w = WAHRZEICHEN[g.id];
+  // Das Wahrzeichen zuerst. Auf Stufe 2 ist es noch klein; was erst ab Stufe 3 schwebt, wird vorher nicht versprochen.
+  const l = stufe === 3 ? [w.name, ...extra.slice(0, 1)] : ['mehr Höhe', ...extra];
   return l.length > 1 ? `${l.slice(0, -1).join(', ')} und ${l[l.length - 1]}` : l[0];
 }

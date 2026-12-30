@@ -12,8 +12,9 @@ import { BewegteFigur } from '@/ui/Figur';
 import { traegtHut } from '@/ui/Outfit';
 import { FARBE, schrift } from '@/ui/theme';
 import { Bild } from './Bild';
+import { SCHWEBT } from './wahrzeichen';
 import { istPracht, zeichneGeruest, zeichneMitDach } from './haus';
-import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Voegel, Wolkenschatten } from './Leben';
+import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Schweber, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
@@ -34,7 +35,7 @@ const viertelIn = (r: number) => VIERTEL.findIndex((_, k) => reiheVon(k) === r);
 /** So heißt der Marktplatz in der Auswahl. */
 export const MARKTPLATZ = 'markt';
 /** So weit ragen Gebäude, Laternen und Deko einer Reihe nach oben und unten. */
-const HOCH = 165, TIEF = 100, MITTE = reihenmitte(MARKT);
+const HOCH = 225, TIEF = 100, MITTE = reihenmitte(MARKT);
 
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
@@ -60,7 +61,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
     if (pracht) e.hinten.push(...zeichnePracht(k));
     let ebene = e.hinten;
     for (const g of vonHintenNachVorn(v.gebaeude)) {
-      const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => zeichneMitDach(k, g, s, deko);
+      const stufe = stufen[g.id] ?? 0, zeichne = (s: number) => zeichneMitDach(k, g, s, deko, false);
       if (g.id === neu?.id) { if (neu.alt > 0) e.hinten.push(...zeichne(neu.alt)); e.ziel.push(...zeichne(stufe)); ebene = e.vorn; }
       else ebene.push(...zeichne(stufe), ...(g.id === geruest ? zeichneGeruest(k, g) : []));
     }
@@ -115,6 +116,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             {neu && ziel.length > 0 && <Neubau key={`${neu.id}${stufen[neu.id]}`} id={neu.id} alt={neu.alt} stufe={stufen[neu.id] ?? 0} m={m} flaechen={ziel} nacht={nacht} onGebaut={onGebaut ?? (() => {})} />}
             <Bild flaechen={vorn} nacht={nacht} m={m} von={von} bis={bis} />
             {DEKO.filter((d) => d.viertel === VIERTEL[k].id && DREHT[d.art] && deko.includes(d.id)).map((d) => <Rad key={d.id} k={k} d={d} m={m} nacht={nacht} ruhig={ruhig} />)}
+            {VIERTEL[k].gebaeude.filter((g) => stufen[g.id] >= 3 && SCHWEBT.includes(g.id) && g.id !== neu?.id).map((g) => <Schweber key={g.id} k={k} g={g} m={m} nacht={nacht} ruhig={ruhig} />)}
             {!ruhig && k === heizwerk && (() => { const g = VIERTEL[k].gebaeude.find((x) => x.id === 'heizwerk')!, o = ortVon(k, g, stufen.heizwerk); return <Rauch x={o.x} y={o.y - o.hoehe - 4} m={m} nacht={nacht} />; })()}
             {!ruhig && <Leute k={r} gebaut={gebaut[k]} m={m} nacht={nacht} />}
             {wohnen.filter((x) => x.k === k).map(({ tipp, ...x }) => <Nachbar key={x.g.id} {...x} uhr={uhr} m={m} nacht={nacht} />)}

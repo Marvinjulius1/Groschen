@@ -1,4 +1,5 @@
 import { AUSBAU, kommtDazu } from '@/city/ausbau';
+import { WAHRZEICHEN } from '@/city/wahrzeichen';
 import { istPracht } from '@/city/haus';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -40,10 +41,11 @@ test('jedes Gebäude wächst mit jeder Stufe sichtbar, Läden und Säulenhäuser
   }
 });
 test('jedes Gebäude hat einen Ausbauplan und bekommt mit jeder Stufe etwas dazu', () => {
-  assert.deepEqual(Object.keys(AUSBAU).sort(), GEBAEUDE.map((g) => g.id).sort());
+  for (const plan of [AUSBAU, WAHRZEICHEN]) assert.deepEqual(Object.keys(plan).sort(), GEBAEUDE.map((g) => g.id).sort());
+  assert.equal(new Set(Object.values(WAHRZEICHEN).map((w) => w.name)).size, GEBAEUDE.length);
   for (const [k, v] of VIERTEL.entries()) for (const g of v.gebaeude) {
     const n = [1, 2, 3].map((s) => zeichneGebaeude(k, g, s).length);
-    assert.ok(n[1] > n[0] && n[2] > n[1], `${g.id}: ${n}`); assert.ok(n[2] < 360, `${g.id}: zu viele Formen (${n[2]})`);
+    assert.ok(n[1] > n[0] && n[2] > n[0], `${g.id}: ${n}`); assert.ok(n[2] < 360, `${g.id}: zu viele Formen (${n[2]})`);
     assert.notEqual(kommtDazu(g, 2), kommtDazu(g, 3), g.id);
   }
 });

@@ -2,9 +2,9 @@ import { memo, useEffect, useMemo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Ellipse, Path } from 'react-native-svg';
-import type { Deko } from '@/content/typen';
+import type { Deko, Gebaeude } from '@/content/typen';
 import { Zeichnung } from './Bild';
-import { DREHT, mitte, welt, WELT, zeichneRad } from './zeichnen';
+import { DREHT, mitte, ortVon, welt, WELT, zeichneRad, zeichneSchwebendes } from './zeichnen';
 import type { Jahreszeit } from './zeit';
 
 /** Läuft endlos von 0 bis 1. */
@@ -26,6 +26,14 @@ export const Rad = memo(function Rad({ k, d, m, nacht, ruhig }: { k: number; d: 
   const bild = useMemo(() => zeichneRad(d.art, d.farbe), [d]);
   const stil = useAnimatedStyle(() => ({ transform: [{ rotate: `${t.get() * 360}deg` }] }));
   return <Ort x={x} y={y - hoch} b={2 * r} h={2 * r} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[-r, -r, 2 * r, 2 * r]} /></Ort>;
+});
+/** Ballon, Drohnen, Datenwürfel und alles andere, was über einem ganz ausgebauten Haus schwebt. */
+export const Schweber = memo(function Schweber({ k, g, m, nacht, ruhig }: { k: number; g: Gebaeude; m: number; nacht: boolean; ruhig: boolean }) {
+  const i = g.platz[0] * 3 + g.platz[1] + k, t = useTakt(2300 + i * 130, i * 90, true, !ruhig), o = ortVon(k, g, 3);
+  const bild = useMemo(() => zeichneSchwebendes(k, g), [k, g]);
+  const stil = useAnimatedStyle(() => ({ transform: [{ translateY: (t.get() * -7 + 2) * m }, { translateX: (t.get() - 0.5) * 3 * m }] }));
+  const h = o.hoehe + 130; // Der Ballon ist das höchste Stück.
+  return <Ort x={o.x} y={o.y + 20 - h / 2} b={140} h={h} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[o.x - 70, o.y + 20 - h, 140, h]} /></Ort>;
 });
 /** Wasser im Brunnen: Tropfen springen aus der oberen Schale, unten laufen Ringe. */
 export const Brunnenwasser = memo(function Brunnenwasser({ x, y, m, nacht }: { x: number; y: number; m: number; nacht: boolean }) {

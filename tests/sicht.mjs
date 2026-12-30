@@ -15,6 +15,7 @@ function vielecke(d) {
       case 'H': dazu(n() + r[0], y); break;
       case 'V': dazu(x, n() + r[1]); break;
       case 'Q': { const [a, b, c, e, x0, y0] = [n() + r[0], n() + r[1], n() + r[0], n() + r[1], x, y]; for (let q = 0.25; q <= 1; q += 0.25) dazu((1 - q) ** 2 * x0 + 2 * q * (1 - q) * a + q * q * c, (1 - q) ** 2 * y0 + 2 * q * (1 - q) * b + q * q * e); break; }
+      case 'C': { const [a, b, c, e, g, h, x0, y0] = [n() + r[0], n() + r[1], n() + r[0], n() + r[1], n() + r[0], n() + r[1], x, y]; for (let q = 0.25; q <= 1; q += 0.25) { const u = 1 - q; dazu(u ** 3 * x0 + 3 * u * u * q * a + 3 * u * q * q * c + q ** 3 * g, u ** 3 * y0 + 3 * u * u * q * b + 3 * u * q * q * e + q ** 3 * h); } break; }
       case 'A': { const rx = n(), ry = n(); n(); n(); n(); const dx = n(), dy = n(), cx = x + dx / 2, w = dx > 0 ? Math.PI : 0; for (let q = 1; q <= 8; q++) p.push([cx + rx * Math.cos(w + (q * Math.PI) / 8), y - (dx > 0 ? -1 : 1) * ry * Math.sin((q * Math.PI) / 8) * (dx > 0 ? -1 : 1) * (dx > 0 ? 1 : -1)]); x += dx; y += dy; break; }
       case 'Z': break;
       default: i++;

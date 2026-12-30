@@ -1,8 +1,9 @@
 /** Zeichnet die Stadt als Vektorflächen: Gebäude, Straßen, Deko, Autos und Bahnhof. Der Stift dazu steht in stift.ts. */
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { VIERTEL } from '@/content';
-import { dachflaeche, dachHinten, dachmuenze, dachVorn, glasetage, kappe, kuppel, sockel, stilVon, vorDemHaus, type Haus } from './ausbau';
+import { dachflaeche, dachHinten, dachVorn, glasetage, kappe, kuppel, sockel, stilVon, vorDemHaus, type Haus } from './ausbau';
 import { zeichneBesonderes } from './besonders';
+import { WAHRZEICHEN, wahrzeichenHinten, wahrzeichenVorn } from './wahrzeichen';
 import { ABSTAND, E, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
 export * from './bahnhof';
 export { beleuchtet, E, HIMMEL, imMondlicht, istRechts, MARKT, misch, mitte, RAND, reihenmitte, reiheVon, WELT, welt, type Flaeche } from './stift';
@@ -89,7 +90,16 @@ function stockwerk(s: Stift, x: number, y: number, w: number, z: number, h: numb
 }
 
 /** dachFrei: Auf dem Dach liegt gekaufte Deko, dann bleibt die eigene Dachterrasse weg. */
-export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dachFrei = false): Flaeche[] {
+export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dachFrei = false, mitSchwebenden = true): Flaeche[] {
+  return baue(viertel, g, stufe, dachFrei, mitSchwebenden).s.aus;
+}
+/** Nur der Teil des Wahrzeichens, der über dem Haus schwebt. Die Karte bewegt ihn. */
+export function zeichneSchwebendes(viertel: number, g: Gebaeude): Flaeche[] {
+  const q = baue(viertel, g, 3, false, false), s = new Stift(q.s.mitte);
+  WAHRZEICHEN[g.id]?.schwebt?.({ ...q, s });
+  return s.aus;
+}
+function baue(viertel: number, g: Gebaeude, stufe: number, dachFrei: boolean, mitSchwebenden: boolean): Haus {
   const s = new Stift(mitte(viertel)), { d, h, z, ein } = wuchs(g, stufe), an = stufe > 0, glatt = GLATT.includes(g.id), st = stilVon(VIERTEL[viertel].id, g);
   const [ex, ey] = eckeVon(g), x = ex - d, y = ey - d, w = breiteVon(g) + 2 * d, r = g.form === 'rund' ? w / 2 - 0.001 : g.form === 'giebel' ? 0.06 : g.form === 'stufen' ? 0.3 : 0.35;
   const mat = an ? material(st.wand) : (TON.map((t) => misch(t, st.dach, 0.08)) as Material);
@@ -103,19 +113,18 @@ export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dac
     if (n === 1) glasetage(q, x + i, y + i, w - 2 * i, von, hoch, r); else stockwerk(s, x + i, y + i, w - 2 * i, von, hoch, g.form, mat, hell, dunkel);
     von += hoch;
   });
-  const besonderes = (dach: number) => s.aus.push(...zeichneBesonderes(s.mitte, g, { x, y, w, d, h }, dach, stufe, st.akzent));
+  const besonderes = (dach: number) => { wahrzeichenHinten(q); s.aus.push(...zeichneBesonderes(s.mitte, g, { x, y, w, d, h }, dach, stufe, st.akzent)); };
   if (g.form === 'giebel') { // Das Dach bleibt immer oben, neue Stockwerke schieben sich darunter.
     haus(s, x, y, w, h, 'giebel', mat, hell, dunkel, an); auf(h);
     giebeldach(s, x, y, w, z, mat[1], an ? [misch(st.dach, '#ffffff', 0.3), st.dach, misch(st.dach, '#0b1a4a', 0.12)] : ['#ffffff', '#e9eff2', '#c6d2da']);
     dachflaeche(q, GIEBEL);
     besonderes(z + GIEBEL);
-    vorDemHaus(q);
-    if (stufe >= 3) dachmuenze(s, x + w / 2, y + 0.24, z + GIEBEL);
-    return s.aus;
+    vorDemHaus(q); wahrzeichenVorn(q, mitSchwebenden);
+    return q;
   }
   if (g.form === 'saeulen') { // Die Säulen werden länger, zum Schluss kommt eine Kuppel dazu. Auf dem Rathaus steht schon der Uhrturm.
     haus(s, x, y, w, h, 'saeulen', an ? [misch(st.dach, '#ffffff', 0.3), st.dach, misch(st.dach, '#0b1a4a', 0.24)] : mat, hell, dunkel, an);
-    if (ein) { if (g.id === 'rathaus') glasetage(q, x + ein, y + ein, w - 2 * ein, h, z - h, 0.3); else kuppel(q, h, g.id === 'boersensaal'); }
+    if (ein) { if (g.id === 'boersensaal' || g.id === 'zentrale') kuppel(q, h, g.id === 'boersensaal'); else glasetage(q, x + ein, y + ein, w - 2 * ein, h, z - h, 0.3); }
   } else if (glatt) haus(s, x, y, w, h, g.form, mat, hell, dunkel, an);
   else {
     haus(s, x, y, w, g.hoehe, g.form, mat, hell, dunkel, an);
@@ -126,9 +135,8 @@ export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dac
   }
   besonderes(z);
   if (!glatt && g.form !== 'saeulen') dachVorn(q);
-  vorDemHaus(q);
-  if (stufe >= 3 && g.form !== 'saeulen') dachmuenze(s, q.dx + q.dw * (g.form === 'rund' ? 0.84 : 0.88), q.dy + q.dw * (g.form === 'rund' ? 0.5 : 0.12), z + (g.id === 'leuchtturm' ? 0.64 : 0));
-  return s.aus;
+  vorDemHaus(q); wahrzeichenVorn(q, mitSchwebenden);
+  return q;
 }
 export const laternen = [[3.4, 0.6], [0.6, 3.4]] as const;
 /** Laternen und, wenn alle Gebäude stehen, eine Lichterkette über dem Platz. */

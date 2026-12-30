@@ -3,7 +3,7 @@ import { useWindowDimensions, View } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedReaction, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Zeichnung } from '@/city/Bild';
-import { HOECHSTES, zeichneMitDach, zeichneRand } from '@/city/haus';
+import { gipfel, HOECHSTES, zeichneMitDach, zeichneRand } from '@/city/haus';
 import { ortVon } from '@/city/zeichnen';
 import { GEBAEUDE, VIERTEL } from '@/content';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
@@ -28,7 +28,7 @@ const viertelVon = (i: number) => VIERTEL.indexOf(GEBAEUDE[i].viertel);
  */
 export function Skyline({ figur, stufen, deko, wahl, onWahl, onOeffnen }: { /** Wer hier hüpft. Ohne Angabe Groschen selbst. */ figur?: AvatarBau; stufen: Record<string, number>; deko: string[]; wahl?: number; onWahl: (i: number) => void; onOeffnen: (i: number) => void }) {
   const dunkel = useThema(), { width } = useWindowDimensions(), g = useGefuehl(), ruhig = useRuhig();
-  const m = Math.min(1.5, width / 250), zelle = Math.round(76 * m), rand = (width - zelle) / 2, haus = HOECHSTES * m, hoch = Math.round(haus + WIESE + MUENZE);
+  const m = Math.min(1.3, width / 290), zelle = Math.round(76 * m), rand = (width - zelle) / 2, haus = HOECHSTES * m, hoch = Math.round(haus + WIESE + MUENZE);
   const stufe = (i: number) => stufen[GEBAEUDE[i].id] ?? 0;
   // Los geht es beim Gebäude, das am weitesten hinten schon steht.
   const [start] = useState(() => GEBAEUDE.reduce((n, _, i) => (stufe(i) > 0 ? i : n), 0));
@@ -50,7 +50,7 @@ export function Skyline({ figur, stufen, deko, wahl, onWahl, onOeffnen }: { /** 
   useAnimatedReaction(() => Math.min(letztes, Math.max(0, Math.round(x.get() / zelle))), (n, vorher) => { if (vorher !== null && n !== vorher) scheduleOnRN(neueMitte, n); }, [zelle, neueMitte]);
   useEffect(() => { const t = setTimeout(() => { hin(start, false); setTimeout(() => { bereit.current = true; }, 80); }, 0); return () => clearTimeout(t); }, [zelle]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const daecher = useMemo(() => GEBAEUDE.map((h) => { const s = stufen[h.id] ?? 0, o = ortVon(viertelVon(GEBAEUDE.indexOf(h)), h, s); return (o.fuss - o.y + o.hoehe + (s >= 3 ? 8 : 0)) * m; }), [stufen, m]);
+  const daecher = useMemo(() => GEBAEUDE.map((h) => { const s = stufen[h.id] ?? 0, k = viertelVon(GEBAEUDE.indexOf(h)), o = ortVon(k, h, s); return (s >= 2 ? gipfel(k, h, s) - 5 : o.fuss - o.y + o.hoehe) * m; }), [stufen, m]);
   const muenze = useAnimatedStyle(() => {
     const p = Math.min(letztes, Math.max(0, x.get() / zelle)), i = Math.floor(p), t = p - i;
     const y = daecher[i] + (daecher[Math.min(letztes, i + 1)] - daecher[i]) * t;

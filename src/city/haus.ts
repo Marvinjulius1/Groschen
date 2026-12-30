@@ -4,9 +4,9 @@ import { GRUND, misch, RASTER, Stift, type Punkt } from './stift';
 import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
-export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[]): Flaeche[] {
+export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[], mitSchwebenden = true): Flaeche[] {
   const dach = stufe > 0 ? DEKO.filter((d) => d.haus === g.id && deko.includes(d.id)) : [];
-  return [...zeichneGebaeude(k, g, stufe, dach.some((d) => d.art !== 'fahne')), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
+  return [...zeichneGebaeude(k, g, stufe, dach.some((d) => d.art !== 'fahne'), mitSchwebenden), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
 }
 /** Prachtviertel: Jedes Haus steht auf der höchsten Stufe. */
 export const istPracht = (gs: Gebaeude[], stufen: Record<string, number>) => gs.every((g) => stufen[g.id] >= 3);
@@ -63,5 +63,10 @@ export function zeichneStadt(stufen: Record<string, number>, deko: string[]): { 
   stadt.splice(MARKT, 0, zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))));
   return { boden, stadt: stadt.reverse().flat() };
 }
-/** Das höchste Gebäude, ganz ausgebaut, vom Boden bis zum Dach in Weltpunkten. */
-export const HOECHSTES = Math.max(...VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => { const o = ortVon(k, g, 3); return o.fuss - o.y + o.hoehe; })));
+/** So hoch ist ein Gebäude samt Wahrzeichen, vom Boden in Weltpunkten. Groschen landet beim Hüpfen genau darauf. */
+export function gipfel(k: number, g: Gebaeude, stufe: number, mitSchwebenden = false): number {
+  const ys = zeichneGebaeude(k, g, stufe, false, mitSchwebenden).filter((f) => !f.nurNachts).flatMap((f) => [...f.d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((x) => Number(x[2])));
+  return ortVon(k, g, stufe).fuss - Math.min(...ys);
+}
+/** Das höchste Gebäude, ganz ausgebaut, mit allem, was darüber schwebt. */
+export const HOECHSTES = Math.max(...VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => gipfel(k, g, 3, true))));
