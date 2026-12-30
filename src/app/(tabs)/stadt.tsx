@@ -95,7 +95,7 @@ export default function StadtSeite() {
 
   return (
     <View onLayout={(e) => setHoehe(e.nativeEvent.layout.height)} style={{ flex: 1, backgroundColor: himmel.wiese }}>
-      <ScrollView ref={rolle} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
+      <ScrollView ref={rolle} bounces={false} overScrollMode="never" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: kopf - 34, paddingBottom: Math.max(0, blatt - 30), alignItems: 'center' }}
         onLayout={() => { if (!start.current) { start.current = true; zeige(mitte(VIERTEL.indexOf(aktuell))[1] + 30, false); } }}>
         <View style={{ width: breite, height: WELT.h * m, overflow: 'visible' }}>
           <Stadt stand={stand} breite={breite} auswahl={wahl} zeiger={station && { haus: station.haus, pfeil: station.pfeil }} onWahl={(a) => { if (lauf) return; g.tipp(); setFrisch(undefined); router.setParams({ nachbar: undefined, viertel: undefined, haus: undefined }); setWahl(a); }} onNachbar={lauf || muss ? undefined : (id) => { g.tipp(); besuche(id); }} neu={neu} onGebaut={gebaut} onBahnhof={KONTEN_AN ? () => router.push(stand.konto ? '/bahnhof' : '/konto') : undefined} anfragen={ich?.anfragen} />

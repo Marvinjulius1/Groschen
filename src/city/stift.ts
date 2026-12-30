@@ -2,11 +2,16 @@
  * Der Zeichenstift der Stadt: Farben, Licht und Grundkörper. Reine Funktionen ohne React.
  * Koordinaten: x läuft nach rechts unten, y nach links unten, z nach oben. Eine Einheit = E Punkte.
  */
+import { VIERTEL } from '@/content';
 import type { Farbname } from '@/content/typen';
 
-export const WELT = { b: 390, h: 772 };
 export const E = 18;
 export const FELD = 6.8, ABSTAND = 8, RASTER = 2.25;
+/** Hier liegt das erste Viertel. Kommt eins dazu, wächst die Stadt nach oben, vorn bleibt alles gleich. */
+export const VORN = 206 + (VIERTEL.length * ABSTAND * E) / 2;
+export const WELT = { b: 390, h: VORN + 134 };
+/** So weit laufen Wiese und Straßen oben und unten über die Stadt hinaus, damit man nie eine Kante sieht. */
+export const RAND = 180;
 
 /** licht: Farbe bei Nacht, wenn etwas leuchtet. nurNachts: gibt es am Tag nicht. f 'schein' ist ein weicher Lichtfleck. */
 export interface Flaeche { d: string; f?: string; s?: string; sw?: number; o?: number; licht?: string; nurNachts?: boolean }
@@ -35,7 +40,7 @@ export const TON: Material = ['#ffffff', '#e9eff2', '#c6d2da'];
 export const GRUND: Record<Farbname, string> = { blau: '#0a55f5', gruen: '#00b25b', gelb: '#ffc800', koralle: '#ff5c49', rosa: '#ff9ec4' };
 
 /** Mitte einer Reihe der Stadt. 0 liegt vorne, die nächsten wechseln rechts und links nach hinten. */
-export const reihenmitte = (r: number): Punkt => [195 + (r % 2 ? 1 : -1) * (ABSTAND * E) / 2, 638 - r * (ABSTAND * E) / 2];
+export const reihenmitte = (r: number): Punkt => [195 + (r % 2 ? 1 : -1) * (ABSTAND * E) / 2, VORN - r * (ABSTAND * E) / 2];
 /** In der Mitte der Stadt, zwischen dem 3. und dem 4. Viertel, liegt der Marktplatz. */
 export const MARKT = 3;
 /** Die Reihe, in der Viertel k steht. */

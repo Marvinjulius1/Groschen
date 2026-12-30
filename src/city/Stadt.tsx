@@ -17,7 +17,7 @@ import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
-import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
+import { BAHNHOF, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneMarkt, zeichneStrasse, type Flaeche } from './zeichnen';
 import { jahreszeit } from './zeit';
 
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
@@ -90,7 +90,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
 
   return (
     <View style={{ width: breite, height: WELT.h * m }}>
-      <Bild boden flaechen={boden} nacht={nacht} m={m} />
+      <Bild boden flaechen={boden} nacht={nacht} m={m} von={-RAND} bis={WELT.h + RAND} />
       {!ruhig && verkehr(REIHEN.length)}
       {REIHEN.map((r) => {
         if (r === MARKT) return (
@@ -100,7 +100,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             {verkehr(r)}
           </Fragment>
         );
-        const k = viertelIn(r), { hinten, ziel, vorn } = reihen[k], y = mitte(k)[1], von = Math.max(0, y - HOCH), bis = Math.min(WELT.h, y + TIEF);
+        const k = viertelIn(r), { hinten, ziel, vorn } = reihen[k], y = mitte(k)[1], von = y - HOCH, bis = y + TIEF;
         return (
           <Fragment key={VIERTEL[k].id}>
             <Bild flaechen={hinten} nacht={nacht} m={m} von={von} bis={bis} />
@@ -121,7 +121,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
       </Animated.View>}
       {onBahnhof && <>
-        <Bild flaechen={GLEISE} nacht={nacht} m={m} von={592} bis={WELT.h} />
+        <Bild flaechen={GLEISE} nacht={nacht} m={m} von={BAHNHOF[1] - 102} bis={WELT.h + RAND} />
         <Zug m={m} nacht={nacht} ruhig={ruhig} />
         <Pressable onPress={onBahnhof} accessibilityRole="button" accessibilityLabel={anfragen ? `Bahnhof, ${anfragen} neue Anfragen` : 'Bahnhof. Freunde besuchen'} testID="bahnhof" style={{ position: 'absolute', left: (BAHNHOF[0] - 62) * m, top: (BAHNHOF[1] - 88) * m, width: 124 * m, height: 126 * m, alignItems: 'center' }}>
           <View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>

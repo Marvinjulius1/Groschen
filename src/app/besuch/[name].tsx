@@ -51,7 +51,7 @@ function Drin({ name }: { name: string }) {
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
-    <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
+    <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
       {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: r.top, height: WELT.h * m * 0.99 }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
         : <View style={{ height: 190 + r.top, width: '100%', backgroundColor: himmel.wiese }} />}
       <View style={[st.breit, st.blatt]}>

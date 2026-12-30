@@ -2,8 +2,8 @@
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { VIERTEL } from '@/content';
 import { zeichneBesonderes } from './besonders';
-import { ABSTAND, E, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, welt, type Flaeche, type Material, type Punkt } from './stift';
-export { beleuchtet, E, HIMMEL, imMondlicht, istRechts, MARKT, misch, mitte, reihenmitte, reiheVon, WELT, welt, type Flaeche } from './stift';
+import { ABSTAND, E, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, VORN, welt, type Flaeche, type Material, type Punkt } from './stift';
+export { beleuchtet, E, HIMMEL, imMondlicht, istRechts, MARKT, misch, mitte, RAND, reihenmitte, reiheVon, WELT, welt, type Flaeche } from './stift';
 
 const reihe = (von: number, bis: number, schritt: number) => { const o: number[] = []; for (let v = von; v <= bis + 1e-6; v += schritt) o.push(v); return o; };
 
@@ -168,7 +168,7 @@ export function zeichneBoden(platz: Record<string, string>, belegt: string[] = [
   const aus: Flaeche[] = [];
   const zellen: { m: Punkt; k: number | null; seite: number; markt: boolean }[] = [];
   const weg = ABSTAND * E;
-  for (let r = -3; r < 10; r++) for (const off of [-2 * weg, 0, 2 * weg]) {
+  for (let r = -6; r < VIERTEL.length + 7; r++) for (const off of [-2 * weg, 0, 2 * weg]) {
     const m = reihenmitte(r), k = VIERTEL.findIndex((_, i) => reiheVon(i) === r), park = k >= 0 && belegt.includes(VIERTEL[k].id) && Math.sign(off) === parkSeite(k);
     zellen.push({ m: [m[0] + off, m[1]], k: off === 0 && k >= 0 ? k : null, seite: park ? parkSeite(k) : 0, markt: off === 0 && r === MARKT });
   }
@@ -428,14 +428,14 @@ export function zeichneMarkt(da: boolean[]): Flaeche[] {
   return [...dinge.sort((p, q) => p[0] - q[0]).flatMap(([, f]) => f()), ...s.aus];
 }
 /** Der Bahnhof am Stadtrand. Von hier fährt man zu den Städten der Freunde. GLEIS: So weit liegt das Gleis vom Bahnhof weg. */
-export const BAHNHOF: Punkt = [318, 694], GLEIS = 1.42;
+export const BAHNHOF: Punkt = [318, VORN + 56], GLEIS = 1.42;
 export function zeichneBahnhof(): Flaeche[] {
   const s = new Stift(BAHNHOF);
   eben(s, -2.1, -2.1, 3.1, 4.2, 0.4, '#f4fbf6');
   // Das Gleis kommt von rechts und läuft vorn aus der Stadt hinaus.
-  eben(s, GLEIS - 0.46, -6, 0.92, 15, 0.02, '#cfd6da');
-  for (let y = -5.8; y < 8.8; y += 0.42) eben(s, GLEIS - 0.36, y, 0.72, 0.15, 0.01, '#a5835f');
-  for (const q of [-0.23, 0.17]) s.flaeche([[GLEIS + q, -6, 0.03], [GLEIS + q + 0.07, -6, 0.03], [GLEIS + q + 0.07, 9, 0.03], [GLEIS + q, 9, 0.03]], '#6d7882');
+  eben(s, GLEIS - 0.46, -6, 0.92, 28, 0.02, '#cfd6da');
+  for (let y = -5.8; y < 21.8; y += 0.42) eben(s, GLEIS - 0.36, y, 0.72, 0.15, 0.01, '#a5835f');
+  for (const q of [-0.23, 0.17]) s.flaeche([[GLEIS + q, -6, 0.03], [GLEIS + q + 0.07, -6, 0.03], [GLEIS + q + 0.07, 22, 0.03], [GLEIS + q, 22, 0.03]], '#6d7882');
   // Bahnsteig mit gelber Kante
   s.koerper(0.02, -2.1, 0, 0.9, 4.2, 0.12, TON, 0.08);
   s.flaeche([[0.78, -2.05, 0.121], [0.84, -2.05, 0.121], [0.84, 2.05, 0.121], [0.78, 2.05, 0.121]], '#ffc800');
