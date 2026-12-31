@@ -1,5 +1,5 @@
-import { Fragment, memo, useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Fragment, memo, useEffect, useMemo, useRef } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import Animated, { Easing, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { DEKO, SPIELBAR, VIERTEL } from '@/content';
 import type { Gebaeude } from '@/content/typen';
@@ -17,6 +17,7 @@ import { istPracht, zeichneGeruest, zeichneMitDach } from './haus';
 import { Brunnenwasser, Fest, Gluehwuermchen, Muetze, Rad, Rauch, Saison, Schweber, Voegel, Wolkenschatten } from './Leben';
 import { Leute } from './Leute';
 import { Nachbar, NachbarTipp, useSpaziergang } from './Nachbarn';
+import { sucheTreffer } from './treffer';
 import { useNacht } from './useNacht';
 import { Auto, fahrten, useFahrt, Zug } from './Verkehr';
 import { BAHNHOF, bahnhofSchild, DREHT, GROSS, istRechts, MARKT, mitte, ortVon, RAND, reihenmitte, reiheVon, schildY, vonHintenNachVorn, WELT, weit, welt, zeichneBahnhof, zeichneBoden, zeichneDeko, zeichneGleis, zeichneMarkt, zeichnePracht, zeichneStrasse, type Flaeche } from './zeichnen';
@@ -97,6 +98,15 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   }).sort((a, b) => +a.frage - +b.frage); // Wer fragt, steht vor den anderen.
   const leuteTipp = (wichtig: boolean) => wohnen.map(({ tipp, ...x }) => tipp && (x.frage || x.kartons) === wichtig && <NachbarTipp key={x.g.id} {...x} uhr={uhr} m={m} onPress={tipp} />);
 
+  // Ein Tipp öffnet das Haus, das man dort sieht. links und oben: Ecke der getippten Fläche in Weltpunkten. Wer sich vorlesen lässt, bekommt immer das vorgelesene Haus.
+  const vorgelesen = useVorgelesen(), treffer = useMemo(() => sucheTreffer(stufen, deko), [stufen, deko]);
+  const gesehen = (e: GestureResponderEvent, links: number, oben: number, genau = true) => {
+    const n = e.nativeEvent as unknown as { locationX?: number; locationY?: number; offsetX?: number; offsetY?: number; detail?: number };
+    const x = n.locationX ?? n.offsetX, y = n.locationY ?? n.offsetY; // Im Browser heißen sie anders. detail 0: per Tastatur ausgelöst.
+    return vorgelesen.current || n.detail === 0 || x === undefined || y === undefined ? undefined : treffer(links + x / m, oben + y / m, genau);
+  };
+  const oeffne = (z: { g: Gebaeude; k: number }) => onWahl({ viertel: VIERTEL[z.k].id, gebaeude: z.g.id });
+
   return (
     <View style={{ width: breite, height: WELT.h * m }}>
       <Bild boden flaechen={boden} nacht={nacht} m={m} von={-RAND} bis={WELT.h + RAND} />
@@ -130,6 +140,8 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         <BewegteFigur auftritt="schwebt" groesse={44 * m} mimik={zeiger.pfeil ? 'denkt' : 'frech'} schatten={false} kopf={muetze && <Muetze g={44 * m} />} />
         {zeiger.pfeil && <View style={{ position: 'absolute', left: zo.x > 300 ? -26 : 40 * m, top: -6 * m, width: 30, height: 30, borderRadius: 15, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#111318', alignItems: 'center', justifyContent: 'center' }}><Zeichen name={zeiger.pfeil} groesse={18} farbe="#111318" /></View>}
       </Animated.View>}
+      {/* Fängt alles auf, was über die Tippflächen der Häuser hinausragt: Wahrzeichen, Fahnen, Ballons. Schilder und Leute liegen darüber. */}
+      <Pressable testID="karte" accessible={false} focusable={false} aria-hidden style={StyleSheet.absoluteFill} onPress={(e) => { const z = gesehen(e, 0, 0, false); if (z) oeffne(z); }} />
       <>
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={BAHNHOF[1] - 102} bis={WELT.h + RAND} />
         <EigenerBahnhof stufe={bfStufe} teile={stand.bahnhof} m={m} nacht={nacht} />
@@ -146,8 +158,8 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       {!zuBesuch && !zo && <View pointerEvents="none" style={{ position: 'absolute', left: (fx - 21) * m, top: (fy - 38) * m }}><BewegteFigur auftritt="schwebt" groesse={42 * m} mimik={neu ? 'froh' : 'frech'} kopf={muetze && <Muetze g={42 * m} />} /></View>}
       {leuteTipp(false)}
       {/* Was vorn steht, wird auch zuerst getroffen: erst die hinteren Viertel, dann die vorderen. Nur wer etwas möchte, liegt über den Häusern. */}
-      <Pressable onPress={() => onWahl({ viertel: MARKTPLATZ })} testID="marktplatz" accessibilityRole="button" accessibilityLabel="Brunnen auf dem Marktplatz" style={{ position: 'absolute', left: (MITTE[0] - 32) * m, top: (MITTE[1] - 34) * m, width: 64 * m, height: 56 * m }} />
-      {REIHEN.map((r) => { const k = viertelIn(r), v = VIERTEL[k]; return v && vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={() => onWahl({ viertel: v.id, gebaeude: g.id })} />); })}
+      <Pressable onPress={(e) => { const z = gesehen(e, MITTE[0] - 32, MITTE[1] - 34); if (z) oeffne(z); else onWahl({ viertel: MARKTPLATZ }); }} testID="marktplatz" accessibilityRole="button" accessibilityLabel="Brunnen auf dem Marktplatz" style={{ position: 'absolute', left: (MITTE[0] - 32) * m, top: (MITTE[1] - 34) * m, width: 64 * m, height: 56 * m }} />
+      {REIHEN.map((r) => { const k = viertelIn(r), v = VIERTEL[k]; return v && vonHintenNachVorn(v.gebaeude).map((g) => <TippFlaeche key={g.id} g={g} k={k} m={m} stufe={stufen[g.id] ?? 0} aktiv={auswahl?.gebaeude === g.id} onPress={(e, links, oben) => oeffne(gesehen(e, links, oben) ?? { g, k })} />); })}
       {leuteTipp(true)}
       {morgen && !zo && <View pointerEvents="none" style={{ position: 'absolute', top: (fy - 40) * m - 56, left: Math.max(8, Math.min(breite - 146, fx * m - 69)), width: 138, alignItems: 'center' }}>
         <View style={{ borderRadius: 17, paddingHorizontal: 13, paddingVertical: 7, backgroundColor: schild.grund }}><Text numberOfLines={2} maxFontSizeMultiplier={1.1} style={[schrift(600), { fontSize: 14.5, lineHeight: 19, textAlign: 'center', color: schild.schrift }]}>Morgen zieht hier jemand ein.</Text></View>
@@ -165,13 +177,24 @@ function Schild({ name, r, m, c, onPress }: { c: { grund: string; schrift: strin
       ><Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: c.schrift }]}>{name}</Text></Pressable>
   );
 }
+/** Läuft gerade VoiceOver oder TalkBack? Im Browser lässt sich das nicht feststellen, dort hieße es immer ja. */
+function useVorgelesen() {
+  const an = useRef(false);
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    AccessibilityInfo.isScreenReaderEnabled().then((x) => { an.current = x; }).catch(() => {});
+    const hoert = AccessibilityInfo.addEventListener('screenReaderChanged', (x) => { an.current = x; });
+    return () => hoert.remove();
+  }, []);
+  return an;
+}
 const STUFENTEXT = ['noch nicht gebaut', 'gebaut', 'aufgestockt', 'fertig mit Groschen auf dem Dach'];
-function TippFlaeche({ g, k, m, stufe, aktiv, onPress }: { g: Gebaeude; k: number; m: number; stufe: number; aktiv: boolean; onPress: () => void }) {
+function TippFlaeche({ g, k, m, stufe, aktiv, onPress }: { g: Gebaeude; k: number; m: number; stufe: number; aktiv: boolean; onPress: (e: GestureResponderEvent, links: number, oben: number) => void }) {
   const o = ortVon(k, g, stufe), h = Math.max(44, o.hoehe + 16);
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${g.name}, ${STUFENTEXT[stufe]}`} testID={`gebaeude-${g.id}`}
+    <Pressable onPress={(e) => onPress(e, o.x - 23, o.fuss - h)} accessibilityRole="button" accessibilityLabel={`${g.name}, ${STUFENTEXT[stufe]}`} testID={`gebaeude-${g.id}`}
       style={{ position: 'absolute', left: (o.x - 23) * m, width: 46 * m, top: (o.fuss - h) * m, height: h * m, alignItems: 'center' }}>
-      {aktiv && <View style={{ position: 'absolute', top: -6 * m, width: 10, height: 10, borderRadius: 5, backgroundColor: '#111318', borderWidth: 2, borderColor: '#ffffff' }} />}
+      {aktiv && <View pointerEvents="none" style={{ position: 'absolute', top: -6 * m, width: 10, height: 10, borderRadius: 5, backgroundColor: '#111318', borderWidth: 2, borderColor: '#ffffff' }} />}
     </Pressable>
   );
 }

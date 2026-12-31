@@ -57,3 +57,9 @@ test('jeder Schmuck und jede Stufe hat ein eigenes Bild', () => {
     assert.notEqual(JSON.stringify(zeichneBahnhof(bahnhofBau(t.ab, [t.id]))), JSON.stringify(zeichneBahnhof(bahnhofBau(t.ab, []))), t.id);
   }
 });
+test('eine neu gestartete Anleitung überlebt den Abgleich, ein neues Handy braucht keine', () => {
+  const server = { id: 'a', groschen: 40, stufen: { filiale: 1 }, deko: [], erfolge: {}, mythen: [], zaehler: { rechnungen: 0, gerettet: 0 } }, ab = (s) => weiter(s, { t: 'server', stand: server, erledigt: [] });
+  const neuesHandy = ab(START); assert.equal(neuesHandy.anleitung, FERTIG);
+  for (const schritt of [0, 1]) assert.equal(ab(ab(weiter(neuesHandy, { t: 'anleitung', schritt }))).anleitung, schritt);
+  assert.equal(ab(weiter(neuesHandy, { t: 'anleitung', schritt: FERTIG })).anleitung, FERTIG);
+});

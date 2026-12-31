@@ -113,7 +113,9 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
   // Ein fremder Stand auf dem Gerät darf sich nie mit diesem Konto mischen.
   const basis = !s.konto || meins ? s : { ...START, einstellungen: s.einstellungen };
   const n: Stand = { ...basis, begruesst: true, konto: x.id, hatteKonto: true, groschen: x.groschen, stufen: x.stufen, deko: x.deko, erfolge: x.erfolge, warteliste: rest, offen,
-    uebungstage: x.uebungstage ?? 0, frei: x.frei ?? [], anleitung: Object.keys(x.stufen).length ? FERTIG : basis.anleitung,
+    uebungstage: x.uebungstage ?? 0, frei: x.frei ?? [], 
+    // Wer auf einem neuen Handy schon Häuser mitbringt, kennt die Stadt. Wer sie hier noch mal gestartet hat, behält sie.
+    anleitung: Object.keys(x.stufen).length && !Object.keys(basis.stufen).length ? FERTIG : basis.anleitung,
     schritte: x.schritte ?? 0, flamme: neuere(basis.flamme, x.flamme), uebung: basis.uebung === heute() ? basis.uebung : (x.uebung ?? null), ereignisse: Object.fromEntries((x.ereignisse ?? []).map((e) => [e, basis.ereignisse[e] ?? ''])),
     mythen: Object.fromEntries(x.mythen.map((m) => [m, basis.mythen[m] ?? true])), zaehler: { ...basis.zaehler, rechnungen: x.zaehler.rechnungen + offen.rechnungen, gerettet: x.zaehler.gerettet + offen.gerettet } };
   const fertig = rest.reduce((z, e) => {

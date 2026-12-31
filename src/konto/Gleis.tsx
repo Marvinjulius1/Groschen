@@ -4,6 +4,7 @@ import Animated, { cancelAnimation, Easing, useAnimatedReaction, useAnimatedRef,
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 import { Zeichnung } from '@/city/Bild';
+import { useNacht } from '@/city/useNacht';
 import { bahnhofBox, zeichneBahnhof } from '@/city/zeichnen';
 import { bahnhofBau, type BahnhofBau } from '@/state/bahnhof';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
@@ -14,7 +15,7 @@ import { F, stil, T } from '@/ui/theme';
 import type { AvatarBau, Karte } from './typen';
 
 const HOCH = 286, GLEISBETT = 46, ZUG_B = 176, ZUG_H = 84;
-/** Hell und dunkel: Himmel, Hügel hinten, Wiese, Schotter, Schwelle, Schiene. */
+/** Tag und Nacht: Himmel, Hügel hinten, Wiese, Schotter, Schwelle, Schiene. */
 const LAND = [['#DDF0FF', '#BFE6CC', '#A5DDB8', '#D5DBDF', '#A5835F', '#6D7882'], ['#14224A', '#17402F', '#1C4D37', '#2C3441', '#5D4A38', '#8D98A5']] as const;
 const KLECKSE = [0, 1, 2, 3, 4, 5, 6];
 
@@ -23,7 +24,9 @@ const KLECKSE = [0, 1, 2, 3, 4, 5, 6];
  * Der Zug mit der eigenen Münze bleibt in der Mitte, die Landschaft zieht vorbei. ab: Der Zug fährt los und meldet sich, wenn er weg ist.
  */
 export function Gleis({ bau, ich, halte, wahl, onWahl, onTipp, ab, onWeg }: { /** Der eigene Bahnhof. */ bau: BahnhofBau; ich: AvatarBau; halte: Karte[]; wahl: number; onWahl: (i: number) => void; /** Der Halt in der Mitte wurde angetippt. */ onTipp: () => void; ab: boolean; onWeg: () => void }) {
-  const dunkel = useThema(), { width } = useWindowDimensions(), breit = Math.min(width, 620), ruhig = useRuhig(), g = useGefuehl(), land = LAND[Number(dunkel)];
+  useThema();
+  // Wie die Stadt richtet sich die Strecke nach der Uhr, nicht nach dem Aussehen der App.
+  const dunkel = useNacht(), { width } = useWindowDimensions(), breit = Math.min(width, 620), ruhig = useRuhig(), g = useGefuehl(), land = LAND[Number(dunkel)];
   const zelle = Math.round(Math.min(210, breit * 0.52)), rand = (breit - zelle) / 2, letzter = halte.length + 1;
   const rolle = useAnimatedRef<Animated.ScrollView>(), x = useSharedValue(wahl * zelle), los = useSharedValue(0), wippt = useSharedValue(0), jetzt = useRef(wahl), [start] = useState(wahl);
   const beimScrollen = useAnimatedScrollHandler((e) => { x.set(e.contentOffset.x); });
