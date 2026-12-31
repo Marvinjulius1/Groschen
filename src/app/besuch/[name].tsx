@@ -46,25 +46,32 @@ export default function Besuch() {
 }
 function Drin({ name }: { name: string }) {
   useThema();
-  const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width } = useWindowDimensions(), r = useSafeAreaInsets();
+  const { daten: p, fehler, laedt, neu } = useLaden(() => server.profil(name), name), { width, height } = useWindowDimensions(), r = useSafeAreaInsets();
   const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), [dach, setDach] = useState<number>(), a = useAktion(), nacht = useNacht(), y = useSharedValue(0);
   const m = Math.min(width, 620) / WELT.b, kopf = r.top + 108, himmelHoch = kopf + 52;
   // Der Himmel bleibt oben stehen, bis das Profil ihn beim Scrollen hinausschiebt.
   const karteHoch = p?.stufen ? kopf - 34 + (WELT.h - 56) * m : himmelHoch + 50, blattOben = karteHoch - 40;
   const beimScrollen = useAnimatedScrollHandler((e) => { y.set(e.contentOffset.y); });
   const geschoben = useAnimatedStyle(() => ({ transform: [{ translateY: Math.min(0, blattOben - himmelHoch - y.get()) }] }));
-  // Erst wenn das Profil oben ankommt, braucht die Uhrzeit einen festen Grund. Vorher sähe man dessen Kante auf der Karte.
-  const grund = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, (y.get() - blattOben + r.top + 30) / 30)) }));
+  // Alles am Himmel ist weg, bevor es Uhrzeit und Akku erreicht. Der leere Himmel schiebt sich dann allein hinaus.
+  const bewegt = blattOben - himmelHoch, ab = Math.max(0, bewegt - 36), bis = bewegt + 10;
+  const blass = useAnimatedStyle(() => { const o = Math.max(0, Math.min(1, 1 - (y.get() - ab) / (bis - ab))); return { opacity: o, transform: [{ translateY: o > 0 ? 0 : -500 }] }; });
+  // Kommt das Profil oben an, liegt es unter einer ruhigen Leiste mit Uhrzeit und Schließen-Knopf.
+  const leiste = Math.max(r.top, 14) + 52, KOPFZEILE = 124, anschlag = blattOben - leiste;
+  const grund = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, (y.get() - anschlag + 30) / 30)) }));
+  const kurz = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, (y.get() - anschlag - 80) / 24)) }));
+  // Ganz unten soll das Profilbild nie halb unter der Leiste stehen bleiben. Dann geht es lieber ein kleines Stück weiter.
+  const [inhalt, setInhalt] = useState(0), rest = inhalt + r.bottom + 30 - (height - leiste), luft = rest > 0 && rest < KOPFZEILE ? KOPFZEILE - rest : 0;
   if (!p) return <View style={[st.breit, { flex: 1, justifyContent: 'center' }]}>{!laedt && !fehler ? <Zustand mimik="denkt" titel="Hier wohnt niemand." text="Vielleicht hat sich der Name geändert. Oder das Konto gibt es nicht mehr." knopf="Zurück" onPress={zurueck} /> : <Laden fehler={fehler} neu={neu} was="Der Zug rollt los." />}</View>;
   const himmel = HIMMEL[nacht ? 'nacht' : 'tag'];
   const wer = `@${p.username}`, breite = Math.min(width, 620), haus = gebaeude(wahl.gebaeude);
   const tu = (f: () => Promise<unknown>) => a.los(async () => { await f(); await neu(); });
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
-    <Animated.ScrollView onScroll={beimScrollen} scrollEventThrottle={16} bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 }}>
+    <Animated.ScrollView onScroll={beimScrollen} scrollEventThrottle={16} bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 + luft }}>
       {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [], bahnhof: p.bahnhof?.teile ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
         : <View style={{ height: karteHoch, width: '100%', backgroundColor: himmel.wiese }} />}
-      <View style={[st.breit, st.blatt]}>
+      <View onLayout={(e) => setInhalt(Math.round(e.nativeEvent.layout.height))} style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
           <Avatar a={p.avatar} groesse={92} />
           <View style={{ flex: 1, gap: 2 }}><Text accessibilityRole="header" numberOfLines={2} style={T.titel}>{wer}</Text><Zahlen follower={p.follower} /></View>
@@ -82,14 +89,15 @@ function Drin({ name }: { name: string }) {
         {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}
       </View>
     </Animated.ScrollView>
-    {/* Hält Uhrzeit und Akku lesbar, wenn der Himmel schon weg ist. */}
-    <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: r.top, backgroundColor: himmel.oben }, grund]} />
     <Animated.View pointerEvents="box-none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: himmelHoch }, geschoben]}>
-      <Himmel deko={p.deko ?? []} hoehe={himmelHoch} oben={r.top} nacht={nacht} />
-      <View pointerEvents="none" style={{ position: 'absolute', top: r.top + 14, left: 72, right: 22 }}>
+      <Himmel deko={p.deko ?? []} hoehe={himmelHoch} oben={r.top} nacht={nacht} blass={blass} />
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: r.top + 14, left: 72, right: 22 }, blass]}>
         <Text accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.gross, { fontSize: 26, lineHeight: 34, color: himmel.schrift }]}>Zu Besuch</Text>
         <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.neben, { color: himmel.neben }]}>bei {wer}{p.bahnhof && width >= 360 ? `, ${stufeVon(p.bahnhof.stufe).name}` : ''}</Text>
-      </View>
+      </Animated.View>
+    </Animated.View>
+    <Animated.View pointerEvents="none" aria-hidden style={[{ position: 'absolute', top: 0, left: 0, right: 0, height: leiste, backgroundColor: himmel.oben }, grund]}>
+      <Animated.View style={[{ position: 'absolute', top: Math.max(r.top, 14), left: 72, right: 72, height: 44, justifyContent: 'center' }, kurz]}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.fett, { textAlign: 'center', color: himmel.schrift }]}>{wer}</Text></Animated.View>
     </Animated.View>
   </>);
 }
