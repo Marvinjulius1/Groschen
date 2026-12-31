@@ -1,6 +1,7 @@
 import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { ECKE, GRUND, misch, RASTER, Stift, type Punkt } from './stift';
+import { ausmasse } from './pfad';
 import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneDing, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
@@ -70,3 +71,9 @@ export function gipfel(k: number, g: Gebaeude, stufe: number, mitSchwebenden = f
 }
 /** Das höchste Gebäude, ganz ausgebaut, mit allem, was darüber schwebt. */
 export const HOECHSTES = Math.max(...VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => gipfel(k, g, 3, true))));
+/** Ein Gebäude auf allen drei Stufen, im selben Ausschnitt. Auch Ballons, Masten und Kräne sind ganz zu sehen. */
+export function stufenbilder(g: Gebaeude) {
+  const k = VIERTEL.findIndex((v) => v.gebaeude.some((x) => x.id === g.id)), o = ortVon(k, g, 3), bilder = [1, 2, 3].map((s) => zeichneGebaeude(k, g, s)), a = ausmasse(bilder.flat());
+  const halb = Math.max(44, o.x - a.l + 2, a.r - o.x + 2), oben = a.o - 4, unten = Math.max(o.fuss + 6, a.u + 2);
+  return { box: [o.x - halb, oben, 2 * halb, unten - oben] as const, bilder };
+}

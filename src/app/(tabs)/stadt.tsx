@@ -1,5 +1,5 @@
 import { kommtDazu } from '@/city/ausbau';
-import { istPracht } from '@/city/haus';
+import { istPracht, stufenbilder } from '@/city/haus';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
@@ -9,7 +9,7 @@ import { Himmel } from '@/city/Himmel';
 import { MARKTPLATZ, Stadt, type Auswahl } from '@/city/Stadt';
 import { useNacht } from '@/city/useNacht';
 import { Zeichnung } from '@/city/Bild';
-import { HIMMEL, MARKT, mitte, ortVon, reihenmitte, WELT, zeichneGebaeude } from '@/city/zeichnen';
+import { HIMMEL, MARKT, mitte, ortVon, reihenmitte, WELT } from '@/city/zeichnen';
 import { KONTEN_AN } from '@/config/konto';
 import { MARKE, PRO_OFFEN } from '@/config/marke';
 import { PREIS_PLATZ } from '@/config/spiel';
@@ -259,15 +259,12 @@ function Stufen({ stufe, haus }: { stufe: number; haus?: Gebaeude }) {
   const { height } = useWindowDimensions(), bild = haus && height >= 720;
   const plaene = useMemo(() => {
     if (!haus) return null;
-    const k = VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === haus.id)), o = ortVon(k, haus, 3), bilder = [1, 2, 3].map((s) => zeichneGebaeude(k, haus, s));
-    // Auch Masten, Uhren und Kräne auf dem Dach sollen ganz zu sehen sein.
-    const oben = Math.min(...bilder[2].flatMap((f) => [...f.d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((x) => Number(x[2])))) - 6;
-    return { box: [o.x - 44, oben, 88, o.fuss + 6 - oben] as const, bilder };
+    return stufenbilder(haus);
   }, [haus]);
   return (
     <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Stufe ${stufe} von 3`}>
       {['Lektion', 'Wiederholung', 'Profi'].map((n, i) => (
-        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}>{bild && plaene && <View style={{ height: height >= 800 ? 118 : 92, opacity: i <= stufe ? 1 : 0.4 }}><Zeichnung flaechen={plaene.bilder[i]} box={plaene.box} /></View>}<View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
+        <View key={n} style={{ flex: i === 1 ? 1.3 : 1, gap: 5 }}>{bild && plaene && <View style={{ /* Die mittlere Spalte ist für ihr langes Wort breiter, das Bild soll es nicht sein. */ width: i === 1 ? '77%' : '100%', alignSelf: 'center', height: height >= 800 ? 118 : 92, opacity: i <= stufe ? 1 : 0.4 }}><Zeichnung flaechen={plaene.bilder[i]} box={plaene.box} /></View>}<View style={{ height: 8, borderRadius: 4, backgroundColor: i < stufe ? F.gruen : F.linie }} /><Text maxFontSizeMultiplier={1.15} style={[T.klein, i < stufe && { color: F.tinte }]}>{n}</Text></View>
       ))}
     </View>
   );

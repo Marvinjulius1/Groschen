@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { VIERTEL } from '@/content';
-import { sucheTreffer, vielecke } from '@/city/treffer';
+import { vielecke } from '@/city/pfad';
+import { stufenbilder } from '@/city/haus';
+import { sucheTreffer } from '@/city/treffer';
 import { ortVon, zeichneGebaeude } from '@/city/zeichnen';
 
 const HAEUSER = VIERTEL.flatMap((v, k) => v.gebaeude.map((g) => ({ g, k }))), stufen = (n) => Object.fromEntries(HAEUSER.map(({ g }) => [g.id, n]));
@@ -24,3 +26,10 @@ test('jedes Haus bleibt auf jeder Stufe gut zu treffen, auch hinter hohen Wahrze
   }
 });
 test('auf der leeren Wiese trifft man nichts', () => assert.equal(sucheTreffer(stufen(3), [])(4, 4), undefined));
+test('die Vorschau zeigt jedes Haus ganz, und nichts ragt unmöglich weit hinaus', () => {
+  for (const { g } of HAEUSER) {
+    const { box: [x, y, b, h], bilder } = stufenbilder(g);
+    assert.ok(b >= 88 && b < 135 && h < 290, `${g.id}: ${b.toFixed()} x ${h.toFixed()}`);
+    for (const p of bilder.flat().filter((f) => f.f && !['none', 'schein'].includes(f.f) && !f.nurNachts).flatMap((f) => vielecke(f.d)).flat()) assert.ok(p[0] >= x && p[0] <= x + b && p[1] >= y && p[1] <= y + h, g.id);
+  }
+});

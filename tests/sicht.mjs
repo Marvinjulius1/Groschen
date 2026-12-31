@@ -1,7 +1,7 @@
 /** Prüft, ob etwas in der Stadt hinter voll ausgebauten Häusern verschwindet. */
 import { DEKO, VIERTEL } from '@/content';
 import { ECKE, RASTER } from '@/city/stift';
-import { drin, vielecke } from '@/city/treffer';
+import { drin, vielecke } from '@/city/pfad';
 import { MARKT, mitte, reiheVon, welt, zeichneDach, zeichneDeko, zeichneGebaeude, zeichneMarkt } from '@/city/zeichnen';
 
 const form = (fl) => fl.filter((f) => f.f && f.f !== 'none' && f.f !== 'schein' && !f.nurNachts && (f.o ?? 1) > 0.5).flatMap((f) => vielecke(f.d)).map((p) => ({ p, k: [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))] }));

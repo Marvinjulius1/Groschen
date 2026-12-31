@@ -1,4 +1,5 @@
-import { router, useNavigation, useRoute } from 'expo-router';
+import { router, useRoute } from 'expo-router';
+import { useNavigationState } from 'expo-router/react-navigation';
 import type { ReactNode } from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,8 +11,9 @@ export const zurueck = () => (router.canGoBack() ? router.back() : router.replac
 /** Abstand oben. Auf dem iPhone liegt eine Seite als Blatt unter der Uhrzeit und braucht deren Platz nicht, außer sie ist die erste. */
 export function useOben() {
   const r = useSafeAreaInsets(), schluessel = useRoute().key;
-  const stelle = useNavigation().getState()?.routes.findIndex((x) => x.key === schluessel) ?? 0;
-  return Platform.OS === 'ios' && stelle > 0 ? 18 : Math.max(r.top, 14);
+  // Nicht navigation.getState(): Das kennt beim ersten Zeichnen die neue Seite noch nicht, und oben bliebe eine Lücke.
+  const erste = useNavigationState((s) => s.routes[0]?.key === schluessel);
+  return Platform.OS === 'ios' && !erste ? 18 : Math.max(r.top, 14);
 }
 /** Einfache Seite mit Titel und Schließen-Knopf. */
 export function Seite({ titel, children, unten, reiter, rechts }: { /** Einer der Bereiche in der Leiste unten: ohne Schließen, dafür mit Platz für etwas rechts neben dem Titel. */ reiter?: boolean; rechts?: ReactNode; titel: string; children: ReactNode; unten?: ReactNode }) {
