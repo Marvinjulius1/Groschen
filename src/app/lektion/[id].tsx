@@ -23,7 +23,8 @@ import { Hinweis } from '@/ui/Hinweis';
 import { useThema } from '@/ui/Thema';
 import { flammeAm } from '@/state/flamme';
 import { FERTIG, heute, tagVoll } from '@/state/regeln';
-import { SCHEIN_UEBEN, SCHEINE } from '@/config/spiel';
+import { SCHEINE } from '@/config/spiel';
+import { scheineVerdient } from '@/state/bahnhof';
 import { useKonto } from '@/konto/Konto';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
@@ -155,6 +156,7 @@ function SonderAbschluss({ e, richtige }: { e: Erfolg; richtige: number }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center', marginTop: 10 }]}>{da ? e.name : 'Fast.'}</Text>
         <Text style={[T.text, { textAlign: 'center' }]}>{da ? e.text : `${richtige} von ${fragen} saßen sofort. Für das Abzeichen brauchst du ${noetig}.`}</Text>
         <Text style={[T.neben, { textAlign: 'center' }]}>{da ? `${richtige} von ${fragen} beim ersten Versuch. Das Abzeichen bleibt für immer deins.` : 'Was gewackelt hat, kommt beim Üben noch mal dran. Du kannst es jederzeit wieder versuchen.'}</Text>
+        {da && <View style={st.lohn} accessible accessibilityLabel="1 Schein verdient"><MiniSchein groesse={24} /><Text style={T.titel}>+{SCHEINE.abzeichen} Schein</Text></View>}
       </ScrollView>
       <View style={[st.fuss, { gap: 10, paddingBottom: Math.max(r.bottom, 18) }]}>
         {!da && <Knopf text="Noch mal versuchen" onPress={() => router.replace({ pathname: '/lektion/[id]', params: { id: 'sonder', abzeichen: e.id, versuch: String(Date.now()) } })} />}
@@ -171,7 +173,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const [titel] = useState(() => fertigSpruch(l ? modus : 'mix'));
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
-  const waechst = b.neu > b.alt, [scheineNeu] = useState(() => (waechst ? SCHEINE[b.neu - 1] : !l && b.groschen >= LOHN_FEST.bonus ? SCHEIN_UEBEN : 0));
+  const waechst = b.neu > b.alt, [scheineVorher] = useState(() => scheineVerdient(stand)), scheineNeu = scheineVerdient(stand) - scheineVorher;
   // Was durch diese Lektion an Sonderaufgaben frei geworden ist.
   const [vorher] = useState(() => freieAufgaben(stand).map((e) => e.id)), neueAufgaben = freieAufgaben(stand).filter((e) => !vorher.includes(e.id));
   useEffect(() => {
@@ -195,7 +197,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
-          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{Object.keys(stand.stufen).length < 2 && <Text style={[T.neben, { textAlign: 'center' }]}>Mit Scheinen baust du deinen Bahnhof aus.</Text>}</View>}
+          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{<Text style={[T.neben, { textAlign: 'center' }]}>{waechst ? 'Ein Viertel ist geschafft. ' : !l ? `${SCHEINE.tage} Übungstage in einer Woche. ` : ''}Damit baust du deinen Bahnhof aus.</Text>}</View>}
           {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>

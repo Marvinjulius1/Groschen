@@ -14,7 +14,7 @@ import { besuche, Fehler, Klein, Laden, Person, Zustand } from '@/konto/Teile';
 import type { Neuigkeit, Reaktion } from '@/konto/typen';
 import { nachbarnAus, REAKTION, wasPassiert } from '@/konto/worte';
 import { ERFOLGE } from '@/state/erfolge';
-import { bahnhofBau, bahnhofStufe, naechsteStufe, scheine, stufeVon } from '@/state/bahnhof';
+import { bahnhofBau, bahnhofStufe, fehltNoch, kannAusbauen, naechsteStufe, scheine, stufeVon } from '@/state/bahnhof';
 import { useStand, type Stand } from '@/state/stand';
 import { Abzeichen } from '@/ui/Abzeichen';
 import { Avatar } from '@/ui/Avatar';
@@ -49,7 +49,7 @@ function Ausbau({ stand }: { stand: Stand }) {
   const stufe = bahnhofStufe(stand.deko), n = naechsteStufe(stand), da = scheine(stand);
   return (
     <Tipp onPress={() => router.push('/bahnhof-bauen')} label={`${stufeVon(stufe).name}, Stufe ${stufe} von 6. ${da} Scheine. Ausbauen und schmücken`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: F.feld, borderRadius: 16, paddingHorizontal: 18, minHeight: 74, paddingVertical: 12, marginTop: 16 }}>
-      <View style={{ flex: 1, gap: 2 }}><Text style={T.fett}>{stufeVon(stufe).name}</Text><Text style={T.klein}>{!n ? 'Fertig ausgebaut. Schmücken geht immer.' : da >= n.scheine ? `Bereit für: ${n.name}` : `Noch ${n.scheine - da} ${n.scheine - da === 1 ? 'Schein' : 'Scheine'} bis ${n.name}`}</Text></View>
+      <View style={{ flex: 1, gap: 2 }}><Text style={T.fett}>{stufeVon(stufe).name}</Text><Text style={T.klein}>{!n ? 'Fertig ausgebaut. Schmücken geht immer.' : kannAusbauen(stand) ? `Bereit für: ${n.name}` : `Noch ${fehltNoch(stand)} bis ${n.name}`}</Text></View>
       <MiniSchein /><Text style={T.fett}>{da}</Text><Zeichen name="weiter" groesse={18} farbe={F.grau} />
     </Tipp>
   );

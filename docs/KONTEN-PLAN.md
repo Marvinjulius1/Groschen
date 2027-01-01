@@ -216,5 +216,5 @@ Gekauftes Zubehör zeigt auch der eigene Avatar, also sehen es andere. `zubehoer
 
 ## Nachtrag: Bahnhof
 - **Wer sieht ihn?** Stufe und Schmuck sehen nur Leute, die auch die Stadt sehen dürfen. Fremde sehen bei privaten Profilen weiter nur Avatar und Nutzernamen.
-- **Wer vergibt?** Der Server prüft bei jedem Kauf Scheine, Groschen und Stufe. Aufstellen lässt sich nur, was gekauft ist.
+- **Wer vergibt?** Der Server prüft bei jedem Kauf Scheine, Groschen, Stufe und gelernte Gebäude. Aufstellen lässt sich nur, was gekauft ist.
 - **Groschen für echtes Geld** sind nicht gebaut. Dafür nötig: In-App-Käufe von Apple und Google, Prüfung der Belege auf dem Server, ein Guthaben, das nicht verfällt, Preise in Euro neben den Groschen, Widerrufsrecht und eine klare Regel für Minderjährige. Vorher zum Anwalt. Scheine bleiben unverkäuflich.

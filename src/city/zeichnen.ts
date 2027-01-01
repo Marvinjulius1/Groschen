@@ -446,8 +446,26 @@ export function zeichneMarkt(da: boolean[]): Flaeche[] {
   for (const [x, y] of laternen) s.lampe(x, y);
   return [...dinge.sort((p, q) => p[0] - q[0]).flatMap(([, f]) => f()), ...s.aus];
 }
+/** Züge, die es nur für Scheine gibt: einer aus Licht, einer schwebt. */
+function besondererZug(art: 'licht' | 'magnet', m: Punkt): Flaeche[] {
+  const s = new Stift(m), licht = art === 'licht', b = 0.54, z0 = licht ? 0.08 : 0.3, wand: Material = licht ? ['#46527c', '#2b3557', '#1d2542'] : ['#ffffff', '#eef8f7', '#bcdcdb'];
+  for (const [i, y] of [-2.42, -0.78, 0.86].entries()) {
+    const c = licht ? ['#ff5cb8', '#ffc800', '#2ee6ff'][i] : '#39e6cf', strich = (z: number, h: number) => s.flaeche([[b / 2, y + 0.06, z], [b / 2, y + 1.48, z], [b / 2, y + 1.48, z + h], [b / 2, y + 0.06, z + h]], c, { licht: c });
+    eben(s, -b / 2, y, b + 0.18, 1.5, 0.1, '#0b5a33', 0, { o: 0.14 });
+    if (!licht) { eben(s, -b / 2 + 0.02, y + 0.06, b, 1.42, 0.1, '#39e6cf', 0.02, { o: 0.55, licht: '#39e6cf' }); const [u, v] = welt(m, 0, y + 0.75); s.schein(u, v, 22, 11, 0.9); }
+    s.koerper(-b / 2, y, z0, b, 1.54, 0.56, wand, i === 2 ? 0.26 : 0.1);
+    s.koerper(-b / 2 + 0.05, y + 0.06, z0 + 0.56, b - 0.1, 1.4, 0.1, wand, 0.14);
+    s.fenster('r', b / 2, licht ? [y + 0.14, y + 0.46, y + 0.78, y + 1.1] : [y + 0.16], [z0 + 0.28], licht ? 0.23 : 1.2, 0.2, licht ? '#8fa4e0' : '#274a63', true);
+    strich(z0 + 0.08, 0.07); if (licht) strich(z0 + 0.5, 0.05);
+    const r = s.umriss(-b / 2 + 0.05, y + 0.06, b - 0.1, 1.4, 0.14, 4); if (licht) s.aus.push({ d: 'M' + r.map((q) => s.p(q[0], q[1], z0 + 0.66)).join('L') + 'Z', s: c, sw: 1.3, licht: c });
+  }
+  s.fenster('l', 2.4, [-0.17], [z0 + 0.28], 0.34, 0.22, licht ? '#8fa4e0' : '#274a63', true);
+  const [a, c] = welt(m, 0, 3, 0); s.schein(a, c, 16, 8, 0.9);
+  return s.aus;
+}
 /** Der Zug, drei Wagen lang, Mitte bei [0, 0]. Er fährt nach links unten. */
 export function zeichneZug(farbe: string = GRUND.blau, m: Punkt = [0, 0]): Flaeche[] {
+  if (farbe === 'licht' || farbe === 'magnet') return besondererZug(farbe, m);
   const s = new Stift(m), blau = material(farbe), b = 0.52;
   for (const [i, y] of [-2.42, -0.78, 0.86].entries()) {
     eben(s, -b / 2, y, b + 0.18, 1.5, 0.1, '#0b5a33', 0, { o: 0.14 });

@@ -1,19 +1,36 @@
-/** Der eigene Bahnhof: Stufe aus den Käufen, Scheine aus dem Gelernten. Der Server rechnet genauso (intern.scheine). */
-import { SCHEIN_UEBEN, SCHEINE } from '@/config/spiel';
-import { BAHNHOF_STUFEN, BAHNHOF_TEILE } from '@/content';
+/** Der eigene Bahnhof: Stufe aus den Käufen, Scheine aus dem Erreichten. Der Server rechnet genauso (intern.scheine). */
+import { SCHEINE } from '@/config/spiel';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, VIERTEL } from '@/content';
 
 /** Was zum Zeichnen nötig ist. */
-export interface BahnhofBau { stufe: number; dach: string; zug: string; schmuck: string[] }
+export interface BahnhofBau { stufe: number; dach: string; zug: string; stil: string; schmuck: string[] }
 export const bahnhofStufe = (deko: string[]) => { let n = 1; while (deko.includes(`bahnhof-${n + 1}`)) n++; return n; };
 export const stufeVon = (n: number) => BAHNHOF_STUFEN[Math.min(BAHNHOF_STUFEN.length, Math.max(1, n)) - 1];
-const farbe = (zeigt: string[], gruppe: 'dach' | 'zug', sonst: string) => BAHNHOF_TEILE.find((t) => t.gruppe === gruppe && zeigt.includes(t.id))?.farbe ?? sonst;
-export const bahnhofBau = (stufe: number, zeigt: string[]): BahnhofBau => ({ stufe, dach: farbe(zeigt, 'dach', '#ff5c49'), zug: farbe(zeigt, 'zug', '#0a55f5'), schmuck: zeigt.filter((x) => BAHNHOF_TEILE.some((t) => t.id === x && t.gruppe === 'platz')) });
-/** Stellt etwas auf. Bei Dach und Zug gilt immer nur eine Farbe. */
+const farbe = (zeigt: string[], gruppe: 'dach' | 'zug' | 'stil', sonst: string) => BAHNHOF_TEILE.find((t) => t.gruppe === gruppe && zeigt.includes(t.id))?.farbe ?? sonst;
+export const bahnhofBau = (stufe: number, zeigt: string[]): BahnhofBau => ({ stufe, dach: farbe(zeigt, 'dach', '#ff5c49'), zug: farbe(zeigt, 'zug', '#0a55f5'), stil: farbe(zeigt, 'stil', ''), schmuck: zeigt.filter((x) => BAHNHOF_TEILE.some((t) => t.id === x && t.gruppe === 'platz')) });
+/** Stellt etwas auf. Bei Dach, Zug und Stil gilt immer nur eins. */
 export const aufgestellt = (zeigt: string[], id: string) => { const g = BAHNHOF_TEILE.find((t) => t.id === id)?.gruppe; return [...zeigt.filter((x) => x !== id && (g === 'platz' || BAHNHOF_TEILE.find((t) => t.id === x)?.gruppe !== g)), id]; };
 
-interface Quelle { stufen: Record<string, number>; deko: string[]; uebungstage: number }
-export const scheineVerdient = (s: Quelle) => Object.values(s.stufen).reduce((n, x) => n + SCHEINE.slice(0, x).reduce((a: number, b) => a + b, 0), 0) + s.uebungstage * SCHEIN_UEBEN;
-export const scheine = (s: Quelle) => scheineVerdient(s) - BAHNHOF_STUFEN.reduce((n, x) => n + (s.deko.includes(x.id) ? x.scheine : 0), 0);
+interface Quelle { stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; /** Übungstage je Woche. Der Schlüssel ist der Montag. */ wochen: Record<string, number>; /** Aus der Zeit, als es Scheine noch für jede Lektion gab. */ gutschrift: number }
+/** Der Montag der Woche, in der dieser Tag liegt. Tage als Jahr-Monat-Tag ohne führende Nullen. */
+export const montag = (tag: string) => { const [j, m, t] = tag.split('-').map(Number), d = new Date(j, m - 1, t, 12); d.setDate(t - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+export const gebaut = (stufen: Record<string, number>) => Object.values(stufen).filter((x) => x > 0).length;
+/** So viele Viertel haben überall mindestens diese Stufe. */
+export const viertelMit = (stufen: Record<string, number>, ab: number) => VIERTEL.filter((v) => v.gebaeude.every((g) => (stufen[g.id] ?? 0) >= ab)).length;
+export const scheineVerdient = (s: Quelle) => s.gutschrift + viertelMit(s.stufen, 1) * SCHEINE.viertel + viertelMit(s.stufen, 3) * SCHEINE.pracht + Object.keys(s.erfolge).length * SCHEINE.abzeichen + Object.values(s.wochen).filter((n) => n >= SCHEINE.tage).length * SCHEINE.woche;
+const ausgegeben = (deko: string[]) => [...BAHNHOF_STUFEN, ...BAHNHOF_TEILE].reduce((n, x) => n + (deko.includes(x.id) ? (x.scheine ?? 0) : 0), 0);
+export const scheine = (s: Quelle) => scheineVerdient(s) - ausgegeben(s.deko);
 /** Die nächste Stufe, falls es noch eine gibt. */
-export const naechsteStufe = (s: Quelle) => BAHNHOF_STUFEN[bahnhofStufe(s.deko)] as (typeof BAHNHOF_STUFEN)[number] | undefined;
-export const kannAusbauen = (s: Quelle) => { const n = naechsteStufe(s); return !!n && scheine(s) >= n.scheine; };
+export const naechsteStufe = (s: Pick<Quelle, 'deko'>) => BAHNHOF_STUFEN[bahnhofStufe(s.deko)] as (typeof BAHNHOF_STUFEN)[number] | undefined;
+export const kannAusbauen = (s: Quelle) => { const n = naechsteStufe(s); return !!n && scheine(s) >= n.scheine && gebaut(s.stufen) >= n.gebaeude; };
+export const schein = (n: number) => `${n} ${n === 1 ? 'Schein' : 'Scheine'}`;
+/** Was zur nächsten Stufe noch fehlt, als Satz. Leer, wenn nichts fehlt. */
+export const fehltNoch = (s: Quelle) => {
+  const n = naechsteStufe(s), g = n ? n.gebaeude - gebaut(s.stufen) : 0, x = n ? n.scheine - scheine(s) : 0;
+  return [g > 0 ? `${g} Gebäude` : '', x > 0 ? schein(x) : ''].filter(Boolean).join(' und ');
+};
+/** Bis Januar 2027 gab es 1, 1 und 2 Scheine je Stufe und einen je Übungstag. Wer damals gesammelt hat, behält seine Scheine. */
+export const gutschriftFuer = (s: Omit<Quelle, 'gutschrift'>, uebungstage: number) => {
+  const alt = Object.values(s.stufen).reduce((n, x) => n + ([0, 1, 2, 4][x] ?? 0), 0) + uebungstage - [3, 10, 25, 45, 80].slice(0, bahnhofStufe(s.deko) - 1).reduce((a, b) => a + b, 0);
+  return Math.max(0, alt - scheine({ ...s, gutschrift: 0 }));
+};

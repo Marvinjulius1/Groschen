@@ -9,7 +9,7 @@ export const BAHNHOF: Punkt = [reihenmitte(-1)[0] + 51, VORN + 70], GLEIS = 1.42
 export const BAHNHOF_HOCH = [46, 50, 66, 88, 100, 128];
 /** Mitte und Unterkante des Schildes. Bei den großen Bahnhöfen hängt es über der Halle links vom Turm, sonst läge es über den Leuten dahinter. */
 export const bahnhofSchild = (stufe: number): Punkt => (stufe >= 4 ? [BAHNHOF[0] - 48, BAHNHOF[1] - 78] : [BAHNHOF[0], BAHNHOF[1] - BAHNHOF_HOCH[stufe - 1] - 6]);
-export const ANFANG_BAU: BahnhofBau = { stufe: 1, dach: '#ff5c49', zug: GRUND.blau, schmuck: [] };
+export const ANFANG_BAU: BahnhofBau = { stufe: 1, dach: '#ff5c49', zug: GRUND.blau, stil: '', schmuck: [] };
 const GLAS = misch(GRUND.blau, '#ffffff', 0.58), GLAS_HELL = misch(GRUND.blau, '#ffffff', 0.8), DUNKEL = '#111318';
 
 /** Das Gleis kommt von rechts und läuft vorn aus der Stadt hinaus. */
@@ -22,9 +22,9 @@ export function zeichneGleis(m: Punkt = BAHNHOF): Flaeche[] {
 }
 /** Bahnhof auf der Karte. platz: mit Vorplatz und Bahnsteig, sonst nur das Haus. */
 export function zeichneBahnhof(b: BahnhofBau, m: Punkt = BAHNHOF): Flaeche[] {
-  const s = new Stift(m), dach = material(b.dach), gross = b.stufe >= 4, vorn = b.schmuck.length || b.stufe > 1 ? 5.4 : 2.4;
-  eben(s, -3.9, -2.3, 4.9, 2.3 + vorn, 0.5, '#f4fbf6');
-  if (b.stufe >= 3) s.kreis(...welt(m, -1.35, 4.2), 27, '#ecdcc2', {}, 13.5);
+  const s = new Stift(m), dach = dachFuer(b), gross = b.stufe >= 4, vorn = b.schmuck.length || b.stufe > 1 ? 5.4 : 2.4;
+  eben(s, -3.9, -2.3, 4.9, 2.3 + vorn, 0.5, BODEN[b.stil] ?? '#f4fbf6');
+  if (b.stufe >= 3) s.kreis(...welt(m, -1.35, 4.2), 27, b.stil === 'winter' ? '#e3edf5' : b.stil === 'neon' ? '#39456a' : b.stil === 'zukunft' ? '#c4efe7' : '#ecdcc2', {}, 13.5);
   // Bahnsteig mit gelber Kante
   s.koerper(0.02, -2.3, 0, 0.9, gross ? 6.6 : 4.6, 0.12, TON, 0.08);
   s.flaeche([[0.78, -2.25, 0.121], [0.84, -2.25, 0.121], [0.84, gross ? 4.2 : 2.2, 0.121], [0.78, gross ? 4.2 : 2.2, 0.121]], '#ffc800');
@@ -32,7 +32,9 @@ export function zeichneBahnhof(b: BahnhofBau, m: Punkt = BAHNHOF): Flaeche[] {
   if (b.schmuck.includes('bf-strahler')) for (const [q, x] of [[-1, -3.2], [1, -0.4]]) { // Lichtfinger am Nachthimmel
     const [u, v] = welt(m, x, -1.2, 2.2); s.aus.push({ d: `M${u - 2} ${v}L${u + q * 34 - 13} ${v - 120}H${u + q * 34 + 13}L${u + 2} ${v}Z`, f: '#fff3c9', o: 0.16, nurNachts: true });
   }
+  const ab = s.aus.length;
   HAUS[Math.min(6, Math.max(1, b.stufe)) - 1](s, dach);
+  if (b.stil) s.aus.push(...STIL[b.stil](m, b, s.aus.splice(ab), dach));
   if (b.schmuck.includes('bf-strahler')) for (const x of [-2.2, -0.8]) s.koerper(x - 0.14, 2.42, 0, 0.28, 0.28, 0.3, material('#3a424d'), 0.139);
   if (b.schmuck.includes('bf-neon')) { // Leuchtmünze über der Halle
     const [u, v] = welt(m, -1.35, 2.2, 2.55);
@@ -43,6 +45,74 @@ export function zeichneBahnhof(b: BahnhofBau, m: Punkt = BAHNHOF): Flaeche[] {
   s.lampe(0.4, 2.05); s.lampe(-3.2, 2.2); if (gross) s.lampe(0.4, 4.05);
   s.aus.push(...schmuck(m, b));
   return s.aus;
+}
+/** Besondere Baustile. Sie färben das Haus um und bauen etwas dazu, die Farbe des Dachs bleibt zu erkennen. */
+const BODEN: Record<string, string> = { winter: '#ffffff', neon: '#232c48', zukunft: '#e9fbf7' };
+const NACHTWAND: Material = ['#46527c', '#2b3557', '#1d2542'], PERLE: Material = ['#ffffff', '#e4f6f3', '#b4dedb'];
+const NEON = ['#2ee6ff', '#ff5cb8'];
+const dachFuer = (b: BahnhofBau): Material => { const d = material(b.dach); return b.stil === 'winter' ? ['#ffffff', misch(d[1], '#ffffff', 0.12), d[2]] : d; };
+const STIL: Record<string, (m: Punkt, b: BahnhofBau, haus: Flaeche[], dach: Material) => Flaeche[]> = {
+  winter: (m, b, haus) => {
+    const s = new Stift(m), hoch = BAHNHOF_HOCH[b.stufe - 1];
+    for (const [x, y, k] of [[-4.3, -1.6, 1.1], [-4.35, 1.3, 0.9]]) tanne(s, x, y, k);
+    s.aus.push(...haus);
+    for (const [x, y, r] of [[-0.2, 2.9, 5], [-2.9, 3, 6.5], [0.45, 5.2, 4.5]]) { const [u, v] = welt(m, x, y); s.kreis(u + 1, v + 1, r + 1, '#c5d6e4', {}, r * 0.55); s.kreis(u, v, r, '#ffffff', {}, r * 0.6); }
+    { // Schneemann
+      const [u, v] = welt(m, -3.35, 5.3); s.kreis(u + 2, v, 8, '#0b5a33', { o: 0.13 }, 3.4);
+      for (const [h, r] of [[6, 7], [15.5, 5.2]]) { s.kreis(u + 0.9, v - h + 0.6, r, '#c5d6e4'); s.kreis(u, v - h, r, '#ffffff'); }
+      s.aus.push({ d: `M${u - 5} ${v - 11.4}Q${u} ${v - 8.6} ${u + 5} ${v - 11.4}M${u + 2.6} ${v - 10.4}V${v - 5}`, s: GRUND.koralle, sw: 2.4 }, { d: `M${u} ${v - 15.4}L${u - 5.4} ${v - 13.8}L${u} ${v - 13.6}Z`, f: '#ff8a1f' });
+      s.kreis(u - 1.9, v - 17.4, 0.8, DUNKEL); s.kreis(u + 1.9, v - 17.4, 0.8, DUNKEL);
+      s.aus.push({ d: `M${u - 5.4} ${v - 20}H${u + 5.4}M${u} ${v - 20}V${v - 24}`, s: DUNKEL, sw: 2 }, { d: `M${u - 3.2} ${v - 20}V${v - 27}H${u + 3.2}V${v - 20}Z`, f: DUNKEL });
+    }
+    for (let i = 0; i < 16; i++) s.kreis(m[0] - 78 + ((i * 47) % 150), m[1] - hoch + ((i * 31) % (hoch + 40)), i % 3 ? 1.1 : 1.7, '#ffffff', { o: 0.9 }); // Flocken
+    return s.aus;
+  },
+  neon: (m, b, haus, dach) => {
+    const s = new Stift(m), hoch = BAHNHOF_HOCH[b.stufe - 1];
+    s.schein(m[0] - 30, m[1] - hoch * 0.35, 78, hoch * 0.7, 0.55);
+    let n = 0;
+    for (const f of haus) {
+      const w = TON.indexOf(f.f ?? ''), d = dach.indexOf(f.f ?? '');
+      if (f.f === dach[0]) { const c = NEON[n++ % 2]; s.aus.push({ ...f, f: misch(dach[1], '#141a33', 0.62), licht: misch(dach[1], '#141a33', 0.62) }, { d: f.d, s: c, sw: 1.7, licht: c }); } // leuchtende Kante
+      else if (d > 0) s.aus.push({ ...f, f: misch(dach[d], '#141a33', 0.5), s: f.s && misch(dach[d], '#141a33', 0.5) });
+      else if (w >= 0) s.aus.push({ ...f, f: NACHTWAND[w], s: f.s && NACHTWAND[w] });
+      else s.aus.push(wandIn(f, NACHTWAND));
+    }
+    // Leuchtschild mit laufenden Pfeilen zum Gleis
+    const [u, v] = welt(m, -3.5, 3.1);
+    s.kreis(u + 3, v + 1, 11, '#0b5a33', { o: 0.14 }, 4.5); s.aus.push({ d: `M${u} ${v}V${v - 16}`, s: '#1d2542', sw: 3 });
+    s.aus.push({ d: `M${u - 15} ${v - 36}h30a4 4 0 0 1 4 4v13a4 4 0 0 1 -4 4h-30a4 4 0 0 1 -4 -4v-13a4 4 0 0 1 4 -4Z`, f: '#1d2542', s: NEON[1], sw: 1.8, licht: '#1d2542' }, { d: `M${u - 15} ${v - 36}h30a4 4 0 0 1 4 4v13a4 4 0 0 1 -4 4h-30a4 4 0 0 1 -4 -4v-13a4 4 0 0 1 4 -4Z`, s: NEON[1], sw: 1.8, licht: NEON[1] });
+    for (const k of [-9, 0, 9]) s.aus.push({ d: `M${u + k - 2.5} ${v - 30}l4.5 4.5l-4.5 4.5`, s: NEON[0], sw: 2.3, licht: NEON[0] });
+    return s.aus;
+  },
+  zukunft: (m, b, haus, dach) => {
+    const s = new Stift(m), hoch = BAHNHOF_HOCH[b.stufe - 1], cx = m[0] - (b.stufe >= 6 ? 22 : 16), cy = m[1] - hoch * 0.42, rx = 46 + b.stufe * 4, ry = rx * 0.36;
+    const ring = (vorn: boolean) => { for (const [f, sw] of [['#8fe9dd', 5], ['#ffffff', 2]] as const) s.aus.push({ d: `M${cx - rx} ${cy}A${rx} ${ry} 0 0 ${vorn ? 0 : 1} ${cx + rx} ${cy}`, s: f, sw, licht: sw === 5 ? '#39e6cf' : '#eafffb' }); };
+    s.schein(cx, cy, rx + 16, ry + 20, 0.5); ring(false);
+    for (const f of haus) {
+      const w = TON.indexOf(f.f ?? ''), d = dach.indexOf(f.f ?? '');
+      s.aus.push(w >= 0 ? { ...f, f: PERLE[w], s: f.s && PERLE[w] } : d >= 0 ? { ...f, f: misch(dach[d], '#dffcf7', 0.28), s: f.s && misch(dach[d], '#dffcf7', 0.28) } : wandIn(f, PERLE));
+    }
+    ring(true);
+    { // Gleiter, der über dem Vorplatz schwebt
+      const [u, v] = welt(m, -3.3, 3.5); s.kreis(u, v, 13, '#0b5a33', { o: 0.14 }, 5.5); s.kreis(u, v, 9, '#39e6cf', { o: 0.5, licht: '#39e6cf' }, 3.8);
+      s.kreis(u, v - 17, 14, '#8fb9bd', {}, 5.4); s.kreis(u, v - 18.6, 14, '#ffffff', {}, 5.4); s.aus.push({ d: `M${u - 7.5} ${v - 20}a7.5 8 0 0 1 15 0q-7.5 3.4 -15 0Z`, f: GLAS, licht: '#c9fff6' }, { d: `M${u - 4.6} ${v - 21.6}q0.6 -3.6 3.6 -4.6`, s: '#ffffff', sw: 1.4 });
+      for (const k of [-9, 0, 9]) s.kreis(u + k, v - 15 + (k ? -0.8 : 0.6), 1.2, '#ffc800', { licht: '#FFE27A' });
+    }
+    return s.aus;
+  },
+};
+/** Seitenwände mischen zwei Töne je nach Licht. Hier wird der Ton gefunden und durch den neuen ersetzt. */
+function wandIn(f: Flaeche, neu: Material): Flaeche {
+  if (!f.f || f.s !== f.f || f.licht) return f;
+  for (let i = 0; i <= 20; i++) if (fastGleich(f.f, misch(TON[1], TON[2], i / 20))) { const c = misch(neu[1], neu[2], i / 20); return { ...f, f: c, s: c }; }
+  return f;
+}
+const fastGleich = (a: string, b: string) => [1, 3, 5].every((i) => Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) <= 2);
+function tanne(s: Stift, x: number, y: number, k: number) {
+  const [u, v] = welt(s.mitte, x, y); s.kreis(u + 3, v, 10 * k, '#0b5a33', { o: 0.14 }, 4.4 * k); s.aus.push({ d: `M${u} ${v}V${v - 7 * k}`, s: '#8a5a3a', sw: 3 });
+  for (const [h, r] of [[5, 11], [14, 8.6], [22, 6]]) { const q = v - h * k, w = r * k; s.aus.push({ d: `M${u - w} ${q}Q${u} ${q + 4 * k} ${u + w} ${q}L${u} ${q - 15 * k}Z`, f: '#168a55' }, { d: `M${u - w * 0.52} ${q - 7 * k}Q${u - w * 0.2} ${q - 3.6 * k} ${u} ${q - 6 * k}Q${u + w * 0.2} ${q - 3.6 * k} ${u + w * 0.52} ${q - 7 * k}L${u} ${q - 15.4 * k}Z`, f: '#ffffff' }); }
+  for (const [a, h] of [[-4, 8], [4, 10], [-1, 17], [2.4, 25]]) { const c = h % 2 ? GRUND.gelb : GRUND.koralle; s.kreis(u + a * k, v - h * k, 1.5, c, { licht: misch(c, '#ffffff', 0.35) }); }
 }
 function uhr(s: Stift, x: number, y: number, z: number, r = 4.6) {
   const [u, v] = welt(s.mitte, x, y, z);
@@ -149,7 +219,7 @@ function schmuck(m: Punkt, b: BahnhofBau): Flaeche[] {
   return da.sort((x, y) => x[0] - y[0]).flatMap(([, f]) => f());
 }
 /** Ausschnitt um einen Bahnhof bei [0, 0]: links, oben, Breite, Höhe. */
-export const bahnhofBox = (stufe: number, platz: boolean): readonly [number, number, number, number] => (platz ? [-184, -Math.max(80, BAHNHOF_HOCH[stufe - 1] + 12), 272, Math.max(80, BAHNHOF_HOCH[stufe - 1] + 12) + 58] : [-92, -BAHNHOF_HOCH[stufe - 1] - 12, 160, BAHNHOF_HOCH[stufe - 1] + 62]);
+export const bahnhofBox = (stufe: number, platz: boolean): readonly [number, number, number, number] => (platz ? [-184, -Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20), 272, Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20) + 58] : [-92, -BAHNHOF_HOCH[stufe - 1] - 12, 160, BAHNHOF_HOCH[stufe - 1] + 62]);
 /** Ein Stück Schmuck für sich, mit passendem Ausschnitt. mitte: x, y, Höhe über dem Boden in Punkten, halbe Breite. */
 const AUSSCHNITT: Record<string, [number, number, number, number]> = {
   'bf-bank': [0.05, 3.75, 4, 28], 'bf-blumen': [-1.3, 5.15, 4, 38], 'bf-koffer': [-2.2, 2.9, 6, 17], 'bf-kirsche': [-4.1, 4.05, 12, 40], 'bf-fahnen': [-4, 0, 22, 36], 'bf-kiosk': [-3.05, 4.35, 12, 28],

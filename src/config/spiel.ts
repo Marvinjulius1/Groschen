@@ -7,7 +7,8 @@
 export const NEUE_AM_TAG = 3;
 /** Ein weiterer Bauplatz für dieselbe Zeit. Er gilt für genau diese Lektion und verfällt nie. */
 export const PREIS_PLATZ = 80;
-/** Scheine je neuer Stufe: Lektion, Wiederholung, Profi. Es gibt sie nur fürs Lernen, nie für Groschen oder Geld. */
-export const SCHEINE = [1, 1, 2] as const;
-/** Dazu gibt es einen Schein für die erste Übungsrunde an einem Tag. */
-export const SCHEIN_UEBEN = 1;
+/**
+ * Scheine sind selten. Es gibt sie nur für Großes, nicht für jede Lektion.
+ * Der Server rechnet genauso (intern.scheine). Wer hier etwas ändert, muss es auch dort ändern.
+ */
+export const SCHEINE = { /** Alle Gebäude eines Viertels stehen. */ viertel: 5, /** Alle Gebäude eines Viertels sind auf Stufe 3. */ pracht: 10, abzeichen: 1, /** So viele Übungstage in einer Woche (Montag bis Sonntag) ... */ tage: 5, /** ... bringen so viele Scheine. */ woche: 5 } as const;

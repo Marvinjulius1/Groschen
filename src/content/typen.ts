@@ -42,8 +42,8 @@ export interface Outfit { id: string; name: string; preis: number; /** Je Platz 
 /** Etwas Seltenes für den Himmel über der ganzen Stadt. */
 export interface Selten { id: string; name: string; text: string; preis: number }
 /** Der eigene Bahnhof. */
-export interface BahnhofStufe { id: string; name: string; scheine: number; text: string }
-export interface BahnhofTeil { id: string; name: string; gruppe: 'platz' | 'dach' | 'zug'; preis: number; ab: number; farbe?: string }
+export interface BahnhofStufe { id: string; name: string; scheine: number; /** So viele Gebäude müssen stehen. */ gebaeude: number; text: string }
+export interface BahnhofTeil { id: string; name: string; gruppe: 'platz' | 'dach' | 'zug' | 'stil'; /** In Groschen. */ preis: number; /** Besonderes kostet Scheine statt Groschen. */ scheine?: number; ab: number; /** Farbe, bei Stil und besonderen Zügen der Name der Zeichnung. */ farbe?: string }
 export interface Mythos { id: string; satz: string; wahr: boolean; warum: string }
 export interface DemoAntwort { antwort: string; beispiel: string }
 export interface FragenDatei {

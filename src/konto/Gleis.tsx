@@ -79,16 +79,18 @@ const Halt = memo(function Halt({ p, bau, zuhause, zelle, dunkel, onPress }: { p
 });
 /** Die eigene Lok, von der Seite. Vorn schaut die eigene Münze heraus. */
 function Lok({ ich, b }: { ich: AvatarBau; b: string }) {
+  // Die Züge für Scheine haben eigene Farben, der Schwebezug dazu Licht statt Räder.
+  const schwebt = b === 'magnet', [wand, dach, strich, glas] = b === 'licht' ? ['#2B3557', '#FF5CB8', '#2EE6FF', '#9DB0EA'] : schwebt ? ['#FFFFFF', '#BCDCDB', '#39E6CF', '#274A63'] : [b, '#FFFFFF', '#FFC800', '#DFE9FF'];
   return (
     <View style={{ width: ZUG_B, height: ZUG_H }}>
       <View style={{ position: 'absolute', left: 113, top: 10 }}><AvatarFigur a={ich} groesse={40} /></View>
       <Svg width={ZUG_B} height={ZUG_H} viewBox="0 0 176 84" style={{ position: 'absolute' }}>
-        <Path d="M4 30 Q4 24 10 24 H80 Q86 24 86 30 V68 H4 Z" fill={b} /><Rect x={2} y={20} width={86} height={7} rx={3.5} fill="#FFFFFF" />
-        {[13, 37, 61].map((x) => <Rect key={x} x={x} y={33} width={17} height={16} rx={4} fill="#DFE9FF" />)}
+        <Path d="M4 30 Q4 24 10 24 H80 Q86 24 86 30 V68 H4 Z" fill={wand} /><Rect x={2} y={20} width={86} height={7} rx={3.5} fill={dach} />
+        {[13, 37, 61].map((x) => <Rect key={x} x={x} y={33} width={17} height={16} rx={4} fill={glas} />)}
         <Rect x={84} y={60} width={12} height={5} fill="#3A424D" />
-        <Path d="M94 48 H146 Q168 48 172 64 V68 H94 Z" fill={b} /><Path d="M94 24 H102 V50 H94 Z" fill={b} /><Rect x={90} y={18} width={18} height={7} rx={3.5} fill="#FFFFFF" />
-        <Rect x={4} y={55} width={82} height={5} fill="#FFC800" /><Rect x={94} y={55} width={74} height={5} fill="#FFC800" /><Circle cx={165} cy={63} r={4} fill="#FFF3C9" />
-        {[20, 68, 110, 150].map((x) => <Circle key={x} cx={x} cy={71} r={10} fill="#1B2027" />)}{[20, 68, 110, 150].map((x) => <Circle key={x} cx={x} cy={71} r={4} fill="#C6D2DA" />)}
+        <Path d="M94 48 H146 Q168 48 172 64 V68 H94 Z" fill={wand} /><Path d="M94 24 H102 V50 H94 Z" fill={wand} /><Rect x={90} y={18} width={18} height={7} rx={3.5} fill={dach} />
+        <Rect x={4} y={55} width={82} height={5} fill={strich} /><Rect x={94} y={55} width={74} height={5} fill={strich} /><Circle cx={165} cy={63} r={4} fill="#FFF3C9" />
+        {schwebt ? <><Rect x={8} y={70} width={74} height={5} rx={2.5} fill={strich} /><Rect x={98} y={70} width={68} height={5} rx={2.5} fill={strich} /></> : <>{[20, 68, 110, 150].map((x) => <Circle key={x} cx={x} cy={71} r={10} fill="#1B2027" />)}{[20, 68, 110, 150].map((x) => <Circle key={x} cx={x} cy={71} r={4} fill="#C6D2DA" />)}</>}
       </Svg>
     </View>
   );

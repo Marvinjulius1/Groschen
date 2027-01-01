@@ -219,7 +219,7 @@ function TagVoll({ x, l, grenze, onZu }: { x: Gebaeude; l: Lektion; grenze: numb
   const y = [...SPIELBAR].filter((b) => stand.stufen[b.id] > 0 && stand.stufen[b.id] < 3).sort((a, b) => stand.stufen[a.id] - stand.stufen[b.id])[0];
   return (
     <Rahmen titel={grenze === 1 ? 'Dein Bauplatz für heute steht voll.' : `Heute stehen schon ${grenze} neue Häuser.`} onZu={onZu}>
-      <Text style={[T.neben, { marginTop: -4 }]}>Morgen geht es mit „{l.titel}“ weiter. {y ? 'Wiederholen geht immer und bringt auch Scheine.' : 'Üben geht immer.'}</Text>
+      <Text style={[T.neben, { marginTop: -4 }]}>Morgen geht es mit „{l.titel}“ weiter. {y ? 'Wiederholen geht immer.' : 'Üben geht immer.'}</Text>
       {y ? <Knopf text={`${y.name} aufstocken`} onPress={() => lerne(y.lektion!, NACH[stand.stufen[y.id]].modus)} /> : <Knopf text="Bunt gemischt üben" onPress={() => router.push('/lektion/mix')} />}
       <Knopf art="leise" disabled={fehlt > 0} text={fehlt > 0 ? `Bauplatz für ${PREIS_PLATZ}, dir fehlen noch ${fehlt}` : `Heute noch bauen, ${PREIS_PLATZ} ${MARKE.waehrung}`} onPress={() => { g.groschen(); tu({ t: 'platz', lektion: l.id }); }} />
     </Rahmen>
