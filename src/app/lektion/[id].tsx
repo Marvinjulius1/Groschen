@@ -24,7 +24,7 @@ import { useThema } from '@/ui/Thema';
 import { flammeAm } from '@/state/flamme';
 import { FERTIG, heute, tagVoll } from '@/state/regeln';
 import { SCHEINE } from '@/config/spiel';
-import { scheineVerdient } from '@/state/bahnhof';
+import { scheineVerdient, viertelMit, volleWochen } from '@/state/bahnhof';
 import { useKonto } from '@/konto/Konto';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
@@ -174,6 +174,8 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
   const erledigt = useRef(false);
   const waechst = b.neu > b.alt, [scheineVorher] = useState(() => scheineVerdient(stand)), scheineNeu = scheineVerdient(stand) - scheineVorher;
+  // Ein Viertel und eine volle Woche können auch zusammenfallen.
+  const zaehle = () => [viertelMit(stand.stufen, 1) + viertelMit(stand.stufen, 3), volleWochen(stand.lernwochen)], [gruendeVorher] = useState(zaehle), gruende = zaehle().map((n, i) => n > gruendeVorher[i]);
   // Was durch diese Lektion an Sonderaufgaben frei geworden ist.
   const [vorher] = useState(() => freieAufgaben(stand).map((e) => e.id)), neueAufgaben = freieAufgaben(stand).filter((e) => !vorher.includes(e.id));
   useEffect(() => {
@@ -197,7 +199,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
-          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{<Text style={[T.neben, { textAlign: 'center' }]}>{waechst ? 'Ein Viertel ist geschafft. ' : !l ? `${SCHEINE.tage} Übungstage in einer Woche. ` : ''}Damit baust du deinen Bahnhof aus.</Text>}</View>}
+          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{<Text style={[T.neben, { textAlign: 'center' }]}>{gruende[0] ? 'Ein Viertel ist geschafft. ' : ''}{gruende[1] ? `${SCHEINE.tage} Lerntage in einer Woche. ` : ''}Damit baust du deinen Bahnhof aus.</Text>}</View>}
           {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>

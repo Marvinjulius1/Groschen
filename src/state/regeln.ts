@@ -2,7 +2,7 @@
 import { PRO_OFFEN } from '@/config/marke';
 import { PREIS_PLATZ } from '@/config/spiel';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, BEWOHNER, DEKO, EREIGNISSE, gebaeudeZuLektion, lektion as lektionZu, MYTHEN, OUTFITS, SELTENES, VIERTEL } from '@/content';
-import { aufgestellt, bahnhofStufe, gutschriftFuer, kannAusbauen, montag, scheine } from './bahnhof';
+import { aufgestellt, bahnhofStufe, gutschriftFuer, kannAusbauen, mitLerntag, scheine } from './bahnhof';
 import { ERFOLGE, istFrei, neueErfolge } from './erfolge';
 import { AUS, lerntag, neuere, type Flamme } from './flamme';
 
@@ -22,11 +22,11 @@ export interface Angefangen { lektion: string; modus: Modus; i: number; schritte
 
 /** Was der Server noch erfahren muss. Jedes Ereignis hat eine eigene Kennung und zählt dort höchstens einmal. */
 export type Ereignis = { id: string } & (
-  | { t: 'geschafft'; lektion: string; modus: Modus; rechnungen: number; gerettet: number; flamme?: Flammenstand; /** Was es fürs Üben gab. Nur für die Anzeige, der Server rechnet selbst. */ ueben?: number } | { t: 'mix'; rechnungen: number; gerettet: number; flamme?: Flammenstand; ueben?: number; /** Tag, für den es den Bonus gab. */ bonus?: string }
+  | { t: 'geschafft'; lektion: string; modus: Modus; rechnungen: number; gerettet: number; /** Der Tag auf diesem Handy, JJJJ-M-T. */ tag?: string; flamme?: Flammenstand; /** Was es fürs Üben gab. Nur für die Anzeige, der Server rechnet selbst. */ ueben?: number } | { t: 'mix'; rechnungen: number; gerettet: number; tag?: string; flamme?: Flammenstand; ueben?: number; /** Tag, für den es den Bonus gab. */ bonus?: string }
   | { t: 'mythos'; ref: string } | { t: 'ereignis'; ref: string } | { t: 'deko'; ref: string } | { t: 'schritte'; n: number } | { t: 'sonder'; ref: string } | { /** Bauplatz für diese Lektion gekauft. */ t: 'platz'; ref: string });
 type Flammenstand = Pick<Flamme, 'reihe' | 'rekord' | 'tage' | 'letzter'>;
 /** Der Teil des Stands, den der Server verwaltet. */
-export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Was am Bahnhof steht. */ bahnhof?: string[]; /** Übungstage je Woche, nach Montag. */ wochen?: Record<string, number>; /** Scheine aus der alten Rechnung. */ gutschrift?: number; /** Gekaufte Bauplätze (Lektionen). */ frei?: string[]; /** Letzter Tag mit Übungsbonus. */ uebung?: string | null; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; /** Sieht nur man selbst. Der Server merkt sie sich für das nächste Handy. */ flamme?: Flammenstand | null; avatar?: { zubehoer?: string[] }; zaehler: { rechnungen: number; gerettet: number } }
+export interface ServerStand { id: string; groschen: number; stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; mythen: string[]; ereignisse?: string[]; /** Was am Bahnhof steht. */ bahnhof?: string[]; /** Lerntage je Woche. */ lernwochen?: Record<string, number>; /** Scheine aus der alten Rechnung. */ gutschrift?: number; /** Gekaufte Bauplätze (Lektionen). */ frei?: string[]; /** Letzter Tag mit Übungsbonus. */ uebung?: string | null; /** Belohnte Schritte im echten Leben. Welche es waren, weiß der Server nicht. */ schritte?: number; /** Sieht nur man selbst. Der Server merkt sie sich für das nächste Handy. */ flamme?: Flammenstand | null; avatar?: { zubehoer?: string[] }; zaehler: { rechnungen: number; gerettet: number } }
 
 /** Die Anleitung ist durch oder übersprungen. */
 export const FERTIG = 9;
@@ -44,7 +44,7 @@ export interface Stand {
   /** Lerntage hintereinander. traegt: Was Groschen gerade anhat, höchstens ein Teil je Platz. kleidOffen: Das weiß der Server noch nicht. */
   flamme: Flamme; traegt: string[]; kleidOffen: boolean;
   /** Was am Bahnhof steht. bahnhofOffen: Das weiß der Server noch nicht. */ bahnhof: string[]; bahnhofOffen: boolean;
-  /** Übungstage je Woche, der Schlüssel ist der Montag. */ wochen: Record<string, number>; /** Scheine aus der Zeit vor Januar 2027. */ gutschrift: number;
+  /** Lerntage je Woche, siehe mitLerntag. */ lernwochen: Record<string, number>; /** Scheine aus der Zeit vor Januar 2027. */ gutschrift: number;
   /** Neue Gebäude an diesem Tag, ohne gekaufte Bauplätze. frei: Lektionen mit gekauftem Bauplatz. */ bauten: { tag: string; n: number }; frei: string[];
   /** Schritt der Anleitung, ab FERTIG ist sie vorbei. */ anleitung: number;
   /** An diesem Tag gab es zuletzt den Bonus für die erste Übungsrunde. */ uebung: string | null;
@@ -55,12 +55,12 @@ export interface Stand {
   /** Übungsgroschen der letzten 24 Stunden mit Zeitpunkt (ms). */ geuebt: { am: number; n: number }[];
   ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, bahnhof: [], bahnhofOffen: false, wochen: {}, gutschrift: 0, bauten: { tag: '', n: 0 }, frei: [], anleitung: 0, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, bahnhof: [], bahnhofOffen: false, lernwochen: {}, gutschrift: 0, bauten: { tag: '', n: 0 }, frei: [], anleitung: 0, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
-  | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus; /** Nur beim Abgleich: was es fürs Üben schon gab. */ ueben?: number }
-  | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
+  | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus; /** Nur beim Abgleich: was es fürs Üben schon gab. */ ueben?: number; /** Nur beim Abgleich: der Tag von damals. */ tag?: string }
+  | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number; tag?: string } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { /** Sonderaufgabe geschafft. */ t: 'sonder'; id: string } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
   | { t: 'aufstellen' | 'wegstellen'; id: string } | { t: 'bahnhofGesichert'; bahnhof: string[] } | { t: 'platz'; lektion: string } | { t: 'anleitung'; schritt: number }
   | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
@@ -97,8 +97,8 @@ function melden(s: Stand, n: Stand, a: Aktion): Stand {
   const dazu = (e: Ereignis, leer = false): Stand => ({ ...n, warteliste: [...n.warteliste, e], offen: leer ? START.offen : n.offen });
   const { reihe, rekord, tage, letzter } = n.flamme, flamme = { reihe, rekord, tage, letzter }, geuebt = n.geuebt === s.geuebt ? 0 : n.geuebt.at(-1)!.n;
   switch (a.t) {
-    case 'geschafft': return dazu({ id: a.eid, t: 'geschafft', lektion: a.lektion, modus: a.modus, ...n.offen, flamme, ueben: geuebt }, true);
-    case 'mix': return dazu({ id: a.eid, t: 'mix', ...n.offen, flamme, ueben: geuebt, ...(n.uebung !== s.uebung && n.uebung ? { bonus: n.uebung } : {}) }, true);
+    case 'geschafft': return dazu({ id: a.eid, t: 'geschafft', lektion: a.lektion, modus: a.modus, ...n.offen, tag: heute(), flamme, ueben: geuebt }, true);
+    case 'mix': return dazu({ id: a.eid, t: 'mix', ...n.offen, tag: heute(), flamme, ueben: geuebt, ...(n.uebung !== s.uebung && n.uebung ? { bonus: n.uebung } : {}) }, true);
     case 'mythos': return dazu({ id: a.eid, t: 'mythos', ref: a.id });
     case 'ereignis': return dazu({ id: a.eid, t: 'ereignis', ref: a.id });
     case 'deko': return dazu({ id: a.eid, t: 'deko', ref: a.id });
@@ -114,13 +114,13 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
   // Ein fremder Stand auf dem Gerät darf sich nie mit diesem Konto mischen.
   const basis = !s.konto || meins ? s : { ...START, einstellungen: s.einstellungen };
   const n: Stand = { ...basis, begruesst: true, konto: x.id, hatteKonto: true, groschen: x.groschen, stufen: x.stufen, deko: x.deko, erfolge: x.erfolge, warteliste: rest, offen,
-    wochen: x.wochen ?? basis.wochen, gutschrift: x.gutschrift ?? basis.gutschrift, frei: x.frei ?? [],
+    lernwochen: x.lernwochen ?? basis.lernwochen, gutschrift: x.gutschrift ?? basis.gutschrift, frei: x.frei ?? [],
     // Wer auf einem neuen Handy schon Häuser mitbringt, kennt die Stadt. Wer sie hier noch mal gestartet hat, behält sie.
     anleitung: Object.keys(x.stufen).length && !Object.keys(basis.stufen).length ? FERTIG : basis.anleitung,
     schritte: x.schritte ?? 0, flamme: neuere(basis.flamme, x.flamme), uebung: basis.uebung === heute() ? basis.uebung : (x.uebung ?? null), ereignisse: Object.fromEntries((x.ereignisse ?? []).map((e) => [e, basis.ereignisse[e] ?? ''])),
     mythen: Object.fromEntries(x.mythen.map((m) => [m, basis.mythen[m] ?? true])), zaehler: { ...basis.zaehler, rechnungen: x.zaehler.rechnungen + offen.rechnungen, gerettet: x.zaehler.gerettet + offen.gerettet } };
   const fertig = rest.reduce((z, e) => {
-    if (e.t === 'geschafft' || e.t === 'mix') { const y = schritt(z, e.t === 'mix' ? { t: 'mix', bonus: e.bonus ?? '', ueben: e.ueben ?? LOHN_MIX } : { t: 'geschafft', lektion: e.lektion, modus: e.modus, ueben: e.ueben ?? LOHN_UEBEN }); return { ...y, angefangen: z.angefangen, bauten: z.bauten, zaehler: { ...z.zaehler, rechnungen: z.zaehler.rechnungen + e.rechnungen, gerettet: z.zaehler.gerettet + e.gerettet } }; }
+    if (e.t === 'geschafft' || e.t === 'mix') { const tag = e.tag ?? e.flamme?.letzter ?? '', y = schritt(z, e.t === 'mix' ? { t: 'mix', tag, bonus: e.bonus ?? '', ueben: e.ueben ?? LOHN_MIX } : { t: 'geschafft', tag, lektion: e.lektion, modus: e.modus, ueben: e.ueben ?? LOHN_UEBEN }); return { ...y, angefangen: z.angefangen, bauten: z.bauten, zaehler: { ...z.zaehler, rechnungen: z.zaehler.rechnungen + e.rechnungen, gerettet: z.zaehler.gerettet + e.gerettet } }; }
     if (e.t === 'mythos') return schritt(z, { t: 'mythos', id: e.ref, antwort: basis.mythen[e.ref] ?? true });
     if (e.t === 'platz') return schritt(z, { t: 'platz', lektion: e.ref });
     if (e.t === 'sonder') return schritt(z, { t: 'sonder', id: e.ref });
@@ -144,12 +144,11 @@ function schritt(s: Stand, a: Aktion): Stand {
       const b = belohnung(s, a.lektion, a.modus);
       const geuebt = b.neu === b.alt, lohn = geuebt ? a.ueben ?? b.groschen : b.groschen;
       const neuGebaut = b.alt === 0 && b.neu === 1 && !s.frei.includes(a.lektion), bauten = neuGebaut ? { tag: heute(), n: neueHeute(s) + 1 } : s.bauten;
-      return { ...s, bauten, angefangen: s.angefangen?.lektion === a.lektion ? null : s.angefangen, geuebt: geuebt && a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn, stufen: b.gebaeude ? { ...s.stufen, [b.gebaeude.id]: b.neu } : s.stufen };
+      return { ...s, bauten, lernwochen: b.gebaeude ? mitLerntag(s.lernwochen, a.tag ?? heute()) : s.lernwochen, angefangen: s.angefangen?.lektion === a.lektion ? null : s.angefangen, geuebt: geuebt && a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn, stufen: b.gebaeude ? { ...s.stufen, [b.gebaeude.id]: b.neu } : s.stufen };
     }
     case 'mix': {
       const tag = a.bonus ?? (s.uebung === heute() ? '' : heute()), lohn = a.ueben ?? ueben(s, LOHN_MIX);
-      const woche = tag && montag(tag);
-      return { ...s, wochen: woche ? { ...s.wochen, [woche]: (s.wochen[woche] ?? 0) + 1 } : s.wochen, uebung: tag || s.uebung, geuebt: a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn + (tag ? BONUS_MIX : 0), zaehler: { ...s.zaehler, mixe: s.zaehler.mixe + 1 } };
+      return { ...s, lernwochen: mitLerntag(s.lernwochen, a.tag ?? heute()), uebung: tag || s.uebung, geuebt: a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn + (tag ? BONUS_MIX : 0), zaehler: { ...s.zaehler, mixe: s.zaehler.mixe + 1 } };
     }
     case 'antwort': {
       const wackelte = s.wackler.includes(a.frage);
@@ -207,7 +206,10 @@ function schritt(s: Stand, a: Aktion): Stand {
 export const angezogen = (traegt: string[], id: string) => { const platz = (x: string) => OUTFITS.find((o) => o.id === x)?.platz; return [...traegt.filter((x) => platz(x) !== platz(id)), id]; };
 
 /** Ergänzt gespeicherte Stände um Felder, die es beim Speichern noch nicht gab. */
-export const ergaenzt = ({ outfit, uebungstage, ...d }: Partial<Stand> & { /** Bis Dezember 2026 gab es nur ein Teil. */ outfit?: string | null; /** Bis Januar 2027. */ uebungstage?: number }): Stand => ({ ...START, ...d, gutschrift: d.gutschrift ?? gutschriftFuer({ ...START, ...d }, uebungstage ?? 0), anleitung: d.anleitung ?? (d.begruesst ? FERTIG : 0), traegt: d.traegt ?? (outfit ? [outfit] : []), kleidOffen: d.kleidOffen ?? !!outfit, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } });
+export const ergaenzt = ({ outfit, uebungstage, ...d }: Partial<Stand> & { /** Bis Dezember 2026 gab es nur ein Teil. */ outfit?: string | null; /** Bis Januar 2027. */ uebungstage?: number }): Stand => {
+  const lernwochen = d.lernwochen ?? (d.flamme?.verlauf ?? []).reduce(mitLerntag, {});
+  return { ...START, ...d, lernwochen, gutschrift: d.gutschrift ?? gutschriftFuer({ ...START, ...d, lernwochen }, uebungstage ?? 0), anleitung: d.anleitung ?? (d.begruesst ? FERTIG : 0), traegt: d.traegt ?? (outfit ? [outfit] : []), kleidOffen: d.kleidOffen ?? !!outfit, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } };
+};
 /** Fragen, die es nach einem Update nicht mehr gibt, würden sonst für immer als offen gezählt. */
 const gibtEs = (w: string) => { const [l, id] = w.split('/'), x = lektionZu(l); return !!x && [...x.fragen, ...x.wiederholung, ...x.profi].some((q) => q.id === id); };
 /** Neue Gebäude heute, die auf die Tagesgrenze zählen. */

@@ -10,7 +10,7 @@ import { BAHNHOF_STUFEN, BAHNHOF_TEILE, VIERTEL } from '@/content';
 import type { BahnhofTeil } from '@/content/typen';
 import { useGefuehl } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
-import { aufgestellt, bahnhofBau, bahnhofStufe, fehltNoch, gebaut, kannAusbauen, montag, naechsteStufe, schein, scheine, stufeVon, viertelMit } from '@/state/bahnhof';
+import { aufgestellt, bahnhofBau, bahnhofStufe, fehltNoch, gebaut, kannAusbauen, lerntageIn, naechsteStufe, schein, scheine, stufeVon, viertelMit } from '@/state/bahnhof';
 import { heute } from '@/state/regeln';
 import { useStand } from '@/state/stand';
 import { MiniMuenze, MiniSchein, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
@@ -80,10 +80,10 @@ export default function BahnhofBauen() {
 /** Wofür es Scheine gibt und wie weit man ist. */
 function Quellen() {
   useThema();
-  const { stand } = useStand(), woche = Math.min(SCHEINE.tage, stand.wochen[montag(heute())] ?? 0);
+  const { stand } = useStand(), woche = Math.min(SCHEINE.tage, lerntageIn(stand.lernwochen, heute()));
   const wege = [
     ['Viertel fertig gebaut', SCHEINE.viertel, `${viertelMit(stand.stufen, 1)} von ${VIERTEL.length}`], ['Viertel komplett auf Stufe 3', SCHEINE.pracht, `${viertelMit(stand.stufen, 3)} von ${VIERTEL.length}`],
-    [`${SCHEINE.tage} Übungstage in einer Woche`, SCHEINE.woche, `Diese Woche ${woche} von ${SCHEINE.tage}`], ['Abzeichen', SCHEINE.abzeichen, `${Object.keys(stand.erfolge).length} geholt`],
+    [`${SCHEINE.tage} Lerntage in einer Woche`, SCHEINE.woche, `Diese Woche ${woche} von ${SCHEINE.tage}`], ['Abzeichen', SCHEINE.abzeichen, `${Object.keys(stand.erfolge).length} geholt`],
   ] as const;
   return (
     <View style={{ marginTop: 28 }}>

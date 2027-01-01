@@ -9,6 +9,7 @@ for (const u of [URL_, POST, DB]) if (!['127.0.0.1', 'localhost'].includes(new U
 
 export const neuerClient = () => createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 /** Direkt in die Testdatenbank, an allen Regeln vorbei. Nur um Ergebnisse zu prüfen oder Situationen herzustellen. */
+const heute = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 export const sql = (q) => execFileSync('psql', [DB, '-XAtq', '-v', 'ON_ERROR_STOP=1', '-c', q], { encoding: 'utf8' }).trim();
 export const code = async (email) => {
   for (let i = 0; i < 40; i++) {
@@ -38,7 +39,7 @@ export async function person({ oeffentlich = false, aktivitaet = false } = {}) {
   return p;
 }
 export const ereignis = (t, mehr = {}) => ({ id: randomUUID(), t, ...mehr });
-export const lerne = (p, lektion, modus = 'lektion') => ruf(p, 'abgleichen', { ereignisse: [ereignis('geschafft', { lektion, modus })] });
+export const lerne = (p, lektion, modus = 'lektion') => ruf(p, 'abgleichen', { ereignisse: [ereignis('geschafft', { tag: heute(), lektion, modus })] });
 /** Eine geschaffte Sonderaufgabe melden. */
 export const hole = (p, ...refs) => ruf(p, 'abgleichen', { ereignisse: refs.map((ref) => ereignis('sonder', { ref })) });
 export const lies = async (p, tabelle, spalte, wert) => { const { data, error } = await p.c.from(tabelle).select('*').eq(spalte, wert); if (error) throw new Error(error.message); return data; };

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, GEBAEUDE } from '@/content';
-import { bahnhofBau, bahnhofStufe, fehltNoch, montag, scheine } from '@/state/bahnhof';
+import { bahnhofBau, bahnhofStufe, fehltNoch, lerntageIn, montag, scheine } from '@/state/bahnhof';
 import { ergaenzt, FERTIG, START, tagVoll, weiter } from '@/state/regeln';
 import { SCHEINE } from '@/config/spiel';
 import { ERFOLGE } from '@/state/erfolge';
@@ -16,12 +16,26 @@ test('Scheine gibt es für fertige Viertel, Prachtviertel und Abzeichen, nicht f
   assert.equal(ohne(alle(START, 5, 3)), 0); assert.equal(ohne(alle(START, 6)), 5); assert.equal(ohne(alle(START, 6, 3)), 15); assert.equal(ohne(alle(START, 36, 3)), 90);
   assert.equal(scheine(mitAbzeichen(START, 3)), 3);
 });
-test('fünf Übungstage in einer Woche bringen fünf Scheine, über zwei Wochen verteilt nicht', () => {
-  const uebe = (s, tage) => tage.reduce((z, bonus) => weiter(z, { t: 'mix', bonus }), s);
+test('fünf Lerntage in einer Woche bringen fünf Scheine, über zwei Wochen verteilt nicht', () => {
+  const uebe = (s, tage) => tage.reduce((z, tag) => weiter(z, { t: 'mix', tag, bonus: tag }), s);
   assert.equal(montag('2027-1-1'), '2026-12-28'); assert.equal(montag('2027-1-3'), '2026-12-28'); assert.equal(montag('2027-1-4'), '2027-1-4');
   const vier = ['2026-12-28', '2026-12-30', '2026-12-31', '2027-1-1'];
   assert.equal(scheine(uebe(START, [...vier, '2027-1-4'])), 0); assert.equal(scheine(uebe(START, [...vier, '2027-1-3'])), 5);
   assert.equal(scheine(uebe(START, [...vier, '2027-1-2', '2027-1-3'])), 5, 'mehr Tage bringen nicht mehr');
+});
+test('auch Lektion, Wiederholung und Profi-Aufgabe machen einen Lerntag, jeder Tag zählt einmal', () => {
+  const tu = (s, modus, tag, l = L[0]) => weiter(s, { t: 'geschafft', lektion: l, modus, tag }); let s = START;
+  for (const [i, m] of ['lektion', 'wiederholung', 'profi', 'profi'].entries()) { s = tu(s, m, `2027-1-${4 + i}`); s = tu(s, m, `2027-1-${4 + i}`, L[1]); s = weiter(s, { t: 'mix', tag: `2027-1-${4 + i}` }); }
+  assert.deepEqual([lerntageIn(s.lernwochen, '2027-1-10'), scheine({ ...s, erfolge: {} })], [4, 0]);
+  assert.equal(scheine({ ...tu(s, 'lektion', '2027-1-10', L[2]), erfolge: {} }), 5);
+  assert.deepEqual(tu(START, 'lektion', '2027-1-4', 'erfunden').lernwochen, {});
+  const verlauf = ['2027-1-4', '2027-1-5']; assert.equal(lerntageIn(ergaenzt({ begruesst: true, flamme: { verlauf } }).lernwochen, '2027-1-4'), 2, 'die letzten Lerntage kommen mit');
+});
+test('ein Lerntag ohne Netz zählt nach dem Abgleich genau einmal', () => {
+  let s = { ...START, konto: 'x' }; const server = { ...JSON.parse(JSON.stringify(s)), id: 'x', ereignisse: [], mythen: [], flamme: undefined };
+  s = weiter(weiter(s, { t: 'geschafft', lektion: L[0], modus: 'lektion', eid: 'e1' }), { t: 'mix', eid: 'e2' }); const da = s.lernwochen;
+  assert.equal(Object.keys(da).length, 1); assert.deepEqual(weiter(s, { t: 'server', stand: server, erledigt: [] }).lernwochen, da);
+  assert.deepEqual(weiter(s, { t: 'server', stand: { ...server, lernwochen: da }, erledigt: ['e1'] }).lernwochen, da);
 });
 test('jede Stufe braucht Scheine und gelernte Gebäude, der Reihe nach', () => {
   const reich = mitAbzeichen(START, 40), kauf = (s, n) => bahnhofStufe(weiter(s, { t: 'deko', id: `bahnhof-${n}` }).deko);

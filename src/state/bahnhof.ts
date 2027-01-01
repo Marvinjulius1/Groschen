@@ -11,13 +11,23 @@ export const bahnhofBau = (stufe: number, zeigt: string[]): BahnhofBau => ({ stu
 /** Stellt etwas auf. Bei Dach, Zug und Stil gilt immer nur eins. */
 export const aufgestellt = (zeigt: string[], id: string) => { const g = BAHNHOF_TEILE.find((t) => t.id === id)?.gruppe; return [...zeigt.filter((x) => x !== id && (g === 'platz' || BAHNHOF_TEILE.find((t) => t.id === x)?.gruppe !== g)), id]; };
 
-interface Quelle { stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; /** Übungstage je Woche. Der Schlüssel ist der Montag. */ wochen: Record<string, number>; /** Aus der Zeit, als es Scheine noch für jede Lektion gab. */ gutschrift: number }
+interface Quelle { stufen: Record<string, number>; deko: string[]; erfolge: Record<string, string>; /** Lerntage je Woche, siehe mitLerntag. */ lernwochen: Record<string, number>; /** Aus der Zeit, als es Scheine noch für jede Lektion gab. */ gutschrift: number }
 /** Der Montag der Woche, in der dieser Tag liegt. Tage als Jahr-Monat-Tag ohne führende Nullen. */
 export const montag = (tag: string) => { const [j, m, t] = tag.split('-').map(Number), d = new Date(j, m - 1, t, 12); d.setDate(t - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+/** Merkt sich einen Lerntag. Der Schlüssel ist der Montag, der Wert hat je Wochentag ein Bit (Montag 1, Dienstag 2, ...). So zählt jeder Tag nur einmal, egal wie viel man lernt und wie oft abgeglichen wird. */
+export const mitLerntag = (wochen: Record<string, number>, tag: string) => {
+  if (!tag) return wochen;
+  const [j, m, t] = tag.split('-').map(Number), w = montag(tag), bit = 1 << ((new Date(j, m - 1, t, 12).getDay() + 6) % 7);
+  return (wochen[w] ?? 0) & bit ? wochen : { ...wochen, [w]: (wochen[w] ?? 0) | bit };
+};
+/** So viele Lerntage hat die Woche, in der dieser Tag liegt. */
+export const lerntageIn = (wochen: Record<string, number>, tag: string) => tageAus(wochen[montag(tag)] ?? 0);
+const tageAus = (bits: number) => [0, 1, 2, 3, 4, 5, 6].filter((i) => bits & (1 << i)).length;
+export const volleWochen = (wochen: Record<string, number>) => Object.values(wochen).filter((b) => tageAus(b) >= SCHEINE.tage).length;
 export const gebaut = (stufen: Record<string, number>) => Object.values(stufen).filter((x) => x > 0).length;
 /** So viele Viertel haben überall mindestens diese Stufe. */
 export const viertelMit = (stufen: Record<string, number>, ab: number) => VIERTEL.filter((v) => v.gebaeude.every((g) => (stufen[g.id] ?? 0) >= ab)).length;
-export const scheineVerdient = (s: Quelle) => s.gutschrift + viertelMit(s.stufen, 1) * SCHEINE.viertel + viertelMit(s.stufen, 3) * SCHEINE.pracht + Object.keys(s.erfolge).length * SCHEINE.abzeichen + Object.values(s.wochen).filter((n) => n >= SCHEINE.tage).length * SCHEINE.woche;
+export const scheineVerdient = (s: Quelle) => s.gutschrift + viertelMit(s.stufen, 1) * SCHEINE.viertel + viertelMit(s.stufen, 3) * SCHEINE.pracht + Object.keys(s.erfolge).length * SCHEINE.abzeichen + volleWochen(s.lernwochen) * SCHEINE.woche;
 const ausgegeben = (deko: string[]) => [...BAHNHOF_STUFEN, ...BAHNHOF_TEILE].reduce((n, x) => n + (deko.includes(x.id) ? (x.scheine ?? 0) : 0), 0);
 export const scheine = (s: Quelle) => scheineVerdient(s) - ausgegeben(s.deko);
 /** Die nächste Stufe, falls es noch eine gibt. */

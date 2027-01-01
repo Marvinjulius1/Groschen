@@ -46,6 +46,8 @@ Tabellen für gemeinsame Ziele gibt es auf dem Server, die App zeigt sie gerade 
 
 **Sonderaufgaben:** Der Server prüft, ob die Voraussetzung erfüllt ist. Die Antworten selbst prüft er wie bei den Lektionen nicht.
 
+**Lerntage:** Für die Wochen-Scheine merkt sich der Server je Woche, an welchen Wochentagen gelernt wurde, ohne Uhrzeit. Andere sehen das nie, es steht im Datenexport und verschwindet mit dem Konto.
+
 **Flamme:** Der Server merkt sich nur vier Werte: Länge, Rekord, Anzahl der Lerntage und den letzten Lerntag. Sie bringt weder Groschen noch Abzeichen und ist für andere nie sichtbar, auch nicht für bestätigte Follower. Welche Outfits jemand trägt, bleibt auf dem Gerät.
 
 **Übungsbonus:** Die erste Übungsrunde am Tag bringt 20 Groschen extra. Der Server bucht ihn je Kalendertag höchstens einmal, nie für die Zukunft und nie für die Zeit vor dem Konto. Offline geübte Tage kommen beim Abgleich nach.
