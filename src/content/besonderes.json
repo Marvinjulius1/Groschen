@@ -1,5 +1,5 @@
 {
- "_hinweis": "Was viel Groschen kostet. platz: kopf, augen, ohren oder hals, je Platz trägt Groschen ein Teil. art: Bereich im Shop, kleidung oder accessoire. Die Zeichnung zu jeder Kennung steht in src/ui/Outfit.tsx und src/city/Selten.tsx. Nach Änderungen: npm run katalog",
+ "_hinweis": "Was viel Groschen oder Scheine kostet. preis: in Groschen. scheine: kostet stattdessen Scheine. platz: kopf, augen, ohren oder hals, je Platz trägt Groschen ein Teil. art: Bereich im Shop, kleidung oder accessoire. leuchten: lässt die Wahrzeichen eines Viertels leuchten. Die Zeichnung zu jeder Kennung steht in src/ui/Outfit.tsx und src/city/Selten.tsx. Nach Änderungen: npm run katalog",
  "outfits": [
   {
    "id": "outfit-partyhut",
@@ -175,6 +175,46 @@
    "preis": 5000,
    "platz": "kopf",
    "art": "kleidung"
+  },
+  {
+   "id": "outfit-lichtring",
+   "name": "Lichtring",
+   "preis": 0,
+   "scheine": 14,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-kristallkrone",
+   "name": "Kristallkrone",
+   "preis": 0,
+   "scheine": 30,
+   "platz": "kopf",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-lichterkette",
+   "name": "Lichterkette",
+   "preis": 0,
+   "scheine": 10,
+   "platz": "hals",
+   "art": "kleidung"
+  },
+  {
+   "id": "outfit-neonvisier",
+   "name": "Neonvisier",
+   "preis": 0,
+   "scheine": 12,
+   "platz": "augen",
+   "art": "accessoire"
+  },
+  {
+   "id": "outfit-sternschweif",
+   "name": "Schwebende Sterne",
+   "preis": 0,
+   "scheine": 10,
+   "platz": "ohren",
+   "art": "accessoire"
   }
  ],
  "selten": [
@@ -201,6 +241,44 @@
    "name": "Ufo",
    "text": "Schaut vorbei. Ganz friedlich.",
    "preis": 1000
+  }
+ ],
+ "leuchten": [
+  {
+   "id": "leucht-taschengeld",
+   "name": "Taschengeld",
+   "viertel": "taschengeld",
+   "scheine": 12
+  },
+  {
+   "id": "leucht-gehalt",
+   "name": "Erstes Gehalt",
+   "viertel": "gehalt",
+   "scheine": 12
+  },
+  {
+   "id": "leucht-wohnung",
+   "name": "Eigene Wohnung",
+   "viertel": "wohnung",
+   "scheine": 12
+  },
+  {
+   "id": "leucht-bank",
+   "name": "Bank von innen",
+   "viertel": "bank",
+   "scheine": 12
+  },
+  {
+   "id": "leucht-boerse",
+   "name": "Börse",
+   "viertel": "boerse",
+   "scheine": 12
+  },
+  {
+   "id": "leucht-wirtschaft",
+   "name": "Wirtschaft",
+   "viertel": "wirtschaft",
+   "scheine": 12
   }
  ]
 }

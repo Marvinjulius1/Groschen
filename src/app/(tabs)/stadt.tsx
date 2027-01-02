@@ -20,9 +20,11 @@ import { ladeEin } from '@/konto/pflicht';
 import { istOffen, offeneSzenen, SZENEN } from '@/lesson/nachbarn';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
+import { bahnhofStufe, kannAusbauen, stufeVon } from '@/state/bahnhof';
 import { flammeAm } from '@/state/flamme';
 import { FERTIG, heute, lohnMix, tagVoll, viertelFertig } from '@/state/regeln';
 import { useStand, type Modus, type Stand } from '@/state/stand';
+import { ErsterTag } from '@/ui/ErsterTag';
 import { EreignisBlatt } from '@/ui/EreignisBlatt';
 import { Flamme } from '@/ui/Flamme';
 import { Hinweis } from '@/ui/Hinweis';
@@ -164,6 +166,14 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   if (netz === 'neu_anmelden' && !wahl && !frisch) return (
     <Rahmen titel="Bitte melde dich neu an."><Text style={T.neben}>Alles, was du lernst, bleibt hier gespeichert und wird danach gesichert.</Text><Knopf text="Neu anmelden" onPress={() => router.push('/konto')} /><Knopf art="leise" text="Erst mal weiterlernen" onPress={() => { const x = SPIELBAR.find((y) => !(stufen[y.id] > 0)) ?? SPIELBAR[0]; lerne(x.lektion!, stufen[x.id] ? 'wiederholung' : 'lektion'); }} /></Rahmen>
   );
+  // Drei Häuser stehen: Der erste Ausbau ist der Höhepunkt des ersten Tages.
+  if (!wahl && !frisch && !spaeter && bahnhofStufe(stand.deko) === 1 && kannAusbauen(stand)) return (
+    <Rahmen titel="Dein Bahnhof kann wachsen.">
+      <Text style={[T.neben, { marginTop: -4 }]}>Drei Häuser stehen und du hast genug Scheine.</Text>
+      <Knopf text={`${stufeVon(2).name} bauen`} onPress={() => router.push('/bahnhof-bauen')} />
+      <Knopf art="leise" text="Später" onPress={() => setSpaeter(true)} />
+    </Rahmen>
+  );
   if (wahl?.viertel === MARKTPLATZ) return <Markt onZu={onZu} />;
   const v = VIERTEL.find((x) => x.id === wahl?.viertel);
   if (v && !wahl?.gebaeude) return (
@@ -194,11 +204,13 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
   if (stufe === 0) return (
     <Rahmen titel={l.titel} onZu={wahl ? onZu : undefined}>
       <Text style={[T.neben, { marginTop: -4 }]}>{x.name}, {l.minuten} Minuten{x.viertel.pro ? `, ${MARKE.pro}, zum Testen offen` : ''}</Text>
+      {!wahl && Object.keys(stufen).length > 0 && <ErsterTag stand={stand} />}
       <Hinweis text="Tippe auf Starten. Aufhören geht jederzeit, dein Platz bleibt gemerkt." />
       <Knopf text="Starten" onPress={() => lerne(l.id, 'lektion')} />
     </Rahmen>
   );
-  const neuesDeko = frisch && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
+  const bahnhofBereit = frisch && bahnhofStufe(stand.deko) === 1 && kannAusbauen(stand);
+  const neuesDeko = frisch && !bahnhofBereit && stufe === 1 && x.viertel.gebaeude.filter((b) => stufen[b.id] > 0).length === 1;
   return (
     <Rahmen titel={frisch ? (stufe > 1 ? `${x.name} ist gewachsen.` : `${x.name} steht.`) : x.name} onZu={onZu}>
       {frisch && <Text style={T.neben}>{stufe === 1 ? 'Das ist jetzt deins. Es bleibt stehen.' : `Neu: ${kommtDazu(x, stufe === 2 ? 2 : 3)}.`}</Text>}
@@ -208,7 +220,7 @@ function Blatt({ wahl, frisch, onZu }: { wahl?: Auswahl; frisch?: string; onZu: 
       {neuesDeko && <><Text style={T.text}>Ab jetzt gibt es Deko für {x.viertel.name}.</Text><Knopf art="leise" text="Zum Shop" onPress={() => router.navigate('/shop?bereich=deko')} /></>}
       {frisch && stufe === 3 && istPracht(x.viertel.gebaeude, stufen) && <><Text style={T.text}>{x.viertel.name} ist jetzt ein Prachtviertel.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
       {frisch && stufe === 1 && viertelFertig(stufen, x.viertel.id) && <><Text style={T.text}>{x.viertel.name} ist komplett.</Text><Knopf art="leise" text="Stadt teilen" onPress={() => router.push('/bild')} /></>}
-      <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />
+      {bahnhofBereit ? <><Text style={T.text}>Und dein Bahnhof kann jetzt wachsen.</Text><Knopf text={`${stufeVon(2).name} bauen`} onPress={() => router.push('/bahnhof-bauen')} /></> : <Knopf text={NACH[stufe].knopf} onPress={() => lerne(l.id, NACH[stufe].modus)} />}
     </Rahmen>
   );
 }

@@ -4,7 +4,7 @@
  * Gezeichnet wird um den Fußpunkt 0 0, nach oben negativ. Pfade nur mit M, L, Q und Z, dann passt die Größe von selbst.
  */
 import type { Haus } from './ausbau';
-import { material, misch, welt, type Flaeche } from './stift';
+import { material, misch, Stift, welt, type Flaeche } from './stift';
 
 const W = '#ffffff', S = '#1b2333', GRAU = '#8a96a0', GELB = '#ffc800', DGELB = '#e0980a', ROT = '#ff5c49', DROT = '#c93a29', BLAU = '#0a55f5', GRUEN = '#12a05c', DGRUEN = '#0b7a4b', ROSA = '#ff9ec4', HIMMEL = '#8ecbff', HOLZ = '#c98f5c', DHOLZ = '#99683c';
 type Extra = Partial<Flaeche>;
@@ -95,7 +95,19 @@ export const WAHRZEICHEN: Record<string, Zeichen> = {
   rathaus: { name: 'Wimpelketten vom Uhrturm', vorn(q) { const { s } = q, [m, n] = welt(s.mitte, q.x + 0.6 + 0, q.y + 0.6, q.z + 1.15); const f = [ROT, GELB, W, '#2f9d8c', BLAU]; for (const [i, j] of q.stufe >= 3 ? [[1.02, 0.02], [1.02, 1.02], [0.02, 1.02]] : [[1.02, 1.02]]) { const [a, b] = welt(s.mitte, q.x + i * q.w, q.y + j * q.w, q.h + 0.05), t = 10, bei = (e: number) => [m + (a - m) * e, n + (b - n) * e + t * 4 * e * (1 - e)]; s.aus.push({ d: `M${m} ${n}Q${(m + a) / 2} ${(n + b) / 2 + t * 2} ${a} ${b}`, s: S, sw: 0.9 }); for (let e = 1; e < 8; e++) { const [u, v] = bei(e / 8), c = f[e % 5]; s.aus.push({ d: `M${u - 2.6} ${v}L${u + 2.6} ${v}L${u} ${v + 6}Z`, f: c, ...an(c) }); } }
     if (q.stufe >= 3) { s.koerper(q.x + q.w - 0.04, q.y + 0.6, 0.98, 0.34, 0.8, 0.08, material('#e8d6ba'), 0.02); s.aus.push({ d: `M${s.p(q.x + q.w + 0.3, q.y + 0.6, 1.3)}L${s.p(q.x + q.w + 0.3, q.y + 1.4, 1.3)}`, s: GELB, sw: 2, ...an(GELB) }, { d: [0.6, 0.76, 0.92, 1.08, 1.24, 1.4].map((e) => `M${s.p(q.x + q.w + 0.3, q.y + e, 1.06)}L${s.p(q.x + q.w + 0.3, q.y + e, 1.3)}`).join(''), s: W, sw: 1.4 }); } } },
 };
-export const wahrzeichenHinten = (q: Haus) => { if (q.stufe >= 2) WAHRZEICHEN[q.g.id]?.hinten?.(q); };
+/** Zeichnet ein Wahrzeichen und legt ihm einen leuchtenden Rand um, wenn das Viertel leuchtet. Nur Linien, damit sich beim Antippen nichts ändert. */
+export function mitLicht(q: Haus, male?: (q: Haus) => void) {
+  if (!male || !q.licht || q.stufe < 3) return male?.(q);
+  const s = new Stift(q.s.mitte), dick = new Map<number, string>(); male({ ...q, s });
+  for (const f of s.aus) if (!f.nurNachts && f.f !== 'schein' && (f.o ?? 1) > 0.5) { const sw = Math.round(f.sw ?? 0); dick.set(sw, (dick.get(sw) ?? '') + f.d); }
+  for (const [mehr, farbe, o] of [[11, q.licht, 0.32], [7, q.licht, 0.5], [3.4, misch(q.licht, '#ffffff', 0.72), 1]] as const) for (const [sw, d] of dick) q.s.aus.push({ d, s: farbe, sw: sw + mehr, o, licht: farbe });
+  q.s.aus.push(...s.aus);
+  const p = s.aus.filter((f) => !f.nurNachts).flatMap((f) => [...f.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((x) => [Number(x[1]), Number(x[2])])), xs = p.map((x) => x[0]), ys = p.map((x) => x[1]);
+  if (!p.length) return;
+  const l = Math.min(...xs), r = Math.max(...xs), o = Math.min(...ys), u = Math.max(...ys);
+  for (const [x, y, g] of [[l - 5, o + (u - o) * 0.3, 4], [r + 6, o + (u - o) * 0.12, 5], [r + 3, o + (u - o) * 0.66, 3]]) q.s.aus.push({ d: `M${x.toFixed(1)} ${(y - g).toFixed(1)}V${(y + g).toFixed(1)}M${(x - g).toFixed(1)} ${y.toFixed(1)}H${(x + g).toFixed(1)}`, s: '#ffffff', sw: 1.9, licht: '#ffffff' });
+}
+export const wahrzeichenHinten = (q: Haus) => { if (q.stufe >= 2) mitLicht(q, WAHRZEICHEN[q.g.id]?.hinten); };
 /** mitSchwebenden: false auf der Karte, dort zeichnet sie ein eigenes, bewegtes Bild. */
-export function wahrzeichenVorn(q: Haus, mitSchwebenden: boolean) { if (q.stufe < 2) return; const z = WAHRZEICHEN[q.g.id]; z?.vorn?.(q); if (q.stufe >= 3 && mitSchwebenden) z?.schwebt?.(q); }
+export function wahrzeichenVorn(q: Haus, mitSchwebenden: boolean) { if (q.stufe < 2) return; const z = WAHRZEICHEN[q.g.id]; mitLicht(q, z?.vorn); if (q.stufe >= 3 && mitSchwebenden) mitLicht(q, z?.schwebt); }
 export const SCHWEBT = Object.keys(WAHRZEICHEN).filter((id) => WAHRZEICHEN[id].schwebt);

@@ -126,7 +126,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
             {neu && ziel.length > 0 && <Neubau key={`${neu.id}${stufen[neu.id]}`} id={neu.id} alt={neu.alt} stufe={stufen[neu.id] ?? 0} m={m} flaechen={ziel} nacht={nacht} onGebaut={onGebaut ?? (() => {})} />}
             <Bild flaechen={vorn} nacht={nacht} m={m} von={von} bis={bis} />
             {DEKO.filter((d) => d.viertel === VIERTEL[k].id && DREHT[d.art] && deko.includes(d.id)).map((d) => <Rad key={d.id} k={k} d={d} m={m} nacht={nacht} ruhig={ruhig} />)}
-            {VIERTEL[k].gebaeude.filter((g) => stufen[g.id] >= 3 && SCHWEBT.includes(g.id) && g.id !== neu?.id).map((g) => <Schweber key={g.id} k={k} g={g} m={m} nacht={nacht} ruhig={ruhig} />)}
+            {VIERTEL[k].gebaeude.filter((g) => stufen[g.id] >= 3 && SCHWEBT.includes(g.id) && g.id !== neu?.id).map((g) => <Schweber key={g.id} leuchtet={deko.includes(`leucht-${VIERTEL[k].id}`)} k={k} g={g} m={m} nacht={nacht} ruhig={ruhig} />)}
             {!ruhig && k === heizwerk && (() => { const g = VIERTEL[k].gebaeude.find((x) => x.id === 'heizwerk')!, o = ortVon(k, g, stufen.heizwerk); return <Rauch x={o.x} y={o.y - o.hoehe - 4} m={m} nacht={nacht} />; })()}
             {!ruhig && <Leute k={r} gebaut={gebaut[k]} m={m} nacht={nacht} />}
             {wohnen.filter((x) => x.k === k).map(({ tipp, ...x }) => <Nachbar key={x.g.id} {...x} uhr={uhr} m={m} nacht={nacht} />)}

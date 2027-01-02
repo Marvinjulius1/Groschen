@@ -51,10 +51,11 @@ for (const b of leute) {
     pruefe(k.antworten.length === 3 && k.antworten.filter((a) => a.richtig).length === 1 && k.antworten.every((a) => a.text && a.warum), `Nachbar ${b.id}/${k.haus}: braucht 3 Antworten mit Erklärung, genau eine richtig`);
   }
 }
-const { outfits, selten } = lies('besonderes.json');
+const { outfits, selten, leuchten } = lies('besonderes.json');
 const zeichnungen = readFileSync(new URL('../src/ui/Outfit.tsx', import.meta.url), 'utf8');
 for (const x of outfits) pruefe(['kopf', 'augen', 'ohren', 'hals'].includes(x.platz) && ['kleidung', 'accessoire'].includes(x.art) && zeichnungen.includes(`'${x.id}': `), `besonderes.json: ${x.id} ohne Platz oder Zeichnung`);
-for (const [art, liste] of [['outfit', outfits], ['selten', selten]]) for (const x of liste) pruefe(x.id.startsWith(`${art}-`) && x.name && x.preis > 0, `besonderes.json: ${x.id} unvollständig`);
+for (const x of leuchten) pruefe(x.id === `leucht-${x.viertel}` && x.scheine > 0 && lies('stadt.json').viertel.some((v) => v.id === x.viertel), `besonderes.json: ${x.id} unvollständig`);
+for (const [art, liste] of [['outfit', outfits], ['selten', selten]]) for (const x of liste) pruefe(x.id.startsWith(`${art}-`) && x.name && (x.preis > 0) !== (x.scheine > 0), `besonderes.json: ${x.id} unvollständig`);
 for (const datei of readdirSync(new URL('../src/content/lektionen', import.meta.url))) {
   const l = lies(`lektionen/${datei}`);
   ids.add(l.id);

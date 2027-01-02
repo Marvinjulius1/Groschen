@@ -1,19 +1,20 @@
 /** Bahnhof, Scheine, Bauplätze und Anleitung ohne Server. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BAHNHOF_STUFEN, BAHNHOF_TEILE, GEBAEUDE } from '@/content';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, GEBAEUDE, VIERTEL } from '@/content';
 import { bahnhofBau, bahnhofStufe, fehltNoch, lerntageIn, montag, scheine } from '@/state/bahnhof';
 import { ergaenzt, FERTIG, START, tagVoll, weiter } from '@/state/regeln';
 import { SCHEINE } from '@/config/spiel';
 import { ERFOLGE } from '@/state/erfolge';
+import { zeichneMitDach } from '@/city/haus';
 import { zeichneBahnhof, zeichneSchmuck, zeichneZug } from '@/city/zeichnen';
 
 const L = GEBAEUDE.map((g) => g.lektion), lern = (s, l, modus = 'lektion') => weiter(s, { t: 'geschafft', lektion: l, modus });
 const alle = (s, n, stufe = 1) => GEBAEUDE.slice(0, n).reduce((z, g) => ['lektion', 'wiederholung', 'profi'].slice(0, stufe).reduce((y, m) => lern(y, g.lektion, m), z), s);
 const mitAbzeichen = (s, n) => ({ ...s, erfolge: Object.fromEntries(Array.from({ length: n }, (_, i) => [`x${i}`, '2027-1-1'])) });
-test('Scheine gibt es für fertige Viertel, Prachtviertel und Abzeichen, nicht für einzelne Lektionen', () => {
+test('Scheine gibt es für die ersten drei Häuser, fertige Viertel, Prachtviertel und Abzeichen, danach nicht für einzelne Lektionen', () => {
   const ohne = (s) => scheine({ ...s, erfolge: {} });
-  assert.equal(ohne(alle(START, 5, 3)), 0); assert.equal(ohne(alle(START, 6)), 5); assert.equal(ohne(alle(START, 6, 3)), 15); assert.equal(ohne(alle(START, 36, 3)), 90);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((n) => ohne(alle(START, n, 3))), [0, 1, 2, 5, 5, 5]); assert.deepEqual([ohne(alle(START, 6)), ohne(alle(START, 6, 3)), ohne(alle(START, 36, 3))], [10, 20, 95]);
   assert.equal(scheine(mitAbzeichen(START, 3)), 3);
 });
 test('fünf Lerntage in einer Woche bringen fünf Scheine, über zwei Wochen verteilt nicht', () => {
@@ -26,8 +27,8 @@ test('fünf Lerntage in einer Woche bringen fünf Scheine, über zwei Wochen ver
 test('auch Lektion, Wiederholung und Profi-Aufgabe machen einen Lerntag, jeder Tag zählt einmal', () => {
   const tu = (s, modus, tag, l = L[0]) => weiter(s, { t: 'geschafft', lektion: l, modus, tag }); let s = START;
   for (const [i, m] of ['lektion', 'wiederholung', 'profi', 'profi'].entries()) { s = tu(s, m, `2027-1-${4 + i}`); s = tu(s, m, `2027-1-${4 + i}`, L[1]); s = weiter(s, { t: 'mix', tag: `2027-1-${4 + i}` }); }
-  assert.deepEqual([lerntageIn(s.lernwochen, '2027-1-10'), scheine({ ...s, erfolge: {} })], [4, 0]);
-  assert.equal(scheine({ ...tu(s, 'lektion', '2027-1-10', L[2]), erfolge: {} }), 5);
+  assert.deepEqual([lerntageIn(s.lernwochen, '2027-1-10'), scheine({ ...s, erfolge: {} })], [4, 2]);
+  assert.equal(scheine({ ...tu(s, 'profi', '2027-1-10'), erfolge: {} }), 7);
   assert.deepEqual(tu(START, 'lektion', '2027-1-4', 'erfunden').lernwochen, {});
   const verlauf = ['2027-1-4', '2027-1-5']; assert.equal(lerntageIn(ergaenzt({ begruesst: true, flamme: { verlauf } }).lernwochen, '2027-1-4'), 2, 'die letzten Lerntage kommen mit');
 });
@@ -39,13 +40,13 @@ test('ein Lerntag ohne Netz zählt nach dem Abgleich genau einmal', () => {
 });
 test('jede Stufe braucht Scheine und gelernte Gebäude, der Reihe nach', () => {
   const reich = mitAbzeichen(START, 40), kauf = (s, n) => bahnhofStufe(weiter(s, { t: 'deko', id: `bahnhof-${n}` }).deko);
-  assert.equal(kauf(alle(reich, 2), 2), 1, 'Scheine allein reichen nicht'); assert.equal(kauf({ ...alle(START, 3), erfolge: {} }, 2), 1, 'Gebäude allein auch nicht');
+  assert.equal(kauf(alle(reich, 2), 2), 1, 'Scheine allein reichen nicht'); assert.equal(kauf({ ...alle(START, 3), erfolge: {} }, 2), 2, 'der erste Ausbau klappt am ersten Tag'); assert.equal(kauf({ ...alle(START, 8), erfolge: {}, deko: ['bahnhof-2'] }, 3), 2, 'Gebäude allein reichen danach nicht');
   const s = alle(reich, 3); assert.equal(kauf(s, 3), 1); assert.equal(kauf(s, 2), 2);
   const n = weiter(s, { t: 'deko', id: 'bahnhof-2' }); assert.deepEqual([scheine(s) - scheine(n), n.groschen], [5, s.groschen]);
   assert.equal(fehltNoch(START), '3 Gebäude und 5 Scheine'); assert.equal(fehltNoch(mitAbzeichen(START, 4)), '3 Gebäude und 1 Schein');
 });
 test('der größte Bahnhof dauert lange, ist aber ohne Geld zu schaffen', () => {
-  const kosten = BAHNHOF_STUFEN.reduce((n, x) => n + x.scheine, 0), fest = 6 * (SCHEINE.viertel + SCHEINE.pracht) + ERFOLGE.length * SCHEINE.abzeichen, wochen = (kosten - fest) / SCHEINE.woche;
+  const kosten = BAHNHOF_STUFEN.reduce((n, x) => n + x.scheine, 0), fest = SCHEINE.start[3] + 6 * (SCHEINE.viertel + SCHEINE.pracht) + ERFOLGE.length * SCHEINE.abzeichen, wochen = (kosten - fest) / SCHEINE.woche;
   assert.ok(wochen > 26 && wochen < 52, `${wochen} Wochen`);
 });
 test('Besonderes kostet Scheine statt Groschen, und es gilt nur ein Stil', () => {
@@ -53,6 +54,14 @@ test('Besonderes kostet Scheine statt Groschen, und es gilt nur ein Stil', () =>
   for (const id of ['bf-stil-winter', 'bf-stil-neon', 'bf-stil-zukunft']) s = weiter(weiter(s, { t: 'deko', id }), { t: 'aufstellen', id });
   assert.deepEqual([da - scheine(s), s.groschen, s.bahnhof], [35, 9000, ['bf-stil-neon']], 'Zukunft gibt es erst ab Stufe 4');
   assert.equal(weiter({ ...START, groschen: 9000, deko: ['bahnhof-2'] }, { t: 'deko', id: 'bf-zug-licht' }).deko.length, 1, 'Groschen helfen nicht');
+});
+test('Outfits für Scheine und leuchtende Wahrzeichen', () => {
+  const k = (s, id) => weiter(s, { t: 'deko', id }), reich = { ...mitAbzeichen(START, 60), groschen: 9000 };
+  assert.equal(k({ ...START, groschen: 99999 }, 'outfit-kristallkrone').deko.length, 0, 'Groschen helfen nicht');
+  const s = k(k(reich, 'outfit-kristallkrone'), 'outfit-kristallkrone'); assert.deepEqual([scheine(reich) - scheine(s), s.groschen, s.deko.length], [30, 9000, 1]);
+  assert.equal(k(alle(reich, 6, 2), 'leucht-taschengeld').deko.length, 0, 'erst ab Stufe 3');
+  const da = alle(reich, 1, 3), an = k(da, 'leucht-taschengeld'); assert.equal(scheine(da) - scheine(an), 12); assert.equal(k(da, 'leucht-bank').deko.length, 0);
+  for (const [i, v] of VIERTEL.entries()) for (const g of v.gebaeude) { const male = (deko) => zeichneMitDach(i, g, 3, deko), n = male([`leucht-${v.id}`]).length; assert.ok(n > male([]).length, g.id); assert.ok(n < male([]).length + 40, `${g.id}: ${n}`); assert.equal(zeichneMitDach(i, g, 2, [`leucht-${v.id}`]).length, zeichneMitDach(i, g, 2, []).length); }
 });
 test('wer Scheine nach der alten Rechnung gesammelt hat, behält sie', () => {
   const stufen = Object.fromEntries(GEBAEUDE.slice(0, 5).map((g) => [g.id, 3]));

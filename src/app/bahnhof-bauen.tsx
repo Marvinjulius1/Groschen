@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { memo, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,12 +10,12 @@ import { MARKE } from '@/config/marke';
 import { SCHEINE } from '@/config/spiel';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, VIERTEL } from '@/content';
 import type { BahnhofTeil } from '@/content/typen';
-import { useGefuehl } from '@/lib/gefuehl';
+import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { tausend } from '@/lib/zahl';
 import { aufgestellt, bahnhofBau, bahnhofStufe, fehltNoch, gebaut, kannAusbauen, lerntageIn, naechsteStufe, schein, scheine, stufeVon, viertelMit } from '@/state/bahnhof';
 import { heute } from '@/state/regeln';
 import { useStand } from '@/state/stand';
-import { MiniMuenze, MiniSchein, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, MiniSchein, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { useOben, zurueck } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
 import { BREITE, F, stil, T } from '@/ui/theme';
@@ -25,12 +27,12 @@ type Bereich = (typeof BEREICHE)[number]['id'];
 export default function BahnhofBauen() {
   useThema();
   const { stand, tu } = useStand(), g = useGefuehl(), r = useSafeAreaInsets(), oben = useOben(), nacht = useNacht(), { height } = useWindowDimensions();
-  const [bereich, setBereich] = useState<Bereich>('stufe'), [wahl, setWahl] = useState<string>();
+  const [bereich, setBereich] = useState<Bereich>('stufe'), [wahl, setWahl] = useState<string>(), [frisch, setFrisch] = useState(false), ruhig = useRuhig();
   const stufe = bahnhofStufe(stand.deko), n = naechsteStufe(stand), geld = scheine(stand), teil = BAHNHOF_TEILE.find((t) => t.id === wahl), plan = BAHNHOF_STUFEN.findIndex((s) => s.id === wahl) + 1;
   // Was ausgesucht ist, steht probeweise schon da.
   const zeigStufe = plan || Math.max(stufe, teil?.ab ?? 1), zeigt = teil ? aufgestellt(stand.bahnhof, teil.id) : stand.bahnhof, probe = zeigStufe !== stufe || (!!teil && !stand.deko.includes(teil.id));
   const bau = bahnhofBau(zeigStufe, zeigt), bild = [...zeichneGleis([0, 0]), ...zeichneBahnhof(bau, [0, 0]), ...(bereich === 'zug' ? zeichneZug(bau.zug, welt([0, 0], GLEIS, 1)) : [])];
-  const wechsle = (b: Bereich) => { g.tipp(); setBereich(b); setWahl(undefined); };
+  const wechsle = (b: Bereich) => { g.tipp(); setBereich(b); setWahl(undefined); setFrisch(false); };
   const farben = bereich !== 'stufe' && bereich !== 'platz', serie = { dach: 'Rotes Dach', zug: 'Blauer Zug', stil: 'Klassisch' }, ware = BAHNHOF_TEILE.filter((t) => t.gruppe === bereich), an = ware.find((t) => stand.bahnhof.includes(t.id));
 
   const haeuser = gebaut(stand.stufen), geht = kannAusbauen(stand);
@@ -44,7 +46,7 @@ export default function BahnhofBauen() {
         <View accessible accessibilityLabel={`${tausend(stand.groschen)} ${MARKE.waehrung}`} style={st.kasse}><MiniMuenze groesse={18} /><Text maxFontSizeMultiplier={1.2} style={T.fett}>{tausend(stand.groschen)}</Text></View>
       </View>
       <View testID="bahnhofbild" style={[st.bild, { height: Math.min(260, height * 0.29), backgroundColor: HIMMEL[nacht ? 'nacht' : 'tag'].wiese }]}>
-        <Zeichnung flaechen={bild} nacht={nacht} box={bahnhofBox(zeigStufe, true)} />
+        <Animated.View key={`${stufe}${frisch}`} entering={frisch && !ruhig ? ZoomIn.springify().mass(1).damping(9).stiffness(120) : undefined} style={{ flex: 1 }}><Zeichnung flaechen={bild} nacht={nacht} box={bahnhofBox(zeigStufe, true)} /></Animated.View>
         {probe && <View style={st.probe}><Text maxFontSizeMultiplier={1.2} style={T.klein}>Vorschau{plan ? `: ${stufeVon(plan).name}` : ''}</Text></View>}
       </View>
       <View accessibilityRole="tablist" style={st.reiter}>{BEREICHE.map((b) => (
@@ -54,7 +56,7 @@ export default function BahnhofBauen() {
       ))}</View>
       <ScrollView key={bereich} style={{ width: '100%', maxWidth: BREITE }} contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: r.bottom + 28 }}>
         {bereich === 'stufe' && <>
-          {[...BAHNHOF_STUFEN.keys()].sort((a, b) => Number(a + 1 < stufe) - Number(b + 1 < stufe) || a - b).map((i) => ({ s: BAHNHOF_STUFEN[i], i })).map(({ s, i }) => <Stufe key={s.id} nr={i + 1} da={i + 1 <= stufe} jetzt={i + 1 === stufe} an={wahl === s.id} dran={i === stufe} onPress={() => { g.tipp(); setWahl(wahl === s.id ? undefined : s.id); }} />)}
+          {[...BAHNHOF_STUFEN.keys()].sort((a, b) => Number(a + 1 < stufe) - Number(b + 1 < stufe) || a - b).map((i) => ({ s: BAHNHOF_STUFEN[i], i })).map(({ s, i }) => <Stufe key={s.id} nr={i + 1} da={i + 1 <= stufe} jetzt={i + 1 === stufe} an={wahl === s.id} dran={i === stufe} onPress={() => { g.tipp(); setFrisch(false); setWahl(wahl === s.id ? undefined : s.id); }} />)}
           <Quellen />
         </>}
         {bereich !== 'stufe' && BAHNHOF_STUFEN.map((s, i) => ({ s, i, da: ware.filter((t) => (i === 0 ? t.ab <= stufe : t.ab === i + 1 && t.ab > stufe)) })).filter((x) => x.da.length || (farben && x.i === 0)).map(({ s, i, da }) => (
@@ -70,8 +72,11 @@ export default function BahnhofBauen() {
           </View>
         ))}
       </ScrollView>
-      {(bereich === 'stufe' ? n && (!plan || plan === stufe + 1) : teil) && <View style={[st.unten, { paddingBottom: Math.max(r.bottom, 12) }]}>
-        {bereich === 'stufe' && n ? <Kauf titel={n.name} text={geht ? n.text : `Dir fehlen noch ${fehltNoch(stand)}.`} teil={(Math.min(1, geld / n.scheine) + Math.min(1, haeuser / n.gebaeude)) / 2} geht={geht} knopf={geht ? `Ausbauen, ${n.scheine}` : String(n.scheine)} label={`${n.name} für ${schein(n.scheine)} bauen`} zeichen={<MiniSchein groesse={16} />} onPress={() => { g.bau(); tu({ t: 'deko', id: n.id }); setWahl(undefined); }} />
+      {frisch ? <Animated.View entering={ruhig ? undefined : FadeIn.duration(300)} style={[st.unten, { flexDirection: 'column', alignItems: 'stretch', paddingBottom: Math.max(r.bottom, 12) }]}>
+        <View accessibilityLiveRegion="polite"><Text style={T.titel}>Dein {stufeVon(stufe).name} steht.</Text><Text style={T.neben}>{stufeVon(stufe).text}</Text></View>
+        <Knopf text="Bahnhof teilen" onPress={() => router.push('/bild?format=bahnhof')} /><Knopf art="leise" text="Weiter schmücken" onPress={() => { setFrisch(false); setBereich('platz'); }} />
+      </Animated.View> : (bereich === 'stufe' ? n && (!plan || plan === stufe + 1) : teil) && <View style={[st.unten, { paddingBottom: Math.max(r.bottom, 12) }]}>
+        {bereich === 'stufe' && n ? <Kauf titel={n.name} text={geht ? n.text : `Dir fehlen noch ${fehltNoch(stand)}.`} teil={(Math.min(1, geld / n.scheine) + Math.min(1, haeuser / n.gebaeude)) / 2} geht={geht} knopf={geht ? `Ausbauen, ${n.scheine}` : String(n.scheine)} label={`${n.name} für ${schein(n.scheine)} bauen`} zeichen={<MiniSchein groesse={16} />} onPress={() => { g.bau(); tu({ t: 'deko', id: n.id }); setWahl(undefined); setFrisch(true); }} />
           : teil && <TeilKauf t={teil} stufe={stufe} />}
       </View>}
     </View>
@@ -82,6 +87,7 @@ function Quellen() {
   useThema();
   const { stand } = useStand(), woche = Math.min(SCHEINE.tage, lerntageIn(stand.lernwochen, heute()));
   const wege = [
+    ...(gebaut(stand.stufen) < 3 ? [['Deine ersten 3 Häuser', SCHEINE.start[3], `${gebaut(stand.stufen)} von 3`] as const] : []),
     ['Viertel fertig gebaut', SCHEINE.viertel, `${viertelMit(stand.stufen, 1)} von ${VIERTEL.length}`], ['Viertel komplett auf Stufe 3', SCHEINE.pracht, `${viertelMit(stand.stufen, 3)} von ${VIERTEL.length}`],
     [`${SCHEINE.tage} Lerntage in einer Woche`, SCHEINE.woche, `Diese Woche ${woche} von ${SCHEINE.tage}`], ['Abzeichen', SCHEINE.abzeichen, `${Object.keys(stand.erfolge).length} geholt`],
   ] as const;

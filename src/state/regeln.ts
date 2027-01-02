@@ -1,8 +1,8 @@
 /** Alle Spielregeln an einer Stelle: ohne React, ohne Speicher, dadurch direkt testbar (tests/). */
 import { PRO_OFFEN } from '@/config/marke';
 import { PREIS_PLATZ } from '@/config/spiel';
-import { BAHNHOF_STUFEN, BAHNHOF_TEILE, BEWOHNER, DEKO, EREIGNISSE, gebaeudeZuLektion, lektion as lektionZu, MYTHEN, OUTFITS, SELTENES, VIERTEL } from '@/content';
-import { aufgestellt, bahnhofStufe, gutschriftFuer, kannAusbauen, mitLerntag, scheine } from './bahnhof';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, BEWOHNER, DEKO, EREIGNISSE, gebaeudeZuLektion, lektion as lektionZu, LEUCHTEN, MYTHEN, OUTFITS, SELTENES, VIERTEL } from '@/content';
+import { aufgestellt, bahnhofStufe, gutschriftFuer, kannAusbauen, leuchtetBald, mitLerntag, scheine } from './bahnhof';
 import { ERFOLGE, istFrei, neueErfolge } from './erfolge';
 import { AUS, lerntag, neuere, type Flamme } from './flamme';
 
@@ -186,6 +186,9 @@ function schritt(s: Stand, a: Aktion): Stand {
       const stufe = BAHNHOF_STUFEN.findIndex((x) => x.id === a.id) + 1, teil = BAHNHOF_TEILE.find((x) => x.id === a.id);
       if (stufe) return stufe !== bahnhofStufe(s.deko) + 1 || !kannAusbauen(s) ? s : { ...s, deko: [...s.deko, a.id] };
       if (teil && (teil.ab > bahnhofStufe(s.deko) || (!!teil.scheine && scheine(s) < teil.scheine))) return s;
+      const licht = LEUCHTEN.find((x) => x.id === a.id), kleid = OUTFITS.find((x) => x.id === a.id);
+      if (licht) return s.deko.includes(a.id) || !leuchtetBald(s.stufen, licht.viertel) || scheine(s) < licht.scheine ? s : { ...s, deko: [...s.deko, a.id] };
+      if (kleid?.scheine && scheine(s) < kleid.scheine) return s;
       const extra = teil ?? [...OUTFITS, ...SELTENES].find((x) => x.id === a.id);
       if (extra) return s.deko.includes(a.id) || s.groschen < extra.preis ? s : { ...s, groschen: s.groschen - extra.preis, deko: [...s.deko, a.id] };
       const d = DEKO.find((x) => x.id === a.id);

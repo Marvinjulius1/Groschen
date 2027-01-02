@@ -1,6 +1,6 @@
 /** Der eigene Bahnhof: Stufe aus den Käufen, Scheine aus dem Erreichten. Der Server rechnet genauso (intern.scheine). */
 import { SCHEINE } from '@/config/spiel';
-import { BAHNHOF_STUFEN, BAHNHOF_TEILE, VIERTEL } from '@/content';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, LEUCHTEN, OUTFITS, VIERTEL } from '@/content';
 
 /** Was zum Zeichnen nötig ist. */
 export interface BahnhofBau { stufe: number; dach: string; zug: string; stil: string; schmuck: string[] }
@@ -27,12 +27,16 @@ export const volleWochen = (wochen: Record<string, number>) => Object.values(woc
 export const gebaut = (stufen: Record<string, number>) => Object.values(stufen).filter((x) => x > 0).length;
 /** So viele Viertel haben überall mindestens diese Stufe. */
 export const viertelMit = (stufen: Record<string, number>, ab: number) => VIERTEL.filter((v) => v.gebaeude.every((g) => (stufen[g.id] ?? 0) >= ab)).length;
-export const scheineVerdient = (s: Quelle) => s.gutschrift + viertelMit(s.stufen, 1) * SCHEINE.viertel + viertelMit(s.stufen, 3) * SCHEINE.pracht + Object.keys(s.erfolge).length * SCHEINE.abzeichen + volleWochen(s.lernwochen) * SCHEINE.woche;
-const ausgegeben = (deko: string[]) => [...BAHNHOF_STUFEN, ...BAHNHOF_TEILE].reduce((n, x) => n + (deko.includes(x.id) ? (x.scheine ?? 0) : 0), 0);
+export const scheineVerdient = (s: Quelle) => s.gutschrift + SCHEINE.start[Math.min(3, gebaut(s.stufen))] + viertelMit(s.stufen, 1) * SCHEINE.viertel + viertelMit(s.stufen, 3) * SCHEINE.pracht + Object.keys(s.erfolge).length * SCHEINE.abzeichen + volleWochen(s.lernwochen) * SCHEINE.woche;
+const ausgegeben = (deko: string[]) => [...BAHNHOF_STUFEN, ...BAHNHOF_TEILE, ...OUTFITS, ...LEUCHTEN].reduce((n, x) => n + (deko.includes(x.id) ? (x.scheine ?? 0) : 0), 0);
 export const scheine = (s: Quelle) => scheineVerdient(s) - ausgegeben(s.deko);
 /** Die nächste Stufe, falls es noch eine gibt. */
 export const naechsteStufe = (s: Pick<Quelle, 'deko'>) => BAHNHOF_STUFEN[bahnhofStufe(s.deko)] as (typeof BAHNHOF_STUFEN)[number] | undefined;
 export const kannAusbauen = (s: Quelle) => { const n = naechsteStufe(s); return !!n && scheine(s) >= n.scheine && gebaut(s.stufen) >= n.gebaeude; };
+/** Leuchten gibt es, sobald im Viertel ein Wahrzeichen ganz gewachsen ist. Vorher sähe man nichts davon. */
+export const leuchtetBald = (stufen: Record<string, number>, viertel: string) => !!VIERTEL.find((v) => v.id === viertel)?.gebaeude.some((g) => stufen[g.id] >= 3);
+/** Am Anfang führt jedes Haus zum ersten Ausbau. Danach ist der Weg länger. */
+export const ersterAusbau = (s: Quelle) => bahnhofStufe(s.deko) === 1 && (gebaut(s.stufen) < 3 || kannAusbauen(s));
 export const schein = (n: number) => `${n} ${n === 1 ? 'Schein' : 'Scheine'}`;
 /** Was zur nächsten Stufe noch fehlt, als Satz. Leer, wenn nichts fehlt. */
 export const fehltNoch = (s: Quelle) => {

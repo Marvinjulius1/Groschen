@@ -27,7 +27,7 @@ export function stilVon(viertel: string, g: Gebaeude): Stil {
 }
 
 /** x, y, w: das ganze Haus. dx, dy, dw: die Dachfläche. z: Oberkante. kante: Unterkante des Daches am First- oder Flachdach. */
-export interface Haus { s: Stift; g: Gebaeude; x: number; y: number; w: number; dx: number; dy: number; dw: number; h: number; z: number; stil: Stil; stufe: number; dachFrei: boolean }
+export interface Haus { s: Stift; g: Gebaeude; x: number; y: number; w: number; dx: number; dy: number; dw: number; h: number; z: number; stil: Stil; stufe: number; dachFrei: boolean; /** Farbe, in der das Wahrzeichen leuchtet. */ licht?: string }
 const GOLD: Material = ['#ffe08a', '#f2b91d', '#c98f0c'], HOLZ: Material = ['#d9a873', '#b9814e', '#99683c'], BLATT = ['#1a9a57', '#23b56a', '#6bd49a'];
 const kante = (q: Haus): Material => material(q.stil.kante);
 const glasmat = (st: Stil): Material => [misch(st.glas, '#ffffff', 0.62), misch(st.glas, '#ffffff', 0.32), misch(st.glas, '#0b1a4a', 0.12)];

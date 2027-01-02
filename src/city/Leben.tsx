@@ -28,9 +28,9 @@ export const Rad = memo(function Rad({ k, d, m, nacht, ruhig }: { k: number; d: 
   return <Ort x={x} y={y - hoch} b={2 * r} h={2 * r} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[-r, -r, 2 * r, 2 * r]} /></Ort>;
 });
 /** Ballon, Drohnen, Datenwürfel und alles andere, was über einem ganz ausgebauten Haus schwebt. */
-export const Schweber = memo(function Schweber({ k, g, m, nacht, ruhig }: { k: number; g: Gebaeude; m: number; nacht: boolean; ruhig: boolean }) {
+export const Schweber = memo(function Schweber({ k, g, m, nacht, ruhig, leuchtet }: { leuchtet: boolean; k: number; g: Gebaeude; m: number; nacht: boolean; ruhig: boolean }) {
   const i = g.platz[0] * 3 + g.platz[1] + k, t = useTakt(2300 + i * 130, i * 90, true, !ruhig), o = ortVon(k, g, 3);
-  const bild = useMemo(() => zeichneSchwebendes(k, g), [k, g]);
+  const bild = useMemo(() => zeichneSchwebendes(k, g, leuchtet), [k, g, leuchtet]);
   const stil = useAnimatedStyle(() => ({ transform: [{ translateY: (t.get() * -7 + 2) * m }, { translateX: (t.get() - 0.5) * 3 * m }] }));
   const h = o.hoehe + 130; // Der Ballon ist das höchste Stück.
   return <Ort x={o.x} y={o.y + 20 - h / 2} b={140} h={h} m={m} stil={stil}><Zeichnung flaechen={bild} nacht={nacht} box={[o.x - 70, o.y + 20 - h, 140, h]} /></Ort>;

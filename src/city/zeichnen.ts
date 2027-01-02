@@ -3,7 +3,7 @@ import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { VIERTEL } from '@/content';
 import { dachflaeche, dachHinten, dachVorn, glasetage, kappe, kuppel, sockel, stilVon, vorDemHaus, type Haus } from './ausbau';
 import { zeichneBesonderes } from './besonders';
-import { WAHRZEICHEN, wahrzeichenHinten, wahrzeichenVorn } from './wahrzeichen';
+import { mitLicht, WAHRZEICHEN, wahrzeichenHinten, wahrzeichenVorn } from './wahrzeichen';
 import { ABSTAND, E, ECKE, FELD, GRUND, istRechts, MARKT, material, misch, mitte, RASTER, reihenmitte, reiheVon, Stift, TON, weit, WEIT, welt, type Flaeche, type Material, type Punkt } from './stift';
 export * from './bahnhof';
 export { ABSTAND, beleuchtet, E, HIMMEL, imMondlicht, istRechts, MARKT, misch, mitte, RAND, reihenmitte, reiheVon, weit, WEIT, WELT, welt, type Flaeche } from './stift';
@@ -90,21 +90,23 @@ function stockwerk(s: Stift, x: number, y: number, w: number, z: number, h: numb
 }
 
 /** dachFrei: Auf dem Dach liegt gekaufte Deko, dann bleibt die eigene Dachterrasse weg. */
-export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dachFrei = false, mitSchwebenden = true): Flaeche[] {
-  return baue(viertel, g, stufe, dachFrei, mitSchwebenden).s.aus;
+export function zeichneGebaeude(viertel: number, g: Gebaeude, stufe: number, dachFrei = false, mitSchwebenden = true, leuchtet = false): Flaeche[] {
+  return baue(viertel, g, stufe, dachFrei, mitSchwebenden, leuchtet).s.aus;
 }
 /** Nur der Teil des Wahrzeichens, der über dem Haus schwebt. Die Karte bewegt ihn. */
-export function zeichneSchwebendes(viertel: number, g: Gebaeude): Flaeche[] {
-  const q = baue(viertel, g, 3, false, false), s = new Stift(q.s.mitte);
-  WAHRZEICHEN[g.id]?.schwebt?.({ ...q, s });
+export function zeichneSchwebendes(viertel: number, g: Gebaeude, leuchtet = false): Flaeche[] {
+  const q = baue(viertel, g, 3, false, false, leuchtet), s = new Stift(q.s.mitte);
+  mitLicht({ ...q, s }, WAHRZEICHEN[g.id]?.schwebt);
   return s.aus;
 }
-function baue(viertel: number, g: Gebaeude, stufe: number, dachFrei: boolean, mitSchwebenden: boolean): Haus {
+/** Jedes Viertel leuchtet in seiner Farbe. */
+const LICHT: Record<string, string> = { taschengeld: '#ffb800', gehalt: '#3d8bff', wohnung: '#ff7a5c', bank: '#2fd38a', boerse: '#25e0ff', wirtschaft: '#ffc933' };
+function baue(viertel: number, g: Gebaeude, stufe: number, dachFrei: boolean, mitSchwebenden: boolean, leuchtet: boolean): Haus {
   const s = new Stift(mitte(viertel)), { d, h, z, ein } = wuchs(g, stufe), an = stufe > 0, glatt = GLATT.includes(g.id), st = stilVon(VIERTEL[viertel].id, g);
   const [ex, ey] = eckeVon(g), x = ex - d, y = ey - d, w = breiteVon(g) + 2 * d, r = g.form === 'rund' ? w / 2 - 0.001 : g.form === 'giebel' ? 0.06 : g.form === 'stufen' ? 0.3 : 0.35;
   const mat = an ? material(st.wand) : (TON.map((t) => misch(t, st.dach, 0.08)) as Material);
   const hell = an ? st.glas : misch('#d5dfe6', st.dach, 0.08), dunkel = an ? misch(st.glas, '#0b1a4a', 0.14) : misch('#b7c5cf', st.dach, 0.08);
-  const oben = g.form === 'stufen' ? (stufe > 1 ? ein : 0.24) : 0, q: Haus = { s, g, x, y, w, dx: x + oben, dy: y + oben, dw: w - 2 * oben, h, z, stil: st, stufe, dachFrei };
+  const oben = g.form === 'stufen' ? (stufe > 1 ? ein : 0.24) : 0, q: Haus = { s, g, x, y, w, dx: x + oben, dy: y + oben, dw: w - 2 * oben, h, z, stil: st, stufe, dachFrei, licht: leuchtet ? LICHT[VIERTEL[viertel].id] ?? '#ffd84a' : undefined };
   s.schatten(x, y, w, w, z, g.form === 'rund' ? w / 2 - 0.001 : 0.35);
   sockel(q);
   /** Die neuen Stockwerke ab der Höhe von. Das letzte ist aus Glas. */

@@ -15,6 +15,7 @@ import { FragKnopf } from '@/lesson/FragKnopf';
 import { fertigSpruch, spruch, type Lage } from '@/lesson/sprueche';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { belohnung, LOHN_FEST, lohnMix, useStand, type Modus } from '@/state/stand';
+import { ErsterTag } from '@/ui/ErsterTag';
 import { Knopf, MiniMuenze, MiniSchein, RundKnopf, Tipp } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
@@ -24,7 +25,7 @@ import { useThema } from '@/ui/Thema';
 import { flammeAm } from '@/state/flamme';
 import { FERTIG, heute, tagVoll } from '@/state/regeln';
 import { SCHEINE } from '@/config/spiel';
-import { scheineVerdient, viertelMit, volleWochen } from '@/state/bahnhof';
+import { ersterAusbau, scheineVerdient, viertelMit, volleWochen } from '@/state/bahnhof';
 import { useKonto } from '@/konto/Konto';
 import { BREITE, F, T, stil } from '@/ui/theme';
 
@@ -178,6 +179,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const zaehle = () => [viertelMit(stand.stufen, 1) + viertelMit(stand.stufen, 3), volleWochen(stand.lernwochen)], [gruendeVorher] = useState(zaehle), gruende = zaehle().map((n, i) => n > gruendeVorher[i]);
   // Was durch diese Lektion an Sonderaufgaben frei geworden ist.
   const [vorher] = useState(() => freieAufgaben(stand).map((e) => e.id)), neueAufgaben = freieAufgaben(stand).filter((e) => !vorher.includes(e.id));
+  const anfang = waechst && b.alt === 0 && ersterAusbau(stand);
   useEffect(() => {
     if (erledigt.current) return;
     erledigt.current = true;
@@ -199,7 +201,8 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
         <Text accessibilityRole="header" style={[T.gross, { fontSize: 30, lineHeight: 38, textAlign: 'center' }]}>{titel}</Text>
         <Animated.View style={[{ gap: 20 }, stil]}>
           {b.groschen === 0 ? <Text style={[T.neben, { textAlign: 'center' }]}>Alle {MARKE.waehrung} fürs Üben hast du für heute schon. Dein Wissen wächst trotzdem.</Text> : <View style={st.lohn} accessible accessibilityLabel={`${b.groschen} ${MARKE.waehrung} verdient`}><MiniMuenze groesse={26} /><Text style={T.titel}>+{b.groschen} {MARKE.waehrung}</Text></View>}
-          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{<Text style={[T.neben, { textAlign: 'center' }]}>{gruende[0] ? 'Ein Viertel ist geschafft. ' : ''}{gruende[1] ? `${SCHEINE.tage} Lerntage in einer Woche. ` : ''}Damit baust du deinen Bahnhof aus.</Text>}</View>}
+          {scheineNeu > 0 && <View style={{ alignItems: 'center', gap: 6, marginTop: -8 }}><View style={st.lohn} accessible accessibilityLabel={`${scheineNeu} ${scheineNeu === 1 ? 'Schein' : 'Scheine'} verdient`}><MiniSchein groesse={24} /><Text style={T.titel}>+{scheineNeu} {scheineNeu === 1 ? 'Schein' : 'Scheine'}</Text></View>{anfang ? null : <Text style={[T.neben, { textAlign: 'center' }]}>{gruende[0] ? 'Ein Viertel ist geschafft. ' : ''}{gruende[1] ? `${SCHEINE.tage} Lerntage in einer Woche. ` : ''}Damit baust du deinen Bahnhof aus.</Text>}</View>}
+          {anfang && <ErsterTag stand={stand} gross />}
           {!l && b.groschen >= LOHN_FEST.bonus && <Text style={[T.neben, { textAlign: 'center', marginTop: -10 }]}>{LOHN_FEST.bonus} davon für die erste Übungsrunde heute.</Text>}
           {ersteHeute && stand.flamme.reihe > 0 && (
             <View style={st.neu} accessible accessibilityLabel={`Deine Flamme brennt: ${stand.flamme.reihe} ${stand.flamme.reihe === 1 ? 'Lerntag' : 'Lerntage'}`}>
@@ -211,7 +214,8 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
               <Abzeichen e={e} groesse={68} /><View style={{ flex: 1 }}><Text style={T.klein}>Neues Abzeichen</Text><Text style={T.titel}>{e.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>{e.text}</Text></View>
             </View>
           ))}
-          {neueAufgaben.length > 0 && <View style={st.neu} accessible accessibilityLabel={`Neue Sonderaufgabe: ${neueAufgaben.map((e) => e.name).join(', ')}`}>
+          {/* Am Anfang zählt nur ein Ziel. Die Sonderaufgabe wartet im Profil. */}
+          {neueAufgaben.length > 0 && !anfang && <View style={st.neu} accessible accessibilityLabel={`Neue Sonderaufgabe: ${neueAufgaben.map((e) => e.name).join(', ')}`}>
             <Abzeichen e={neueAufgaben.at(-1)!} groesse={60} offen /><View style={{ flex: 1 }}><Text style={T.klein}>{neueAufgaben.length === 1 ? 'Neue Sonderaufgabe' : `${neueAufgaben.length} neue Sonderaufgaben`}</Text><Text style={T.titel}>{neueAufgaben.at(-1)!.name}</Text><Text style={[T.neben, { marginTop: 3 }]}>Im Profil unter Abzeichen.</Text></View>
           </View>}
           {l && modus === 'lektion' && <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}

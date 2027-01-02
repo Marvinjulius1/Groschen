@@ -2,12 +2,13 @@ import { DEKO, VIERTEL } from '@/content';
 import type { Deko, Farbname, Gebaeude } from '@/content/typen';
 import { ECKE, GRUND, misch, RASTER, Stift, type Punkt } from './stift';
 import { ausmasse } from './pfad';
-import { E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneDing, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
+import type { BahnhofBau } from '@/state/bahnhof';
+import { BAHNHOF, GLEIS, welt, zeichneBahnhof, zeichneGleis, zeichneZug, E, mitte, ortVon, zeichneBoden, zeichneDach, zeichneDeko, zeichneDing, zeichneGebaeude, zeichneMarkt, zeichnePracht, zeichneStrasse, GROSS, MARKT, vonHintenNachVorn, type Flaeche } from './zeichnen';
 
 /** Ein Gebäude, wie es in der eigenen Stadt steht: mit seiner Stufe und der gekauften Deko auf dem Dach. */
 export function zeichneMitDach(k: number, g: Gebaeude, stufe: number, deko: string[], mitSchwebenden = true): Flaeche[] {
   const dach = stufe > 0 ? DEKO.filter((d) => d.haus === g.id && deko.includes(d.id)) : [];
-  return [...zeichneGebaeude(k, g, stufe, dach.some((d) => d.art !== 'fahne'), mitSchwebenden), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
+  return [...zeichneGebaeude(k, g, stufe, dach.some((d) => d.art !== 'fahne'), mitSchwebenden, deko.includes(`leucht-${VIERTEL[k].id}`)), ...dach.flatMap((d) => zeichneDach(k, g, stufe, d.art, d.farbe))];
 }
 /** Prachtviertel: Jedes Haus steht auf der höchsten Stufe. */
 export const istPracht = (gs: Gebaeude[], stufen: Record<string, number>) => gs.every((g) => stufen[g.id] >= 3);
@@ -52,7 +53,7 @@ export function zeichneRand(k: number, g: Gebaeude, i: number): { hinten: Flaech
 }
 const KLEIN: string[] = ['busch', 'hecke', 'blumen', 'hydrant', 'briefkasten', 'tauben', 'schild'];
 /** Die ganze Stadt in einem Stück, ohne Bewegung. Für das Bild zum Teilen. */
-export function zeichneStadt(stufen: Record<string, number>, deko: string[]): { boden: Flaeche[]; stadt: Flaeche[] } {
+export function zeichneStadt(stufen: Record<string, number>, deko: string[], bahnhof: BahnhofBau): { boden: Flaeche[]; stadt: Flaeche[] } {
   const da = DEKO.filter((d) => deko.includes(d.id));
   const boden = zeichneBoden(Object.fromEntries(da.filter((d) => d.art === 'platz').map((d) => [d.viertel, GRUND[d.farbe]])), da.filter((d) => GROSS.includes(d.art)).map((d) => d.viertel));
   const stadt = VIERTEL.map((v, k) => [
@@ -62,7 +63,7 @@ export function zeichneStadt(stufen: Record<string, number>, deko: string[]): { 
     ...zeichneStrasse(k, v.gebaeude.every((g) => stufen[g.id] > 0), istPracht(v.gebaeude, stufen)),
   ]);
   stadt.splice(MARKT, 0, zeichneMarkt(VIERTEL.map((v) => v.gebaeude.some((g) => stufen[g.id] > 0))));
-  return { boden, stadt: stadt.reverse().flat() };
+  return { boden, stadt: [...stadt.reverse().flat(), ...zeichneGleis(), ...zeichneBahnhof(bahnhof), ...zeichneZug(bahnhof.zug, welt(BAHNHOF, GLEIS, 1))] };
 }
 /** So hoch ist ein Gebäude samt Wahrzeichen, vom Boden in Weltpunkten. Groschen landet beim Hüpfen genau darauf. */
 export function gipfel(k: number, g: Gebaeude, stufe: number, mitSchwebenden = false): number {

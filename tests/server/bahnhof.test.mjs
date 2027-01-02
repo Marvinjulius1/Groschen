@@ -14,14 +14,14 @@ const schenke = (p, n) => sql(`update public.profiles set note_credit = ${n} whe
 
 test('Ausbauen braucht Scheine und Gebäude und geht nur der Reihe nach', async () => {
   const p = await person();
-  for (const l of ['konto', 'karte', 'sparen']) await lerne(p, l);
-  assert.deepEqual((await mit(p, kauf('bahnhof-2'))).deko, [], 'ohne Scheine nicht');
+  await lerne(p, 'konto'); await lerne(p, 'karte'); assert.equal(sql(`select intern.scheine('${p.id}')`), '2'); assert.deepEqual((await mit(p, kauf('bahnhof-2'))).deko, []);
+  await lerne(p, 'sparen'); assert.deepEqual((await mit(p, kauf('bahnhof-2'), kauf('bahnhof-3'))).deko, ['bahnhof-2'], 'der erste Ausbau klappt am ersten Tag, der zweite nicht');
   const q = await person(); schenke(q, 30); await lerne(q, 'konto'); await lerne(q, 'karte');
   assert.deepEqual((await mit(q, kauf('bahnhof-2'), kauf('bahnhof-3'))).deko, [], 'zwei Gebäude reichen nicht');
   await lerne(q, 'sparen');
   assert.deepEqual((await mit(q, kauf('bahnhof-3'))).deko, []);
   assert.deepEqual((await mit(q, kauf('bahnhof-2'), kauf('bahnhof-2'), kauf('bahnhof-3'))).deko, ['bahnhof-2']);
-  assert.equal(sql(`select intern.scheine('${q.id}')`), '25');
+  assert.equal(sql(`select intern.scheine('${q.id}')`), '30');
 });
 test('App und Server zählen Scheine gleich', async () => {
   const p = await person(), d = new Date(), tag = (n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; }; let s = START;
@@ -42,10 +42,18 @@ test('Lerntage: nur Geschafftes, nicht in der Zukunft, und der Export zeigt sie'
 });
 test('Besonderes kostet Scheine, und zwar einmal', async () => {
   const p = await person(); schenke(p, 20); for (const l of ['konto', 'karte', 'sparen']) await lerne(p, l);
-  assert.deepEqual((await mit(p, kauf('bf-zug-licht'), kauf('bahnhof-2'), kauf('bf-zug-licht'), kauf('bf-zug-licht'), kauf('bf-stil-winter'), kauf('bf-stil-neon'))).deko, ['bahnhof-2', 'bf-zug-licht']);
-  assert.equal(sql(`select intern.scheine('${p.id}')`), '7');
+  assert.deepEqual((await mit(p, kauf('bf-zug-licht'), kauf('bahnhof-2'), kauf('bf-zug-licht'), kauf('bf-zug-licht'), kauf('bf-stil-neon'))).deko, ['bahnhof-2', 'bf-zug-licht']);
+  assert.equal(sql(`select intern.scheine('${p.id}')`), '12');
   assert.ok((await p.c.from('profiles').update({ note_credit: 999 }).eq('id', p.id)).error, 'niemand schenkt sich selbst Scheine');
   assert.ok((await p.c.from('profiles').select('note_credit').limit(1)).error, 'und niemand liest sie bei anderen');
+});
+test('Outfits und Leuchten kosten Scheine, auch bei der Übernahme vom Gerät', async () => {
+  const p = await person(); await lerne(p, 'konto'); assert.deepEqual((await mit(p, kauf('outfit-kristallkrone'), kauf('leucht-taschengeld'))).deko, []);
+  schenke(p, 40); assert.deepEqual((await mit(p, kauf('leucht-taschengeld'), kauf('outfit-kristallkrone'), kauf('outfit-kristallkrone'))).deko, ['outfit-kristallkrone'], 'Leuchten erst ab Stufe 3');
+  await lerne(p, 'konto', 'wiederholung'); await lerne(p, 'konto', 'profi'); assert.equal((await mit(p, kauf('leucht-taschengeld'))).deko.length, 1); schenke(p, 60);
+  assert.equal((await mit(p, kauf('leucht-taschengeld'), kauf('leucht-bank'))).deko.length, 2); assert.equal(sql(`select intern.scheine('${p.id}')`), '19');
+  assert.deepEqual((await ruf(p, 'zubehoer_anlegen', { teile: ['outfit-kristallkrone', 'outfit-neonvisier'] })).avatar.zubehoer, ['outfit-kristallkrone']);
+  const q = await person(); schenke(q, 20); const s = await ruf(q, 'uebernehmen', { geraet: { stufen: { filiale: 3 }, deko: ['leucht-taschengeld', 'leucht-bank', 'outfit-kristallkrone'] } }); assert.deepEqual(s.deko, ['leucht-taschengeld']);
 });
 test('Schmuck braucht Groschen und Stufe. Aufstellen lässt sich nur Gekauftes', async () => {
   const p = await person();

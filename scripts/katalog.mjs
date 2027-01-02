@@ -4,7 +4,7 @@
  * npm run katalog -- --pruefen   prüft nur
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { BAHNHOF_STUFEN, BAHNHOF_TEILE, DEKO, EREIGNISSE, GEBAEUDE, MYTHEN, OUTFITS, SELTENES } from '../src/content/index.ts';
+import { BAHNHOF_STUFEN, BAHNHOF_TEILE, DEKO, EREIGNISSE, GEBAEUDE, LEUCHTEN, MYTHEN, OUTFITS, SELTENES } from '../src/content/index.ts';
 import { SZENEN } from '../src/lesson/nachbarn.ts';
 import { ERFOLGE } from '../src/state/erfolge.ts';
 
@@ -16,11 +16,14 @@ insert into intern.lektionen (id, gebaeude, viertel, pro) values
 ${zeilen(GEBAEUDE.filter((g) => g.lektion).map((g) => [t(g.lektion), t(g.id), t(g.viertel.id), !!g.viertel.pro]))}
 on conflict (id) do update set gebaeude = excluded.gebaeude, viertel = excluded.viertel, pro = excluded.pro;
 insert into intern.deko (id, preis, pro, viertel, haus) values
-${zeilen([...DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel), d.haus ? t(d.haus) : 'null']), ...[...OUTFITS, ...SELTENES].map((o) => [t(o.id), o.preis, false, 'null', 'null'])])}
+${zeilen([...DEKO.map((d) => [t(d.id), d.preis, !!d.pro, t(d.viertel), d.haus ? t(d.haus) : 'null']), ...[...OUTFITS.filter((o) => !o.scheine), ...SELTENES].map((o) => [t(o.id), o.preis, false, 'null', 'null'])])}
 on conflict (id) do update set preis = excluded.preis, pro = excluded.pro, viertel = excluded.viertel, haus = excluded.haus;
 insert into intern.deko (id, preis, pro, ab, scheine, gebaeude) values
 ${zeilen([...BAHNHOF_STUFEN.slice(1).map((x, i) => [t(x.id), 0, false, i + 1, x.scheine, x.gebaeude]), ...BAHNHOF_TEILE.map((x) => [t(x.id), x.preis, false, x.ab, x.scheine ?? 0, 0])])}
 on conflict (id) do update set preis = excluded.preis, ab = excluded.ab, scheine = excluded.scheine, gebaeude = excluded.gebaeude;
+insert into intern.deko (id, preis, pro, viertel, ab, scheine) values
+${zeilen([...OUTFITS.filter((o) => o.scheine).map((o) => [t(o.id), 0, false, 'null', 1, o.scheine]), ...LEUCHTEN.map((x) => [t(x.id), 0, false, t(x.viertel), 1, x.scheine])])}
+on conflict (id) do update set preis = excluded.preis, viertel = excluded.viertel, ab = excluded.ab, scheine = excluded.scheine;
 insert into intern.mythen (id) values
 ${zeilen(MYTHEN.map((m) => [t(m.id)]))}
 on conflict do nothing;

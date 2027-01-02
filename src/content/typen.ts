@@ -38,7 +38,9 @@ export interface Bewohner { id: string; name: string; text: string; haut: string
 export interface Kapitel { haus: string; titel: string; text: string; frage: string; antworten: { text: string; richtig?: boolean; warum: string }[]; ende: string }
 /** Etwas zum Anziehen für Groschen. */
 export type Platz = 'kopf' | 'augen' | 'ohren' | 'hals';
-export interface Outfit { id: string; name: string; preis: number; /** Je Platz trägt Groschen höchstens ein Teil. */ platz: Platz; /** Bereich im Shop. */ art: 'kleidung' | 'accessoire' }
+export interface Outfit { id: string; name: string; preis: number; /** Besonderes kostet Scheine statt Groschen. */ scheine?: number; /** Je Platz trägt Groschen höchstens ein Teil. */ platz: Platz; /** Bereich im Shop. */ art: 'kleidung' | 'accessoire' }
+/** Lässt alle Wahrzeichen eines Viertels leuchten, Tag und Nacht. Kostet Scheine. */
+export interface Leuchten { id: string; name: string; viertel: string; scheine: number }
 /** Etwas Seltenes für den Himmel über der ganzen Stadt. */
 export interface Selten { id: string; name: string; text: string; preis: number }
 /** Der eigene Bahnhof. */

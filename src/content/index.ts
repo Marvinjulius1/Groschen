@@ -7,7 +7,7 @@ import ereignisDatei from './ereignisse.json';
 import mythenDatei from './mythen.json';
 import stadtDatei from './stadt.json';
 import werteDatei from './werte.json';
-import type { BahnhofStufe, BahnhofTeil, BeratungsDatei, Bewohner, Deko, Ereignis, FragenDatei, Gebaeude, Lektion, Mythos, Outfit, Selten, Viertel, Wert } from './typen';
+import type { BahnhofStufe, BahnhofTeil, BeratungsDatei, Bewohner, Deko, Ereignis, FragenDatei, Gebaeude, Lektion, Mythos, Outfit, Leuchten, Selten, Viertel, Wert } from './typen';
 
 /** Neue JSON-Dateien in diesen Ordnern werden automatisch gefunden. Kein Code nötig. */
 const lektionsOrdner = require.context('./lektionen', false, /\.json$/);
@@ -26,6 +26,7 @@ export const VIERTEL = stadtDatei.viertel as unknown as Viertel[];
 export const DEKO = dekoDatei.deko as unknown as Deko[];
 /** Outfits und Seltenes gehören zu keinem Viertel. Gekauft werden sie wie Deko. */
 export const OUTFITS = besonderesDatei.outfits as Outfit[];
+export const LEUCHTEN = besonderesDatei.leuchten as Leuchten[];
 export const SELTENES = besonderesDatei.selten as Selten[];
 export const BAHNHOF_STUFEN = bahnhofDatei.stufen as BahnhofStufe[];
 export const BAHNHOF_TEILE = bahnhofDatei.teile as BahnhofTeil[];
