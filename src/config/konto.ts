@@ -15,6 +15,6 @@ export const KONTEN_AN = SERVER.url !== '' && SERVER.schluessel !== '';
 /** Kürzeste Länge für Passwörter, dieselbe wie in supabase/config.jsonc. */
 export const PASSWORT_AB = 8;
 /** Stand der Nutzungsregeln. Bei Änderungen erhöhen, er wird mit der Zustimmung gespeichert. */
-export const REGELN_STAND = '2026-12-28';
+export const REGELN_STAND = '2027-01-02';
 /** Eigene Webadresse für Einladungen, zum Beispiel 'https://groschen.app'. Leer: Der Link öffnet direkt die App. */
 export const EINLADUNG_BASIS = '';

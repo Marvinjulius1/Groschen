@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-__STIL__'; script-src 'sha256-__SKRIPT__'; connect-src __SERVER__; form-action 'none'; base-uri 'none'">
+<title>Groschen: Konto löschen</title>
+<style>
+:root{--grund:#fff;--tinte:#111318;--neben:#4b525c;--feld:#f1f2f4;--rot:#b3261e;--blau:#0a55f5;--knopf:#111318;--auf:#fff}
+@media (prefers-color-scheme:dark){:root{--grund:#15181d;--tinte:#f4f5f7;--neben:#b4bbc5;--feld:#23272e;--rot:#ff8a7e;--blau:#8fb0ff;--knopf:#f4f5f7;--auf:#111318}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--tinte);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 22px 60px}
+svg{display:block;width:84px;height:84px;margin-bottom:20px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 8px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin:4px 0}
+.neben{color:var(--neben);font-size:15px}
+label{display:block;font-weight:600;margin:22px 0 8px}
+input{width:100%;height:56px;border-radius:16px;border:2px solid transparent;background:var(--feld);color:inherit;font:inherit;font-size:18px;padding:0 18px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+#code{letter-spacing:.3em;font-variant-numeric:tabular-nums}
+button{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--knopf);color:var(--auf);font:inherit;font-weight:600;margin-top:14px;cursor:pointer}
+button.leise{background:var(--feld);color:inherit}button.weg{background:#b3261e;color:#fff}button:disabled{opacity:.5;cursor:default}
+#meldung{color:var(--rot);font-weight:600;min-height:26px;margin-top:14px}
+a{color:var(--blau)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="42" fill="#e8a800"/><circle cx="50" cy="49" r="42" fill="#ffc800"/><rect x="34" y="36" width="9" height="20" rx="4.5" fill="#111318"/><rect x="57" y="36" width="9" height="20" rx="4.5" fill="#111318"/><path d="M40 67h20" stroke="#111318" stroke-width="5" stroke-linecap="round"/></svg>
+<section id="s-mail">
+<h1 tabindex="-1">Dein Groschen-Konto löschen</h1>
+<p>Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Code, damit niemand anderes dein Konto löschen kann.</p>
+<form id="f-mail"><label for="mail">E-Mail-Adresse</label><input id="mail" type="email" autocomplete="email" inputmode="email" required maxlength="254"><button>Code schicken</button></form>
+</section>
+<section id="s-code" hidden>
+<h1 tabindex="-1">Schau in dein Postfach</h1>
+<p>Wenn es zu dieser Adresse ein Konto gibt, ist ein Code mit 6 Ziffern unterwegs. Er gilt 10 Minuten. Schau auch im Spam nach.</p>
+<form id="f-code"><label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button>Weiter</button></form>
+<button class="leise" id="andere" type="button">Andere Adresse eingeben</button>
+</section>
+<section id="s-sicher" hidden>
+<h1 tabindex="-1">Wirklich alles löschen?</h1>
+<p>Deine Stadt, deine Groschen und Scheine, deine Abzeichen und deine Nachbarschaft sind dann weg. Das lässt sich nicht rückgängig machen.</p>
+<button class="weg" id="weg" type="button">Konto endgültig löschen</button>
+<button class="leise" id="behalten" type="button">Lieber behalten</button>
+</section>
+<section id="s-fertig" hidden><h1 tabindex="-1">Dein Konto ist gelöscht.</h1><p>Ist die App noch auf deinem Handy, fragt sie beim nächsten Öffnen nach einer neuen Anmeldung. Danke, dass du da warst.</p></section>
+<section id="s-doch" hidden><h1 tabindex="-1">Alles bleibt, wie es ist.</h1><p>Dein Konto wurde nicht gelöscht. Du kannst diese Seite schließen.</p></section>
+<p id="meldung" role="alert"></p>
+<div id="info"><h2>Was gelöscht wird</h2>
+<ul><li>E-Mail-Adresse, Passwort, Nutzername und Avatar</li><li>Lernstand, Gebäude, Groschen, Scheine und Abzeichen</li><li>Nachbarn, Anfragen, Geschenke, Reaktionen und Blockierungen</li></ul>
+<p class="neben">Die Löschung wirkt sofort. Meldungen, die du über andere gemacht hast, bleiben ohne Bezug zu dir erhalten. In Sicherungskopien können Daten noch für begrenzte Zeit stecken, bis diese überschrieben werden.</p>
+<h2>Nur einzelne Daten löschen?</h2>
+<p class="neben">Nachbarn, Geschenke und Blockierungen entfernst du einzeln in der App. Dein ganzes Konto löschst du dort unter Einstellungen, Konto verwalten.</p></div>
+<p class="neben">Groschen ist eine App von __ANBIETER__. Fragen? Schreib an <a href="mailto:__KONTAKT__">__KONTAKT__</a>.</p>
+<noscript><p>Diese Seite braucht JavaScript. Ohne geht es per E-Mail an __KONTAKT__ oder in der App.</p></noscript>
+</main>
+<script>
+(function () {
+  'use strict';
+  var SERVER = '__SERVER__', SCHLUESSEL = '__SCHLUESSEL__', zugang = '', adresse = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function zeige(teil) {
+    ['mail', 'code', 'sicher', 'fertig', 'doch'].forEach(function (t) { $('s-' + t).hidden = t !== teil; });
+    $('info').hidden = teil === 'fertig' || teil === 'doch'; $('meldung').textContent = ''; $('s-' + teil).querySelector('h1').focus();
+  }
+  function ruf(pfad, daten) {
+    var ab = new AbortController(), uhr = setTimeout(function () { ab.abort(); }, 20000);
+    return fetch(SERVER + pfad, { method: 'POST', signal: ab.signal, credentials: 'omit', headers: { 'Content-Type': 'application/json', apikey: SCHLUESSEL, Authorization: 'Bearer ' + (zugang || SCHLUESSEL) }, body: JSON.stringify(daten) })
+      .catch(function () { throw new Error('Keine Verbindung. Versuch es gleich noch mal.'); })
+      .then(function (r) { return r.text().then(function (t) { var d = {}; try { d = t ? JSON.parse(t) : {}; } catch (e) { /* keine lesbare Antwort */ } return { ok: r.ok, status: r.status, d: d || {} }; }); })
+      .finally(function () { clearTimeout(uhr); });
+  }
+  function los(f) {
+    var k = [].slice.call(document.querySelectorAll('button')); k.forEach(function (b) { b.disabled = true; }); $('meldung').textContent = '';
+    f().catch(function (e) { $('meldung').textContent = e.message; }).then(function () { k.forEach(function (b) { b.disabled = false; }); });
+  }
+  function stoerung(r) { return new Error(r.status === 429 ? 'Das waren gerade viele Versuche. Warte ein paar Minuten.' : 'Das hat nicht geklappt. Es liegt an uns. Versuch es später noch mal oder schreib uns.'); }
+  $('f-mail').addEventListener('submit', function (e) {
+    e.preventDefault(); adresse = $('mail').value.trim();
+    los(function () { return ruf('/auth/v1/otp', { email: adresse, create_user: false }).then(function (r) {
+      // Ob es das Konto gibt, verraten wir nicht.
+      if (!r.ok && !(r.status === 422 || r.d.error_code === 'otp_disabled' || r.d.error_code === 'user_not_found')) throw stoerung(r);
+      zeige('code'); $('code').value = ''; $('code').focus();
+    }); });
+  });
+  $('f-code').addEventListener('submit', function (e) {
+    e.preventDefault();
+    los(function () { return ruf('/auth/v1/verify', { type: 'email', email: adresse, token: $('code').value.trim() }).then(function (r) {
+      if (!r.ok || !r.d.access_token) { if (r.status === 429 || r.status >= 500) throw stoerung(r); throw new Error('Der Code stimmt nicht oder ist abgelaufen.'); }
+      zugang = r.d.access_token; zeige('sicher');
+    }); });
+  });
+  $('andere').addEventListener('click', function () { zeige('mail'); });
+  $('weg').addEventListener('click', function () { los(function () { return ruf('/rest/v1/rpc/konto_loeschen', {}).then(function (r) { if (!r.ok) throw stoerung(r); zugang = ''; zeige('fertig'); }); }); });
+  $('behalten').addEventListener('click', function () { los(function () { return ruf('/auth/v1/logout?scope=local', {}).catch(function () {}).then(function () { zugang = ''; zeige('doch'); }); }); });
+})();
+</script>
+</body>
+</html>

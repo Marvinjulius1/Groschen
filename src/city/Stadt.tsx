@@ -26,9 +26,9 @@ import { jahreszeit } from './zeit';
 /** Schilder gehören zur Stadt: hell am Tag, dunkel bei Nacht, egal welches Aussehen die App hat. */
 const SCHILD = { tag: { grund: '#ffffff', schrift: '#111318' }, nacht: { grund: '#1B2A5C', schrift: '#ffffff' } };
 const GLEISE = zeichneGleis();
-const EigenerBahnhof = memo(function EigenerBahnhof({ stufe, teile, m, nacht }: { stufe: number; teile: string[]; m: number; nacht: boolean }) {
-  const bild = useMemo(() => zeichneBahnhof(bahnhofBau(stufe, teile)), [stufe, teile]);
-  return <Bild flaechen={bild} nacht={nacht} m={m} von={BAHNHOF[1] - 250} bis={BAHNHOF[1] + 62} />;
+const EigenerBahnhof = memo(function EigenerBahnhof({ stufe, teile, geschenke, m, nacht }: { stufe: number; teile: string[]; geschenke?: readonly string[]; m: number; nacht: boolean }) {
+  const bild = useMemo(() => zeichneBahnhof(bahnhofBau(stufe, teile, geschenke)), [stufe, teile, geschenke]);
+  return <Bild flaechen={bild} nacht={nacht} m={m} von={BAHNHOF[1] - 250} bis={BAHNHOF[1] + 88} />;
 });
 /** Von hinten nach vorn. In der Mitte steht statt eines Viertels der Marktplatz. */
 const REIHEN = Array.from({ length: VIERTEL.length + 1 }, (_, i) => VIERTEL.length - i);
@@ -40,7 +40,8 @@ const HOCH = 225, TIEF = 100, MITTE = reihenmitte(MARKT);
 
 export interface Auswahl { viertel: string; gebaeude?: string }
 /** neu: Dieses Gebäude wird gerade gebaut, von Stufe `alt` auf die gespeicherte Stufe. */
-export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch, zeiger, onNachbar }: {
+export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof, anfragen = 0, zuBesuch, zeiger, onNachbar, geschenke }: {
+  /** Was Nachbarn am Bahnhof dagelassen haben. */ geschenke?: readonly string[];
   /** Jemand mit einer Geschichte wurde angetippt. */ onNachbar?: (szene: string) => void;
   /** Stadtereignis: Groschen steht auf diesem Gebäude und zeigt, ob dort etwas steigt oder sinkt. */ zeiger?: { haus: string; pfeil?: 'hoch' | 'runter' };
   stand: Stand; breite: number; auswahl?: Auswahl; onWahl: (a: Auswahl) => void; neu?: { id: string; alt: number }; onGebaut?: () => void;
@@ -144,7 +145,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       <Pressable testID="karte" accessible={false} focusable={false} aria-hidden style={StyleSheet.absoluteFill} onPress={(e) => { const z = gesehen(e, 0, 0, false); if (z) oeffne(z); }} />
       <>
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={BAHNHOF[1] - 102} bis={WELT.h + RAND} />
-        <EigenerBahnhof stufe={bfStufe} teile={stand.bahnhof} m={m} nacht={nacht} />
+        <EigenerBahnhof stufe={bfStufe} teile={stand.bahnhof} geschenke={geschenke} m={m} nacht={nacht} />
         <Zug m={m} nacht={nacht} ruhig={ruhig} farbe={bahnhofBau(bfStufe, stand.bahnhof).zug} />
         <Pressable onPress={onBahnhof} disabled={!onBahnhof} accessibilityRole="button" accessibilityLabel={`${stufeVon(bfStufe).name}, Stufe ${bfStufe} von 6${bfNeu ? ', kann ausgebaut werden' : ''}${anfragen ? `, ${anfragen} neue Anfragen` : ''}`} testID="bahnhof" style={{ position: 'absolute', left: (bfX - 62) * m, top: bfY * m - 32, width: (BAHNHOF[0] - bfX + 128) * m, height: (BAHNHOF[1] - bfY + 38) * m + 32 }}>
           <View style={{ width: 124 * m, alignItems: 'center' }}><View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { MARKE } from '@/config/marke';
+import { ERINNERN_GEHT } from '@/lib/erinnern';
 import { useKonto } from '@/konto/Konto';
 import { useStand, type Aussehen } from '@/state/stand';
 import { Knopf, Schalter, Tipp, Zeile, type Zeichenname } from '@/ui/Bausteine';
@@ -22,6 +23,7 @@ export default function Einstellungen() {
   return (
     <Seite titel="Einstellungen">
       {SCHALTER.map((s) => <Schalter key={s.name} zeichen={s.zeichen} titel={s.titel} text={s.text} an={stand.einstellungen[s.name]} onPress={() => tu({ t: 'einstellung', name: s.name })} />)}
+      {ERINNERN_GEHT && <Zeile zeichen="glocke" titel="Erinnerung" text={stand.einstellungen.erinnerung ? `Um ${stand.einstellungen.erinnerung} Uhr, wenn du noch nicht gelernt hast` : 'Aus'} onPress={() => router.push('/erinnerung')} />}
       <View style={{ gap: 12, marginTop: 22 }}>
         <Text accessibilityRole="header" style={T.titel}>Aussehen der App</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>

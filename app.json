@@ -45,6 +45,14 @@
         }
       ],
       "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false,
+          "icon": "./assets/images/android-monochrome.png",
+          "color": "#0A55F5"
+        }
+      ],
       "./plugins/apple-anmeldung.js"
     ],
     "experiments": {

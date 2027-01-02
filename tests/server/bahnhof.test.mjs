@@ -74,8 +74,8 @@ test('den Bahnhof sehen nur Leute, die auch die Stadt sehen dürfen', async () =
   for (const l of ['konto', 'karte', 'sparen']) await lerne(b, l);
   schenke(b, 5); await mit(b, kauf('bahnhof-2'), kauf('bf-bank')); await ruf(b, 'bahnhof_einrichten', { teile: ['bf-bank'] });
   await befreunden(a, b);
-  assert.deepEqual((await ruf(a, 'profil', { name: b.name })).bahnhof, { stufe: 2, teile: ['bf-bank'] });
-  assert.deepEqual((await ruf(a, 'bahnhof')).ich_folge[0].bahnhof, { stufe: 2, teile: ['bf-bank'] });
+  assert.deepEqual((await ruf(a, 'profil', { name: b.name })).bahnhof, { stufe: 2, teile: ['bf-bank'], geschenke: [] });
+  assert.deepEqual((await ruf(a, 'bahnhof')).ich_folge[0].bahnhof, { stufe: 2, teile: ['bf-bank'], geschenke: [] });
   assert.ok(!('bahnhof' in (await ruf(fremd, 'profil', { name: b.name }))));
   await ruf(b, 'sichtbarkeit_aendern', { oeffentlich: false, stadt: 'niemand', erfolge: 'follower', aktivitaet: 'niemand' });
   assert.ok(!('bahnhof' in (await ruf(a, 'profil', { name: b.name }))));

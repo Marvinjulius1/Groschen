@@ -65,13 +65,13 @@ export function Gleis({ bau, ich, halte, wahl, onWahl, onTipp, ab, onWeg }: { /*
 }
 const Halt = memo(function Halt({ p, bau, zuhause, zelle, dunkel, onPress }: { p?: Karte; bau?: BahnhofBau; zuhause: boolean; zelle: number; dunkel: boolean; onPress: () => void }) {
   // Jeder Bahnhof sieht so aus, wie ihn die Person gebaut hat. Ist die Stadt nicht freigegeben, steht dort ein Haltepunkt.
-  const b = bau ?? (p ? bahnhofBau(p.bahnhof?.stufe ?? 1, p.bahnhof?.teile ?? []) : undefined), bild = b ? zeichneBahnhof(b, [0, 0]) : [];
+  const b = bau ?? (p ? bahnhofBau(p.bahnhof?.stufe ?? 1, p.bahnhof?.teile ?? [], p.bahnhof?.geschenke) : undefined), bild = b ? zeichneBahnhof(b, [0, 0]) : [];
   const name = zuhause ? 'Zuhause' : p ? `@${p.username}` : 'Freier Halt';
   return (
     <Tipp onPress={onPress} label={zuhause ? 'Dein Bahnhof' : p ? `Dorf von ${p.username}` : 'Nachbarn hinzufügen'} style={{ width: zelle, height: HOCH, alignItems: 'center' }}>
       <View style={[st.schild, dunkel && { backgroundColor: '#1B2A5C' }]}><Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={[T.fett, { fontSize: 15, color: dunkel ? '#ffffff' : '#111318', maxWidth: zelle - 44 }]}>{name}</Text></View>
       <View style={{ position: 'absolute', bottom: GLEISBETT + 8, width: zelle - 8, height: 184 }}>
-        {bild.length > 0 ? <Zeichnung flaechen={bild} nacht={dunkel} box={bahnhofBox(b?.stufe ?? 1, true)} /> : <View style={st.frei}><Zeichen name="plus" groesse={34} farbe={dunkel ? '#ffffff' : '#111318'} /></View>}
+        {bild.length > 0 ? <Zeichnung flaechen={bild} nacht={dunkel} box={bahnhofBox(b?.stufe ?? 1, true, !!b?.geschenke?.length)} /> : <View style={st.frei}><Zeichen name="plus" groesse={34} farbe={dunkel ? '#ffffff' : '#111318'} /></View>}
       </View>
       {p && <View style={{ position: 'absolute', bottom: GLEISBETT + 40, left: zelle / 2 + 48 }}><AvatarFigur a={p.avatar} groesse={44} /></View>}
     </Tipp>

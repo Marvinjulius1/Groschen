@@ -31,6 +31,8 @@ export function Knopf({ text, onPress, art = 'voll', disabled, style }: { text: 
   );
 }
 const PFADE = {
+  geschenk: 'M4 9 H20 V13 H4 Z M5.5 13 V20 H18.5 V13 M12 9 V20 M12 9 Q6 8.5 7.5 5.5 Q9.5 3 12 9 Q14.5 3 16.5 5.5 Q18 8.5 12 9',
+  glocke: 'M5 17 H19 L17.2 14.5 V10.5 Q17.2 5.5 12 5.5 Q6.8 5.5 6.8 10.5 V14.5 Z M10 20 H14 M12 5.5 V3.5',
   qr: 'M4 4 H10 V10 H4 Z M14 4 H20 V10 H14 Z M4 14 H10 V20 H4 Z M14 14 H16 M20 14 V16 M14 18 V20 M18 18 H20 V20',
   stift: 'M4 20 L5 15.5 L15.5 5 Q17 3.8 18.6 5.4 Q20.2 7 19 8.5 L8.5 19 Z M13.5 7 L17 10.5',
   zu: 'M5 5 L19 19 M19 5 L5 19', haken: 'M5 13 L10 18 L19 7', zurueck: 'M15 5 L8 12 L15 19', senden: 'M12 19 V5 M6 11 L12 5 L18 11',

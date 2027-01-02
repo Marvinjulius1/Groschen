@@ -1,6 +1,6 @@
 # Konten, Freunde, Erfolge: der Plan
 
-Stand: 27. Dezember 2026. **Gebaut und mit einer lokalen Testdatenbank geprüft.** Einrichten: [EINRICHTEN.md](EINRICHTEN.md). Noch offen: Mitteilungen aufs Handy, Apple- und Google-Anmeldung im echten Einsatz, Webseite zum Löschen des Kontos.
+Stand: 27. Dezember 2026. **Gebaut und mit einer lokalen Testdatenbank geprüft.** Einrichten: [EINRICHTEN.md](EINRICHTEN.md). Noch offen: Mitteilungen über neue Anfragen und Geschenke, Apple- und Google-Anmeldung im echten Einsatz, ein Platz im Netz für die Webseite zum Löschen des Kontos.
 
 
 **Stand 28.12.2026:** In der App heißen Follower jetzt „Nachbarn“. Man sucht sie im Profil über den genauen Nutzernamen, sieht dort Anfragen und besucht ihre Städte. Ein Konto kann man schon vor der ersten Lektion anlegen, Pflicht wird es wie bisher erst danach. An den Zugriffsregeln hat sich nichts geändert.
@@ -168,7 +168,7 @@ Zum Anfangen reicht Supabase. E-Mail und Passwort laufen ohne Apple und Google, 
 | Thema | Was gilt | Folge für uns |
 | --- | --- | --- |
 | Kontopflicht | Apple: ohne wesentliche Konto-Funktionen muss die App ohne Anmeldung nutzbar sein | Pflicht ist an. Lehnt Apple ab, Schalter auf `aus` |
-| Konto löschen | [Apple](https://developer.apple.com/support/offering-account-deletion-in-your-app): in der App möglich. [Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en): in der App **und** über einen Link im Web | Wir brauchen eine kleine Webseite |
+| Konto löschen | [Apple](https://developer.apple.com/support/offering-account-deletion-in-your-app): in der App möglich. [Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en): in der App **und** über einen Link im Web | Die Webseite ist gebaut (`web/konto-loeschen`), sie muss noch ins Netz |
 | Google-Anmeldung | Apple 4.8: dazu eine gleichwertige, datensparsame Anmeldung | Apple-Anmeldung kommt mit |
 | Inhalte von Nutzern | Apple 1.2: Filter, Melden mit zeitnaher Reaktion, Blockieren, Kontaktdaten. [Google](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en): Regeln vorher bestätigen lassen | Alles eingeplant. Du musst Meldungen wirklich bearbeiten |
 | Alter | Beide: Zielgruppe und Altersfragen ehrlich ausfüllen ([Google](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)) | 16 bis 25 angeben |

@@ -3,11 +3,11 @@ import { SCHEINE } from '@/config/spiel';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, LEUCHTEN, OUTFITS, VIERTEL } from '@/content';
 
 /** Was zum Zeichnen nötig ist. */
-export interface BahnhofBau { stufe: number; dach: string; zug: string; stil: string; schmuck: string[] }
+export interface BahnhofBau { stufe: number; dach: string; zug: string; stil: string; schmuck: string[]; /** Was Nachbarn dagelassen haben. */ geschenke?: readonly string[] }
 export const bahnhofStufe = (deko: string[]) => { let n = 1; while (deko.includes(`bahnhof-${n + 1}`)) n++; return n; };
 export const stufeVon = (n: number) => BAHNHOF_STUFEN[Math.min(BAHNHOF_STUFEN.length, Math.max(1, n)) - 1];
 const farbe = (zeigt: string[], gruppe: 'dach' | 'zug' | 'stil', sonst: string) => BAHNHOF_TEILE.find((t) => t.gruppe === gruppe && zeigt.includes(t.id))?.farbe ?? sonst;
-export const bahnhofBau = (stufe: number, zeigt: string[]): BahnhofBau => ({ stufe, dach: farbe(zeigt, 'dach', '#ff5c49'), zug: farbe(zeigt, 'zug', '#0a55f5'), stil: farbe(zeigt, 'stil', ''), schmuck: zeigt.filter((x) => BAHNHOF_TEILE.some((t) => t.id === x && t.gruppe === 'platz')) });
+export const bahnhofBau = (stufe: number, zeigt: string[], geschenke?: readonly string[]): BahnhofBau => ({ stufe, geschenke, dach: farbe(zeigt, 'dach', '#ff5c49'), zug: farbe(zeigt, 'zug', '#0a55f5'), stil: farbe(zeigt, 'stil', ''), schmuck: zeigt.filter((x) => BAHNHOF_TEILE.some((t) => t.id === x && t.gruppe === 'platz')) });
 /** Stellt etwas auf. Bei Dach, Zug und Stil gilt immer nur eins. */
 export const aufgestellt = (zeigt: string[], id: string) => { const g = BAHNHOF_TEILE.find((t) => t.id === id)?.gruppe; return [...zeigt.filter((x) => x !== id && (g === 'platz' || BAHNHOF_TEILE.find((t) => t.id === x)?.gruppe !== g)), id]; };
 

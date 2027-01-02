@@ -10,23 +10,26 @@ export const ANFANG = { hut: ['ohne', 'kappe', 'blume'], gesicht: ['neutral', 'f
 export type Sicht = 'alle' | 'follower' | 'niemand';
 export type Beziehung = 'keine' | 'angefragt' | 'bestaetigt';
 export type Reaktion = 'stark' | 'glueckwunsch' | 'schoene_stadt';
+/** Die feste Auswahl an Geschenken. Dieselbe Liste steht auf dem Server. */
+export type Geschenk = 'blumen' | 'laterne' | 'ballon' | 'torte' | 'windrad' | 'baeumchen';
 export type Meldegrund = 'name' | 'belaestigung' | 'gibt_sich_aus' | 'zu_jung' | 'anderes';
 
 /** Andere Menschen, so weit man sie sehen darf. */
-export interface Karte { id: string; username: string; avatar: AvatarBau; /** Nur wenn man die Stadt sehen darf. */ bahnhof?: { stufe: number; teile: string[] } }
+export interface Karte { id: string; username: string; avatar: AvatarBau; /** Nur wenn man die Stadt sehen darf. */ bahnhof?: { stufe: number; teile: string[]; /** Die neuesten sechs, ohne Namen. */ geschenke?: Geschenk[] } }
 export interface MeinKonto extends ServerStand {
   username: string; avatar: AvatarBau; oeffentlich: boolean; angeheftet: string[]; gesperrt: boolean; admin: boolean;
-  sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number;
+  sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number; geschenke?: Geschenk[];
 }
 /** Fehlende Felder heißen: nicht freigegeben. */
 export interface Profil extends Karte {
-  privat: boolean; ich: boolean; beziehung: Beziehung; folgt_mir: Beziehung;
+  privat: boolean; ich: boolean; beziehung: Beziehung; folgt_mir: Beziehung; mein_geschenk?: Geschenk | null;
   follower?: number; gefolgt?: number; stufen?: Record<string, number>; deko?: string[]; erfolge?: string[]; angeheftet?: string[];
 }
 type Was = { art: 'gebaut' | 'fertig' | 'erfolg'; ref: string };
 export type Neuigkeit = Was & { id: number; von: Karte; am: string; meine: Reaktion | null };
 export interface Bahnhof {
   anfragen: Karte[]; ich_folge: (Karte & { status: Beziehung })[]; follower: Karte[]; blockiert: Karte[];
+  geschenke?: { von: Karte; was: Geschenk }[];
   neuigkeiten: Neuigkeit[]; reaktionen: (Was & { von: Karte; wie: Reaktion })[];
 }
 export interface Meldung { id: number; grund: Meldegrund; am: string; username: string; avatar: AvatarBau; gesperrt: boolean; offen: number }

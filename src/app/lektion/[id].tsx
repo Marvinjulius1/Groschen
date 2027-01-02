@@ -13,10 +13,12 @@ import { LektionsBild } from '@/lesson/Bilder';
 import { FrageAnsicht, type Antwort } from '@/lesson/FrageAnsicht';
 import { FragKnopf } from '@/lesson/FragKnopf';
 import { fertigSpruch, spruch, type Lage } from '@/lesson/sprueche';
+import { ERINNERN_GEHT } from '@/lib/erinnern';
+import { fragtNach } from '@/state/erinnerung';
 import { useGefuehl, useRuhig } from '@/lib/gefuehl';
 import { belohnung, LOHN_FEST, lohnMix, useStand, type Modus } from '@/state/stand';
 import { ErsterTag } from '@/ui/ErsterTag';
-import { Knopf, MiniMuenze, MiniSchein, RundKnopf, Tipp } from '@/ui/Bausteine';
+import { Knopf, MiniMuenze, MiniSchein, RundKnopf, Tipp, Zeichen } from '@/ui/Bausteine';
 import { BewegteFigur } from '@/ui/Figur';
 import { zurueck } from '@/ui/Seite';
 import { Flamme, WACHSTUM } from '@/ui/Flamme';
@@ -173,6 +175,7 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
   const [b] = useState(() => (l ? belohnung(stand, l.id, modus) : { gebaeude: undefined, alt: 0, neu: 0, groschen: lohnMix(stand) }));
   const [titel] = useState(() => fertigSpruch(l ? modus : 'mix'));
   const [ersteHeute] = useState(() => !flammeAm(stand.flamme, heute()).heute);
+  const [erinnern, setErinnern] = useState(() => ERINNERN_GEHT && fragtNach(stand));
   const erledigt = useRef(false);
   const waechst = b.neu > b.alt, [scheineVorher] = useState(() => scheineVerdient(stand)), scheineNeu = scheineVerdient(stand) - scheineVorher;
   // Ein Viertel und eine volle Woche können auch zusammenfallen.
@@ -220,6 +223,15 @@ function Abschluss({ l, modus }: { l?: Lektion; modus: Modus }) {
           </View>}
           {l && modus === 'lektion' && <View style={{ backgroundColor: F.feld, borderRadius: 16, padding: 20, gap: 10 }}><Text style={T.fett}>Das weißt du jetzt</Text>{l.gelernt.map((t) => <Text key={t} style={[T.text, { fontSize: 18, lineHeight: 25 }]}>{t}</Text>)}</View>}
           <Text style={[T.klein, { textAlign: 'center' }]}>{MARKE.waehrung} gibt es nur in der App. Sie haben keinen echten Geldwert.</Text>
+          {erinnern && !anfang && abzeichen.length === 0 && (
+            <View style={[st.neu, { flexDirection: 'column', alignItems: 'stretch', gap: 12 }]}>
+              <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><Zeichen name="glocke" groesse={28} /><View style={{ flex: 1 }}><Text style={T.fett}>Soll ich dich mal erinnern?</Text><Text style={T.neben}>Nur wenn du willst, zu deiner Uhrzeit.</Text></View></View>
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <Knopf art="leise" text="Nein danke" onPress={() => { setErinnern(false); tu({ t: 'erinnerung' }); }} style={{ flex: 1 }} />
+                <Knopf art="blau" text="Uhrzeit" onPress={() => { setErinnern(false); tu({ t: 'erinnerung' }); router.push('/erinnerung'); }} style={{ flex: 1 }} />
+              </View>
+            </View>
+          )}
         </Animated.View>
       </ScrollView>
       <View style={[st.fuss, { paddingBottom: Math.max(r.bottom, 18) }]}><Knopf text={!waechst ? 'Zurück zur Stadt' : b.alt === 0 ? `${b.gebaeude?.name} bauen` : `${b.gebaeude?.name} ausbauen`} onPress={fertig} /></View>

@@ -99,7 +99,7 @@ describe('Zugriffsregeln', { concurrency: 6 }, () => {
       lesson_progress: { user_id: a.id, lesson: 'konto', stage: 3 }, city_buildings: { user_id: a.id, building: 'filiale', stage: 3 }, city_items: { user_id: a.id, item: 'brunnen' },
       follows: { follower: a.id, followed: b.id, status: 'bestaetigt' }, activities: { user_id: a.id, kind: 'erfolg', ref: 'ganz' }, app_config: { key: 'x', value: 1 }, reactions: { activity: 1, user_id: a.id, kind: 'stark' },
       profiles: { id: a.id, username: 'neu', display_name: 'x', avatar: {} }, blocks: { blocker: b.id, blocked: a.id }, reports: { reporter: a.id, reported: b.id, reason: 'name' },
-      privacy_settings: { user_id: a.id, city: 'alle' }, consents: { user_id: a.id, kind: 'regeln', version: '1' }, learning_counts: { user_id: a.id, calculations: 99 }, achievements: { id: 'x', name: 'x', description: 'x' }, goals: { owner: a.id }, goal_members: { goal: a.id, user_id: a.id },
+      privacy_settings: { user_id: a.id, city: 'alle' }, consents: { user_id: a.id, kind: 'regeln', version: '1' }, learning_counts: { user_id: a.id, calculations: 99 }, achievements: { id: 'x', name: 'x', description: 'x' }, goals: { owner: a.id }, goal_members: { goal: a.id, user_id: a.id }, gifts: { giver: a.id, receiver: b.id, kind: 'torte' },
     };
     assert.deepEqual(Object.keys(versuche).sort(), [...TABELLEN].sort(), 'jede Tabelle wird geprüft');
     for (const [t, zeile] of Object.entries(versuche)) {

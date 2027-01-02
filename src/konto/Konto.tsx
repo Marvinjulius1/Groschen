@@ -16,7 +16,7 @@ interface KontoWert {
   bereit: boolean; ich: MeinKonto | null; schalter: Schalter;
   /** Name der Person, über deren Link man gekommen ist. */
   einladung: string | null; merkeEinladung: (name: string | null) => void;
-  muss: boolean; netz: 'ok' | 'offline' | 'neu_anmelden';
+  muss: boolean; netz: 'ok' | 'offline' | 'stoerung' | 'neu_anmelden';
   setzeIch: (k: MeinKonto) => void;
   /** Nach dem Anmelden: true, wenn schon ein Profil da ist. Holt dann den Stand vom Server. */
   verbinde: (trotzdem?: boolean) => Promise<boolean>;
@@ -59,7 +59,7 @@ export function KontoProvider({ children }: { children: ReactNode }) {
         setzeIch(neu); setNetz('ok'); versuch.current = 0;
       } catch (e) {
         const art = alsFehler(e).art;
-        setNetz(art === 'nicht_angemeldet' || art === 'kein_profil' ? 'neu_anmelden' : 'offline');
+        setNetz(art === 'nicht_angemeldet' || art === 'kein_profil' ? 'neu_anmelden' : art === 'offline' ? 'offline' : 'stoerung');
         wecker.current = setTimeout(() => { abgleichRef.current(); }, Math.min(600000, 15000 * 2 ** versuch.current++));
       }
     })().finally(() => { laeuft.current = null; });

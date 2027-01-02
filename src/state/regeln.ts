@@ -53,7 +53,7 @@ export interface Stand {
   /** Kennung des Kontos, zu dem dieser Stand gehört. hatteKonto: Hier war schon einmal jemand angemeldet. */
   konto: string | null; hatteKonto: boolean; warteliste: Ereignis[]; offen: { rechnungen: number; gerettet: number };
   /** Übungsgroschen der letzten 24 Stunden mit Zeitpunkt (ms). */ geuebt: { am: number; n: number }[];
-  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen };
+  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen; /** Uhrzeit HH:MM oder aus. Bleibt auf dem Gerät. */ erinnerung?: string | null; erinnerungGefragt?: boolean };
 }
 export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, bahnhof: [], bahnhofOffen: false, lernwochen: {}, gutschrift: 0, bauten: { tag: '', n: 0 }, frei: [], anleitung: 0, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
@@ -63,7 +63,7 @@ export type Aktion = { eid?: string } & (
   | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number; tag?: string } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { /** Sonderaufgabe geschafft. */ t: 'sonder'; id: string } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
   | { t: 'aufstellen' | 'wegstellen'; id: string } | { t: 'bahnhofGesichert'; bahnhof: string[] } | { t: 'platz'; lektion: string } | { t: 'anleitung'; schritt: number }
-  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'neustart' }
+  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'erinnerung'; uhrzeit?: string | null } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
 export const heute = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -198,6 +198,8 @@ function schritt(s: Stand, a: Aktion): Stand {
     case 'ki': return { ...s, ki: s.ki.tag === heute() ? { ...s.ki, anzahl: s.ki.anzahl + 1 } : { tag: heute(), anzahl: 1 } };
     case 'einstellung': return { ...s, einstellungen: { ...s.einstellungen, [a.name]: !s.einstellungen[a.name] } };
     case 'aussehen': return { ...s, einstellungen: { ...s.einstellungen, aussehen: a.wert } };
+    // Ohne Uhrzeit: nur merken, dass gefragt wurde.
+    case 'erinnerung': return { ...s, einstellungen: { ...s.einstellungen, erinnerungGefragt: true, ...(a.uhrzeit === undefined ? {} : { erinnerung: a.uhrzeit }) } };
     case 'neustart': return { ...START, hatteKonto: s.hatteKonto, einstellungen: s.einstellungen };
     case 'server': return vomServer(s, a.stand, a.erledigt);
     case 'abgemeldet': return { ...START, begruesst: true, anleitung: FERTIG, hatteKonto: true, einstellungen: s.einstellungen };

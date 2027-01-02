@@ -9,6 +9,7 @@ import { useNacht } from '@/city/useNacht';
 import { HIMMEL, WELT } from '@/city/zeichnen';
 import { gebaeude } from '@/content';
 import { server } from '@/konto/dienst';
+import { Schenken } from '@/konto/Geschenke';
 import { useKonto } from '@/konto/Konto';
 import { useAktion, useLaden } from '@/konto/laden';
 import { Abzeichenwand, Zahlen } from '@/konto/ProfilTeile';
@@ -50,7 +51,7 @@ function Drin({ name }: { name: string }) {
   const [wahl, setWahl] = useState<Auswahl>({ viertel: 'keins' }), [menue, setMenue] = useState(false), [dach, setDach] = useState<number>(), a = useAktion(), nacht = useNacht(), y = useSharedValue(0);
   const m = Math.min(width, 620) / WELT.b, kopf = r.top + 108, himmelHoch = kopf + 52;
   // Der Himmel bleibt oben stehen, bis das Profil ihn beim Scrollen hinausschiebt.
-  const karteHoch = p?.stufen ? kopf - 34 + (WELT.h - 56) * m : himmelHoch + 50, blattOben = karteHoch - 40;
+  const karteHoch = p?.stufen ? kopf - 34 + (WELT.h - 56 + (p.bahnhof?.geschenke?.length ? 70 : 0)) * m : himmelHoch + 50, blattOben = karteHoch - 40;
   const beimScrollen = useAnimatedScrollHandler((e) => { y.set(e.contentOffset.y); });
   const geschoben = useAnimatedStyle(() => ({ transform: [{ translateY: Math.min(0, blattOben - himmelHoch - y.get()) }] }));
   // Alles am Himmel ist weg, bevor es Uhrzeit und Akku erreicht. Der leere Himmel schiebt sich dann allein hinaus.
@@ -69,7 +70,7 @@ function Drin({ name }: { name: string }) {
   return (<>
     <Stack.Screen options={{ statusBarStyle: nacht ? 'light' : 'dark' }} />
     <Animated.ScrollView onScroll={beimScrollen} scrollEventThrottle={16} bounces={false} overScrollMode="never" contentContainerStyle={{ alignItems: 'center', paddingBottom: r.bottom + 30 + luft }}>
-      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [], bahnhof: p.bahnhof?.teile ?? [] }} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
+      {p.stufen ? <View style={{ width: '100%', backgroundColor: himmel.wiese, alignItems: 'center', overflow: 'hidden', paddingTop: kopf - 34, height: karteHoch }}><View style={{ marginTop: -26 * m }}><Stadt stand={{ ...START, stufen: p.stufen, deko: p.deko ?? [], bahnhof: p.bahnhof?.teile ?? [] }} geschenke={p.bahnhof?.geschenke} breite={breite} auswahl={wahl} onWahl={setWahl} zuBesuch /></View></View>
         : <View style={{ height: karteHoch, width: '100%', backgroundColor: himmel.wiese }} />}
       <View onLayout={(e) => setInhalt(Math.round(e.nativeEvent.layout.height))} style={[st.breit, st.blatt]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
@@ -78,14 +79,16 @@ function Drin({ name }: { name: string }) {
         </View>
         {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
         <Fehler f={a.fehler} />
+        {!p.ich && p.beziehung === 'bestaetigt' && p.bahnhof && <Schenken wer={wer} da={p.mein_geschenk ?? null} laeuft={a.laeuft} onWahl={(was) => tu(() => server.schenken(p.id, was))} />}
         {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.dismissTo('/profil')} />
           : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Als Nachbar anfragen' : 'Als Nachbar hinzufügen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />
-          : <Knopf art="leise" text={p.beziehung === 'angefragt' ? 'Anfrage zurückziehen' : 'Aus der Nachbarschaft entfernen'} disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
+          : p.beziehung === 'angefragt' ? <Knopf art="leise" text="Anfrage zurückziehen" disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} /> : null}
         {p.folgt_mir === 'angefragt' && <View style={[st.haus, { gap: 10 }]}><Text style={T.fett}>{wer} möchte dich besuchen.</Text><Knopf text="Annehmen" onPress={() => tu(() => server.antworten(p.id, true))} /><Knopf art="leise" text="Ablehnen" onPress={() => tu(() => server.antworten(p.id, false))} /></View>}
         {p.privat && p.beziehung !== 'bestaetigt' && !p.ich && <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}><Zeichen name="schloss" /><Text style={[T.neben, { flex: 1 }]}>{p.beziehung === 'angefragt' ? 'Deine Anfrage ist unterwegs. Nach der Bestätigung siehst du die Stadt.' : 'Dieses Profil ist privat. Die Stadt siehst du nach der Bestätigung.'}</Text></View>}
         {p.stufen && <View style={{ marginHorizontal: -22, alignItems: 'center', overflow: 'hidden' }}><Skyline figur={p.avatar} stufen={p.stufen} deko={p.deko ?? []} wahl={dach} onWahl={setDach} onOeffnen={() => {}} /></View>}
         {!p.stufen && (p.beziehung === 'bestaetigt' || !p.privat) && <Text style={T.neben}>Die Stadt ist gerade nicht freigegeben.</Text>}
         {p.erfolge && <View style={{ gap: 12 }}><Text accessibilityRole="header" style={T.titel}>Abzeichen</Text><Abzeichenwand ids={p.erfolge} oben={p.angeheftet ?? []} /></View>}
+        {p.beziehung === 'bestaetigt' && <Knopf art="leise" text="Aus der Nachbarschaft entfernen" disabled={a.laeuft} onPress={() => tu(() => server.entfolgen(p.id))} />}
         {!p.ich && (menue ? <Sicherheit p={p} wer={wer} tu={tu} /> : <Knopf art="leise" text="Blockieren oder melden" onPress={() => setMenue(true)} />)}
       </View>
     </Animated.ScrollView>

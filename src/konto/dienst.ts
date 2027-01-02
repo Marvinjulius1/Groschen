@@ -7,50 +7,15 @@ import { createClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 import { KONTEN_AN, SERVER, type Kontopflicht } from '@/config/konto';
 import type { Ereignis, Stand } from '@/state/regeln';
-import type { AvatarBau, Bahnhof, MeinKonto, Meldegrund, Meldung, Profil, Reaktion, Sicht } from './typen';
+import { deute, KontoFehler } from './fehler';
+import type { AvatarBau, Bahnhof, Geschenk, MeinKonto, Meldegrund, Meldung, Profil, Reaktion, Sicht } from './typen';
 
+export { alsFehler, KontoFehler } from './fehler';
 export const supabase = KONTEN_AN ? createClient(SERVER.url, SERVER.schluessel, {
   auth: { storage: AsyncStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce' },
 }) : null;
 if (supabase && Platform.OS !== 'web') AppState.addEventListener('change', (s) => { if (s === 'active') supabase.auth.startAutoRefresh(); else supabase.auth.stopAutoRefresh(); });
 
-const TEXTE: Record<string, string> = {
-  zu_schnell: 'Das war gerade etwas viel auf einmal. Versuch es später noch mal.',
-  name_vergeben: 'Der Name ist schon weg.', name_gesperrt: 'Der Name geht leider nicht.', name_form: 'Bitte nur Buchstaben und Zahlen.',
-  zu_jung: 'Groschen-Konten gibt es ab 16.', nicht_gefunden: 'Diese Person haben wir nicht gefunden.', spaeter_wieder: 'Gerade nicht. Vielleicht ein anderes Mal.',
-  name_fest: 'Dein Nutzername steht fest.', gesperrt: 'Dein Konto ist für Freunde gesperrt. Lernen geht weiter.',
-  anderes_konto: 'Auf diesem Gerät wartet noch Fortschritt aus einem anderen Konto.', wartet_noch: 'Ein Teil deines Fortschritts ist noch nicht gesichert. Geh kurz online und versuch es noch mal.', abgebrochen: 'Kein Problem, versuch es einfach noch mal.', avatar: 'Dieser Avatar geht leider nicht.', nur_oeffentlich: 'Alle geht nur bei einem öffentlichen Profil.',
-  zweiter_faktor: 'Bitte bestätige den zweiten Faktor.', verboten: 'Hier darfst du nicht rein.', kein_profil: 'Dein Profil ist noch nicht fertig.',
-  mail: 'Die Mail ging nicht raus. Das liegt an uns, nicht an dir. Versuch es später noch mal.', schon_da: 'Für diese Adresse gibt es schon ein Konto. Melde dich an.', falsch: 'E-Mail oder Passwort stimmt nicht.', unbestaetigt: 'Bestätige zuerst deine E-Mail.',
-  passwort_schwach: 'Dieses Passwort ist zu leicht zu erraten. Nimm ein anderes.', passwort_gleich: 'Das ist schon dein Passwort.',
-  code_falsch: 'Der Code stimmt nicht oder ist abgelaufen.', email: 'Diese E-Mail-Adresse sieht nicht richtig aus.', nicht_angemeldet: 'Bitte melde dich neu an.',
-  offline: 'Keine Verbindung. Deine Stadt ist sicher.', unbekannt: 'Das hat nicht geklappt. Deine Stadt ist sicher.',
-};
-export class KontoFehler extends Error {
-  readonly text: string;
-  constructor(readonly art: string) { super(art); this.text = TEXTE[art] ?? TEXTE.unbekannt; }
-}
-export const alsFehler = (e: unknown) => (e instanceof KontoFehler ? e : new KontoFehler('unbekannt'));
-
-type Roh = { message?: string; status?: number; code?: string; name?: string };
-function deute(e: Roh, status?: number): KontoFehler {
-  const m = e.message ?? '';
-  if (m in TEXTE) return new KontoFehler(m);
-  if (/sending .*email/i.test(m)) return new KontoFehler('mail');
-  if (e.code === 'invalid_credentials') return new KontoFehler('falsch');
-  if (e.code === 'email_not_confirmed') return new KontoFehler('unbestaetigt');
-  if (e.code === 'user_already_exists' || e.code === 'email_exists') return new KontoFehler('schon_da');
-  if (e.code === 'weak_password') return new KontoFehler('passwort_schwach');
-  if (e.code === 'same_password') return new KontoFehler('passwort_gleich');
-  if (e.code === 'PGRST301' || e.code === 'PGRST303' || status === 401) return new KontoFehler('nicht_angemeldet');
-  // Der Server hat geantwortet, nur mit einem eigenen Fehler. Das ist kein Verbindungsproblem.
-  if ((e.status ?? 0) >= 500) return new KontoFehler('unbekannt');
-  if (/fetch|network|timeout|abort/i.test(m) || e.name === 'AuthRetryableFetchError' || status === 0) return new KontoFehler('offline');
-  if (e.status === 429 || /rate_limit/.test(e.code ?? '')) return new KontoFehler('zu_schnell');
-  if (e.code === 'otp_expired') return new KontoFehler('code_falsch');
-  if (/email_address_invalid|validation_failed/.test(e.code ?? '')) return new KontoFehler('email');
-  return new KontoFehler('unbekannt');
-}
 const da = () => { if (!supabase) throw new KontoFehler('unbekannt'); return supabase; };
 async function ruf<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error, status } = await da().rpc(name, args).abortSignal(AbortSignal.timeout?.(20000) ?? new AbortController().signal);
@@ -127,6 +92,8 @@ export const server = {
   entblocken: (wen: string) => ruf<null>('entblocken', { wen }),
   melden: (wen: string, grund: Meldegrund) => ruf<null>('melden', { wen, grund }),
   reagieren: (auf: number, wie: Reaktion | null) => ruf<null>('reagieren', { auf, wie }),
+  schenken: (wem: string, was: Geschenk | null) => ruf<null>('schenken', { wem, was }),
+  geschenkEntfernen: (von: string) => ruf<null>('geschenk_entfernen', { von }),
   // Zweiter Faktor, nur für die Bearbeitung von Meldungen
   faktor: async (): Promise<{ id: string; neu?: { uri: string; geheim: string } } | null> => {
     const mfa = da().auth.mfa, { data: stufe } = await mfa.getAuthenticatorAssuranceLevel();

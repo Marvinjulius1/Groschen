@@ -108,6 +108,19 @@ npx supabase db push --remote
 3. In Supabase unter **URL Configuration** `groschen://**` erlauben.
 4. Den Schalter wie bei Apple umlegen. Auf dem iPhone erscheint Google nur zusammen mit Apple, weil Apple das verlangt.
 
+## 7. Webseite zum Löschen des Kontos (vor dem Start bei Google Play)
+
+Google verlangt einen Link, über den man sein Konto auch ohne App löschen kann. Die Seite ist fertig, sie braucht nur noch einen Platz im Netz.
+
+1. Trag in `.env.local` ein: `GROSCHEN_ANBIETER="…"` (Name wie im Impressum) und `GROSCHEN_KONTAKT="…"` (E-Mail für Fragen). Beides steht dann öffentlich auf der Seite.
+2. `npm run loeschseite` baut `web/konto-loeschen/fertig/index.html`. Darin steckt nur der öffentliche Schlüssel. Die Datei kommt nicht ins Git.
+3. Lade sie auf deine eigene Domain, zum Beispiel nach `/konto-loeschen`, und trag den Link in der Google Play Console ein.
+4. Probiere es mit einem Testkonto aus. Das Konto ist danach wirklich weg.
+
+## Erinnerungen
+
+Die App plant sie auf dem Handy selbst, ohne Server und ohne Push-Berechtigung. Ein kostenloses Apple-Konto reicht. Nach dem ersten Update damit ist einmal `npm install` und `npx expo prebuild --platform ios --clean` nötig.
+
 ## Lokal testen
 
 Dafür braucht es Docker. Alles läuft auf deinem Rechner mit erfundenen Nutzern, nie gegen ein echtes Projekt.

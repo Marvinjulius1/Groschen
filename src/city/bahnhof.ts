@@ -21,9 +21,41 @@ export function zeichneGleis(m: Punkt = BAHNHOF): Flaeche[] {
   return s.aus;
 }
 /** Bahnhof auf der Karte. platz: mit Vorplatz und Bahnsteig, sonst nur das Haus. */
+/** Ein Geschenk von Nachbarn, klein genug für eine Reihe vorn am Vorplatz. */
+function gabe(s: Stift, m: Punkt, id: string, x: number, y: number) {
+  const [u, v] = welt(m, x, y), topf = (f: string, b = 0.34, h = 0.2) => s.koerper(x - b / 2, y - b / 2, 0, b, b, h, material(f), 0.05);
+  const strich = (d: string, f: string, sw: number) => s.aus.push({ d, s: f, sw });
+  s.aus.push({ d: `M${u - 9} ${v}a9 4.5 0 1 0 18 0a9 4.5 0 1 0 -18 0Z`, f: '#0b2a1c', o: 0.1 });
+  if (id === 'blumen') {
+    topf(GRUND.blau);
+    for (const [a, h] of [[-5.5, 15], [0, 20], [5.5, 15]]) strich(`M${u} ${v - 7}L${u + a} ${v - h}`, '#1f8f55', 1.4);
+    for (const [a, h, f] of [[-5.5, 15, GRUND.koralle], [5.5, 15, GRUND.gelb], [0, 20, '#ff9ec4']] as const) { s.kreis(u + a, v - h, 4.4, f); s.kreis(u + a, v - h, 1.6, '#ffffff'); }
+  } else if (id === 'laterne') {
+    topf('#3a424d', 0.3, 0.07); strich(`M${u} ${v - 2}V${v - 15}`, '#3a424d', 2);
+    s.schein(u, v - 20, 15, 15, 0.8); s.koerper(x - 0.16, y - 0.16, 0.62, 0.32, 0.32, 0.34, material('#ffe9a8'), 0.05); s.koerper(x - 0.2, y - 0.2, 0.96, 0.4, 0.4, 0.06, material('#3a424d'), 0.04);
+  } else if (id === 'ballon') {
+    topf(GRUND.koralle, 0.24, 0.16);
+    for (const [a, h, f] of [[-6, 23, GRUND.gruen], [6.5, 24, GRUND.gelb], [0, 30, GRUND.koralle]] as const) { strich(`M${u} ${v - 5}Q${u + a * 0.2} ${v - 14} ${u + a} ${v - h + 5}`, '#8a949e', 0.8); s.kreis(u + a, v - h, 5.6, f); s.kreis(u + a - 1.8, v - h - 1.9, 1.3, '#ffffff'); }
+  } else if (id === 'torte') {
+    topf('#ffffff', 0.62, 0.06); s.koerper(x - 0.25, y - 0.25, 0.06, 0.5, 0.5, 0.24, material('#ff9ec4'), 0.06); s.koerper(x - 0.15, y - 0.15, 0.3, 0.3, 0.3, 0.2, material('#fff3dc'), 0.06);
+    strich(`M${u} ${v - 15}V${v - 20}`, GRUND.blau, 1.8); s.kreis(u, v - 22, 1.9, '#ffc800', { licht: '#FFE27A' });
+  } else if (id === 'windrad') {
+    topf(GRUND.gruen, 0.3, 0.12); strich(`M${u} ${v - 3}V${v - 21}`, '#a5835f', 1.8);
+    [GRUND.koralle, GRUND.gelb, GRUND.blau, GRUND.gruen].forEach((f, i) => { const w = (i * Math.PI) / 2 + 0.35, p = (r: number, q: number) => `${u + Math.cos(w + q) * r} ${v - 22 + Math.sin(w + q) * r}`; s.aus.push({ d: `M${u} ${v - 22}L${p(9, 0)}L${p(6.6, 0.95)}Z`, f }); });
+    s.kreis(u, v - 22, 1.7, '#ffffff');
+  } else if (id === 'baeumchen') {
+    topf('#c8693f', 0.36, 0.24); strich(`M${u} ${v - 8}V${v - 14}`, '#8a5a3a', 2);
+    s.kreis(u, v - 20, 7.4, '#1f9f5d'); s.kreis(u - 2.2, v - 22, 4.2, '#35c078'); for (const [a, h] of [[3, 17], [-4, 18], [1, 24]]) s.kreis(u + a, v - h, 1.4, GRUND.koralle);
+  }
+}
+/** Ein Geschenk für sich, mit passendem Ausschnitt. */
+export function zeichneGeschenk(id: string): [Flaeche[], [number, number, number, number]] {
+  const s = new Stift([0, 0]); gabe(s, [0, 0], id, 0, 0);
+  return [s.aus, id === 'ballon' ? [-17, -38, 34, 44] : [-15, -28, 30, 35]];
+}
 export function zeichneBahnhof(b: BahnhofBau, m: Punkt = BAHNHOF): Flaeche[] {
-  const s = new Stift(m), dach = dachFuer(b), gross = b.stufe >= 4, vorn = b.schmuck.length || b.stufe > 1 ? 5.4 : 2.4;
-  eben(s, -3.9, -2.3, 4.9, 2.3 + vorn, 0.5, BODEN[b.stil] ?? '#f4fbf6');
+  const s = new Stift(m), dach = dachFuer(b), gross = b.stufe >= 4, vorn = b.schmuck.length || b.stufe > 1 ? 5.4 : 2.4, gaben = (b.geschenke ?? []).slice(-6);
+  eben(s, -3.9, -2.3, 4.9, 2.3 + vorn + (gaben.length ? 1.5 : 0), 0.5, BODEN[b.stil] ?? '#f4fbf6');
   if (b.stufe >= 3) s.kreis(...welt(m, -1.35, 4.2), 27, b.stil === 'winter' ? '#e3edf5' : b.stil === 'neon' ? '#39456a' : b.stil === 'zukunft' ? '#c4efe7' : '#ecdcc2', {}, 13.5);
   // Bahnsteig mit gelber Kante
   s.koerper(0.02, -2.3, 0, 0.9, gross ? 6.6 : 4.6, 0.12, TON, 0.08);
@@ -44,6 +76,8 @@ export function zeichneBahnhof(b: BahnhofBau, m: Punkt = BAHNHOF): Flaeche[] {
   }
   s.lampe(0.4, 2.05); s.lampe(-3.2, 2.2); if (gross) s.lampe(0.4, 4.05);
   s.aus.push(...schmuck(m, b));
+  // Geschenke stehen vorn in einer Reihe, das neueste am Gleis.
+  gaben.forEach((id, i) => gabe(s, m, id, -0.3 - (gaben.length - 1 - i) * 0.7, vorn + 0.98));
   return s.aus;
 }
 /** Besondere Baustile. Sie färben das Haus um und bauen etwas dazu, die Farbe des Dachs bleibt zu erkennen. */
@@ -219,7 +253,7 @@ function schmuck(m: Punkt, b: BahnhofBau): Flaeche[] {
   return da.sort((x, y) => x[0] - y[0]).flatMap(([, f]) => f());
 }
 /** Ausschnitt um einen Bahnhof bei [0, 0]: links, oben, Breite, Höhe. */
-export const bahnhofBox = (stufe: number, platz: boolean): readonly [number, number, number, number] => (platz ? [-184, -Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20), 272, Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20) + 58] : [-92, -BAHNHOF_HOCH[stufe - 1] - 12, 160, BAHNHOF_HOCH[stufe - 1] + 62]);
+export const bahnhofBox = (stufe: number, platz: boolean, geschenke = false): readonly [number, number, number, number] => (platz ? [-184, -Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20), 272, Math.max(80, BAHNHOF_HOCH[stufe - 1] + 20) + (geschenke ? 80 : 58)] : [-92, -BAHNHOF_HOCH[stufe - 1] - 12, 160, BAHNHOF_HOCH[stufe - 1] + 62]);
 /** Ein Stück Schmuck für sich, mit passendem Ausschnitt. mitte: x, y, Höhe über dem Boden in Punkten, halbe Breite. */
 const AUSSCHNITT: Record<string, [number, number, number, number]> = {
   'bf-bank': [0.05, 3.75, 4, 28], 'bf-blumen': [-1.3, 5.15, 4, 38], 'bf-koffer': [-2.2, 2.9, 6, 17], 'bf-kirsche': [-4.1, 4.05, 12, 40], 'bf-fahnen': [-4, 0, 22, 36], 'bf-kiosk': [-3.05, 4.35, 12, 28],

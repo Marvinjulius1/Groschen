@@ -43,3 +43,6 @@ yarn-error.*
 # Supabase CLI
 supabase/.temp/
 supabase/.branches/
+
+# Gebaute Webseite zum Löschen des Kontos
+web/konto-loeschen/fertig/
