@@ -5,6 +5,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, DEKO, EREIGNISSE, GEBAEUDE, LEUCHTEN, MYTHEN, OUTFITS, SELTENES } from '../src/content/index.ts';
+import { QUIZ } from '../src/lesson/quiz.ts';
 import { SZENEN } from '../src/lesson/nachbarn.ts';
 import { ERFOLGE } from '../src/state/erfolge.ts';
 
@@ -30,6 +31,9 @@ on conflict do nothing;
 insert into intern.ereignisse (id, haus) values
 ${zeilen([...EREIGNISSE.map((e) => [t(e.id), 'null']), ...SZENEN.map((x) => [t(x.id), t(x.kapitel.haus)])])}
 on conflict (id) do update set haus = excluded.haus;
+delete from intern.quizfragen;
+insert into intern.quizfragen (frage, lektion, stamm, antworten) values
+${zeilen(QUIZ.map((q) => [t(q.id), t(q.lektion), t(q.stamm), q.frage.antworten.length]))};
 insert into public.achievements (id, name, description) values
 ${zeilen(ERFOLGE.map((e) => [t(e.id), t(e.name), t(e.text)]))}
 on conflict (id) do update set name = excluded.name, description = excluded.description;

@@ -46,6 +46,14 @@ export function mixPlan(s: Pick<Stand, 'stufen' | 'wackler'>, saat: string): Sch
   const wackelt = gemischt(s.wackler, saat).map((w) => { const [l, id] = w.split('/'), x = lektion(l); return { l, f: x && [...x.fragen, ...x.wiederholung, ...x.profi].find((q) => q.id === id) }; }).filter((x): x is { l: string; f: Frage } => !!x.f).slice(0, 4);
   return ziehe(topf.filter((x) => !wackelt.some((w) => w.l === x.l && w.f.id === x.f.id)), MIX_LAENGE, saat, wackelt);
 }
+export const FRISCH_LAENGE = 3;
+/** Eine Nachfrage: drei Fragen zu einem Gebäude. Zuerst kommt, was dort noch wackelt. */
+export function frischPlan(s: Pick<Stand, 'stufen' | 'wackler'>, haus: string, saat: string): Schritt[] {
+  const l = lektion(gebaeude(haus)?.lektion);
+  if (!l || !(s.stufen[haus] > 0)) return [];
+  const alle = [...l.fragen, ...l.wiederholung].map((f) => ({ l: l.id, f })), wackelt = alle.filter((x) => s.wackler.includes(`${l.id}/${x.f.id}`)).slice(0, FRISCH_LAENGE);
+  return ziehe(alle.filter((x) => !wackelt.includes(x)), FRISCH_LAENGE, saat, wackelt);
+}
 /** Die Fragen einer Sonderaufgabe. */
 export function sonderPlan(e: Erfolg, s: Stand, saat: string): Schritt[] {
   const p = e.pruefung;

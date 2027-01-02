@@ -12,6 +12,7 @@ import { plane } from '@/state/erinnerung';
 import { flammeAm } from '@/state/flamme';
 import { heute } from '@/state/regeln';
 import { SPIELBAR } from '@/content';
+import { naechsteNachfrage } from '@/state/auffrischen';
 import { richteEin } from '@/lib/erinnern';
 import { useRuhig } from '@/lib/gefuehl';
 import { Start } from '@/ui/Start';
@@ -23,7 +24,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const ladebildWeg = () => { SplashScreen.hideAsync().catch(() => {}); };
 
 /** Diese Seiten bleiben immer offen, auch wenn ein Konto nötig ist. */
-const OFFEN = /^\/($|willkommen|stadt|konto$|einstellungen|erinnerung|quellen|regeln|besuch\/)/;
+const OFFEN = /^\/($|willkommen|stadt|konto$|einstellungen|erinnerung|ziel|spickzettel|quellen|regeln|besuch\/)/;
 
 function Seiten() {
   const dunkel = useThema(), nacht = useNacht();
@@ -39,12 +40,13 @@ function Seiten() {
   useEffect(() => { if (los && sperre.current && !OFFEN.test(pfad)) router.replace('/konto'); }, [los, pfad]);
   // Erinnerungen planen wir bei jedem Öffnen und nach jedem Lernen neu. So kommt nie eine, wenn man heute schon da war.
   const { erinnerung } = stand.einstellungen, gelernt = stand.flamme.letzter, allesDa = SPIELBAR.every((g) => stand.stufen[g.id] > 0);
+  const fragtAb = naechsteNachfrage(stand);
   useEffect(() => {
     if (!los) return;
-    const jetzt = () => { richteEin(plane(erinnerung, new Date(), flammeAm(stand.flamme, heute()).heute, allesDa)); };
+    const jetzt = () => { richteEin(plane(erinnerung, new Date(), flammeAm(stand.flamme, heute()).heute, allesDa, fragtAb)); };
     jetzt(); const a = AppState.addEventListener('change', (s) => { if (s === 'active') jetzt(); });
     return () => a.remove();
-  }, [los, erinnerung, gelernt, allesDa]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [los, erinnerung, gelernt, allesDa, fragtAb]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!los) return null;
   const blatt = { presentation: 'modal' as const };
   // Beim allerersten Öffnen wartet die Begrüßung, damit man ihre Bewegung von Anfang an sieht.
@@ -60,7 +62,7 @@ function Seiten() {
       <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
       <Stack.Screen name="besuch/[name]" />
       <Stack.Screen name="lektion/[id]" options={{ gestureEnabled: false }} />
-      {['nachbarn', 'flamme', 'erfolge', 'abzeichen/[id]', 'ereignisse', 'bild', 'rechner', 'lexikon', 'frag', 'pro', 'einstellungen', 'erinnerung', 'quellen', 'konto', 'bahnhof', 'bahnhof-bauen', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'einladen', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
+      {['nachbarn', 'flamme', 'erfolge', 'abzeichen/[id]', 'ereignisse', 'bild', 'rechner', 'lexikon', 'spickzettel', 'ziel', 'quiz/index', 'quiz/[id]', 'frag', 'pro', 'einstellungen', 'erinnerung', 'quellen', 'konto', 'bahnhof', 'bahnhof-bauen', 'profil-bauen', 'sichtbarkeit', 'konto-verwalten', 'einladen', 'regeln', 'meldungen'].map((n) => <Stack.Screen key={n} name={n} options={blatt} />)}
     </Stack>}
     {!ruhig && start !== 'weg' && <Start onDa={ladebildWeg} onFrei={() => setStart('frei')} onWeg={() => setStart('weg')} />}
   </>);

@@ -28,6 +28,8 @@ export interface Lektion {
   beispielrechnung?: { brutto: number; kv: number; pv: number; rv: number; av: number; abzuege: number; netto: number };
   einstieg: Karte[]; erklaerung: Karte[]; fragen: Frage[]; wiederholung: Frage[]; profi: Frage[];
 }
+/** Zum Nachschlagen in genau dieser Situation. */
+export interface Spickzettel { lektion: string; wann: string; punkte: string[] }
 export interface Wert { id: string; name: string; gesamt: number; arbeitnehmer?: number; einheit: string; gueltig: string; quelle: string; url: string; status: string; notiz: string }
 export interface Gebaeude { id: string; name: string; thema: string; platz: [number, number]; hoehe: number; form: 'haus' | 'laden' | 'rund' | 'giebel' | 'saeulen' | 'stufen'; farbe: Farbname; lektion?: string }
 export interface Viertel { id: string; name: string; thema: string; pro: boolean; gebaeude: Gebaeude[] }

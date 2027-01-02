@@ -31,7 +31,7 @@ export function Nachbarschaft() {
 }
 function Leute() {
   useThema();
-  const { abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion();
+  const { ich, abgleichen } = useKonto(), { daten: d, fehler, neu } = useLaden(server.bahnhof), a = useAktion();
   useFocusEffect(useCallback(() => { neu(); }, [neu]));
   const antworte = (id: string, ja: boolean) => a.los(async () => { await server.antworten(id, ja); await neu(); abgleichen(); });
   const leute = d ? nachbarnAus(d) : [];
@@ -50,6 +50,7 @@ function Leute() {
       {d && leute.length === 0 && <Text style={T.neben}>Noch niemand da. Füg oben jemanden hinzu.</Text>}
       {!d && <Text accessibilityLiveRegion="polite" style={T.neben}>{!fehler ? 'Wir schauen, wer da ist …' : fehler.art === 'offline' ? 'Du bist offline. Deine Nachbarn siehst du, sobald du wieder Netz hast.' : fehler.text}</Text>}
       {!d && fehler && <View style={{ alignSelf: 'flex-start' }}><Klein text="Noch mal versuchen" onPress={neu} /></View>}
+      <Reihe zeichen="frage" titel="Quiz zu zweit" wert={ich?.quiz ? `${ich.quiz} ${ich.quiz === 1 ? 'wartet' : 'warten'}` : undefined} onPress={() => router.push('/quiz')} />
       <Reihe zeichen="zug" titel="Zum Bahnhof" onPress={() => router.push('/bahnhof')} />
     </View>
   );

@@ -51,6 +51,9 @@ for (const b of leute) {
     pruefe(k.antworten.length === 3 && k.antworten.filter((a) => a.richtig).length === 1 && k.antworten.every((a) => a.text && a.warum), `Nachbar ${b.id}/${k.haus}: braucht 3 Antworten mit Erklärung, genau eine richtig`);
   }
 }
+const { zettel } = lies('spickzettel.json');
+for (const z of zettel) pruefe(z.wann && z.wann.length <= 60 && z.punkte.length >= 3 && z.punkte.length <= 4 && z.punkte.every((p) => p.length <= 120), `Spickzettel ${z.lektion}: braucht eine Situation und 3 bis 4 Punkte mit höchstens 120 Zeichen`);
+{ const l = lies('stadt.json').viertel.flatMap((v) => v.gebaeude.map((g) => g.lektion)); pruefe(zettel.length === l.length && l.every((x) => zettel.some((z) => z.lektion === x)), 'spickzettel.json: Jede Lektion braucht genau einen Zettel'); }
 const { outfits, selten, leuchten } = lies('besonderes.json');
 const zeichnungen = readFileSync(new URL('../src/ui/Outfit.tsx', import.meta.url), 'utf8');
 for (const x of outfits) pruefe(['kopf', 'augen', 'ohren', 'hals'].includes(x.platz) && ['kleidung', 'accessoire'].includes(x.art) && zeichnungen.includes(`'${x.id}': `), `besonderes.json: ${x.id} ohne Platz oder Zeichnung`);

@@ -1,4 +1,5 @@
 /** Freiwillige Erinnerungen. Hier steht nur, wann welche kommt. Verschickt wird sie vom Handy selbst, ganz ohne Server. */
+import { abstand } from './flamme';
 import type { Stand } from './regeln';
 
 /** So oft meldet sich Groschen, wenn niemand die App öffnet. Danach ist Ruhe, bis man von selbst wiederkommt. */
@@ -11,6 +12,7 @@ const SPRUECHE: [string, string][] = [
   ['Kurz was Neues lernen?', 'Ein Gedanke pro Bildschirm, mehr nicht.'],
   ['Ich bin dann mal am Brunnen.', 'Komm vorbei, wann du magst. Hier bleibt alles stehen.'],
 ];
+const NACHFRAGE: [string, string] = ['Weißt du das noch?', 'In deiner Stadt hat jemand eine kurze Frage an dich.'];
 const ALLES_DA: [string, string][] = [
   ['Deine Stadt läuft rund.', 'Lust auf eine kurze Übungsrunde?'],
   ['Weißt du es noch?', 'Ein paar Fragen quer durch die Stadt.'],
@@ -22,14 +24,17 @@ export function verschoben(uhrzeit: string, minuten: number) {
   return `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
 }
 export interface Erinnerung { am: Date; titel: string; text: string }
-/** Die nächsten Erinnerungen. Wer heute schon gelernt hat, hört heute nichts mehr. */
-export function plane(uhrzeit: string | null | undefined, jetzt: Date, heuteGelernt: boolean, allesDa: boolean): Erinnerung[] {
+/** Die nächsten Erinnerungen. fragtAb: ab diesem Tag hat jemand eine Nachfrage, das steht dann einmal drin. Wer heute schon gelernt hat, hört heute nichts mehr. */
+export function plane(uhrzeit: string | null | undefined, jetzt: Date, heuteGelernt: boolean, allesDa: boolean, fragtAb?: string): Erinnerung[] {
+  let gefragt = !fragtAb;
   if (!uhrzeit || !/^([01]\d|2[0-3]):[0-5]\d$/.test(uhrzeit)) return [];
   const [h, m] = uhrzeit.split(':').map(Number), aus: Erinnerung[] = [], texte = allesDa ? ALLES_DA : SPRUECHE;
   for (let t = heuteGelernt ? 1 : 0; aus.length < HOECHSTENS; t++) {
     const am = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate() + t, h, m);
     if (am.getTime() - jetzt.getTime() < 60000) continue;
-    const [titel, text] = texte[(am.getDate() + am.getMonth()) % texte.length];
+    const fragt = !gefragt && abstand(fragtAb!, `${am.getFullYear()}-${am.getMonth() + 1}-${am.getDate()}`) >= 0;
+    if (fragt) gefragt = true;
+    const [titel, text] = fragt ? NACHFRAGE : texte[(am.getDate() + am.getMonth()) % texte.length];
     aus.push({ am, titel, text });
   }
   return aus;

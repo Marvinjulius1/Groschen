@@ -8,7 +8,7 @@ import { AppState, Platform } from 'react-native';
 import { KONTEN_AN, SERVER, type Kontopflicht } from '@/config/konto';
 import type { Ereignis, Stand } from '@/state/regeln';
 import { deute, KontoFehler } from './fehler';
-import type { AvatarBau, Bahnhof, Geschenk, MeinKonto, Meldegrund, Meldung, Profil, Reaktion, Sicht } from './typen';
+import type { AvatarBau, Bahnhof, Geschenk, MeinKonto, Meldegrund, Meldung, Profil, Quiz, Reaktion, Sicht } from './typen';
 
 export { alsFehler, KontoFehler } from './fehler';
 export const supabase = KONTEN_AN ? createClient(SERVER.url, SERVER.schluessel, {
@@ -94,6 +94,11 @@ export const server = {
   reagieren: (auf: number, wie: Reaktion | null) => ruf<null>('reagieren', { auf, wie }),
   schenken: (wem: string, was: Geschenk | null) => ruf<null>('schenken', { wem, was }),
   geschenkEntfernen: (von: string) => ruf<null>('geschenk_entfernen', { von }),
+  quizListe: () => ruf<Quiz[]>('quiz_liste'),
+  quizStarten: (mit: string) => ruf<Quiz>('quiz_starten', { mit }),
+  quizAntworten: (quiz: string, antworten: number[]) => ruf<Quiz>('quiz_antworten', { quiz, antworten }),
+  quizGesehen: (quiz: string) => ruf<null>('quiz_gesehen', { quiz }),
+  quizBeenden: (quiz: string) => ruf<null>('quiz_beenden', { quiz }),
   // Zweiter Faktor, nur für die Bearbeitung von Meldungen
   faktor: async (): Promise<{ id: string; neu?: { uri: string; geheim: string } } | null> => {
     const mfa = da().auth.mfa, { data: stufe } = await mfa.getAuthenticatorAssuranceLevel();

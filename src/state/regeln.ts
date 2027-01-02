@@ -2,9 +2,11 @@
 import { PRO_OFFEN } from '@/config/marke';
 import { PREIS_PLATZ } from '@/config/spiel';
 import { BAHNHOF_STUFEN, BAHNHOF_TEILE, BEWOHNER, DEKO, EREIGNISSE, gebaeudeZuLektion, lektion as lektionZu, LEUCHTEN, MYTHEN, OUTFITS, SELTENES, VIERTEL } from '@/content';
+import { geuebtAm, mitFrische, type Frische } from './auffrischen';
 import { aufgestellt, bahnhofStufe, gutschriftFuer, kannAusbauen, leuchtetBald, mitLerntag, scheine } from './bahnhof';
 import { ERFOLGE, istFrei, neueErfolge } from './erfolge';
 import { AUS, lerntag, neuere, type Flamme } from './flamme';
+import type { Ziel } from './ziel';
 
 export type Modus = 'lektion' | 'wiederholung' | 'profi';
 export const STUFE: Record<Modus, 1 | 2 | 3> = { lektion: 1, wiederholung: 2, profi: 3 };
@@ -36,6 +38,7 @@ export interface Stand {
   v: 1; begruesst: boolean; groschen: number; stufen: Record<string, number>; deko: string[];
   /** Fragen, die beim letzten ersten Versuch noch nicht saßen: "lektion/frage". Der Übungsmix nimmt sie zuerst. */
   wackler: string[];
+  /** Wann wo zuletzt geübt wurde, für die Nachfragen an den Gebäuden. Bleibt auf dem Gerät. */ frische: Frische;
   /** rechnungen: aus der Zeit mit Rechenaufgaben, zählt nicht mehr weiter. */
   zaehler: { rechnungen: number; gerettet: number; mixe: number };
   /** Abzeichen mit Datum. Einmal verdient, bleiben sie für immer. */
@@ -53,17 +56,17 @@ export interface Stand {
   /** Kennung des Kontos, zu dem dieser Stand gehört. hatteKonto: Hier war schon einmal jemand angemeldet. */
   konto: string | null; hatteKonto: boolean; warteliste: Ereignis[]; offen: { rechnungen: number; gerettet: number };
   /** Übungsgroschen der letzten 24 Stunden mit Zeitpunkt (ms). */ geuebt: { am: number; n: number }[];
-  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen; /** Uhrzeit HH:MM oder aus. Bleibt auf dem Gerät. */ erinnerung?: string | null; erinnerungGefragt?: boolean };
+  ki: { tag: string; anzahl: number }; einstellungen: { ton: boolean; haptik: boolean; ruhig: boolean; aussehen: Aussehen; /** Was gerade ansteht, bestimmt die Reihenfolge. Bleibt auf dem Gerät. */ ziel?: Ziel; /** Uhrzeit HH:MM oder aus. Bleibt auf dem Gerät. */ erinnerung?: string | null; erinnerungGefragt?: boolean };
 }
-export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, bahnhof: [], bahnhofOffen: false, lernwochen: {}, gutschrift: 0, bauten: { tag: '', n: 0 }, frei: [], anleitung: 0, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
+export const START: Stand = { v: 1, begruesst: false, groschen: 0, stufen: {}, deko: [], wackler: [], frische: {}, zaehler: { rechnungen: 0, gerettet: 0, mixe: 0 }, erfolge: {}, erfolgeNeu: [], mythen: {}, missionen: [], schritte: 0, ereignisse: {}, flamme: AUS, traegt: [], kleidOffen: false, bahnhof: [], bahnhofOffen: false, lernwochen: {}, gutschrift: 0, bauten: { tag: '', n: 0 }, frei: [], anleitung: 0, uebung: null, angefangen: null, konto: null, hatteKonto: false, warteliste: [], offen: { rechnungen: 0, gerettet: 0 }, geuebt: [], ki: { tag: '', anzahl: 0 }, einstellungen: { ton: true, haptik: true, ruhig: false, aussehen: 'auto' } };
 
 /** eid: Kennung für den Abgleich, vergibt der StandProvider. */
 export type Aktion = { eid?: string } & (
   | { t: 'geladen'; stand: Stand } | { t: 'begruesst' } | { t: 'geschafft'; lektion: string; modus: Modus; /** Nur beim Abgleich: was es fürs Üben schon gab. */ ueben?: number; /** Nur beim Abgleich: der Tag von damals. */ tag?: string }
-  | { t: 'mix'; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number; tag?: string } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
+  | { t: 'mix'; /** Nachfrage an diesem Gebäude statt bunt gemischt. */ haus?: string; /** Nur beim Abgleich: der gemeldete Tag, leer ohne Bonus. */ bonus?: string; ueben?: number; tag?: string } | { t: 'antwort'; frage: string; richtig: boolean } | { t: 'angefangen'; stelle: Angefangen | null }
   | { t: 'mythos'; id: string; antwort: boolean } | { t: 'mission'; lektion: string } | { t: 'ereignis'; id: string } | { t: 'erfolgeGesehen' } | { /** Sonderaufgabe geschafft. */ t: 'sonder'; id: string } | { t: 'anziehen' | 'ausziehen'; id: string } | { t: 'kleidGesichert'; traegt: string[] }
   | { t: 'aufstellen' | 'wegstellen'; id: string } | { t: 'bahnhofGesichert'; bahnhof: string[] } | { t: 'platz'; lektion: string } | { t: 'anleitung'; schritt: number }
-  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'erinnerung'; uhrzeit?: string | null } | { t: 'neustart' }
+  | { t: 'deko'; id: string } | { t: 'ki' } | { t: 'einstellung'; name: 'ton' | 'haptik' | 'ruhig' } | { t: 'aussehen'; wert: Aussehen } | { t: 'erinnerung'; uhrzeit?: string | null } | { t: 'ziel'; ziel: Ziel } | { t: 'neustart' }
   | { t: 'server'; stand: ServerStand; erledigt: string[] } | { t: 'abgemeldet' } | { t: 'kontoGeloescht'; behalten: boolean });
 
 export const heute = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -132,7 +135,7 @@ function vomServer(s: Stand, x: ServerStand, erledigt: string[]): Stand {
   const uebernommen = !s.konto && basis.traegt.length > 0, kleidOffen = basis.kleidOffen || uebernommen;
   // Hat der Server einen Kauf abgelehnt, trägt Groschen das Teil auch nicht mehr.
   const bahnhofOffen = basis.bahnhofOffen || (!s.konto && basis.bahnhof.length > 0);
-  return { ...fertig, bahnhofOffen, bahnhof: (bahnhofOffen ? basis.bahnhof : x.bahnhof ?? basis.bahnhof).filter((id) => fertig.deko.includes(id)), kleidOffen, traegt: (kleidOffen ? basis.traegt : x.avatar?.zubehoer ?? basis.traegt).filter((id) => fertig.deko.includes(id)) };
+  return mitFrische({ ...fertig, bahnhofOffen, bahnhof: (bahnhofOffen ? basis.bahnhof : x.bahnhof ?? basis.bahnhof).filter((id) => fertig.deko.includes(id)), kleidOffen, traegt: (kleidOffen ? basis.traegt : x.avatar?.zubehoer ?? basis.traegt).filter((id) => fertig.deko.includes(id)) }, heute());
 }
 /** Jeder weitere Schritt im echten Leben wird einmal belohnt. */
 const mitSchritten = (s: Stand, n: number): Stand => (n > s.schritte ? { ...s, schritte: n, groschen: s.groschen + (n - s.schritte) * LOHN_SCHRITT } : s);
@@ -144,11 +147,11 @@ function schritt(s: Stand, a: Aktion): Stand {
       const b = belohnung(s, a.lektion, a.modus);
       const geuebt = b.neu === b.alt, lohn = geuebt ? a.ueben ?? b.groschen : b.groschen;
       const neuGebaut = b.alt === 0 && b.neu === 1 && !s.frei.includes(a.lektion), bauten = neuGebaut ? { tag: heute(), n: neueHeute(s) + 1 } : s.bauten;
-      return { ...s, bauten, lernwochen: b.gebaeude ? mitLerntag(s.lernwochen, a.tag ?? heute()) : s.lernwochen, angefangen: s.angefangen?.lektion === a.lektion ? null : s.angefangen, geuebt: geuebt && a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn, stufen: b.gebaeude ? { ...s.stufen, [b.gebaeude.id]: b.neu } : s.stufen };
+      return { ...s, bauten, frische: b.gebaeude ? geuebtAm(s.frische, b.gebaeude.id, a.tag ?? heute()) : s.frische, lernwochen: b.gebaeude ? mitLerntag(s.lernwochen, a.tag ?? heute()) : s.lernwochen, angefangen: s.angefangen?.lektion === a.lektion ? null : s.angefangen, geuebt: geuebt && a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn, stufen: b.gebaeude ? { ...s.stufen, [b.gebaeude.id]: b.neu } : s.stufen };
     }
     case 'mix': {
       const tag = a.bonus ?? (s.uebung === heute() ? '' : heute()), lohn = a.ueben ?? ueben(s, LOHN_MIX);
-      return { ...s, lernwochen: mitLerntag(s.lernwochen, a.tag ?? heute()), uebung: tag || s.uebung, geuebt: a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn + (tag ? BONUS_MIX : 0), zaehler: { ...s.zaehler, mixe: s.zaehler.mixe + 1 } };
+      return { ...s, frische: a.haus && s.stufen[a.haus] > 0 ? geuebtAm(s.frische, a.haus, heute()) : s.frische, lernwochen: mitLerntag(s.lernwochen, a.tag ?? heute()), uebung: tag || s.uebung, geuebt: a.ueben === undefined ? merke(s, lohn) : s.geuebt, groschen: s.groschen + lohn + (tag ? BONUS_MIX : 0), zaehler: { ...s.zaehler, mixe: s.zaehler.mixe + 1 } };
     }
     case 'antwort': {
       const wackelte = s.wackler.includes(a.frage);
@@ -200,6 +203,7 @@ function schritt(s: Stand, a: Aktion): Stand {
     case 'aussehen': return { ...s, einstellungen: { ...s.einstellungen, aussehen: a.wert } };
     // Ohne Uhrzeit: nur merken, dass gefragt wurde.
     case 'erinnerung': return { ...s, einstellungen: { ...s.einstellungen, erinnerungGefragt: true, ...(a.uhrzeit === undefined ? {} : { erinnerung: a.uhrzeit }) } };
+    case 'ziel': return { ...s, einstellungen: { ...s.einstellungen, ziel: a.ziel } };
     case 'neustart': return { ...START, hatteKonto: s.hatteKonto, einstellungen: s.einstellungen };
     case 'server': return vomServer(s, a.stand, a.erledigt);
     case 'abgemeldet': return { ...START, begruesst: true, anleitung: FERTIG, hatteKonto: true, einstellungen: s.einstellungen };
@@ -213,7 +217,7 @@ export const angezogen = (traegt: string[], id: string) => { const platz = (x: s
 /** Ergänzt gespeicherte Stände um Felder, die es beim Speichern noch nicht gab. */
 export const ergaenzt = ({ outfit, uebungstage, ...d }: Partial<Stand> & { /** Bis Dezember 2026 gab es nur ein Teil. */ outfit?: string | null; /** Bis Januar 2027. */ uebungstage?: number }): Stand => {
   const lernwochen = d.lernwochen ?? (d.flamme?.verlauf ?? []).reduce(mitLerntag, {});
-  return { ...START, ...d, lernwochen, gutschrift: d.gutschrift ?? gutschriftFuer({ ...START, ...d, lernwochen }, uebungstage ?? 0), anleitung: d.anleitung ?? (d.begruesst ? FERTIG : 0), traegt: d.traegt ?? (outfit ? [outfit] : []), kleidOffen: d.kleidOffen ?? !!outfit, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } };
+  return mitFrische({ ...START, ...d, lernwochen, gutschrift: d.gutschrift ?? gutschriftFuer({ ...START, ...d, lernwochen }, uebungstage ?? 0), anleitung: d.anleitung ?? (d.begruesst ? FERTIG : 0), traegt: d.traegt ?? (outfit ? [outfit] : []), kleidOffen: d.kleidOffen ?? !!outfit, wackler: (d.wackler ?? []).filter(gibtEs), flamme: { ...AUS, ...d.flamme }, offen: { ...START.offen, ...d.offen }, zaehler: { ...START.zaehler, ...d.zaehler }, einstellungen: { ...START.einstellungen, ...d.einstellungen } }, heute());
 };
 /** Fragen, die es nach einem Update nicht mehr gibt, würden sonst für immer als offen gezählt. */
 const gibtEs = (w: string) => { const [l, id] = w.split('/'), x = lektionZu(l); return !!x && [...x.fragen, ...x.wiederholung, ...x.profi].some((q) => q.id === id); };

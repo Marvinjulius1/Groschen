@@ -5,6 +5,7 @@ import { MARKE } from '@/config/marke';
 import { ERINNERN_GEHT } from '@/lib/erinnern';
 import { useKonto } from '@/konto/Konto';
 import { useStand, type Aussehen } from '@/state/stand';
+import { startViertel, ZIELE } from '@/state/ziel';
 import { Knopf, Schalter, Tipp, Zeile, type Zeichenname } from '@/ui/Bausteine';
 import { Seite } from '@/ui/Seite';
 import { useThema } from '@/ui/Thema';
@@ -24,6 +25,7 @@ export default function Einstellungen() {
     <Seite titel="Einstellungen">
       {SCHALTER.map((s) => <Schalter key={s.name} zeichen={s.zeichen} titel={s.titel} text={s.text} an={stand.einstellungen[s.name]} onPress={() => tu({ t: 'einstellung', name: s.name })} />)}
       {ERINNERN_GEHT && <Zeile zeichen="glocke" titel="Erinnerung" text={stand.einstellungen.erinnerung ? `Um ${stand.einstellungen.erinnerung} Uhr, wenn du noch nicht gelernt hast` : 'Aus'} onPress={() => router.push('/erinnerung')} />}
+      <Zeile zeichen="haus" titel="Was steht bei dir an?" text={`${ZIELE.find((z) => z.id === (stand.einstellungen.ziel ?? 'alles'))!.name}, los geht es mit ${startViertel(stand.einstellungen.ziel).name}`} onPress={() => router.push('/ziel')} />
       <View style={{ gap: 12, marginTop: 22 }}>
         <Text accessibilityRole="header" style={T.titel}>Aussehen der App</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>

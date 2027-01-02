@@ -60,6 +60,9 @@ Farben: `gruen`, `blau`, `gelb`, `koralle`, `rosa`.
 - **Beratungsfragen** in `beratung.json`: Stichworte, bei denen „Frag Groschen“ keine Empfehlung gibt, sondern das Prinzip erklärt.
 - Eine `id` nie ändern, wenn die App schon benutzt wird. Der Fortschritt hängt daran.
 
+- **Spickzettel** in `spickzettel.json`: je Lektion genau einer. `wann` ist die Situation, in der man ihn braucht, zum Beispiel „Bevor du einen Mietvertrag unterschreibst“. `punkte` sind 3 oder 4 kurze Sätze mit höchstens 120 Zeichen. Zahlen nur, wenn sie belegt sind.
+- **Quiz zu zweit** nimmt automatisch alle Auswahlfragen aus `fragen` und `wiederholung`. Nach Änderungen an Lektionen deshalb immer `npm run katalog`. Die Reihenfolge der Antworten in einer Datei bitte nicht mehr ändern, sonst passen laufende Quizze nicht.
+
 ## Zahlen, die sich ändern
 
 Beitragssätze und Freibeträge stehen mit Quelle und Stand in `src/content/werte.json`. Was nicht an einer offiziellen Quelle geprüft ist, bekommt `"status": "PRÜFEN"` und ist in der App so markiert. Beispielrechnungen brauchen `beispiel`.

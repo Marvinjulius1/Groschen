@@ -1,9 +1,10 @@
 import { Fragment, memo, useEffect, useMemo, useRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import Animated, { Easing, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
-import { DEKO, SPIELBAR, VIERTEL } from '@/content';
+import { DEKO, gebaeude, VIERTEL } from '@/content';
 import type { Gebaeude } from '@/content/typen';
-import { bauplatz, istOffen, naechsterBau, szeneIn, werSteht } from '@/lesson/nachbarn';
+import { bauplatz, frageId, istOffen, nachfragen, naechsterBau, szeneIn, werSteht } from '@/lesson/nachbarn';
+import { weiterBei } from '@/state/ziel';
 import { useRuhig } from '@/lib/gefuehl';
 import { bahnhofBau, bahnhofStufe, kannAusbauen, stufeVon } from '@/state/bahnhof';
 import type { Stand } from '@/state/stand';
@@ -51,7 +52,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const m = breite / WELT.b, nacht = useNacht(), ruhig = useRuhig(), schild = SCHILD[nacht ? 'nacht' : 'tag'];
   const { stufen, deko } = stand;
   const bfStufe = bahnhofStufe(deko), [bfX, bfY] = bahnhofSchild(bfStufe), bfNeu = !zuBesuch && kannAusbauen(stand);
-  const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stufen), steht = werSteht(stand), muetze = nacht && !traegtHut(stand.traegt);
+  const platz = zuBesuch ? undefined : bauplatz(stand), geruest = zuBesuch ? undefined : naechsterBau(stand), steht = werSteht(stand), muetze = nacht && !traegtHut(stand.traegt);
   const boden = useMemo(() => {
     const da = DEKO.filter((d) => deko.includes(d.id));
     return zeichneBoden(Object.fromEntries(da.filter((d) => d.art === 'platz').map((d) => [d.viertel, FARBE[d.farbe]])), da.filter((d) => GROSS.includes(d.art)).map((d) => d.viertel));
@@ -80,7 +81,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const verkehr = (luecke: number) => autos.map((f, i) => Math.abs(f.k - luecke) <= 1 && <Auto key={i} f={f} t={takte[i]} luecke={luecke} m={m} nacht={nacht} />);
   const heizwerk = stufen.heizwerk > 0 ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === 'heizwerk')) : -1;
 
-  const naechstes = SPIELBAR.find((g) => (stand.angefangen ? g.lektion === stand.angefangen.lektion : !(stufen[g.id] > 0))) ?? SPIELBAR[0];
+  const naechstes = weiterBei(stand);
   const kf = VIERTEL.findIndex((v) => v.id === naechstes.viertel.id);
   // Heute schon gelernt: Groschen wartet neugierig über dem nächsten Bauplatz.
   const kb = platz && !platz.da && !neu ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === platz.haus)) : -1, morgen = kb >= 0 ? ortVon(kb, VIERTEL[kb].gebaeude.find((g) => g.id === platz!.haus)!) : undefined;
@@ -88,11 +89,14 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
   const zk = zeiger ? VIERTEL.findIndex((v) => v.gebaeude.some((g) => g.id === zeiger.haus)) : -1, zo = zk >= 0 ? ortVon(zk, VIERTEL[zk].gebaeude.find((g) => g.id === zeiger!.haus)!, stufen[zeiger!.haus] ?? 0) : undefined;
 
   // Wer wo steht. Gezeichnet wird jede Person in ihrer Reihe, angetippt über allen Häusern.
+  const fragt = onNachbar ? nachfragen(stand) : [];
   const wohnen = VIERTEL.flatMap((v, k) => {
-    const offen = v.gebaeude.map((h) => szeneIn(h.id)).find((y) => y && istOffen(stand, y)); // Je Viertel winkt nur eine Person.
+    const nach = fragt.find((y) => gebaeude(y.haus)?.viertel.id === v.id && y.haus !== neu?.id);
+    const offen = nach ? undefined : v.gebaeude.map((h) => szeneIn(h.id)).find((y) => y && istOffen(stand, y)); // Je Viertel winkt nur eine Person.
     return v.gebaeude.flatMap((g) => {
       const b = steht[g.id], x = szeneIn(g.id);
       if (g.id === geruest && platz?.da && x) return [{ g, k, b: x.wer, kartons: true, frage: false, tipp: () => onWahl({ viertel: v.id, gebaeude: g.id }) }];
+      if (nach?.haus === g.id) return [{ g, k, b: nach.wer, kartons: false, frage: true, tipp: () => onNachbar!(frageId(g.id)) }];
       if (!b || !x || g.id === neu?.id || (platz?.da && b === szeneIn(platz.haus)?.wer)) return []; // Wer am Bauplatz wartet, steht nicht noch woanders.
       return [{ g, k, b, kartons: false, frage: !!onNachbar && x === offen, tipp: onNachbar && (() => onNachbar(x.id)) }];
     });
@@ -147,7 +151,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
         <Bild flaechen={GLEISE} nacht={nacht} m={m} von={BAHNHOF[1] - 102} bis={WELT.h + RAND} />
         <EigenerBahnhof stufe={bfStufe} teile={stand.bahnhof} geschenke={geschenke} m={m} nacht={nacht} />
         <Zug m={m} nacht={nacht} ruhig={ruhig} farbe={bahnhofBau(bfStufe, stand.bahnhof).zug} />
-        <Pressable onPress={onBahnhof} disabled={!onBahnhof} accessibilityRole="button" accessibilityLabel={`${stufeVon(bfStufe).name}, Stufe ${bfStufe} von 6${bfNeu ? ', kann ausgebaut werden' : ''}${anfragen ? `, ${anfragen} neue Anfragen` : ''}`} testID="bahnhof" style={{ position: 'absolute', left: (bfX - 62) * m, top: bfY * m - 32, width: (BAHNHOF[0] - bfX + 128) * m, height: (BAHNHOF[1] - bfY + 38) * m + 32 }}>
+        <Pressable onPress={onBahnhof} disabled={!onBahnhof} accessibilityRole="button" accessibilityLabel={`${stufeVon(bfStufe).name}, Stufe ${bfStufe} von 6${bfNeu ? ', kann ausgebaut werden' : ''}${anfragen ? `, ${anfragen} neu` : ''}`} testID="bahnhof" style={{ position: 'absolute', left: (bfX - 62) * m, top: bfY * m - 32, width: (BAHNHOF[0] - bfX + 128) * m, height: (BAHNHOF[1] - bfY + 38) * m + 32 }}>
           <View style={{ width: 124 * m, alignItems: 'center' }}><View style={{ minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 16, paddingHorizontal: 10, backgroundColor: schild.grund }}>
             <Text maxFontSizeMultiplier={1.2} style={[schrift(600), { fontSize: 14.5, color: schild.schrift }]}>Bahnhof</Text>{bfNeu && <Zeichen name="hoch" groesse={15} farbe={nacht ? '#8FE3B5' : '#00834A'} />}{anfragen > 0 && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: FARBE.koralle }} />}
           </View></View>

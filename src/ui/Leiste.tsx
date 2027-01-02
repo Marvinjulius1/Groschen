@@ -24,7 +24,7 @@ export function Leiste({ state, emitter, navigateToTab }: Eigenschaften) {
     <View style={[st.leiste, { paddingBottom: Math.max(r.bottom - 6, 8) }]}>
       <View accessibilityRole="tablist" style={st.reihe}>
         {state.routes.map((x, i) => {
-          const b = BEREICHE[x.name], an = state.index === i, farbe = an ? F.tinte : F.grau, anfragen = x.name === 'profil' ? ich?.anfragen ?? 0 : 0;
+          const b = BEREICHE[x.name], an = state.index === i, farbe = an ? F.tinte : F.grau, anfragen = x.name === 'profil' ? (ich?.anfragen ?? 0) + (ich?.quiz ?? 0) : 0;
           if (!b) return null;
           const gehe = () => {
             const e = emitter.emit({ type: 'tabPress', target: x.key, canPreventDefault: true });
@@ -33,7 +33,7 @@ export function Leiste({ state, emitter, navigateToTab }: Eigenschaften) {
             else navigateToTab(x.key);
           };
           return (
-            <View key={x.key} style={{ flex: x.name === 'fragen' ? 1.35 : 1 }}><Tipp role="tab" state={{ selected: an }} label={anfragen ? `${b.name}, ${anfragen} neue Anfragen` : b.name} onPress={gehe} style={st.knopf}>
+            <View key={x.key} style={{ flex: x.name === 'fragen' ? 1.35 : 1 }}><Tipp role="tab" state={{ selected: an }} label={anfragen ? `${b.name}, ${anfragen} neu` : b.name} onPress={gehe} style={st.knopf}>
               <View style={st.bild}>
                 {b.zeichen ? <Zeichen name={b.zeichen} groesse={24} farbe={farbe} /> : <Figur groesse={30} mimik={an ? 'froh' : 'frech'} schatten={false} outfit={OHNE} />}
                 {anfragen > 0 && <View style={st.punkt} />}

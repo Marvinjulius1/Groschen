@@ -18,13 +18,15 @@ export type Meldegrund = 'name' | 'belaestigung' | 'gibt_sich_aus' | 'zu_jung' |
 export interface Karte { id: string; username: string; avatar: AvatarBau; /** Nur wenn man die Stadt sehen darf. */ bahnhof?: { stufe: number; teile: string[]; /** Die neuesten sechs, ohne Namen. */ geschenke?: Geschenk[] } }
 export interface MeinKonto extends ServerStand {
   username: string; avatar: AvatarBau; oeffentlich: boolean; angeheftet: string[]; gesperrt: boolean; admin: boolean;
-  sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number; geschenke?: Geschenk[];
+  sicht: { stadt: Sicht; erfolge: Sicht; aktivitaet: Sicht }; follower: number; gefolgt: number; anfragen: number; /** Quizze, die auf einen warten. */ quiz?: number; geschenke?: Geschenk[];
 }
 /** Fehlende Felder heißen: nicht freigegeben. */
 export interface Profil extends Karte {
   privat: boolean; ich: boolean; beziehung: Beziehung; folgt_mir: Beziehung; mein_geschenk?: Geschenk | null;
   follower?: number; gefolgt?: number; stufen?: Record<string, number>; deko?: string[]; erfolge?: string[]; angeheftet?: string[];
 }
+/** Quiz zu zweit aus der eigenen Sicht. andere fehlt, bis beide fertig sind. */
+export interface Quiz { id: string; mit: Karte; fragen: string[]; am: string; von_mir: boolean; meine: number[] | null; andere: number[] | null; andere_fertig: boolean; lohn: number; gesehen: boolean }
 type Was = { art: 'gebaut' | 'fertig' | 'erfolg'; ref: string };
 export type Neuigkeit = Was & { id: number; von: Karte; am: string; meine: Reaktion | null };
 export interface Bahnhof {

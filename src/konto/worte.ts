@@ -1,6 +1,6 @@
 import { gebaeude } from '@/content';
 import { ERFOLGE } from '@/state/erfolge';
-import type { Bahnhof, Geschenk, Karte, Meldegrund, Reaktion } from './typen';
+import type { Bahnhof, Geschenk, Karte, Meldegrund, Reaktion, Quiz } from './typen';
 
 export const REAKTION: Record<Reaktion, string> = { stark: 'Stark!', glueckwunsch: 'Glückwunsch!', schoene_stadt: 'Schöne Stadt!' };
 export const GESCHENK: Record<Geschenk, string> = { blumen: 'Blumen', laterne: 'Laterne', ballon: 'Ballons', torte: 'Torte', windrad: 'Windrad', baeumchen: 'Bäumchen' };
@@ -16,3 +16,5 @@ export function nachbarnAus(d: Pick<Bahnhof, 'ich_folge' | 'follower'>): { p: Ka
   const meine = d.ich_folge.map((p) => ({ p: p as Karte, wartet: p.status === 'angefragt' && !d.follower.some((x) => x.id === p.id) }));
   return [...meine, ...d.follower.filter((p) => !d.ich_folge.some((x) => x.id === p.id)).map((p) => ({ p, wartet: false }))];
 }
+
+export const quizWort = (q: Quiz) => (q.andere ? (q.gesehen ? 'Fertig' : 'Ergebnis ist da') : !q.meine ? (q.andere_fertig ? 'Wartet auf deine Antworten' : 'Du kannst antworten') : 'Die andere Person ist dran');

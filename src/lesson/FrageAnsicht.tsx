@@ -6,7 +6,7 @@ import { useThema } from '@/ui/Thema';
 import { F, schrift, T, stil } from '@/ui/theme';
 import { gemischt, silben } from './ablauf';
 
-export interface Antwort { richtig: boolean; meine: string; warum: string; loesung?: string }
+export interface Antwort { richtig: boolean; meine: string; warum: string; loesung?: string; /** Nur bei Auswahl: Stelle der Antwort in der Inhaltsdatei. */ wahl?: number }
 interface P<Q> { frage: Q; schluessel: string; gesperrt: boolean; onAntwort: (a: Antwort) => void }
 
 /** Wählt die passende Darstellung für jeden Fragetyp. */
@@ -33,7 +33,7 @@ function Auswahl({ frage, schluessel, gesperrt, onAntwort }: P<AuswahlFrage>) {
   const [wahl, setWahl] = useState<string>();
   return (
     <View style={{ gap: 12 }}>
-      {liste.map((a) => <Feld key={a.text} text={a.text} disabled={gesperrt} an={wahl === a.text} onPress={() => { setWahl(a.text); onAntwort({ richtig: !!a.richtig, meine: `Deine Antwort: ${a.text}`, warum: a.warum }); }} />)}
+      {liste.map((a) => <Feld key={a.text} text={a.text} disabled={gesperrt} an={wahl === a.text} onPress={() => { setWahl(a.text); onAntwort({ richtig: !!a.richtig, meine: `Deine Antwort: ${a.text}`, warum: a.warum, wahl: frage.antworten.indexOf(a) }); }} />)}
     </View>
   );
 }

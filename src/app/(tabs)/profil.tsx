@@ -67,6 +67,7 @@ export default function Profil() {
         <Titel text="Lernen" />
         <Reihe zeichen="mischen" titel="Üben" aus={!kann} wert={wackelt ? `${wackelt} offen` : undefined} label={!kann ? 'Bunt gemischt üben, geht nach deiner ersten Lektion' : wackelt ? `Bunt gemischt üben, ${wackelt} ${wackelt === 1 ? 'Frage wackelt' : 'Fragen wackeln'} noch` : 'Bunt gemischt üben'} onPress={() => router.push('/lektion/mix')} />
         <Reihe zeichen="zeitung" titel="Stadtereignisse" onPress={() => router.push('/ereignisse')} />
+        <Reihe zeichen="blatt" titel="Spickzettel" wert={kann ? String(steht) : undefined} onPress={() => router.push('/spickzettel')} />
         <Reihe zeichen="buch" titel="Lexikon" onPress={() => router.push('/lexikon')} />
         <Titel text="Fortschritt" />
         <Reihe zeichen="stern" titel="Abzeichen" wert={frei ? `${frei} möglich` : undefined} label={frei ? `Abzeichen, ${frei} ${frei === 1 ? 'Sonderaufgabe' : 'Sonderaufgaben'} möglich` : 'Abzeichen'} onPress={() => router.push('/erfolge')} />

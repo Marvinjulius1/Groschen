@@ -6,6 +6,9 @@ const zahl = (tag: string) => { const [j, m, t] = tag.split('-').map(Number); re
 /** Ganze Tage von a bis b. Zeitumstellung und Monatswechsel spielen keine Rolle. */
 export const abstand = (a: string, b: string) => zahl(b) - zahl(a);
 
+/** So viele Tage nach diesem Tag. */
+export const plusTage = (tag: string, n: number) => { const d = new Date((zahl(tag) + n) * 86400000); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`; };
+
 /** Eine Lektion ist geschafft. Der erste Abschluss am Tag zählt, jeder weitere ändert nichts. */
 export function lerntag(f: Flamme, tag: string): Flamme {
   const d = f.letzter ? abstand(f.letzter, tag) : Infinity;

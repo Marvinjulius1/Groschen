@@ -5,6 +5,7 @@ const TEXTE: Record<string, string> = {
   zu_jung: 'Groschen-Konten gibt es ab 16.', nicht_gefunden: 'Diese Person haben wir nicht gefunden.', spaeter_wieder: 'Gerade nicht. Vielleicht ein anderes Mal.',
   name_fest: 'Dein Nutzername steht fest.', gesperrt: 'Dein Konto ist für Freunde gesperrt. Lernen geht weiter.',
   anderes_konto: 'Auf diesem Gerät wartet noch Fortschritt aus einem anderen Konto.', wartet_noch: 'Ein Teil deines Fortschritts ist noch nicht gesichert. Versuch es gleich noch mal.', abgebrochen: 'Kein Problem, versuch es einfach noch mal.', avatar: 'Dieser Avatar geht leider nicht.', nur_oeffentlich: 'Alle geht nur bei einem öffentlichen Profil.',
+  nichts_gemeinsam: 'Ihr habt noch keine Lektion gemeinsam. Sobald es eine gibt, könnt ihr loslegen.', quiz_geht_nicht: 'Mit dieser Person geht gerade kein Quiz.', ungueltig: 'Da hat etwas nicht gepasst. Öffne das Quiz bitte noch mal.',
   zweiter_faktor: 'Bitte bestätige den zweiten Faktor.', verboten: 'Hier darfst du nicht rein.', kein_profil: 'Dein Profil ist noch nicht fertig.',
   mail: 'Die Mail ging nicht raus. Das liegt an uns, nicht an dir. Versuch es später noch mal.', schon_da: 'Für diese Adresse gibt es schon ein Konto. Melde dich an.', falsch: 'E-Mail oder Passwort stimmt nicht.', unbestaetigt: 'Bestätige zuerst deine E-Mail.',
   passwort_schwach: 'Dieses Passwort ist zu leicht zu erraten. Nimm ein anderes.', passwort_gleich: 'Das ist schon dein Passwort.',
