@@ -80,6 +80,7 @@ function Drin({ name }: { name: string }) {
         {haus && <View style={st.haus}><Text style={T.fett}>{haus.name}</Text><Text style={T.neben}>{(p.stufen?.[haus.id] ?? 0) > 0 ? `Verstanden: ${haus.thema}` : 'Steht hier noch nicht.'}</Text></View>}
         <Fehler f={a.fehler} />
         {!p.ich && p.beziehung === 'bestaetigt' && p.bahnhof && <Schenken wer={wer} da={p.mein_geschenk ?? null} laeuft={a.laeuft} onWahl={(was) => tu(() => server.schenken(p.id, was))} />}
+        {!p.bahnhof && !!p.mein_geschenk && <Knopf art="leise" text="Dein Geschenk zurücknehmen" disabled={a.laeuft} onPress={() => tu(() => server.schenken(p.id, null))} />}
         {!p.ich && p.beziehung === 'bestaetigt' && p.folgt_mir === 'bestaetigt' && <Knopf art="blau" text={a.laeuft ? 'Moment …' : 'Quiz zu zweit'} disabled={a.laeuft} onPress={() => a.los(async () => { const q = await server.quizStarten(p.id); router.push({ pathname: '/quiz/[id]', params: { id: q.id } }); })} />}
         {p.ich ? <Knopf text="Das bist du. Zum Profil" onPress={() => router.dismissTo('/profil')} />
           : p.beziehung === 'keine' ? <Knopf text={a.laeuft ? 'Moment …' : p.privat ? 'Als Nachbar anfragen' : 'Als Nachbar hinzufügen'} disabled={a.laeuft} onPress={() => tu(() => server.folgen(p.id))} />

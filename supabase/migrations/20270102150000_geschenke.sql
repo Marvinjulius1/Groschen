@@ -28,6 +28,11 @@ declare u uuid := intern.mitglied(); begin
 end $$;
 create function public.geschenk_entfernen(von uuid) returns void language plpgsql security definer set search_path = '' as $$
 declare u uuid := intern.ich(); begin delete from public.gifts where giver = von and receiver = u; end $$;
+/** Wer jemanden nicht mehr als Nachbarn hat, lässt dort auch nichts stehen. Sonst bliebe der Name da, und zurücknehmen ginge nicht mehr. */
+create function intern.geschenk_weg() returns trigger language plpgsql security definer set search_path = '' as $$
+begin delete from public.gifts where giver = old.follower and receiver = old.followed; return old; end $$;
+create trigger geschenk_weg after delete on public.follows for each row execute function intern.geschenk_weg();
+revoke execute on function intern.geschenk_weg() from public, anon, authenticated;
 revoke execute on function intern.geschenke(uuid), public.schenken(uuid, public.geschenk), public.geschenk_entfernen(uuid) from public, anon;
 revoke execute on function intern.geschenke(uuid) from authenticated;
 grant execute on function public.schenken(uuid, public.geschenk), public.geschenk_entfernen(uuid) to authenticated;

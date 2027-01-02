@@ -97,7 +97,7 @@ export function Stadt({ stand, breite, auswahl, onWahl, neu, onGebaut, onBahnhof
       const b = steht[g.id], x = szeneIn(g.id);
       if (g.id === geruest && platz?.da && x) return [{ g, k, b: x.wer, kartons: true, frage: false, tipp: () => onWahl({ viertel: v.id, gebaeude: g.id }) }];
       if (nach?.haus === g.id) return [{ g, k, b: nach.wer, kartons: false, frage: true, tipp: () => onNachbar!(frageId(g.id)) }];
-      if (!b || !x || g.id === neu?.id || (platz?.da && b === szeneIn(platz.haus)?.wer)) return []; // Wer am Bauplatz wartet, steht nicht noch woanders.
+      if (!b || !x || g.id === neu?.id || fragt.some((y) => y.wer === b) || (platz?.da && b === szeneIn(platz.haus)?.wer)) return []; // Wer am Bauplatz wartet oder woanders nachfragt, steht nicht noch mal hier.
       return [{ g, k, b, kartons: false, frage: !!onNachbar && x === offen, tipp: onNachbar && (() => onNachbar(x.id)) }];
     });
   }).sort((a, b) => +a.frage - +b.frage); // Wer fragt, steht vor den anderen.

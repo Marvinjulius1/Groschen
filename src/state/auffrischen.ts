@@ -8,6 +8,7 @@ export type Frische = Record<string, { am: string; n: number }>;
 
 /** Hier wurde gerade gelernt oder geübt. War eine Nachfrage dran, rückt die nächste weiter weg. Früheres Üben verschiebt sie nur. */
 export function geuebtAm(f: Frische, haus: string, tag: string): Frische {
+  if (!tag) return f; // Ganz alte Meldungen kennen ihren Tag nicht.
   const x = f[haus];
   if (!x) return { ...f, [haus]: { am: tag, n: 0 } };
   const d = abstand(x.am, tag);

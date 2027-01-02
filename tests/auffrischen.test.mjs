@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GEBAEUDE, SPIELBAR, VIERTEL } from '@/content';
 import { frischPlan } from '@/lesson/ablauf';
-import { bauplatz, nachfragen, werSteht } from '@/lesson/nachbarn';
+import { bauplatz, nachfragen, SZENEN, werSteht } from '@/lesson/nachbarn';
 import { QUIZ, zusammen } from '@/lesson/quiz';
 import { danach, faellig, geuebtAm, mitFrische, naechsteNachfrage } from '@/state/auffrischen';
 import { plane } from '@/state/erinnerung';
@@ -36,11 +36,12 @@ test('Alte Spielstände starten versetzt, und die Nachfrage kostet nie etwas', (
   assert.ok(n.groschen > 0); assert.equal(n.frische[haus].n, 1); assert.deepEqual(n.stufen, spaet.stufen); assert.ok(!faellig(n, heute()).includes(haus));
   assert.equal(mitFrische(n, heute()), n);
 });
+const platzWer = (s, b) => { const p = bauplatz(s); return p?.da && p.szene?.wer === b; };
 test('Nie steht jemand doppelt, und je Viertel fragt höchstens eine Person', () => {
   for (const wie of [3, 9, 20, 36]) for (const ereignisse of [{}, { 'mia-1': 'x', 'ben-1': 'x' }]) {
     const da = GEBAEUDE.slice(0, wie), s = { ...START, stufen: Object.fromEntries(da.map((g) => [g.id, 1])), ereignisse, frische: Object.fromEntries(da.map((g) => [g.id, { am: '2026-1-1', n: 0 }])) };
-    const f = nachfragen(s), steht = werSteht(s), andere = Object.entries(steht).filter(([h]) => !f.some((x) => x.haus === h)).map(([, b]) => b.id), leute = f.map((x) => x.wer.id);
-    assert.ok(f.length > 0 && f.length <= 3); assert.equal(new Set(leute).size, leute.length); assert.ok(leute.every((b) => !andere.includes(b)));
+    const f = nachfragen(s), steht = werSteht(s), leute = f.map((x) => x.wer.id);
+    assert.ok(f.length > 0 && f.length <= 3); assert.equal(new Set(leute).size, leute.length); for (const x of f) if (steht[x.haus] && !platzWer(s, steht[x.haus])) assert.equal(x.wer, steht[x.haus]); // Wer schon da steht, fragt selbst.
     assert.equal(new Set(f.map((x) => GEBAEUDE.find((g) => g.id === x.haus).viertel.id)).size, f.length);
     for (const x of f) assert.equal(frischPlan(s, x.haus, 'x').length, 3);
   }
@@ -55,3 +56,10 @@ test('Quiz: eindeutige Fragen, und gezählt wird gemeinsam', () => {
   const q = QUIZ.slice(0, 3), r = q.map((x) => x.frage.antworten.findIndex((a) => a.richtig)), f = q.map((x) => x.frage.antworten.findIndex((a) => !a.richtig)), ids = q.map((x) => x.id);
   assert.equal(zusammen(ids, [r[0], f[1], f[2]], [f[0], r[1], f[2]]), 2); assert.equal(zusammen(ids, r, f), 3);
 });
+test('Auch wenn alle Bewohner irgendwo stehen, wird an jedem Haus nachgefragt', () => {
+  for (const ereignisse of [{}, Object.fromEntries(SZENEN.map((x) => [x.id, 'x']))]) for (const g of GEBAEUDE) {
+    const s = { ...START, stufen: Object.fromEntries(GEBAEUDE.map((x) => [x.id, 1])), ereignisse, frische: { [g.id]: { am: '2026-1-1', n: 0 } } };
+    assert.deepEqual(nachfragen(s).map((x) => x.haus), [g.id]);
+  }
+});
+test('Alte Meldungen ohne Tag bringen die Nachfragen nicht durcheinander', () => { assert.deepEqual(geuebtAm({}, 'a', ''), {}); const f = { a: { am: '2027-1-1', n: 0 } }; assert.equal(geuebtAm(f, 'a', ''), f); });

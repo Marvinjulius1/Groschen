@@ -55,3 +55,14 @@ test('Ohne Anmeldung geht nichts, und massenhaft schenken auch nicht', async () 
   sql(`insert into intern.bremsspur (user_id, kind) select '${a.id}', 'schenken' from generate_series(1, 60)`);
   await assert.rejects(ruf(a, 'schenken', { wem: b.id, was: 'torte' }), /zu_schnell/);
 });
+test('Wer entfolgt, nimmt sein Geschenk mit, das der anderen Person bleibt', async () => {
+  const [a, b] = await Promise.all([person(), person()]); await befreunden(a, b); await befreunden(b, a);
+  await ruf(a, 'schenken', { wem: b.id, was: 'torte' }); await ruf(b, 'schenken', { wem: a.id, was: 'blumen' });
+  await ruf(a, 'entfolgen', { wem: b.id }); assert.deepEqual(await gaben(b), []); assert.deepEqual(await gaben(a), [[b.name, 'blumen']]);
+});
+test('Zurücknehmen geht auch, wenn die Stadt inzwischen versteckt ist', async () => {
+  const [a, b] = await Promise.all([person(), person()]); await befreunden(a, b); await ruf(a, 'schenken', { wem: b.id, was: 'torte' });
+  await ruf(b, 'sichtbarkeit_aendern', { oeffentlich: false, stadt: 'niemand', erfolge: 'follower', aktivitaet: 'niemand' });
+  const p = await ruf(a, 'profil', { name: b.name }); assert.equal(p.bahnhof, undefined); assert.equal(p.mein_geschenk, 'torte');
+  await ruf(a, 'schenken', { wem: b.id, was: null }); assert.deepEqual(await gaben(b), []);
+});

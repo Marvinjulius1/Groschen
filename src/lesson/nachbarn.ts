@@ -34,18 +34,17 @@ export function bauplatz(s: Bau & Pick<Stand, 'flamme'>, tag = heute()): { haus:
 }
 /** Höchstens so viele fragen gleichzeitig nach, und je Viertel nur eine Person. Der Rest kommt danach dran. */
 const NACHFRAGEN = 3;
-/** Wer gerade wissen will, ob etwas noch sitzt. Es fragt jemand, der schon am Haus steht, sonst jemand, der gerade nirgends gebraucht wird. */
+/** Wer gerade wissen will, ob etwas noch sitzt. Es fragt jemand, der schon am Haus steht, sonst kommt jemand vorbei: zuerst, wer nirgends steht, dann, wer gerade keine eigene Geschichte offen hat. */
 export function nachfragen(s: Bau & Pick<Stand, 'ereignisse' | 'frische' | 'flamme'>, tag = heute()): { haus: string; wer: Bewohner }[] {
-  const steht = werSteht(s), platz = bauplatz(s, tag), weg = new Set(Object.values(steht)), viertel = new Set<string>(), aus: { haus: string; wer: Bewohner }[] = [];
-  const wartet = platz?.da ? platz.szene?.wer : undefined;
-  if (wartet) weg.add(wartet);
-  for (const haus of faellig(s, tag)) {
-    const v = gebaeude(haus)?.viertel.id, da = steht[haus];
-    if (!v || viertel.has(v) || aus.length >= NACHFRAGEN) continue;
-    const wer = da && da !== wartet ? da : BEWOHNER.find((b) => !weg.has(b));
-    if (!wer) continue;
-    weg.add(wer); viertel.add(v); aus.push({ haus, wer });
-  }
-  return aus;
+  const steht = werSteht(s), platz = bauplatz(s, tag), wartet = platz?.da ? platz.szene?.wer : undefined, viertel = new Set<string>(), haeuser: string[] = [];
+  for (const haus of faellig(s, tag)) { const v = gebaeude(haus)?.viertel.id; if (v && !viertel.has(v) && haeuser.length < NACHFRAGEN) { viertel.add(v); haeuser.push(haus); } }
+  // Erst bleiben alle, wo sie sind. Danach kommt für die übrigen Häuser jemand vorbei.
+  const da = (haus: string) => (steht[haus] !== wartet ? steht[haus] : undefined), weg = new Set([wartet, ...haeuser.map(da)]);
+  const fest = new Set(Object.values(steht)), erzaehlt = new Set(offeneSzenen(s).map((x) => x.wer));
+  return haeuser.map((haus) => {
+    const frei = BEWOHNER.filter((b) => !weg.has(b)), wer = da(haus) ?? frei.find((b) => !fest.has(b)) ?? frei.find((b) => !erzaehlt.has(b)) ?? frei[0];
+    weg.add(wer);
+    return { haus, wer };
+  });
 }
 export const frageId = (haus: string) => `weisst-${haus}`;
